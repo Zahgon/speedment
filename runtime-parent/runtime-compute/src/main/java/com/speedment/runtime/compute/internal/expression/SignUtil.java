@@ -17,7 +17,6 @@
 package com.speedment.runtime.compute.internal.expression;
 
 import static java.util.Objects.requireNonNull;
-
 import com.speedment.runtime.compute.ToBigDecimal;
 import com.speedment.runtime.compute.ToByte;
 import com.speedment.runtime.compute.ToDouble;
@@ -27,7 +26,6 @@ import com.speedment.runtime.compute.ToLong;
 import com.speedment.runtime.compute.ToShort;
 import com.speedment.runtime.compute.expression.Expression;
 import com.speedment.runtime.compute.expression.UnaryExpression;
-
 import java.util.Objects;
 
 /**
@@ -41,7 +39,9 @@ import java.util.Objects;
 public final class SignUtil {
 
     private static final byte NEGATIVE = -1;
+
     private static final byte POSITIVE = 1;
+
     private static final byte ZERO = 0;
 
     /**
@@ -54,18 +54,7 @@ public final class SignUtil {
      * @return  sign of the result of the wrapped expression
      */
     public static <T> ToByte<T> signBigDecimal(ToBigDecimal<T> expression) {
-        class BigDecimalSign extends AbstractSign<T, ToBigDecimal<T>> {
-            private BigDecimalSign(ToBigDecimal<T> tToBigDecimal) {
-                super(tToBigDecimal);
-            }
-
-            @Override
-            public byte applyAsByte(T object) {
-                return (byte) inner.apply(object).signum();
-            }
-        }
-
-        return new BigDecimalSign(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,23 +67,7 @@ public final class SignUtil {
      * @return  sign of the result of the wrapped expression
      */
     public static <T> ToByte<T> signDouble(ToDouble<T> expression) {
-        class DoubleSign extends AbstractSign<T, ToDouble<T>> {
-            private DoubleSign(ToDouble<T> tToDouble) {
-                super(tToDouble);
-            }
-
-            @Override
-            public byte applyAsByte(T object) {
-                final double value = inner.applyAsDouble(object);
-                if (value < 0) {
-                    return NEGATIVE;
-                } else {
-                    return value > 0 ? POSITIVE : ZERO;
-                }
-            }
-        }
-
-        return new DoubleSign(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,23 +80,7 @@ public final class SignUtil {
      * @return  sign of the result of the wrapped expression
      */
     public static <T> ToByte<T> signFloat(ToFloat<T> expression) {
-        class FloatSign extends AbstractSign<T, ToFloat<T>> {
-            private FloatSign(ToFloat<T> tToFloat) {
-                super(tToFloat);
-            }
-
-            @Override
-            public byte applyAsByte(T object) {
-                final float value = inner.applyAsFloat(object);
-                if (value < 0) {
-                    return NEGATIVE;
-                } else {
-                    return value > 0 ? POSITIVE : ZERO;
-                }
-            }
-        }
-
-        return new FloatSign(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,23 +93,7 @@ public final class SignUtil {
      * @return  sign of the result of the wrapped expression
      */
     public static <T> ToByte<T> signLong(ToLong<T> expression) {
-        class LongSign extends AbstractSign<T, ToLong<T>> {
-            private LongSign(ToLong<T> tToLong) {
-                super(tToLong);
-            }
-
-            @Override
-            public byte applyAsByte(T object) {
-                final long value = inner.applyAsLong(object);
-                if (value < 0) {
-                    return NEGATIVE;
-                } else {
-                    return value > 0 ? POSITIVE : ZERO;
-                }
-            }
-        }
-
-        return new LongSign(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,23 +106,7 @@ public final class SignUtil {
      * @return  sign of the result of the wrapped expression
      */
     public static <T> ToByte<T> signInt(ToInt<T> expression) {
-        class IntSign extends AbstractSign<T, ToInt<T>> {
-            private IntSign(ToInt<T> tToInt) {
-                super(tToInt);
-            }
-
-            @Override
-            public byte applyAsByte(T object) {
-                final int value = inner.applyAsInt(object);
-                if (value < 0) {
-                    return NEGATIVE;
-                } else {
-                    return value > 0 ? POSITIVE : ZERO;
-                }
-            }
-        }
-
-        return new IntSign(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,23 +119,7 @@ public final class SignUtil {
      * @return  sign of the result of the wrapped expression
      */
     public static <T> ToByte<T> signShort(ToShort<T> expression) {
-        class ShortSign extends AbstractSign<T, ToShort<T>> {
-            private ShortSign(ToShort<T> tToShort) {
-                super(tToShort);
-            }
-
-            @Override
-            public byte applyAsByte(T object) {
-                final short value = inner.applyAsShort(object);
-                if (value < 0) {
-                    return NEGATIVE;
-                } else {
-                    return value > 0 ? POSITIVE : ZERO;
-                }
-            }
-        }
-
-        return new ShortSign(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,23 +132,7 @@ public final class SignUtil {
      * @return  sign of the result of the wrapped expression
      */
     public static <T> ToByte<T> signByte(ToByte<T> expression) {
-        class ByteSign extends AbstractSign<T, ToByte<T>> {
-            private ByteSign(ToByte<T> tToByte) {
-                super(tToByte);
-            }
-
-            @Override
-            public byte applyAsByte(T object) {
-                final byte value = inner.applyAsByte(object);
-                if (value < 0) {
-                    return NEGATIVE;
-                } else {
-                    return value > 0 ? POSITIVE : ZERO;
-                }
-            }
-        }
-
-        return new ByteSign(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,8 +141,8 @@ public final class SignUtil {
      * @param <T>      the input entity type
      * @param <INNER>  the inner expression type
      */
-    abstract static class AbstractSign<T, INNER extends Expression<T>>
-    implements UnaryExpression<T, INNER>, ToByte<T> {
+    abstract static class AbstractSign<T, INNER extends Expression<T>> implements UnaryExpression<T, INNER>, ToByte<T> {
+
         final INNER inner;
 
         AbstractSign(INNER inner) {
@@ -258,31 +151,28 @@ public final class SignUtil {
 
         @Override
         public final INNER inner() {
-            return inner;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public final Operator operator() {
-            return Operator.SIGN;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public final boolean equals(Object o) {
-            if (this == o) return true;
-            if (!(o instanceof UnaryExpression)) return false;
-            final UnaryExpression<?, ?> that = (UnaryExpression<?, ?>) o;
-            return Objects.equals(inner(), that.inner())
-                && Objects.equals(operator(), that.operator());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public final int hashCode() {
-            return Objects.hash(inner(), operator());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     /**
      * Utility classes should not be instantiated.
      */
-    private SignUtil() {}
+    private SignUtil() {
+    }
 }

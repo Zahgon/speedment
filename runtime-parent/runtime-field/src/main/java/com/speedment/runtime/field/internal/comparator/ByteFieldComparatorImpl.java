@@ -21,92 +21,73 @@ import com.speedment.runtime.field.comparator.ByteFieldComparator;
 import com.speedment.runtime.field.comparator.FieldComparator;
 import com.speedment.runtime.field.comparator.NullOrder;
 import com.speedment.runtime.field.trait.HasByteValue;
-
 import java.util.Objects;
-
 import static com.speedment.common.invariant.NullUtil.requireNonNulls;
 import static java.util.Objects.requireNonNull;
 
 /**
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
-public final class ByteFieldComparatorImpl<ENTITY, D> 
-extends AbstractFieldComparator<ENTITY> 
-implements ByteFieldComparator<ENTITY, D> {
-    
+public final class ByteFieldComparatorImpl<ENTITY, D> extends AbstractFieldComparator<ENTITY> implements ByteFieldComparator<ENTITY, D> {
+
     private final HasByteValue<ENTITY, D> field;
+
     private final boolean reversed;
-    
+
     public ByteFieldComparatorImpl(HasByteValue<ENTITY, D> field) {
         this(field, false);
     }
-    
+
     ByteFieldComparatorImpl(HasByteValue<ENTITY, D> field, boolean reversed) {
-        this.field    = requireNonNull(field);
+        this.field = requireNonNull(field);
         this.reversed = reversed;
     }
-    
+
     @Override
     public HasByteValue<ENTITY, D> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public NullOrder getNullOrder() {
-        return NullOrder.NONE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public boolean isReversed() {
-        return reversed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public ByteFieldComparatorImpl<ENTITY, D> reversed() {
-        return new ByteFieldComparatorImpl<>(field, !reversed);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public int compare(ENTITY first, ENTITY second) {
-        requireNonNulls(first, second);
-        final byte a = field.getAsByte(first);
-        final byte b = field.getAsByte(second);
-        return applyReversed(Byte.compare(a, b));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public int hashCode() {
-        return (4049 + Objects.hashCode(this.field.identifier())) * 3109
-            + Boolean.hashCode(reversed);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (!(obj instanceof FieldComparator)) return false;
-        
-        @SuppressWarnings("unchecked")
-        final FieldComparator<ENTITY> casted =
-            (FieldComparator<ENTITY>) obj;
-        
-        return reversed == casted.isReversed()
-            && Objects.equals(
-                field.identifier(),
-                casted.getField().identifier()
-            );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public String toString() {
-        return "(order by " + field.identifier() + " " +
-            (reversed ? "descending" : "ascending") + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private int applyReversed(int compare) {
         if (compare == 0) {
             return 0;

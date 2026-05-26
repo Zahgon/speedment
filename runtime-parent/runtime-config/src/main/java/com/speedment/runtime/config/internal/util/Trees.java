@@ -26,7 +26,6 @@ import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  */
 public final class Trees {
@@ -38,6 +37,7 @@ public final class Trees {
      * article</a>
      */
     public enum TraversalOrder {
+
         DEPTH_FIRST_PRE,
         /*DEPTH_FIRST_IN, Supported only for left/right trees*/
         DEPTH_FIRST_POST,
@@ -48,178 +48,90 @@ public final class Trees {
      * The walking order of the tree.
      */
     public enum WalkingOrder {
+
         FORWARD, BACKWARD
     }
 
-    public static <T> Stream<? extends T> walk(
-            T first,
-            UnaryOperator<T> traverser) {
-        
-        requireNonNulls(first, traverser);
-        
-        return walk(
-            first, 
-            traverser, 
-            WalkingOrder.FORWARD, 
-            Stream.builder()
-        ).build();
+    public static <T> Stream<? extends T> walk(T first, UnaryOperator<T> traverser) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static <T> Stream<? extends T> walk(
-            T first,
-            UnaryOperator<T> traverser,
-            WalkingOrder order) {
-        
-        requireNonNulls(first, traverser, order);
-        return walk(first, traverser, order, Stream.builder()).build();
+    public static <T> Stream<? extends T> walk(T first, UnaryOperator<T> traverser, WalkingOrder order) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static <T> Stream<? extends T> walkOptional(
-            T first, 
-            Function<T, Optional<T>> traverser) {
-        
-        requireNonNulls(first, traverser);
-        return walkOptional(
-            first, 
-            traverser, 
-            WalkingOrder.FORWARD, 
-            Stream.builder()
-        ).build();
+    public static <T> Stream<? extends T> walkOptional(T first, Function<T, Optional<T>> traverser) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static <T> Stream<? extends T> walkOptional(
-            T first, 
-            Function<T, Optional<T>> traverser,
-            WalkingOrder order) {
-        
-        requireNonNulls(first, traverser, order);
-        return walkOptional(first, traverser, order, Stream.builder()).build();
+    public static <T> Stream<? extends T> walkOptional(T first, Function<T, Optional<T>> traverser, WalkingOrder order) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static <T> Stream<? extends T> traverse(
-            T first, 
-            Function<T, Stream<? extends T>> traverser, 
-            TraversalOrder traversalOrder) {
-        
-        requireNonNulls(first, traverser, traversalOrder);
-        
-        if (traversalOrder == TraversalOrder.BREADTH_FIRST) {
-            return traverseBredthFirst(
-                first, 
-                traverser, 
-                Stream.builder()
-            ).build();
-        } else {
-            return traverse(
-                first, 
-                traverser, 
-                traversalOrder, 
-                Stream.builder()
-            ).build();
-        }
+    public static <T> Stream<? extends T> traverse(T first, Function<T, Stream<? extends T>> traverser, TraversalOrder traversalOrder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //
     // Private support methods
     //
-    private static <T> Stream.Builder<? extends T> walkOptional(
-            T first, 
-            Function<T, Optional<T>> traverser, 
-            WalkingOrder order, 
-            Stream.Builder<T> builder) {
-        
+    private static <T> Stream.Builder<? extends T> walkOptional(T first, Function<T, Optional<T>> traverser, WalkingOrder order, Stream.Builder<T> builder) {
         requireNonNulls(first, traverser, order, builder);
-        
         if (order == WalkingOrder.FORWARD) {
             builder.add(first);
         }
-        
-        traverser.apply(first)
-            .ifPresent(p -> walkOptional(p, traverser, order, builder));
-        
+        traverser.apply(first).ifPresent(p -> walkOptional(p, traverser, order, builder));
         if (order == WalkingOrder.BACKWARD) {
             builder.add(first);
         }
-        
         return builder;
     }
 
-    private static <T> Stream.Builder<? extends T> walk(
-            T first,
-            UnaryOperator<T> traverser,
-            WalkingOrder order, 
-            Stream.Builder<T> builder) {
-        
+    private static <T> Stream.Builder<? extends T> walk(T first, UnaryOperator<T> traverser, WalkingOrder order, Stream.Builder<T> builder) {
         requireNonNulls(first, traverser, order, builder);
-        
         if (order == WalkingOrder.FORWARD) {
             builder.add(first);
         }
-        
         final T next = traverser.apply(first);
         if (next != null) {
             walk(next, traverser, order, builder);
         }
-        
         if (order == WalkingOrder.BACKWARD) {
             builder.add(first);
         }
-        
         return builder;
     }
 
-    private static <T> Stream.Builder<? extends T> traverse(
-            T first, 
-            Function<T, Stream<? extends T>> traverser, 
-            TraversalOrder traversalOrder, 
-            Stream.Builder<T> builder) {
-        
+    private static <T> Stream.Builder<? extends T> traverse(T first, Function<T, Stream<? extends T>> traverser, TraversalOrder traversalOrder, Stream.Builder<T> builder) {
         requireNonNulls(first, traverser, traversalOrder, builder);
-        
         if (first == null) {
             return builder;
         }
-        
         if (traversalOrder == TraversalOrder.DEPTH_FIRST_PRE) {
             builder.add(first);
         }
-        
         final Stream<? extends T> next = traverser.apply(first);
         if (next != null) {
-            next.filter(Objects::nonNull)
-                .forEach((T n) -> traverse(n, traverser, traversalOrder, builder));
+            next.filter(Objects::nonNull).forEach((T n) -> traverse(n, traverser, traversalOrder, builder));
         }
-        
         if (traversalOrder == TraversalOrder.DEPTH_FIRST_POST) {
             builder.add(first);
         }
-        
         return builder;
     }
 
-    private static <T> Stream.Builder<? extends T> traverseBredthFirst(
-            T first, 
-            Function<T, Stream<? extends T>> traverser, 
-            Stream.Builder<T> builder) {
-        
+    private static <T> Stream.Builder<? extends T> traverseBredthFirst(T first, Function<T, Stream<? extends T>> traverser, Stream.Builder<T> builder) {
         requireNonNulls(first, traverser, builder);
-        
         if (first == null) {
             return builder;
         }
-        
         final Queue<T> q = new ArrayDeque<>();
         q.add(first);
-        
         while (!q.isEmpty()) {
             final T node = q.poll();
             builder.add(node);
-            traverser
-                .apply(node)
-                .filter(Objects::nonNull)
-                .forEach(q::add);
+            traverser.apply(node).filter(Objects::nonNull).forEach(q::add);
         }
-        
         return builder;
     }
 

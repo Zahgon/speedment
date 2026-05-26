@@ -25,7 +25,6 @@ import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  * @param <ENTITY> type
  */
@@ -33,17 +32,13 @@ public final class PersistOperationImpl<ENTITY> extends AbstractOperation<ENTITY
 
     private final List<Supplier<Stream<? extends ENTITY>>> generatorSuppliers;
 
-    public PersistOperationImpl(
-        final Manager<ENTITY> manager,
-        final List<Supplier<Stream<? extends ENTITY>>> generatorSuppliers
-    ) {
+    public PersistOperationImpl(final Manager<ENTITY> manager, final List<Supplier<Stream<? extends ENTITY>>> generatorSuppliers) {
         super(Type.PERSIST, manager);
         this.generatorSuppliers = new ArrayList<>(requireNonNull(generatorSuppliers));
     }
 
     @Override
     public Stream<Supplier<Stream<? extends ENTITY>>> generatorSuppliers() {
-        return generatorSuppliers.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

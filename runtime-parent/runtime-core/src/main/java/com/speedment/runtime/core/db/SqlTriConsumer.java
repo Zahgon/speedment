@@ -17,9 +17,7 @@
 package com.speedment.runtime.core.db;
 
 import com.speedment.common.function.TriConsumer;
-
 import java.sql.SQLException;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -46,6 +44,6 @@ public interface SqlTriConsumer<T, U, V> {
     void accept(T t, U u, V v) throws SQLException;
 
     static <T, U, V> SqlTriConsumer<T, U, V> wrap(TriConsumer<T, U, V> inner) {
-        return requireNonNull(inner)::accept;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

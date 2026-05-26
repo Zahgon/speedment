@@ -44,11 +44,10 @@ public final class Holder<T> {
     }
 
     public void set(T value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T get() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

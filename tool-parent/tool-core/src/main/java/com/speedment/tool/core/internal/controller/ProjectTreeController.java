@@ -44,40 +44,40 @@ import javafx.scene.control.TreeItem;
 import javafx.scene.control.TreeView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-
 import java.net.URL;
 import java.util.ResourceBundle;
-
 import static java.util.Objects.requireNonNull;
 import static javafx.application.Platform.runLater;
 import static javafx.scene.control.SelectionMode.SINGLE;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class ProjectTreeController implements Initializable {
 
-    public @Inject UserInterfaceComponent ui;
-    public @Inject ProjectTreeComponent projectTreeComponent;
-    public @Inject EventComponent events;
+    @Inject
+    public UserInterfaceComponent ui;
 
-    private @FXML TreeView<DocumentProperty> hierarchy;
+    @Inject
+    public ProjectTreeComponent projectTreeComponent;
+
+    @Inject
+    public EventComponent events;
+
+    @FXML
+    private TreeView<DocumentProperty> hierarchy;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        runLater(() -> prepareTree(ui.projectProperty()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void prepareTree(ProjectProperty project) {
         requireNonNull(project);
-
         events.notify(new ProjectLoaded(project));
-
         Bindings.bindContent(ui.getSelectedTreeItems(), hierarchy.getSelectionModel().getSelectedItems());
         hierarchy.setCellFactory(view -> new DocumentPropertyCell(projectTreeComponent));
         hierarchy.getSelectionModel().setSelectionMode(SINGLE);
-
         populateTree(project);
     }
 
@@ -88,65 +88,33 @@ public final class ProjectTreeController implements Initializable {
         hierarchy.getSelectionModel().select(root);
     }
 
-    private <P extends DocumentProperty & HasExpandedProperty>
-    TreeItem<DocumentProperty> branch(P doc) {
+    private <P extends DocumentProperty & HasExpandedProperty> TreeItem<DocumentProperty> branch(P doc) {
         requireNonNull(doc);
-
         final TreeItem<DocumentProperty> branch = new TreeItem<>(doc);
         branch.expandedProperty().bindBidirectional(doc.expandedProperty());
-
-        final ListChangeListener<? super DocumentProperty> onListChange =
-            (ListChangeListener.Change<? extends DocumentProperty> change) -> {
+        final ListChangeListener<? super DocumentProperty> onListChange = (ListChangeListener.Change<? extends DocumentProperty> change) -> {
             while (change.next()) {
                 if (change.wasAdded()) {
-                    change.getAddedSubList().stream()
-                        .filter(HasExpandedProperty.class::isInstance)
-                        .map(d -> (HasExpandedProperty) d)
-                        .map(this::branch)
-                        .forEachOrdered(branch.getChildren()::add);
+                    change.getAddedSubList().stream().filter(HasExpandedProperty.class::isInstance).map(d -> (HasExpandedProperty) d).map(this::branch).forEachOrdered(branch.getChildren()::add);
                 }
-
                 if (change.wasRemoved()) {
-                    change.getRemoved()
-                        .forEach(val -> branch.getChildren()
-                            .removeIf(item -> val.equals(item.getValue()))
-                        );
+                    change.getRemoved().forEach(val -> branch.getChildren().removeIf(item -> val.equals(item.getValue())));
                 }
             }
         };
-
         // Create a branch for every child
-        doc.children()
-            .filter(HasExpandedProperty.class::isInstance)
-            .map(d -> (HasExpandedProperty) d)
-            .map(this::branch)
-            .forEachOrdered(branch.getChildren()::add);
-
+        doc.children().filter(HasExpandedProperty.class::isInstance).map(d -> (HasExpandedProperty) d).map(this::branch).forEachOrdered(branch.getChildren()::add);
         //  Listen to changes in the actual map
-        doc.childrenProperty().addListener(
-            (MapChangeListener.Change<
-                ? extends String,
-                ? extends ObservableList<DocumentProperty>> change) -> {
-
+        doc.childrenProperty().addListener((MapChangeListener.Change<? extends String, ? extends ObservableList<DocumentProperty>> change) -> {
             if (change.wasAdded()) {
-
                 // Listen for changes in the added list
                 change.getValueAdded().addListener(onListChange);
-
                 // Create a branch for every child
-                change.getValueAdded().stream()
-                    .filter(HasExpandedProperty.class::isInstance)
-                    .map(d -> (DocumentProperty & HasExpandedProperty) d)
-                    .map(this::branch)
-                    .forEachOrdered(branch.getChildren()::add);
+                change.getValueAdded().stream().filter(HasExpandedProperty.class::isInstance).map(d -> (DocumentProperty & HasExpandedProperty) d).map(this::branch).forEachOrdered(branch.getChildren()::add);
             }
         });
-
         // Listen to changes in every list inside the map
-        doc.childrenProperty()
-            .values()
-            .forEach(list -> list.addListener(onListChange));
-
+        doc.childrenProperty().values().forEach(list -> list.addListener(onListChange));
         return branch;
     }
 
@@ -164,17 +132,14 @@ public final class ProjectTreeController implements Initializable {
 
         DocumentPropertyCell(ProjectTreeComponent projectTreeComponent) {
             this.projectTreeComponent = requireNonNull(projectTreeComponent);
-
             // Listener should be initiated with a listener attached
             // that removes enabled-listeners attached to the previous
             // node when a new node is selected.
             itemProperty().addListener((ob, o, n) -> {
-
                 if (o instanceof HasEnabledProperty) {
                     final HasEnabledProperty hasEnabled = (HasEnabledProperty) o;
                     hasEnabled.enabledProperty().removeListener(change);
                 }
-
                 if (n instanceof HasEnabledProperty) {
                     final HasEnabledProperty hasEnabled = (HasEnabledProperty) n;
                     hasEnabled.enabledProperty().addListener(change);
@@ -194,50 +159,11 @@ public final class ProjectTreeController implements Initializable {
 
         @Override
         protected void updateItem(DocumentProperty item, boolean empty) {
-            // item can be null
-            super.updateItem(item, empty);
-
-            if (empty || item == null) {
-                textProperty().unbind();
-
-                setText(null);
-                setGraphic(null);
-                setContextMenu(null);
-
-                disable();
-            } else {
-                final ImageView icon;
-
-                if (item instanceof HasIconPath) {
-                    final HasIconPath hasIcon = (HasIconPath) item;
-                    icon = new ImageView(new Image(hasIcon.getIconPath()));
-                } else {
-                    icon = SpeedmentIcon.forNode(item);
-                }
-
-                setGraphic(icon);
-
-                if (item instanceof HasNameProperty) {
-                    @SuppressWarnings("unchecked")
-                    final HasNameProperty withName = (HasNameProperty) item;
-                    textProperty().bind(withName.nameProperty());
-                } else {
-                    textProperty().unbind();
-                    textProperty().setValue(null);
-                }
-
-                projectTreeComponent.createContextMenu(this, item)
-                    .ifPresent(this::setContextMenu);
-
-                updateEnabled(item);
-
-                getTreeView().refresh();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void updateEnabled(DocumentProperty item) {
             boolean indicateEnabled = HasEnabled.test(item);
-
             if (item instanceof ColumnProperty) {
                 indicateEnabled &= ((ColumnProperty) item).getParentOrThrow().isEnabled();
             } else if (item instanceof IndexProperty) {
@@ -245,7 +171,6 @@ public final class ProjectTreeController implements Initializable {
             } else if (item instanceof PrimaryKeyColumnProperty) {
                 indicateEnabled &= ((PrimaryKeyColumnProperty) item).getParentOrThrow().isEnabled();
             }
-
             if (indicateEnabled) {
                 enable();
             } else {

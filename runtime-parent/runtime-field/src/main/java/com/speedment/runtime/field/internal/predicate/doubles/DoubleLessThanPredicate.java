@@ -25,32 +25,30 @@ import com.speedment.runtime.field.trait.HasDoubleValue;
 /**
  * A predicate that evaluates if a value is {@code <} a specified {@code
  * double}.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
-public final class DoubleLessThanPredicate<ENTITY, D> 
-extends AbstractFieldPredicate<ENTITY, HasDoubleValue<ENTITY, D>> 
-implements Tuple1<Double> {
-    
+public final class DoubleLessThanPredicate<ENTITY, D> extends AbstractFieldPredicate<ENTITY, HasDoubleValue<ENTITY, D>> implements Tuple1<Double> {
+
     private final double value;
-    
+
     public DoubleLessThanPredicate(HasDoubleValue<ENTITY, D> field, double value) {
         super(PredicateType.LESS_THAN, field, entity -> field.getAsDouble(entity) < value);
         this.value = value;
     }
-    
+
     @Override
     public Double get0() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public DoubleGreaterOrEqualPredicate<ENTITY, D> negate() {
-        return new DoubleGreaterOrEqualPredicate<>(getField(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

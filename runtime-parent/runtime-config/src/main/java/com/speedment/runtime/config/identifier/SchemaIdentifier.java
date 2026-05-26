@@ -45,22 +45,18 @@ import java.util.concurrent.ConcurrentHashMap;
 public interface SchemaIdentifier<ENTITY> extends HasDbmsId, HasSchemaId {
 
     default DbmsIdentifier<ENTITY> asDbmsIdentifier() {
-        return DbmsIdentifier.of(getDbmsId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     class Hidden {
-        private Hidden() {}
+
+        private Hidden() {
+        }
 
         private static final Map<SchemaIdentifier<?>, SchemaIdentifier<?>> INTERNED = new ConcurrentHashMap<>();
-
     }
 
     static <ENTITY> SchemaIdentifier<ENTITY> of(String dbmsName, String schemaName) {
-        final SchemaIdentifier<ENTITY> newId = new SchemaIdentifierImpl<>(dbmsName, schemaName);
-        Hidden.INTERNED.putIfAbsent(newId, newId);
-
-        @SuppressWarnings("unchecked")
-        final SchemaIdentifier<ENTITY> result = (SchemaIdentifier<ENTITY>) Hidden.INTERNED.get(newId);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

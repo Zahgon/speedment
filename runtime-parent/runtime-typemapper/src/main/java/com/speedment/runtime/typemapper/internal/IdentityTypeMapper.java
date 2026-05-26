@@ -18,16 +18,15 @@ package com.speedment.runtime.typemapper.internal;
 
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.lang.reflect.Type;
 
 /**
- * A special implementation of {@link TypeMapper} that simply returns the 
+ * A special implementation of {@link TypeMapper} that simply returns the
  * same object that it received.
  * <p>
- * 
+ *
  * @param <T>  the type
- * 
+ *
  * @author  Emil Forslund
  * @author  Simon Jonasson
  * @since   3.0.0
@@ -38,37 +37,36 @@ public final class IdentityTypeMapper<T> implements TypeMapper<T, T> {
 
     @Override
     public String getLabel() {
-        return "Identity Mapper";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getJavaType(Column column) {
-        return column.findDatabaseType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T toJavaType(Column column, Class<?> entityType, T value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T toDatabaseType(T value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Ordering getOrdering() {
-        return Ordering.RETAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isIdentity() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public static <T> TypeMapper<T, T> shared() {
-        return (TypeMapper<T, T>) SHARED_INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

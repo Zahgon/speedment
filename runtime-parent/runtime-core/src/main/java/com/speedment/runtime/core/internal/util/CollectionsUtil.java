@@ -22,17 +22,12 @@ import java.util.NoSuchElementException;
 import java.util.Optional;
 
 /**
- *
  * @author pemi
  */
 public final class CollectionsUtil {
 
     public static <T> Optional<T> findAnyIn(Collection<T> collection) {
-        final Iterator<T> iterator = collection.iterator();
-        if (iterator.hasNext()) {
-            return Optional.of(iterator.next());
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,14 +42,9 @@ public final class CollectionsUtil {
      * Collection
      */
     public static <T> T getAnyFrom(Collection<T> collection) {
-        final Iterator<T> iterator = collection.iterator();
-        if (iterator.hasNext()) {
-            return iterator.next();
-        }
-        throw new NoSuchElementException("No value present");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CollectionsUtil() {
     }
-
 }

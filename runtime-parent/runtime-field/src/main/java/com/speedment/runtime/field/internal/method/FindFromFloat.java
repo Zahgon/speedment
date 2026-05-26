@@ -21,39 +21,25 @@ import com.speedment.runtime.config.identifier.TableIdentifier;
 import com.speedment.runtime.field.FloatField;
 import com.speedment.runtime.field.FloatForeignKeyField;
 import com.speedment.runtime.field.exception.SpeedmentFieldException;
-
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 /**
  * @param <ENTITY>    entity type
  * @param <FK_ENTITY> foreign entity type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
 public final class FindFromFloat<ENTITY, FK_ENTITY> extends AbstractFindFrom<ENTITY, FK_ENTITY, Float, FloatForeignKeyField<ENTITY, ?, FK_ENTITY>, FloatField<FK_ENTITY, ?>> {
-    
-    public FindFromFloat(
-            FloatForeignKeyField<ENTITY, ?, FK_ENTITY> source,
-            FloatField<FK_ENTITY, ?> target,
-            TableIdentifier<FK_ENTITY> identifier,
-            Supplier<Stream<FK_ENTITY>> streamSupplier) {
+
+    public FindFromFloat(FloatForeignKeyField<ENTITY, ?, FK_ENTITY> source, FloatField<FK_ENTITY, ?> target, TableIdentifier<FK_ENTITY> identifier, Supplier<Stream<FK_ENTITY>> streamSupplier) {
         super(source, target, identifier, streamSupplier);
     }
-    
+
     @Override
     public FK_ENTITY apply(ENTITY entity) {
-        final float value = getSourceField().getter().applyAsFloat(entity);
-        return stream()
-            .filter(getTargetField().equal(value))
-            .findAny()
-            .orElseThrow(() -> new SpeedmentFieldException(
-                "Error! Could not find any entities in table '" + 
-                getTableIdentifier() + 
-                "' with '" + getTargetField().identifier().getColumnId() + 
-                "' = '" + value + "'."
-            ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

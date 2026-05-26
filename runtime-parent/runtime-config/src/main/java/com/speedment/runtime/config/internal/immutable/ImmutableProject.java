@@ -21,14 +21,12 @@ import com.speedment.runtime.config.Project;
 import com.speedment.runtime.config.exception.SpeedmentConfigException;
 import com.speedment.runtime.config.util.DocumentDbUtil;
 import com.speedment.runtime.config.util.DocumentUtil;
-
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Stream;
-
 import static com.speedment.runtime.config.ProjectUtil.*;
 import static com.speedment.runtime.config.util.DocumentUtil.Name.DATABASE_NAME;
 import static java.util.Collections.unmodifiableList;
@@ -36,94 +34,84 @@ import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toMap;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class ImmutableProject extends ImmutableDocument implements Project {
 
     private final boolean enabled;
+
     private final String id;
+
     private final String name;
+
     private final String companyName;
+
     private final String packageName;
+
     private final String packageLocation;
+
     private final Path configPath;
-    
+
     private final List<Dbms> dbmses;
+
     private final Map<String, ImmutableTable> tablesByName;
 
     public ImmutableProject(Map<String, Object> project) {
         super(project);
         final Project prototype = Project.create(project);
-        this.enabled         = prototype.isEnabled();
-        this.id              = prototype.getId();
-        this.name            = prototype.getName();
-        this.companyName     = prototype.getCompanyName();
-        this.packageName     = prototype.getPackageName().orElse(null);
+        this.enabled = prototype.isEnabled();
+        this.id = prototype.getId();
+        this.name = prototype.getName();
+        this.companyName = prototype.getCompanyName();
+        this.packageName = prototype.getPackageName().orElse(null);
         this.packageLocation = prototype.getPackageLocation();
-        this.configPath      = prototype.getConfigPath().orElse(null);
+        this.configPath = prototype.getConfigPath().orElse(null);
         this.dbmses = unmodifiableList(super.children(DBMSES, ImmutableDbms::new).collect(toList()));
-
-        this.tablesByName = DocumentDbUtil.traverseOver(this, ImmutableTable.class)
-            .collect(toMap(
-                table -> DocumentUtil.relativeName(table, Dbms.class, DATABASE_NAME),
-                Function.identity()
-            ));
+        this.tablesByName = DocumentDbUtil.traverseOver(this, ImmutableTable.class).collect(toMap(table -> DocumentUtil.relativeName(table, Dbms.class, DATABASE_NAME), Function.identity()));
     }
 
     @Override
     public boolean isEnabled() {
-        return enabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getCompanyName() {
-        return companyName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getPackageName() {
-        return Optional.ofNullable(packageName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPackageLocation() {
-        return packageLocation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Path> getConfigPath() {
-        return Optional.ofNullable(configPath);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Dbms> dbmses() {
-        return dbmses.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableTable findTableByName(String fullName) {
-        final ImmutableTable table = tablesByName.get(fullName);
-        
-        if (table == null) {
-            throw new SpeedmentConfigException(
-                "Unable to find table '" + 
-                fullName + 
-                "' in immutable config model."
-            );
-        }
-        
-        return table;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

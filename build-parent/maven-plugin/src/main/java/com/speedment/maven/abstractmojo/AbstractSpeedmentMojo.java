@@ -37,7 +37,6 @@ import org.apache.maven.plugin.MojoFailureException;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
 import org.codehaus.plexus.util.StringUtils;
-
 import java.io.File;
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -47,7 +46,6 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
-
 import static com.speedment.maven.component.MavenPathComponent.MAVEN_BASE_DIR;
 import static com.speedment.runtime.application.provider.DefaultApplicationMetadata.METADATA_LOCATION;
 import static com.speedment.tool.core.internal.util.ConfigFileHelper.DEFAULT_CONFIG_LOCATION;
@@ -61,72 +59,60 @@ import static java.util.Objects.requireNonNull;
 public abstract class AbstractSpeedmentMojo extends AbstractMojo {
 
     static final String SPECIFIED_CLASS = "Specified class ";
+
     private static final Path DEFAULT_CONFIG = Paths.get(DEFAULT_CONFIG_LOCATION);
-    private static final Consumer<ApplicationBuilder<?, ?>> NOTHING = builder -> {};
+
+    private static final Consumer<ApplicationBuilder<?, ?>> NOTHING = builder -> {
+    };
 
     private final Consumer<ApplicationBuilder<?, ?>> configurer;
 
-    public @Parameter(defaultValue = "${dbms.connectionUrl}") String dbmsConnectionUrl;
+    @Parameter(defaultValue = "${dbms.connectionUrl}")
+    public String dbmsConnectionUrl;
 
-    AbstractSpeedmentMojo() {this(NOTHING);}
+    AbstractSpeedmentMojo() {
+        this(NOTHING);
+    }
 
     AbstractSpeedmentMojo(Consumer<ApplicationBuilder<?, ?>> configurer) {
         this.configurer = requireNonNull(configurer);
     }
 
     protected abstract MavenProject project();
+
     protected abstract boolean debug();
+
     protected abstract String dbmsHost();
+
     protected abstract int dbmsPort();
+
     protected abstract String dbmsUsername();
+
     protected abstract String dbmsPassword();
 
     protected String dbmsConnectionUrl() {
-        if (StringUtils.isNotBlank(dbmsConnectionUrl)) {
-            return dbmsConnectionUrl;
-        } else return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract String[] components();
+
     protected abstract Mapping[] typeMappers();
+
     protected abstract ConfigParam[] parameters();
+
     protected abstract String launchMessage();
+
     protected abstract String getConfigFile();
-    protected abstract void execute(Speedment speedment)
-        throws MojoExecutionException, MojoFailureException;
 
-    
+    protected abstract void execute(Speedment speedment) throws MojoExecutionException, MojoFailureException;
+
     protected Path configLocation() {
-        final String top = StringUtils.isBlank(getConfigFile())
-            ? DEFAULT_CONFIG_LOCATION 
-            : getConfigFile();
-
-        getLog().info(project().toString());
-
-        return project()
-            .getBasedir()
-            .toPath()
-            .resolve(top);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public final void execute() throws MojoExecutionException, MojoFailureException {
-
-        final ApplicationBuilder<?, ?> builder = createBuilder();
-        builder.withComponent(MavenPathComponent.class);
-        builder.withParam(MAVEN_BASE_DIR, project().getBasedir().toString());
-
-        configurer.accept(builder);
-
-        if (debug()) {
-            builder.withLogging(ApplicationBuilder.LogType.APPLICATION_BUILDER);
-        }
-
-        builder.withSkipCheckDatabaseConnectivity();
-        final Speedment speedment = builder.build();
-
-        getLog().info(launchMessage());
-        execute(speedment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,7 +123,7 @@ public abstract class AbstractSpeedmentMojo extends AbstractMojo {
      * @return {@code true} if available, else {@code false}
      */
     protected final boolean hasConfigFile() {
-        return hasConfigFile(configLocation());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,108 +135,63 @@ public abstract class AbstractSpeedmentMojo extends AbstractMojo {
      * @return {@code true} if available, else {@code false}
      */
     protected final boolean hasConfigFile(Path file) {
-        return ConfigUtil.hasConfigFile(file, getLog());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
-    protected final ClassLoader getClassLoader()
-        throws MojoExecutionException, DependencyResolutionRequiredException {
-
-        final MavenProject project = project();
-
-        final List<String> classpathElements = new ArrayList<>();
-        classpathElements.addAll(project.getCompileClasspathElements());
-        classpathElements.addAll(project.getRuntimeClasspathElements());
-        classpathElements.add(project.getBuild().getOutputDirectory());
-
-        final List<URL> projectClasspathList = new ArrayList<>();
-
-        for (final String element : classpathElements) {
-            try {
-                projectClasspathList.add(new File(element).toURI().toURL());
-            } catch (final MalformedURLException ex) {
-                throw new MojoExecutionException(
-                    element + " is an invalid classpath element", ex
-                );
-            }
-        }
-
-        return new URLClassLoader(
-            projectClasspathList.toArray(new URL[projectClasspathList.size()]),
-            Thread.currentThread().getContextClassLoader()
-        );
+    protected final ClassLoader getClassLoader() throws MojoExecutionException, DependencyResolutionRequiredException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ApplicationBuilder<?, ?> createBuilder() throws MojoExecutionException {
         final ApplicationBuilder<?, ?> result;
-
         // Create the ClassLoader
         final ClassLoader classLoader;
         try {
             classLoader = getClassLoader();
-        } catch (final DependencyResolutionRequiredException ex)  {
+        } catch (final DependencyResolutionRequiredException ex) {
             throw new MojoExecutionException(ex.toString(), ex);
         }
-
         // Configure config file location
         if (hasConfigFile()) {
-            result = ApplicationBuilders.standard(classLoader)
-                .withParam(METADATA_LOCATION, configLocation().toAbsolutePath().toString());
+            result = ApplicationBuilders.standard(classLoader).withParam(METADATA_LOCATION, configLocation().toAbsolutePath().toString());
         } else if (hasConfigFile(DEFAULT_CONFIG)) {
-            result = ApplicationBuilders.standard(classLoader)
-                .withParam(METADATA_LOCATION, DEFAULT_CONFIG_LOCATION);
+            result = ApplicationBuilders.standard(classLoader).withParam(METADATA_LOCATION, DEFAULT_CONFIG_LOCATION);
         } else {
             result = ApplicationBuilders.empty(classLoader);
         }
-
         //
         result.withSkipCheckDatabaseConnectivity();
-
         // Configure manual database settings
         if (StringUtils.isNotBlank(dbmsHost())) {
             result.withIpAddress(dbmsHost());
             getLog().info("Custom database host '" + dbmsHost() + "'.");
         }
-
         if (dbmsPort() != 0) {
             result.withPort(dbmsPort());
             getLog().info("Custom database port '" + dbmsPort() + "'.");
         }
-
         if (StringUtils.isNotBlank(dbmsUsername())) {
             result.withUsername(dbmsUsername());
             getLog().info("Custom database username '" + dbmsUsername() + "'.");
         }
-
         if (StringUtils.isNotBlank(dbmsPassword())) {
             result.withPassword(dbmsPassword());
             getLog().info("Custom database password '********'.");
         }
-
         if (StringUtils.isNotBlank(dbmsConnectionUrl())) {
             result.withConnectionUrl(dbmsConnectionUrl());
             getLog().info("Custom connection URL '" + dbmsConnectionUrl() + "'.");
         }
-
         // Add mandatory components that are not included in 'runtime'
-        result
-            .withBundle(GeneratorBundle.class)
-            .withComponent(CodeGenerationComponentImpl.class)
-            .withComponent(MavenPathComponent.class);
-
+        result.withBundle(GeneratorBundle.class).withComponent(CodeGenerationComponentImpl.class).withComponent(MavenPathComponent.class);
         // Add optional components that are no longer included in 'runtime' but
         // are nice to have available without explicit installation
-        result
-            .withBundle(MySqlBundle.class)
-            .withBundle(MariaDbBundle.class)
-            .withBundle(PostgresBundle.class)
-            .withBundle(SqliteBundle.class);
-
-        configureBuilder(result); // Add MOJO specific components (if any)
-
+        result.withBundle(MySqlBundle.class).withBundle(MariaDbBundle.class).withBundle(PostgresBundle.class).withBundle(SqliteBundle.class);
+        // Add MOJO specific components (if any)
+        configureBuilder(result);
         // Add any extra type mappers requested by the user
         result.withComponent(TypeMapperInstaller.class, () -> new TypeMapperInstaller(typeMappers()));
-
         // Add extra components requested by the user
         final String[] components = components();
         if (components != null) {
@@ -258,7 +199,6 @@ public abstract class AbstractSpeedmentMojo extends AbstractMojo {
                 tryAddExtraComponent(result, classLoader, component);
             }
         }
-
         // Set parameters configured in the pom.xml
         final ConfigParam[] parameters = parameters();
         if (parameters != null) {
@@ -266,7 +206,6 @@ public abstract class AbstractSpeedmentMojo extends AbstractMojo {
                 result.withParam(param.getName(), param.getValue());
             }
         }
-
         // Return the resulting builder.
         return result;
     }
@@ -274,27 +213,19 @@ public abstract class AbstractSpeedmentMojo extends AbstractMojo {
     private void tryAddExtraComponent(ApplicationBuilder<?, ?> result, ClassLoader classLoader, String component) throws MojoExecutionException {
         try {
             final Class<?> uncasted = classLoader.loadClass(component);
-
             if (InjectBundle.class.isAssignableFrom(uncasted)) {
                 @SuppressWarnings("unchecked")
-                final Class<? extends InjectBundle> casted
-                    = (Class<? extends InjectBundle>) uncasted;
+                final Class<? extends InjectBundle> casted = (Class<? extends InjectBundle>) uncasted;
                 result.withBundle(casted);
             } else {
                 result.withComponent(uncasted);
             }
-
         } catch (final ClassNotFoundException ex) {
-            throw new MojoExecutionException(
-                SPECIFIED_CLASS + "'" + component + "' could not be "
-                + "found on class path. Has the dependency been "
-                + "configured properly?", ex
-            );
+            throw new MojoExecutionException(SPECIFIED_CLASS + "'" + component + "' could not be " + "found on class path. Has the dependency been " + "configured properly?", ex);
         }
     }
 
-    protected void configureBuilder( ApplicationBuilder<?, ?>  builder) {}
-
-
-
+    protected void configureBuilder(ApplicationBuilder<?, ?> builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

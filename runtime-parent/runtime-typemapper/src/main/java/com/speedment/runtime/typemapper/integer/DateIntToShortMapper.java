@@ -18,7 +18,6 @@ package com.speedment.runtime.typemapper.integer;
 
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.lang.reflect.Type;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -32,34 +31,24 @@ import java.time.temporal.ChronoUnit;
  * @since  3.0.11
  */
 public final class DateIntToShortMapper implements TypeMapper<Integer, Short> {
-    
+
     @Override
     public String getLabel() {
-        return "Date Integer to Short";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getJavaType(Column column) {
-        return Short.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Short toJavaType(Column column, Class<?> entityType, Integer date) {
-        if (date == null) return null;
-
-        final int day = date % 100;
-        final int month = (date % 10_000 - day) / 100;
-        final int year = date / 10_000;
-
-        final LocalDate localDate = LocalDate.of(year, month, day);
-        return  (short) ChronoUnit.DAYS.between(localDate, LocalDate.of(1970, 1,1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer toDatabaseType(Short encoded) {
-        if (encoded == null) return null;
-
-        final LocalDate date = LocalDate.ofEpochDay(encoded);
-        return date.getYear() * 10_000 + date.getMonthValue() * 100 + date.getDayOfMonth();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

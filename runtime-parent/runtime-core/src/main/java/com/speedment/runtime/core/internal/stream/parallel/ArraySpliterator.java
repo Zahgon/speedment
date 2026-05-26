@@ -19,18 +19,19 @@ package com.speedment.runtime.core.internal.stream.parallel;
 import java.util.Comparator;
 import java.util.Spliterator;
 import java.util.function.Consumer;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author pemi
  */
 final class ArraySpliterator<T> implements Spliterator<T> {
 
     private final Object[] array;
+
     private final int size;
+
     private final int characteristics;
+
     private int index;
 
     /**
@@ -64,56 +65,32 @@ final class ArraySpliterator<T> implements Spliterator<T> {
 
     @Override
     public Spliterator<T> trySplit() {
-        final int lo = index;
-        final int mid = (lo + size) >>> 1;
-        if (lo >= mid) {
-            return null;
-        } else {
-            index = mid;
-            return new ArraySpliterator<>(array, lo, index, characteristics);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public void forEachRemaining(Consumer<? super T> action) {
-        requireNonNull(action);
-        int i;
-        int hi;
-        if (array.length >= (hi = size) && (i = index) >= 0 && i < (index = hi)) {
-            do {
-                action.accept((T) array[i]);
-            } while (++i < hi);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean tryAdvance(Consumer<? super T> action) {
-        requireNonNull(action);
-        if (index >= 0 && index < size) {
-            @SuppressWarnings("unchecked")
-            final T e = (T) array[index++];
-            action.accept(e);
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        return (long) size - index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        return characteristics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Comparator<? super T> getComparator() {
-        if (hasCharacteristics(Spliterator.SORTED)) {
-            return null;
-        }
-        throw new IllegalStateException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

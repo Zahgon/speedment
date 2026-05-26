@@ -18,12 +18,10 @@ package com.speedment.common.codegen.internal.model;
 
 import com.speedment.common.codegen.internal.util.Copier;
 import com.speedment.common.codegen.model.*;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -38,9 +36,13 @@ import static java.util.Objects.requireNonNull;
 public final class FileImpl implements File {
 
     private String name;
+
     private Javadoc doc;
+
     private LicenseTerm lic;
+
     private final List<Import> imports;
+
     private final List<ClassOrInterface<?>> classes;
 
     /**
@@ -72,88 +74,56 @@ public final class FileImpl implements File {
 
     @Override
     public File setName(String name) {
-        this.name = requireNonNull(name);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public File set(Javadoc doc) {
-        this.doc = doc.setParent(this);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public File set(LicenseTerm doc) {
-        this.lic = doc.setParent(this);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Javadoc> getJavadoc() {
-        return Optional.ofNullable(doc);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<LicenseTerm> getLicenseTerm() {
-        return Optional.ofNullable(lic);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Import> getImports() {
-        return imports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ClassOrInterface<?>> getClasses() {
-        return classes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FileImpl copy() {
-        return new FileImpl(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 37 * hash + Objects.hashCode(this.name);
-        hash = 37 * hash + Objects.hashCode(this.doc);
-        hash = 37 * hash + Objects.hashCode(this.lic);
-        hash = 37 * hash + Objects.hashCode(this.imports);
-        hash = 37 * hash + Objects.hashCode(this.classes);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final FileImpl other = (FileImpl) obj;
-        if (!Objects.equals(this.name, other.name)) {
-            return false;
-        }
-        if (!Objects.equals(this.doc, other.doc)) {
-            return false;
-        }
-        if (!Objects.equals(this.lic, other.lic)) {
-            return false;
-        }
-        if (!Objects.equals(this.imports, other.imports)) {
-            return false;
-        }
-        return Objects.equals(this.classes, other.classes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

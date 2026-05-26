@@ -20,132 +20,140 @@ import com.speedment.runtime.config.Column;
 import com.speedment.runtime.config.Table;
 import com.speedment.runtime.config.internal.ColumnImpl;
 import com.speedment.runtime.config.trait.HasNullable;
-
 import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalInt;
-
 import static com.speedment.runtime.config.util.DocumentUtil.toStringHelper;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class ImmutableColumn extends ImmutableDocument implements Column {
 
     private final boolean enabled;
+
     private final String id;
+
     private final String name;
+
     private final String alias;
+
     private final boolean nullable;
+
     private final int ordinalPosition;
+
     private final HasNullable.ImplementAs nullableImplementation;
+
     private final boolean autoincrement;
+
     private final String typeMapper;
+
     private final String databaseType;
+
     private final Class<?> databaseTypeObject;
+
     private final String enumConstants;
+
     private final OptionalInt decimalDigits;
+
     private final OptionalInt columnSize;
 
     ImmutableColumn(ImmutableTable parent, Map<String, Object> data) {
         super(parent, data);
-        
         final Column prototype = new ColumnImpl(parent, data);
-        
-        this.enabled                = prototype.isEnabled();
-        this.id                     = prototype.getId();
-        this.name                   = prototype.getName();
-        this.alias                  = prototype.getAlias().orElse(null);
-        this.nullable               = prototype.isNullable();
+        this.enabled = prototype.isEnabled();
+        this.id = prototype.getId();
+        this.name = prototype.getName();
+        this.alias = prototype.getAlias().orElse(null);
+        this.nullable = prototype.isNullable();
         this.nullableImplementation = prototype.getNullableImplementation();
-        this.autoincrement          = prototype.isAutoIncrement();
-        this.typeMapper             = prototype.getTypeMapper().orElse(null);
-        this.databaseType           = prototype.getDatabaseType();
-        this.databaseTypeObject     = prototype.findDatabaseType();
-        this.enumConstants          = prototype.getEnumConstants().orElse(null);
-        this.decimalDigits          = prototype.getDecimalDigits();
-        this.columnSize             = prototype.getColumnSize();
-        this.ordinalPosition        = prototype.getOrdinalPosition();
+        this.autoincrement = prototype.isAutoIncrement();
+        this.typeMapper = prototype.getTypeMapper().orElse(null);
+        this.databaseType = prototype.getDatabaseType();
+        this.databaseTypeObject = prototype.findDatabaseType();
+        this.enumConstants = prototype.getEnumConstants().orElse(null);
+        this.decimalDigits = prototype.getDecimalDigits();
+        this.columnSize = prototype.getColumnSize();
+        this.ordinalPosition = prototype.getOrdinalPosition();
     }
 
     @Override
     public boolean isEnabled() {
-        return enabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getAlias() {
-        return Optional.ofNullable(alias);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNullable() {
-        return nullable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImplementAs getNullableImplementation() {
-        return nullableImplementation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getOrdinalPosition() {
-        return ordinalPosition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAutoIncrement() {
-        return autoincrement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getTypeMapper() {
-        return Optional.ofNullable(typeMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDatabaseType() {
-        return databaseType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<?> findDatabaseType() {
-        return databaseTypeObject;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Optional<String> getEnumConstants() {
-        return Optional.ofNullable(enumConstants);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalInt getDecimalDigits() {
-        return decimalDigits;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalInt getColumnSize() {
-        return columnSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Optional<Table> getParent() {
-        return super.getParent().map(Table.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public String toString() {
-        return toStringHelper(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

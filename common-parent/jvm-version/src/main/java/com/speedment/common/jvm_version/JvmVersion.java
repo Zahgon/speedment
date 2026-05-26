@@ -19,41 +19,37 @@ package com.speedment.common.jvm_version;
 import com.speedment.common.jvm_version.internal.InternalJvmVersion;
 
 /**
- *
  * @author Per Minborg
  */
 public final class JvmVersion {
 
     private static final InternalJvmVersion INTERNAL = new InternalJvmVersion();
 
-    private JvmVersion() {}
+    private JvmVersion() {
+    }
 
     public static String getSpecificationTitle() {
-        return INTERNAL.getSpecificationTitle();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getSpecificationVersion() {
-        return INTERNAL.getSpecificationVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getSpecificationVendor() {
-        return INTERNAL.getSpecificationVendor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getImplementationTitle() {
-        return INTERNAL.getImplementationTitle();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getImplementationVersion() {
-        return INTERNAL.getImplementationVersion();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getImplementationVendor() {
-        return INTERNAL.getImplementationVendor();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,7 +58,7 @@ public final class JvmVersion {
      * @return The major version number
      */
     public static int major() {
-        return INTERNAL.major();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +68,7 @@ public final class JvmVersion {
      * @return The minor version number or zero if it was not set
      */
     public static int minor() {
-        return INTERNAL.minor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +78,7 @@ public final class JvmVersion {
      * @return The security version number or zero if it was not set
      */
     public static int security() {
-        return INTERNAL.security();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +87,7 @@ public final class JvmVersion {
      * @return if this JVM runs Java 8
      */
     public static boolean isJava8() {
-        return major() == 8;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,7 +96,6 @@ public final class JvmVersion {
      * @return if this JVM runs Java 9 or higher
      */
     public static boolean isJava9OrHigher() {
-        return major() > 8;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

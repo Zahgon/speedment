@@ -29,10 +29,10 @@ import com.speedment.runtime.compute.expression.NonNullableExpression;
  * @author Emil Forslund
  * @since  3.1.0
  */
-public interface OrElseThrowExpression<T, INNER extends Expression<T>>
-extends NonNullableExpression<T, INNER> {
+public interface OrElseThrowExpression<T, INNER extends Expression<T>> extends NonNullableExpression<T, INNER> {
+
     @Override
     default NullStrategy nullStrategy() {
-        return NullStrategy.THROW_EXCEPTION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

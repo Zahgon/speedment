@@ -17,136 +17,92 @@
 package com.speedment.runtime.core.internal.stream.builder.streamterminator;
 
 import com.speedment.runtime.core.internal.stream.builder.pipeline.ReferencePipeline;
-
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.Optional;
 import java.util.Spliterator;
 import java.util.function.*;
 import java.util.stream.Collector;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author pemi
  */
 public interface ReferenceStreamTerminator extends BaseStreamTerminator {
 
     default <T> void forEach(ReferencePipeline<T> pipeline, Consumer<? super T> action) {
-        requireNonNull(pipeline);
-        requireNonNull(action);
-        optimize(pipeline).getAsReferenceStream().forEach(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T> void forEachOrdered(ReferencePipeline<T> pipeline, Consumer<? super T> action) {
-        requireNonNull(pipeline);
-        requireNonNull(action);
-        optimize(pipeline).getAsReferenceStream().forEachOrdered(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T> Object[] toArray(ReferencePipeline<T> pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsReferenceStream().toArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T, A> A[] toArray(ReferencePipeline<T> pipeline, IntFunction<A[]> generator) {
-        requireNonNull(pipeline);
-        requireNonNull(generator);
-        return optimize(pipeline).getAsReferenceStream().toArray(generator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T> T reduce(ReferencePipeline<T> pipeline, T identity, BinaryOperator<T> accumulator) {
-        requireNonNull(pipeline);
-        requireNonNull(identity);
-        requireNonNull(accumulator);
-        return optimize(pipeline).getAsReferenceStream().reduce(identity, accumulator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T> Optional<T> reduce(ReferencePipeline<T> pipeline, BinaryOperator<T> accumulator) {
-        requireNonNull(pipeline);
-        requireNonNull(accumulator);
-        return optimize(pipeline).getAsReferenceStream().reduce(accumulator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default <T, U> U reduce(ReferencePipeline<T> pipeline, U identity,
-        BiFunction<U, ? super T, U> accumulator,
-        BinaryOperator<U> combiner) {
-        requireNonNull(pipeline);
-        requireNonNull(identity);
-        requireNonNull(accumulator);
-        requireNonNull(combiner);
-        return optimize(pipeline).getAsReferenceStream().reduce(identity, accumulator, combiner);
+    default <T, U> U reduce(ReferencePipeline<T> pipeline, U identity, BiFunction<U, ? super T, U> accumulator, BinaryOperator<U> combiner) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default <T, R> R collect(ReferencePipeline<T> pipeline, Supplier<R> supplier,
-        BiConsumer<R, ? super T> accumulator,
-        BiConsumer<R, R> combiner) {
-        requireNonNull(pipeline);
-        requireNonNull(supplier);
-        requireNonNull(accumulator);
-        return optimize(pipeline).getAsReferenceStream().collect(supplier, accumulator, combiner);
+    default <T, R> R collect(ReferencePipeline<T> pipeline, Supplier<R> supplier, BiConsumer<R, ? super T> accumulator, BiConsumer<R, R> combiner) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T, R, A> R collect(ReferencePipeline<T> pipeline, Collector<? super T, A, R> collector) {
-        requireNonNull(pipeline);
-        requireNonNull(collector);
-        return optimize(pipeline).getAsReferenceStream().collect(collector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T> Optional<T> min(ReferencePipeline<T> pipeline, Comparator<? super T> comparator) {
-        requireNonNull(pipeline);
-        requireNonNull(comparator);
-        return optimize(pipeline).getAsReferenceStream().min(comparator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T> Optional<T> max(ReferencePipeline<T> pipeline, Comparator<? super T> comparator) {
-        requireNonNull(pipeline);
-        requireNonNull(comparator);
-        return optimize(pipeline).getAsReferenceStream().max(comparator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T> long count(ReferencePipeline<T> pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsReferenceStream().count();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T> boolean anyMatch(ReferencePipeline<T> pipeline, Predicate<? super T> predicate) {
-        requireNonNull(pipeline);
-        requireNonNull(predicate);
-        return optimize(pipeline).getAsReferenceStream().anyMatch(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T> boolean allMatch(ReferencePipeline<T> pipeline, Predicate<? super T> predicate) {
-        requireNonNull(pipeline);
-        requireNonNull(predicate);
-        return optimize(pipeline).getAsReferenceStream().allMatch(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T> boolean noneMatch(ReferencePipeline<T> pipeline, Predicate<? super T> predicate) {
-        requireNonNull(pipeline);
-        requireNonNull(predicate);
-        return optimize(pipeline).getAsReferenceStream().noneMatch(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T> Optional<T> findFirst(ReferencePipeline<T> pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsReferenceStream().findFirst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T> Optional<T> findAny(ReferencePipeline<T> pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsReferenceStream().findAny();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T> Iterator<T> iterator(ReferencePipeline<T> pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsReferenceStream().iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T> Spliterator<T> spliterator(ReferencePipeline<T> pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsReferenceStream().spliterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

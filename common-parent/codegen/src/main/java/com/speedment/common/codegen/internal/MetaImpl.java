@@ -17,7 +17,6 @@
 package com.speedment.common.codegen.internal;
 
 import com.speedment.common.codegen.*;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -27,125 +26,115 @@ import static java.util.Objects.requireNonNull;
  * @param <B> the result type
  */
 public final class MetaImpl<A, B> implements Meta<A, B> {
-    
+
     private final A model;
+
     private final B result;
+
     private final Transform<A, B> transform;
+
     private final TransformFactory factory;
+
     private final RenderStack stack;
+
     private final RenderTree tree;
 
-    private MetaImpl(
-            A model, 
-            B result, 
-            Transform<A, B> transform, 
-            TransformFactory factory, 
-            RenderStack stack, 
-            RenderTree tree) {
-        
-        this.model     = requireNonNull(model);
-        this.result    = requireNonNull(result);
+    private MetaImpl(A model, B result, Transform<A, B> transform, TransformFactory factory, RenderStack stack, RenderTree tree) {
+        this.model = requireNonNull(model);
+        this.result = requireNonNull(result);
         this.transform = requireNonNull(transform);
-        this.factory   = requireNonNull(factory);
-        this.stack     = requireNonNull(stack);
-        this.tree      = requireNonNull(tree);
+        this.factory = requireNonNull(factory);
+        this.stack = requireNonNull(stack);
+        this.tree = requireNonNull(tree);
     }
 
     @Override
     public B getResult() {
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Transform<A, B> getTransform() {
-        return transform;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TransformFactory getFactory() {
-        return factory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public A getModel() {
-        return model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RenderStack getRenderStack() {
-        return stack;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public RenderTree getRenderTree() {
-        return tree;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "MetaImpl{" + "model=" + model + ", result=" + result + ", transform=" + transform + ", factory=" + factory + ", stack=" + stack + ", tree=" + tree + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-   
+
     public static final class MetaBuilder<A, B> implements Meta.Builder<A, B> {
-        
+
         private A model;
+
         private B result;
+
         private Transform<A, B> transform;
+
         private TransformFactory factory;
+
         private RenderStack stack;
+
         private RenderTree tree;
-        
+
         public MetaBuilder(A model, B result) {
-            this.model  = requireNonNull(model);
+            this.model = requireNonNull(model);
             this.result = requireNonNull(result);
         }
-        
+
         @Override
         public Meta.Builder<A, B> withResult(B result) {
-            this.result = requireNonNull(result);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        
+
         @Override
         public Meta.Builder<A, B> withTransform(Transform<A, B> transform) {
-            this.transform = requireNonNull(transform);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        
+
         @Override
         public Meta.Builder<A, B> withFactory(TransformFactory factory) {
-            this.factory = requireNonNull(factory);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        
+
         @Override
         public Meta.Builder<A, B> withModel(A model) {
-            this.model = requireNonNull(model);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        
+
         @Override
         public Meta.Builder<A, B> withRenderStack(RenderStack stack) {
-            this.stack = requireNonNull(stack);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        
+
         @Override
         public Meta.Builder<A, B> withRenderTree(RenderTree tree) {
-            this.tree = requireNonNull(tree);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        
+
         @Override
         public Meta<A, B> build() {
-            return new MetaImpl<>(
-                model,
-                result,
-                transform,
-                factory,
-                stack,
-                tree
-            );
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -38,7 +38,6 @@ import com.speedment.runtime.config.Schema;
 import com.speedment.runtime.config.Table;
 import com.speedment.runtime.config.trait.HasMainInterface;
 import com.speedment.runtime.config.trait.HasName;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -48,7 +47,6 @@ import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
-
 import static java.util.Objects.requireNonNull;
 
 public final class CodeGenerationComponentImpl implements CodeGenerationComponent {
@@ -63,139 +61,97 @@ public final class CodeGenerationComponentImpl implements CodeGenerationComponen
 
     @ExecuteBefore(State.INITIALIZED)
     public void setInjector(Injector injector) {
-        this.injector = requireNonNull(injector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CodeGenerationComponent newClass(GenerateClass<Project> creator) {
-        injector.inject(creator);
-        put(Project.class,
-            com.speedment.common.codegen.model.Class.class,
-            creator.getClass().getName(),
-            (inj, project) -> new SimpleTranslator<>(inj, project, creator, false));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CodeGenerationComponent newEnum(GenerateEnum<Project> creator) {
-        injector.inject(creator);
-        put(Project.class,
-            Enum.class,
-            creator.getClass().getName(),
-            (inj, project) -> new SimpleTranslator<>(inj, project, creator, false));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CodeGenerationComponent newInterface(GenerateInterface<Project> creator) {
-        injector.inject(creator);
-        put(Project.class,
-            Interface.class,
-            creator.getClass().getName(),
-            (inj, project) -> new SimpleTranslator<>(inj, project, creator, false));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TranslatorAppender<Table> forEveryTable() {
-        return new TranslatorAppenderImpl<>(Table.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TranslatorAppender<Schema> forEverySchema() {
-        return new TranslatorAppenderImpl<>(Schema.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TranslatorAppender<Dbms> forEveryDbms() {
-        return new TranslatorAppenderImpl<>(Dbms.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>>
-    DecoratorBuilder<T> decorate(TranslatorKey<DOC, T> key) {
-        return new DecoratorBuilderImpl<>(key);
+    public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> DecoratorBuilder<T> decorate(TranslatorKey<DOC, T> key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
-    public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>>
-        void put(Class<DOC> docType, Class<T> modelType, String key, TranslatorConstructor<DOC, T> constructor) {
-        acquireTranslatorSettings(docType, modelType, key).setConstructor(constructor);
+    public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void put(Class<DOC> docType, Class<T> modelType, String key, TranslatorConstructor<DOC, T> constructor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>>
-        void add(Class<DOC> docType, Class<T> modelType, String key, TranslatorDecorator<DOC, T> decorator) {
-        acquireTranslatorSettings(docType, modelType, key).decorators().add(decorator);
+    public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void add(Class<DOC> docType, Class<T> modelType, String key, TranslatorDecorator<DOC, T> decorator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>>
-        void remove(Class<DOC> docType, String key) {
-        acquireTranslatorSettings(docType, null, key).setConstructor(null);
+    public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void remove(Class<DOC> docType, String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>>
-        TranslatorSettings<DOC, T> acquireTranslatorSettings(Class<DOC> docType, Class<T> modelType, String key) {
+    private <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> TranslatorSettings<DOC, T> acquireTranslatorSettings(Class<DOC> docType, Class<T> modelType, String key) {
         @SuppressWarnings("unchecked")
-        final TranslatorSettings<DOC, T> result = (TranslatorSettings<DOC, T>) map
-            .computeIfAbsent(docType,
-                s -> new ConcurrentHashMap<>()
-            ).computeIfAbsent(key, TranslatorSettings::new);
-
+        final TranslatorSettings<DOC, T> result = (TranslatorSettings<DOC, T>) map.computeIfAbsent(docType, s -> new ConcurrentHashMap<>()).computeIfAbsent(key, TranslatorSettings::new);
         return result;
     }
 
     @Override
-    public <DOC extends HasName & HasMainInterface>
-        Stream<? extends Translator<DOC, ?>> translators(DOC document) {
-        return translators(document, s -> true);
+    public <DOC extends HasName & HasMainInterface> Stream<? extends Translator<DOC, ?>> translators(DOC document) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<String> translatorKeys() {
-        return map.values().stream()
-            .flatMap(m -> MapStream.of(m).filterValue(s -> s.constructor != null).keys())
-            .distinct();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>>
-        Translator<DOC, T> findTranslator(DOC document, Class<T> modelType, String key) {
-        return translators(document, key::equals)
-            .findAny()
-            .map(translator -> (Translator<DOC, T>) translator)
-            .orElseThrow(noTranslatorFound(document, key));
+    public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> Translator<DOC, T> findTranslator(DOC document, Class<T> modelType, String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
-    private <DOC extends HasName & HasMainInterface>
-        Stream<? extends Translator<DOC, ?>> translators(DOC document, Predicate<String> nameFilter) {
-
-        return MapStream.of(map)
-            .filterKey(c -> c.isInstance(document))
-            .values()
-            .flatMap(m -> MapStream.of(m).filterKey(nameFilter).values())
-            .map(s -> (TranslatorSettings<DOC, ?>) s)
-            .filter(Objects::nonNull)
-            .filter(s -> s.getConstructor() != null)
-            .map(settings -> settings.createDecorated(injector, document));
+    private <DOC extends HasName & HasMainInterface> Stream<? extends Translator<DOC, ?>> translators(DOC document, Predicate<String> nameFilter) {
+        return MapStream.of(map).filterKey(c -> c.isInstance(document)).values().flatMap(m -> MapStream.of(m).filterKey(nameFilter).values()).map(s -> (TranslatorSettings<DOC, ?>) s).filter(Objects::nonNull).filter(s -> s.getConstructor() != null).map(settings -> settings.createDecorated(injector, document));
     }
 
     private static Supplier<SpeedmentTranslatorException> noTranslatorFound(HasMainInterface doc, String key) {
-        return () -> new SpeedmentTranslatorException(
-            "Found no translator with key '"
-            + key + "' for document '"
-            + doc.mainInterface().getSimpleName() + "'."
-        );
+        return () -> new SpeedmentTranslatorException("Found no translator with key '" + key + "' for document '" + doc.mainInterface().getSimpleName() + "'.");
     }
 
     private static final class TranslatorSettings<DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> {
 
         private final String key;
+
         private final List<TranslatorDecorator<DOC, T>> decorators;
+
         private TranslatorConstructor<DOC, T> constructor;
 
         public TranslatorSettings(String key) {
@@ -204,39 +160,27 @@ public final class CodeGenerationComponentImpl implements CodeGenerationComponen
         }
 
         public String key() {
-            return key;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public TranslatorConstructor<DOC, T> getConstructor() {
-            return constructor;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setConstructor(TranslatorConstructor<DOC, T> constructor) {
-            this.constructor = constructor;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public List<TranslatorDecorator<DOC, T>> decorators() {
-            return decorators;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public JavaClassTranslator<DOC, T> createDecorated(Injector injector, DOC document) {
-            @SuppressWarnings("unchecked")
-            final JavaClassTranslator<DOC, T> translator
-                = (JavaClassTranslator<DOC, T>) getConstructor().apply(injector, document);
-
-            injector.inject(translator);
-            
-            decorators.stream()
-                .map(injector::inject)
-                .forEachOrdered(dec -> dec.apply(translator));
-
-            return translator;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private final class DecoratorBuilderImpl
-        <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>>
-    implements DecoratorBuilder<T> {
+    private final class DecoratorBuilderImpl<DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> implements DecoratorBuilder<T> {
 
         private final TranslatorKey<DOC, T> key;
 
@@ -246,54 +190,12 @@ public final class CodeGenerationComponentImpl implements CodeGenerationComponen
 
         @Override
         public CodeGenerationComponent preGenerate(Consumer<T> action) {
-            final Class<?> documentType = figureOutDocumentType();
-            if (Project.class.equals(documentType)) {
-                add(figureOutDocumentType(), key, translator ->
-                    translator.onMake((file, builder) ->
-                        builder.forEveryProject(Translator.Phase.PRE_MAKE,
-                            (model, table) -> action.accept(model))
-                    )
-                );
-            } else if (Table.class.equals(documentType)) {
-                add(figureOutDocumentType(), key, translator ->
-                    translator.onMake((file, builder) ->
-                        builder.forEveryTable(Translator.Phase.PRE_MAKE,
-                            (model, table) -> action.accept(model))
-                    )
-                );
-            } else {
-                throw new IllegalArgumentException(
-                    "Can not decorate translator with document type " +
-                        documentType);
-            }
-
-            return CodeGenerationComponentImpl.this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public CodeGenerationComponent postGenerate(Consumer<T> action) {
-            final Class<?> documentType = figureOutDocumentType();
-            if (Project.class.equals(documentType)) {
-                add(figureOutDocumentType(), key, translator ->
-                    translator.onMake((file, builder) ->
-                        builder.forEveryProject(Translator.Phase.POST_MAKE,
-                            (model, table) -> action.accept(model))
-                    )
-                );
-            } else if (Table.class.equals(documentType)) {
-                add(figureOutDocumentType(), key, translator ->
-                    translator.onMake((file, builder) ->
-                        builder.forEveryTable(com.speedment.generator.translator.Translator.Phase.POST_MAKE,
-                            (model, table) -> action.accept(model))
-                    )
-                );
-            } else {
-                throw new IllegalArgumentException(
-                    "Can not decorate translator with document type " +
-                        documentType);
-            }
-
-            return CodeGenerationComponentImpl.this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private MapStream<Class<? extends HasMainInterface>, Map<String, TranslatorSettings<?, ?>>> translatorKeyClasses() {
@@ -302,16 +204,11 @@ public final class CodeGenerationComponentImpl implements CodeGenerationComponen
 
         @SuppressWarnings("unchecked")
         private Class<DOC> figureOutDocumentType() {
-            return (Class<DOC>) translatorKeyClasses()
-                .filterValue(settings -> null != settings.get(key.getKey()))
-                .keys().findFirst().orElseThrow(() -> new IllegalArgumentException(
-                    "Could not find any translators with key " + key
-                ));
+            return (Class<DOC>) translatorKeyClasses().filterValue(settings -> null != settings.get(key.getKey())).keys().findFirst().orElseThrow(() -> new IllegalArgumentException("Could not find any translators with key " + key));
         }
     }
 
-    private final class TranslatorAppenderImpl<DOC extends HasName & HasMainInterface>
-    implements TranslatorAppender<DOC> {
+    private final class TranslatorAppenderImpl<DOC extends HasName & HasMainInterface> implements TranslatorAppender<DOC> {
 
         private final Class<DOC> docClass;
 
@@ -321,32 +218,17 @@ public final class CodeGenerationComponentImpl implements CodeGenerationComponen
 
         @Override
         public CodeGenerationComponent newClass(GenerateClass<DOC> creator) {
-            injector.inject(creator);
-            put(docClass,
-                com.speedment.common.codegen.model.Class.class,
-                creator.getClass().getName(),
-                (inj, project) -> new SimpleTranslator<>(inj, project, creator, false));
-            return CodeGenerationComponentImpl.this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public CodeGenerationComponent newEnum(GenerateEnum<DOC> creator) {
-            injector.inject(creator);
-            put(docClass,
-                Enum.class,
-                creator.getClass().getName(),
-                (inj, project) -> new SimpleTranslator<>(inj, project, creator, false));
-            return CodeGenerationComponentImpl.this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public CodeGenerationComponent newInterface(GenerateInterface<DOC> creator) {
-            injector.inject(creator);
-            put(docClass,
-                Interface.class,
-                creator.getClass().getName(),
-                (inj, project) -> new SimpleTranslator<>(inj, project, creator, false));
-            return CodeGenerationComponentImpl.this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

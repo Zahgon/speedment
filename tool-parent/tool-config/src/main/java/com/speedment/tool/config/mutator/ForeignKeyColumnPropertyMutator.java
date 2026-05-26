@@ -16,33 +16,28 @@
  */
 package com.speedment.tool.config.mutator;
 
-
 import com.speedment.runtime.config.mutator.ForeignKeyColumnMutator;
 import com.speedment.tool.config.ForeignKeyColumnProperty;
 import com.speedment.tool.config.mutator.trait.HasNamePropertyMutator;
 import com.speedment.tool.config.mutator.trait.HasOrdinalPositionPropertyMutator;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-
-public final class ForeignKeyColumnPropertyMutator extends ForeignKeyColumnMutator<ForeignKeyColumnProperty> implements 
-        HasNamePropertyMutator<ForeignKeyColumnProperty>, 
-        HasOrdinalPositionPropertyMutator<ForeignKeyColumnProperty> {
+public final class ForeignKeyColumnPropertyMutator extends ForeignKeyColumnMutator<ForeignKeyColumnProperty> implements HasNamePropertyMutator<ForeignKeyColumnProperty>, HasOrdinalPositionPropertyMutator<ForeignKeyColumnProperty> {
 
     ForeignKeyColumnPropertyMutator(ForeignKeyColumnProperty foreignKeyColumn) {
         super(foreignKeyColumn);
     }
-    
+
     @Override
     public void setForeignTableName(String foreignTableName) {
-        document().foreignTableNameProperty().setValue(foreignTableName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void setForeignColumnName(String foreignColumnName) {
-        document().foreignColumnNameProperty().setValue(foreignColumnName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

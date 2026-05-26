@@ -17,7 +17,6 @@
 package com.speedment.runtime.core.internal.manager.sql;
 
 import com.speedment.runtime.core.manager.sql.SqlStatement;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -30,25 +29,26 @@ import java.util.Objects;
 abstract class AbstractSqlStatement implements SqlStatement {
 
     private final String sql;
+
     private final List<Object> values;
 
     AbstractSqlStatement(final String sql, final List<?> values) {
-        this.sql    = Objects.requireNonNull(sql);
+        this.sql = Objects.requireNonNull(sql);
         this.values = new ArrayList<>(Objects.requireNonNull(values));
     }
 
     @Override
     public final String getSql() {
-        return sql;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<Object> getValues() {
-        return values;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getSql() + ", " + values.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

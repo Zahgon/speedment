@@ -32,7 +32,6 @@ public final class TupleInfiniteDegreeImpl extends AbstractTuple implements Tupl
 
     @Override
     public int degree() {
-        return values.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

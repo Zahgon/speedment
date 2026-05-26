@@ -23,43 +23,36 @@ import java.util.function.Consumer;
 public final class SingletonSpliterator<T> implements Spliterator<T> {
 
     final T element;
+
     long estimatedSize = 1;
 
     public SingletonSpliterator(T element) {
-        this.element = element; // Nullable
+        // Nullable
+        this.element = element;
     }
 
     @Override
     public Spliterator<T> trySplit() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean tryAdvance(Consumer<? super T> consumer) {
-        Objects.requireNonNull(consumer);
-        if (estimatedSize > 0) {
-            estimatedSize--;
-            consumer.accept(element);
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forEachRemaining(Consumer<? super T> consumer) {
-        tryAdvance(consumer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        return estimatedSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        int value = (element != null) ? Spliterator.NONNULL : 0;
-        // ORDERED can be derived from member flag
-        return value | Spliterator.SIZED | Spliterator.SUBSIZED | Spliterator.IMMUTABLE
-                | Spliterator.DISTINCT | Spliterator.ORDERED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

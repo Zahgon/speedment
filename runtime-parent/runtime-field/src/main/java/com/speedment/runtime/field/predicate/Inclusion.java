@@ -21,12 +21,10 @@
  */
 package com.speedment.runtime.field.predicate;
 
-
-
 /**
  * Determines if a range of results should be start and/or end-inclusive.
  * <p>
- * For an example, take the series {@code [1 2 3 4 5]}. If we select the range 
+ * For an example, take the series {@code [1 2 3 4 5]}. If we select the range
  * {@code (2, 4)} from this series, we will get the following results:
  * <table>
  *     <caption>Inclusion</caption>
@@ -55,20 +53,17 @@ package com.speedment.runtime.field.predicate;
  *          </tr>
  *      </tbody>
  * </table>
- * 
+ *
  * @author  Per Minborg
  * @author  Emil Forslund
  * @since   2.2.0
  */
-
 public enum Inclusion {
 
-    START_INCLUSIVE_END_INCLUSIVE(true, true),
-    START_INCLUSIVE_END_EXCLUSIVE(true, false),
-    START_EXCLUSIVE_END_INCLUSIVE(false, true),
-    START_EXCLUSIVE_END_EXCLUSIVE(false, false);
+    START_INCLUSIVE_END_INCLUSIVE(true, true), START_INCLUSIVE_END_EXCLUSIVE(true, false), START_EXCLUSIVE_END_INCLUSIVE(false, true), START_EXCLUSIVE_END_EXCLUSIVE(false, false);
 
     private final boolean startInclusive;
+
     private final boolean endInclusive;
 
     Inclusion(boolean startInclusive, boolean endInclusive) {
@@ -77,22 +72,22 @@ public enum Inclusion {
     }
 
     /**
-     * Returns {@code true} if the first element in the range should be 
+     * Returns {@code true} if the first element in the range should be
      * included, else {@code false}.
-     * 
+     *
      * @return  {@code true} if start is included, else {@code false}
      */
     public boolean isStartInclusive() {
-        return startInclusive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns {@code true} if the last element in the range should be 
+     * Returns {@code true} if the last element in the range should be
      * included, else {@code false}.
-     * 
+     *
      * @return  {@code true} if end is included, else {@code false}
      */
     public boolean isEndInclusive() {
-        return endInclusive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

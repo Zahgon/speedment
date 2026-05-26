@@ -27,7 +27,6 @@ import com.speedment.runtime.compute.internal.expression.OrElseGetUtil;
 import com.speedment.runtime.compute.internal.expression.OrElseThrowUtil;
 import com.speedment.runtime.compute.internal.expression.OrElseUtil;
 import com.speedment.runtime.compute.trait.*;
-
 import java.util.function.Function;
 
 /**
@@ -43,19 +42,7 @@ import java.util.function.Function;
  * @since 3.1.0
  */
 @FunctionalInterface
-public interface ToFloatNullable<T>
-extends Expression<T>,
-        ToFloatFunction<T>,
-        ToNullable<T, Float, ToFloat<T>>,
-        HasAbs<ToFloatNullable<T>>,
-        HasSign<ToByteNullable<T>>,
-        HasSqrt<ToDoubleNullable<T>>,
-        HasNegate<ToFloatNullable<T>>,
-        HasMapToDoubleIfPresent<T, FloatToDoubleFunction>,
-        HasMapIfPresent<T, FloatUnaryOperator, ToFloatNullable<T>>,
-        HasHash<T>,
-        HasCompare<T>,
-        HasCompose<T> {
+public interface ToFloatNullable<T> extends Expression<T>, ToFloatFunction<T>, ToNullable<T, Float, ToFloat<T>>, HasAbs<ToFloatNullable<T>>, HasSign<ToByteNullable<T>>, HasSqrt<ToDoubleNullable<T>>, HasNegate<ToFloatNullable<T>>, HasMapToDoubleIfPresent<T, FloatToDoubleFunction>, HasMapIfPresent<T, FloatUnaryOperator, ToFloatNullable<T>>, HasHash<T>, HasCompare<T>, HasCompose<T> {
 
     /**
      * Returns a typed {@code ToFloatNullable<T>} using the provided
@@ -70,168 +57,76 @@ extends Expression<T>,
      * {@code null}
      */
     static <T> ToFloatNullable<T> of(Function<T, Float> lambda) {
-        if (lambda instanceof ToFloatNullable) {
-            return (ToFloatNullable<T>) lambda;
-        } else {
-            return lambda::apply;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     default ExpressionType expressionType() {
-        return ExpressionType.FLOAT_NULLABLE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default float applyAsFloat(T object) {
-        return apply(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToFloat<T> orThrow() {
-        return OrElseThrowUtil.floatOrElseThrow(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToFloat<T> orElseGet(ToFloat<T> getter) {
-        return OrElseGetUtil.floatOrElseGet(this, getter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToFloat<T> orElse(Float value) {
-        return OrElseUtil.floatOrElse(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToFloatNullable<T> abs() {
-        return Expressions.absOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToFloatNullable<T> negate() {
-        return Expressions.negateOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToByteNullable<T> sign() {
-        return Expressions.signOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDoubleNullable<T> sqrt() {
-        return Expressions.sqrtOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDoubleNullable<T> mapToDoubleIfPresent(FloatToDoubleFunction mapper) {
-        final ToFloatNullable<T> delegate = this;
-        return new ToDoubleNullable<T>() {
-            @Override
-            public Double apply(T object) {
-                return delegate.isNull(object) ? null
-                    : mapper.applyAsDouble(delegate.applyAsFloat(object));
-            }
-
-            @Override
-            public double applyAsDouble(T object) {
-                return mapper.applyAsDouble(delegate.applyAsFloat(object));
-            }
-
-            @Override
-            public ToDouble<T> orElseGet(ToDouble<T> getter) {
-                return object -> delegate.isNull(object)
-                    ? getter.applyAsDouble(object)
-                    : mapper.applyAsDouble(delegate.applyAsFloat(object));
-            }
-
-            @Override
-            public ToDouble<T> orElse(Double value) {
-                return object -> delegate.isNull(object)
-                    ? value
-                    : mapper.applyAsDouble(delegate.applyAsFloat(object));
-            }
-
-            @Override
-            public boolean isNull(T object) {
-                return delegate.isNull(object);
-            }
-
-            @Override
-            public boolean isNotNull(T object) {
-                return delegate.isNotNull(object);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToFloatNullable<T> mapIfPresent(FloatUnaryOperator mapper) {
-        final ToFloatNullable<T> delegate = this;
-        return new ToFloatNullable<T>() {
-            @Override
-            public Float apply(T object) {
-                return delegate.isNull(object) ? null
-                    : mapper.applyAsFloat(delegate.applyAsFloat(object));
-            }
-
-            @Override
-            public float applyAsFloat(T object) {
-                return mapper.applyAsFloat(delegate.applyAsFloat(object));
-            }
-
-            @Override
-            public ToFloat<T> orElseGet(ToFloat<T> getter) {
-                return object -> delegate.isNull(object)
-                    ? getter.applyAsFloat(object)
-                    : mapper.applyAsFloat(delegate.applyAsFloat(object));
-            }
-
-            @Override
-            public ToFloat<T> orElse(Float value) {
-                return object -> delegate.isNull(object)
-                    ? value
-                    : mapper.applyAsFloat(delegate.applyAsFloat(object));
-            }
-
-            @Override
-            public boolean isNull(T object) {
-                return delegate.isNull(object);
-            }
-
-            @Override
-            public boolean isNotNull(T object) {
-                return delegate.isNotNull(object);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default long hash(T object) {
-        if (isNull(object)) {
-            return 0;
-        } else {
-            final float f = applyAsFloat(object);
-            return f != +0.0f ? Float.floatToIntBits(f) : 0;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int compare(T first, T second) {
-        if (isNull(first)) {
-            return isNull(second) ? 0 : 1;
-        } else if (isNull(second)) {
-            return -1;
-        } else {
-            return Float.compare(
-                applyAsFloat(first),
-                applyAsFloat(second)
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <V> ToFloatNullable<V> compose(Function<? super V, ? extends T> before) {
-        @SuppressWarnings("unchecked")
-        final Function<V, T> casted = (Function<V, T>) before;
-        return ComposedUtil.composeToFloatNullable(casted, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

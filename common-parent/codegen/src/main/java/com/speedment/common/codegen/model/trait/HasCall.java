@@ -20,38 +20,36 @@ import java.util.function.Consumer;
 
 /**
  * Trait for code generator models that can be called.
- * 
+ *
  * @param <T> The extending type
- * 
+ *
  * @author Emil Forslund
  * @since  2.0
  */
 public interface HasCall<T> {
-    
+
     /**
      * Calls the specified {@link Consumer} with this object as the parameter.
      * This method exists so that methods can operate on an object without
      * breaking the flow.
-     * 
+     *
      * @param procedure  the procedure to call
      * @return           a reference to this
      */
-	@SuppressWarnings("unchecked")
+    @SuppressWarnings("unchecked")
     default T call(Consumer<T> procedure) {
-		procedure.accept((T) this);
-		return (T) this;
-	}
-    
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     /**
-     * Calls the specified {@link Runnable}. This method exists so that methods 
+     * Calls the specified {@link Runnable}. This method exists so that methods
      * can operate on an object without breaking the flow.
-     * 
+     *
      * @param procedure  the procedure to call
      * @return           a reference to this
      */
-	@SuppressWarnings("unchecked")
+    @SuppressWarnings("unchecked")
     default T call(Runnable procedure) {
-		procedure.run();
-		return (T) this;
-	}
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

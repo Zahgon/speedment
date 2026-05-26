@@ -37,7 +37,7 @@ public interface MenuBarTabHandler {
      * @return  this instance
      */
     default MenuBarTabHandler addSeparator() {
-        return add(SeparatorMenuItem::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,11 +48,7 @@ public interface MenuBarTabHandler {
      * @return        this instance
      */
     default MenuBarTabHandler addMenuItem(String text, EventHandler<ActionEvent> action) {
-        return set(text.replace("_", "").replace(" ", "-").toLowerCase(), () -> {
-            final MenuItem item = new MenuItem(text);
-            item.setOnAction(action);
-            return item;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,12 +60,7 @@ public interface MenuBarTabHandler {
      * @return        this instance
      */
     default MenuBarTabHandler addMenuItem(String text, SpeedmentIcon icon, EventHandler<ActionEvent> action) {
-        return set(text.replace("_", "").replace(" ", "-").toLowerCase(), () -> {
-            final MenuItem item = new MenuItem(text);
-            item.setGraphic(icon.view());
-            item.setOnAction(action);
-            return item;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,5 +123,4 @@ public interface MenuBarTabHandler {
      * @param menu  the menu to populate
      */
     void populate(Menu menu);
-
 }

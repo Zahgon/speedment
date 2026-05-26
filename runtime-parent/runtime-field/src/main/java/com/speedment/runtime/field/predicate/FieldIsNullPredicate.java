@@ -26,8 +26,7 @@ import com.speedment.runtime.compute.expression.predicate.IsNull;
  * @author Emil Forslund
  * @since  3.1.2
  */
-public interface FieldIsNullPredicate<ENTITY, T>
-extends FieldPredicate<ENTITY>, IsNull<ENTITY, T> {
+public interface FieldIsNullPredicate<ENTITY, T> extends FieldPredicate<ENTITY>, IsNull<ENTITY, T> {
 
     @Override
     boolean test(ENTITY value);
@@ -37,11 +36,11 @@ extends FieldPredicate<ENTITY>, IsNull<ENTITY, T> {
 
     @Override
     default PredicateType getPredicateType() {
-        return PredicateType.IS_NULL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default boolean applyAsBoolean(ENTITY object) {
-        return test(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

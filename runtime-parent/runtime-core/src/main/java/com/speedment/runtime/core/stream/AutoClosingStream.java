@@ -17,7 +17,6 @@
 package com.speedment.runtime.core.stream;
 
 import com.speedment.runtime.core.internal.stream.autoclose.AutoClosingReferenceStream;
-
 import java.util.stream.Stream;
 
 public interface AutoClosingStream<T> extends Stream<T> {
@@ -37,7 +36,7 @@ public interface AutoClosingStream<T> extends Stream<T> {
      * @throws NullPointerException if the provided {@code stream} is {@code null}
      */
     static <T> Stream<T> of(Stream<T> stream) {
-        return new AutoClosingReferenceStream<>(stream);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,11 +55,7 @@ public interface AutoClosingStream<T> extends Stream<T> {
      *
      * @throws NullPointerException if the provided {@code stream} is {@code null}
      */
-    static <T> Stream<T> of(
-        final Stream<T> stream,
-        final boolean allowStreamIteratorAndSpliterator
-    ) {
-        return new AutoClosingReferenceStream<>(stream, allowStreamIteratorAndSpliterator);
+    static <T> Stream<T> of(final Stream<T> stream, final boolean allowStreamIteratorAndSpliterator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

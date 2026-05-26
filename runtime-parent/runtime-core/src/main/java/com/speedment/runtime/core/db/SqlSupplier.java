@@ -23,17 +23,17 @@ import java.util.function.Supplier;
 /**
  * A variation of the standard {@code java.util.function.Supplier} that throws
  * a {@code SQLException} if an error occurred while the supplier was getted.
- * 
+ *
  * @param <T>  supplied type
- * 
+ *
  * @author  Per Minborg
  */
 @FunctionalInterface
 public interface SqlSupplier<T> {
 
     T get() throws SQLException;
-    
-    static <T> SqlSupplier<T> wrap(Supplier<T> inner) { 
-        return requireNonNull(inner)::get; 
+
+    static <T> SqlSupplier<T> wrap(Supplier<T> inner) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

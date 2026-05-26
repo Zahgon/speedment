@@ -21,39 +21,25 @@ import com.speedment.runtime.config.identifier.TableIdentifier;
 import com.speedment.runtime.field.ByteField;
 import com.speedment.runtime.field.ByteForeignKeyField;
 import com.speedment.runtime.field.exception.SpeedmentFieldException;
-
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 /**
  * @param <ENTITY>    entity type
  * @param <FK_ENTITY> foreign entity type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
 public final class FindFromByte<ENTITY, FK_ENTITY> extends AbstractFindFrom<ENTITY, FK_ENTITY, Byte, ByteForeignKeyField<ENTITY, ?, FK_ENTITY>, ByteField<FK_ENTITY, ?>> {
-    
-    public FindFromByte(
-            ByteForeignKeyField<ENTITY, ?, FK_ENTITY> source,
-            ByteField<FK_ENTITY, ?> target,
-            TableIdentifier<FK_ENTITY> identifier,
-            Supplier<Stream<FK_ENTITY>> streamSupplier) {
+
+    public FindFromByte(ByteForeignKeyField<ENTITY, ?, FK_ENTITY> source, ByteField<FK_ENTITY, ?> target, TableIdentifier<FK_ENTITY> identifier, Supplier<Stream<FK_ENTITY>> streamSupplier) {
         super(source, target, identifier, streamSupplier);
     }
-    
+
     @Override
     public FK_ENTITY apply(ENTITY entity) {
-        final byte value = getSourceField().getter().applyAsByte(entity);
-        return stream()
-            .filter(getTargetField().equal(value))
-            .findAny()
-            .orElseThrow(() -> new SpeedmentFieldException(
-                "Error! Could not find any entities in table '" + 
-                getTableIdentifier() + 
-                "' with '" + getTargetField().identifier().getColumnId() + 
-                "' = '" + value + "'."
-            ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

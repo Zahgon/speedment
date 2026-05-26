@@ -19,13 +19,11 @@ package com.speedment.runtime.core.stream.parallel;
 import com.speedment.runtime.core.internal.stream.parallel.ComputeIntensityExtremeParallelStrategy;
 import com.speedment.runtime.core.internal.stream.parallel.ComputeIntensityHighParallelStrategy;
 import com.speedment.runtime.core.internal.stream.parallel.ComputeIntensityMediumParallelStrategy;
-
 import java.util.Iterator;
 import java.util.Spliterator;
 import java.util.Spliterators;
 
 /**
- *
  * @author Per Minborg
  */
 @FunctionalInterface
@@ -39,7 +37,7 @@ public interface ParallelStrategy {
      * @return a ParallelStrategy
      */
     static ParallelStrategy computeIntensityDefault() {
-        return Hidden.COMPUTE_INTENSITY_DEFAULT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,7 +47,7 @@ public interface ParallelStrategy {
      * @return a ParallelStrategy
      */
     static ParallelStrategy computeIntensityMedium() {
-        return Hidden.COMPUTE_INTENSITY_MEDIUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,7 +57,7 @@ public interface ParallelStrategy {
      * @return a ParallelStrategy
      */
     static ParallelStrategy computeIntensityHigh() {
-        return Hidden.COMPUTE_INTENSITY_HIGH;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,22 +68,19 @@ public interface ParallelStrategy {
      * @return a ParallelStrategy
      */
     static ParallelStrategy computeIntensityExtreme() {
-        return Hidden.COMPUTE_INTENSITY_EXTREME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     <T> Spliterator<T> spliteratorUnknownSize(Iterator<? extends T> iterator, int characteristics);
 
     static ParallelStrategy of(final int... batchSizes) {
-        return new ParallelStrategy() {
-            @Override
-            public <T> Spliterator<T> spliteratorUnknownSize(Iterator<? extends T> iterator, int characteristics) {
-                return ConfigurableIteratorSpliterator.of(iterator, characteristics, batchSizes);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     class Hidden {
-        private Hidden() {}
+
+        private Hidden() {
+        }
 
         private static final ParallelStrategy COMPUTE_INTENSITY_DEFAULT = Spliterators::spliteratorUnknownSize;
 
@@ -95,5 +90,4 @@ public interface ParallelStrategy {
 
         private static final ParallelStrategy COMPUTE_INTENSITY_EXTREME = new ComputeIntensityExtremeParallelStrategy();
     }
-
 }

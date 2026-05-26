@@ -26,57 +26,47 @@ import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.joining;
 
 /**
- *
  * @author Per Minborg
  */
 final class SqlStage {
 
     private final Stage<?> stage;
+
     private final int stageIndex;
+
     private final Table table;
+
     private final String sqlColumnList;
+
     private final String sqlTableReference;
 
-    SqlStage(
-        final SqlInfo info,
-        final Stage<?> stage,
-        final int stageIndex
-    ) {
+    SqlStage(final SqlInfo info, final Stage<?> stage, final int stageIndex) {
         requireNonNull(info);
         this.stage = requireNonNull(stage);
         this.stageIndex = requireNonNegative(stageIndex);
         this.table = DocumentDbUtil.referencedTable(info.project(), stage.identifier());
         final String tableAlias = JoinSqlUtil.tableAlias(stageIndex);
-
-        this.sqlColumnList = table.columns()
-            .filter(Column::isEnabled)
-            .map(Column::getName)
-            .map(n -> tableAlias + "." + info.namingConvention().encloseField(n))
-            .collect(joining(","));
-
-        this.sqlTableReference = info.namingConvention().fullNameOf(table)
-            + ((DbmsType.SubSelectAlias.PROHIBITED == info.dbmsType().getSubSelectAlias()) ? " " : " AS ")
-            + tableAlias;
+        this.sqlColumnList = table.columns().filter(Column::isEnabled).map(Column::getName).map(n -> tableAlias + "." + info.namingConvention().encloseField(n)).collect(joining(","));
+        this.sqlTableReference = info.namingConvention().fullNameOf(table) + ((DbmsType.SubSelectAlias.PROHIBITED == info.dbmsType().getSubSelectAlias()) ? " " : " AS ") + tableAlias;
     }
 
     Stage<?> stage() {
-        return stage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     int stageIndex() {
-        return stageIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Table table() {
-        return table;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     String sqlColumnList() {
-        return sqlColumnList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     String sqlTableReference() {
-        return sqlTableReference;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

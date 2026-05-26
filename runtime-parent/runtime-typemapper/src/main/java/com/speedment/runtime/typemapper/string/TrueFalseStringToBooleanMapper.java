@@ -16,41 +16,33 @@
  */
 package com.speedment.runtime.typemapper.string;
 
-
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.lang.reflect.Type;
 
 /**
- *
  * @author Maria Sparenberg
  * @author Patrick Hobusch
  */
-
 public final class TrueFalseStringToBooleanMapper implements TypeMapper<String, Boolean> {
 
     @Override
     public String getLabel() {
-        return "True/False to Boolean";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Type getJavaType(Column column) {
-        if (column.isNullable()) {
-            return Boolean.class;
-        } else {
-            return boolean.class;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Boolean toJavaType(Column column, Class<?> entityType, String value) {
-        return value == null ? null : Boolean.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toDatabaseType(Boolean value) {
-        return value == null ? null : String.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -26,37 +26,37 @@ import static java.util.Objects.requireNonNull;
  * field {@link #getField()} of any instance passed to it.
  * <p>
  * This particular implementation is for values of type {@code int}.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
 public final class SetToIntImpl<ENTITY, D> implements SetToInt<ENTITY, D> {
-    
+
     private final HasIntValue<ENTITY, D> field;
+
     private final int newValue;
-    
+
     public SetToIntImpl(HasIntValue<ENTITY, D> field, int newValue) {
-        this.field    = requireNonNull(field);
+        this.field = requireNonNull(field);
         this.newValue = requireNonNull(newValue);
     }
-    
+
     @Override
     public HasIntValue<ENTITY, D> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public int getValue() {
-        return newValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public ENTITY apply(ENTITY entity) {
-        field.setter().setAsInt(entity, newValue);
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

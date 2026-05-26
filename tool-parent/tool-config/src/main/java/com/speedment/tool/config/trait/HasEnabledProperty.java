@@ -16,26 +16,23 @@
  */
 package com.speedment.tool.config.trait;
 
-
 import com.speedment.runtime.config.trait.HasEnableUtil;
 import com.speedment.runtime.config.trait.HasEnabled;
 import com.speedment.tool.config.DocumentProperty;
 import javafx.beans.property.BooleanProperty;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-
 public interface HasEnabledProperty extends DocumentProperty, HasEnabled {
-    
+
     default BooleanProperty enabledProperty() {
-        return booleanPropertyOf(HasEnableUtil.ENABLED, HasEnabled.super::isEnabled);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     default boolean isEnabled() {
-        return enabledProperty().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

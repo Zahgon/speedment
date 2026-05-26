@@ -18,16 +18,13 @@ package com.speedment.runtime.core.internal.component;
 
 import com.speedment.runtime.core.component.DbmsHandlerComponent;
 import com.speedment.runtime.core.db.DbmsType;
-
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
 public final class DbmsHandlerComponentImpl implements DbmsHandlerComponent {
@@ -40,22 +37,16 @@ public final class DbmsHandlerComponentImpl implements DbmsHandlerComponent {
 
     @Override
     public void install(DbmsType dbmsType) {
-        requireNonNull(dbmsType);
-        dbmsTypes.put(dbmsType.getName(), dbmsType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<DbmsType> supportedDbmsTypes() {
-        return dbmsTypes.values().stream()
-            .filter(DbmsType::isSupported);
-            
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<DbmsType> findByName(String dbmsTypeName) {
-        requireNonNull(dbmsTypeName);
-        return Optional.ofNullable(
-            dbmsTypes.get(dbmsTypeName)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

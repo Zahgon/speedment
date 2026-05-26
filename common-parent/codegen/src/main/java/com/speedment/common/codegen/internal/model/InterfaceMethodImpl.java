@@ -18,137 +18,116 @@ package com.speedment.common.codegen.internal.model;
 
 import com.speedment.common.codegen.model.*;
 import com.speedment.common.codegen.model.modifier.Modifier;
-
 import java.lang.reflect.Type;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class InterfaceMethodImpl implements InterfaceMethod {
 
     private final Method m;
-	
+
     /**
      * Wraps the specified method.
-     * 
+     *
      * @param wrapped  the inner method
      */
-	public InterfaceMethodImpl(Method wrapped) {
-		this.m = requireNonNull(wrapped);
-	}
+    public InterfaceMethodImpl(Method wrapped) {
+        this.m = requireNonNull(wrapped);
+    }
 
     @Override
     public InterfaceMethod setParent(Interface parent) {
-        m.setParent(parent);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Interface> getParent() {
-        return m.getParent().map(Interface.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-	public String getName() {
-		return m.getName();
-	}
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-	public Type getType() {
-		return m.getType();
-	}
+    public Type getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-	public List<Field> getFields() {
-		return m.getFields();
-	}
+    public List<Field> getFields() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-	public List<String> getCode() {
-		return m.getCode();
-	}
+    public List<String> getCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-	public Set<Modifier> getModifiers() {
-		return m.getModifiers();
-	}
+    public Set<Modifier> getModifiers() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-	public Optional<Javadoc> getJavadoc() {
-		return m.getJavadoc();
-	}
+    public Optional<Javadoc> getJavadoc() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-	public List<AnnotationUsage> getAnnotations() {
-		return m.getAnnotations();
-	}
+    public List<AnnotationUsage> getAnnotations() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public List<Import> getImports() {
-        return m.getImports();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InterfaceMethod setName(String name) {
-        m.setName(name);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InterfaceMethod set(Type type) {
-        m.set(type);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Generic> getGenerics() {
-        return m.getGenerics();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InterfaceMethod set(Javadoc doc) {
-        m.set(doc);
-        doc.setParent(this);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Type> getExceptions() {
-        return m.getExceptions();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-	public InterfaceMethodImpl copy() {
-		return new InterfaceMethodImpl(m.copy());
-	}
+    public InterfaceMethodImpl copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 11 * hash + Objects.hashCode(this.m);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final InterfaceMethodImpl other = (InterfaceMethodImpl) obj;
-        return Objects.equals(this.m, other.m);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -24,20 +24,19 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextInputControl;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-
 import java.util.function.UnaryOperator;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Simon Jonasson
  * @since 3.0.0
  */
 abstract class AbstractTextItem extends AbstractLabelTooltipItem {
 
     private final ObservableStringValue defaultValue;
+
     private final StringProperty value;
+
     private final StringProperty customValue;
 
     /**
@@ -88,37 +87,7 @@ abstract class AbstractTextItem extends AbstractLabelTooltipItem {
 
     @Override
     protected HBox createUndecoratedEditor() {
-        //TODO: CustomValue should be bound to defaultValue until we disable auto for the first time
-        final HBox container = new HBox();
-        final TextInputControl textInput = getInputControl();
-        final CheckBox auto = new CheckBox("Auto");
-        final boolean useDefaultValue = value.isEmpty().get() || value.get().equals(defaultValue.get());
-
-        textInput.disableProperty().bind(auto.selectedProperty());
-        if (useDefaultValue) {
-            textInput.textProperty().bind(defaultValue);
-        } else {
-            textInput.setText(value.get());
-        }
-        customValue.bind(textInput.textProperty());
-
-        attachListener(textInput.textProperty(), (ov, o, n) -> {
-            if (n == null || n.isEmpty() || n.equalsIgnoreCase(defaultValue.getValue())) {
-                value.setValue(null);
-            } else {
-                value.setValue(n);
-            }
-        });
-
-        auto.selectedProperty().setValue(useDefaultValue);
-        attachListener(auto.selectedProperty(), (ov, o, isAuto)
-            -> setTextFieldBehaviour(textInput, isAuto, defaultValue, customValue)
-        );
-
-        HBox.setHgrow(textInput, Priority.ALWAYS);
-        HBox.setHgrow(auto, Priority.NEVER);
-        container.getChildren().addAll(auto, textInput);
-        return container;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract TextInputControl getInputControl();

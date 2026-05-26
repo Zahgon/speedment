@@ -30,51 +30,35 @@ import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.VBox;
-
 import java.net.URL;
 import java.util.ResourceBundle;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class OutputController implements Initializable {
 
-    public @Inject UserInterfaceComponent ui;
-    private @FXML VBox log;
-    private @FXML ScrollPane logPane;
-    private @FXML ToggleButton wrapTextBtn;
-    private @FXML ToggleButton scrollToEndBtn;
-    private @FXML Button clearLogBtn;
+    @Inject
+    public UserInterfaceComponent ui;
+
+    @FXML
+    private VBox log;
+
+    @FXML
+    private ScrollPane logPane;
+
+    @FXML
+    private ToggleButton wrapTextBtn;
+
+    @FXML
+    private ToggleButton scrollToEndBtn;
+
+    @FXML
+    private Button clearLogBtn;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        Bindings.bindContent(
-            log.getChildren(),
-            ui.outputMessages()
-        );
-
-        log.heightProperty().addListener(e -> {
-            if (scrollToEndBtn.isSelected()) {
-                scrollLogToEnd();
-            }
-        });
-
-        logPane.fitToWidthProperty().bind(wrapTextBtn.selectedProperty());
-
-        scrollToEndBtn.setSelected(true);
-        scrollToEndBtn.setOnAction(e -> {
-            if (scrollToEndBtn.isSelected()) {
-                scrollLogToEnd();
-            }
-        });
-
-        clearLogBtn.setOnAction(ev -> ui.outputMessages().clear());
-        clearLogBtn.disableProperty().bind(Bindings.isEmpty(log.getChildren()));
-
-        styleToolbarButton(wrapTextBtn, MaterialIcon.WRAP_TEXT.view());
-        styleToolbarButton(clearLogBtn, FontAwesome.TRASH.view());
-        styleToolbarButton(scrollToEndBtn, MaterialIcon.SCROLL_TEXT.view());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void styleToolbarButton(ButtonBase btn, Node icon) {

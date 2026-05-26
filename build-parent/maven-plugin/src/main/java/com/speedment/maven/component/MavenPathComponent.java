@@ -20,45 +20,34 @@ import com.speedment.common.injector.annotation.Config;
 import com.speedment.generator.core.component.PathComponent;
 import com.speedment.runtime.config.Project;
 import com.speedment.runtime.core.component.ProjectComponent;
-
 import java.nio.file.Path;
 import java.nio.file.Paths;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author  Emil Forslund
  * @since   3.0.0
  */
 public final class MavenPathComponent implements PathComponent {
 
     public static final String MAVEN_BASE_DIR = "maven.baseDir";
-    
+
     private final String mavenBaseDir;
+
     private final ProjectComponent projectComponent;
 
-    public MavenPathComponent(
-        @Config(name=MAVEN_BASE_DIR, value="") final String mavenBaseDir,
-        final ProjectComponent projectComponent
-    ) {
+    public MavenPathComponent(@Config(name = MAVEN_BASE_DIR, value = "") final String mavenBaseDir, final ProjectComponent projectComponent) {
         this.mavenBaseDir = requireNonNull(mavenBaseDir);
         this.projectComponent = requireNonNull(projectComponent);
     }
 
     @Override
     public Path baseDir() {
-        if (mavenBaseDir.isEmpty()) {
-            return Paths.get(System.getProperty("user.home"));
-        } else {
-            return Paths.get(mavenBaseDir);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Path packageLocation() {
-        final Project project = projectComponent.getProject();
-        return baseDir().resolve(project.getPackageLocation());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

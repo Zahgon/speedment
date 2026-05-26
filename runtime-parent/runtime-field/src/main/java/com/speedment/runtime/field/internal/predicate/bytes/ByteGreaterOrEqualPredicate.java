@@ -24,32 +24,30 @@ import com.speedment.runtime.field.trait.HasByteValue;
 
 /**
  * A predicate that evaluates if a value is {@code >=} a specified {@code byte}.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
-public final class ByteGreaterOrEqualPredicate<ENTITY, D> 
-extends AbstractFieldPredicate<ENTITY, HasByteValue<ENTITY, D>> 
-implements Tuple1<Byte> {
-    
+public final class ByteGreaterOrEqualPredicate<ENTITY, D> extends AbstractFieldPredicate<ENTITY, HasByteValue<ENTITY, D>> implements Tuple1<Byte> {
+
     private final byte value;
-    
+
     public ByteGreaterOrEqualPredicate(HasByteValue<ENTITY, D> field, byte value) {
         super(PredicateType.GREATER_OR_EQUAL, field, entity -> field.getAsByte(entity) >= value);
         this.value = value;
     }
-    
+
     @Override
     public Byte get0() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public ByteLessThanPredicate<ENTITY, D> negate() {
-        return new ByteLessThanPredicate<>(getField(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

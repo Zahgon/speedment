@@ -28,80 +28,70 @@ import java.util.Optional;
 /**
  * This is the default implementation of the {@link Class} interface.
  * This class should not be instantiated directly. Instead you should call the
- * {@link Class#of(java.lang.String)} method to get an instance. In that way, 
+ * {@link Class#of(java.lang.String)} method to get an instance. In that way,
  * you can later change the implementing class without modifying the using code.
- * 
+ *
  * @author Emil Forslund
  * @see    Class
  */
 public final class ClassImpl extends ClassOrInterfaceImpl<Class> implements Class {
 
-	private Type superType;
-	private final List<Constructor> constructors;
+    private Type superType;
+
+    private final List<Constructor> constructors;
 
     /**
      * Initializes this class using a name.
      * <p>
-     * <b>Warning!</b> This class should not be instantiated directly but using 
+     * <b>Warning!</b> This class should not be instantiated directly but using
      * the {@link Class#of(java.lang.String)} method!
-     * 
+     *
      * @param name  the name
      */
-	public ClassImpl(String name) {
-		super(name);
-		superType = null;
-		constructors = new ArrayList<>();
-	}
-	
+    public ClassImpl(String name) {
+        super(name);
+        superType = null;
+        constructors = new ArrayList<>();
+    }
+
     /**
      * Copy constructor.
-     * 
+     *
      * @param prototype  the prototype
      */
-	protected ClassImpl(Class prototype) {
-		super (prototype);
-		this.superType = prototype.getSupertype().orElse(null);
-		this.constructors = Copier.copy(prototype.getConstructors());
-	}
-
-	@Override
-	public Class setSupertype(Type superType) {
-		this.superType = superType;
-		return this;
-	}
-
-	@Override
-	public Optional<Type> getSupertype() {
-		return Optional.ofNullable(superType);
-	}
-
-	@Override
-	public List<Constructor> getConstructors() {
-		return constructors;
-	}
+    protected ClassImpl(Class prototype) {
+        super(prototype);
+        this.superType = prototype.getSupertype().orElse(null);
+        this.constructors = Copier.copy(prototype.getConstructors());
+    }
 
     @Override
-	public ClassImpl copy() {
-		return new ClassImpl(this);
-	}
+    public Class setSupertype(Type superType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Optional<Type> getSupertype() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public List<Constructor> getConstructors() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public ClassImpl copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public int hashCode() {
-        int hash = super.hashCode();
-        hash = 11 * hash + Objects.hashCode(this.superType);
-        hash = 11 * hash + Objects.hashCode(this.constructors);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-		if (!super.equals(obj)) {
-        	return false;
-		}
-        final ClassImpl other = (ClassImpl) obj;
-        if (!Objects.equals(this.superType, other.superType)) {
-            return false;
-        }
-        return Objects.equals(this.constructors, other.constructors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

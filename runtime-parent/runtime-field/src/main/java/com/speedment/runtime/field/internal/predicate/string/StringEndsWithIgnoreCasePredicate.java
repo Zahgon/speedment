@@ -20,30 +20,23 @@ import com.speedment.runtime.field.predicate.PredicateType;
 import com.speedment.runtime.field.trait.HasReferenceValue;
 
 /**
- *
  * @param <ENTITY> the entity type
  * @param <D> the database type
  *
  * @author Per Minborg
  * @since 2.2.0
  */
-public final class StringEndsWithIgnoreCasePredicate<ENTITY, D>
-extends AbstractStringPredicate<ENTITY, D> {
+public final class StringEndsWithIgnoreCasePredicate<ENTITY, D> extends AbstractStringPredicate<ENTITY, D> {
 
-    public StringEndsWithIgnoreCasePredicate(
-            final HasReferenceValue<ENTITY, D, String> field,
-            final String lowerCase) {
-
+    public StringEndsWithIgnoreCasePredicate(final HasReferenceValue<ENTITY, D, String> field, final String lowerCase) {
         super(PredicateType.ENDS_WITH_IGNORE_CASE, field, lowerCase, entity -> {
             final String fieldValue = field.get(entity);
-            return fieldValue != null
-                && fieldValue.toLowerCase().endsWith(lowerCase);
+            return fieldValue != null && fieldValue.toLowerCase().endsWith(lowerCase);
         });
     }
 
     @Override
     public StringNotEndsWithIgnoreCasePredicate<ENTITY, D> negate() {
-        return new StringNotEndsWithIgnoreCasePredicate<>(getField(), get0());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

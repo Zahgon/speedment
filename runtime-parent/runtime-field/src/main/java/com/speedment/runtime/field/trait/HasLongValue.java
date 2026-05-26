@@ -26,54 +26,53 @@ import com.speedment.runtime.typemapper.TypeMapper;
 
 /**
  * A representation of an Entity field that is a primitive {@code long} type.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
 public interface HasLongValue<ENTITY, D> extends Field<ENTITY> {
-    
+
     @Override
     LongSetter<ENTITY> setter();
-    
+
     @Override
     GetLong<ENTITY, D> getter();
-    
+
     @Override
     TypeMapper<D, Long> typeMapper();
-    
+
     /**
      * Gets the value from the Entity field.
-     * 
+     *
      * @param entity the entity
      * @return       the value of the field
      */
     default long getAsLong(ENTITY entity) {
-        return getter().applyAsLong(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Sets the value in the given Entity.
-     * 
+     *
      * @param entity the entity
      * @param value  to set
      * @return       the entity itself
      */
     default ENTITY set(ENTITY entity, long value) {
-        setter().setAsLong(entity, value);
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Creates and returns a setter handler with a given value.
-     * 
+     *
      * @param value to set
      * @return      a set-operation with a given value
      */
     default SetToLong<ENTITY, D> setTo(long value) {
-        return new SetToLongImpl<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

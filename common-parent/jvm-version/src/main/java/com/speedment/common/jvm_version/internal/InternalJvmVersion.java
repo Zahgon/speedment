@@ -20,28 +20,32 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
 /**
- *
  * @author Per Minborg
  */
 public final class InternalJvmVersion {
 
     private final String specificationTitle;
+
     private final String specificationVersion;
+
     private final String specificationVendor;
 
     private final String implementationTitle;
+
     private final String implementationVersion;
+
     private final String implementationVendor;
 
     private final int major;
+
     private final int minor;
+
     private final int security;
 
     public InternalJvmVersion() {
         specificationTitle = System.getProperty("java.vm.specification.name");
         specificationVersion = System.getProperty("java.vm.specification.version");
         specificationVendor = System.getProperty("java.vm.specification.vendor");
-
         implementationTitle = System.getProperty("java.specification.name");
         major = version("major", 1);
         minor = version("minor", 2);
@@ -51,27 +55,27 @@ public final class InternalJvmVersion {
     }
 
     public String getSpecificationTitle() {
-        return specificationTitle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSpecificationVersion() {
-        return specificationVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSpecificationVendor() {
-        return specificationVendor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getImplementationTitle() {
-        return implementationTitle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getImplementationVersion() {
-        return implementationVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getImplementationVendor() {
-        return implementationVendor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,7 +84,7 @@ public final class InternalJvmVersion {
      * @return The major version number
      */
     public int major() {
-        return major;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,7 +94,7 @@ public final class InternalJvmVersion {
      * @return The minor version number or zero if it was not set
      */
     public int minor() {
-        return minor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,7 +104,7 @@ public final class InternalJvmVersion {
      * @return The security version number or zero if it was not set
      */
     public int security() {
-        return security;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int version(String java9Name, int java8Index) {
@@ -121,5 +125,4 @@ public final class InternalJvmVersion {
             return 0;
         }
     }
-
 }

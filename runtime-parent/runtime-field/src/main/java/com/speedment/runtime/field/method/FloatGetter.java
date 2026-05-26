@@ -17,7 +17,6 @@
 package com.speedment.runtime.field.method;
 
 import com.speedment.common.annotation.GeneratedCode;
-
 import java.util.function.Function;
 
 /**
@@ -30,31 +29,31 @@ import java.util.function.Function;
  *         float getXXX();
  *     }
  * }
- * 
+ *
  * @param <ENTITY> the entity
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
 @FunctionalInterface
 public interface FloatGetter<ENTITY> extends Getter<ENTITY> {
-    
+
     /**
      * Returns the member represented by this getter in the specified instance.
-     * 
+     *
      * @param instance the instance to get from
      * @return         the value
      */
     float applyAsFloat(ENTITY instance);
-    
+
     @Override
     default Float apply(ENTITY instance) {
-        return applyAsFloat(instance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     default Function<ENTITY, Float> asFunction() {
-        return this::apply;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,30 +17,27 @@
 package com.speedment.common.codegen.model.trait;
 
 import com.speedment.common.codegen.model.AnnotationUsage;
-
 import java.lang.reflect.Type;
 import java.util.List;
-
 import static com.speedment.common.codegen.model.Value.ofText;
 
 /**
  * A trait for models that contains {@link AnnotationUsage} components.
- * 
+ *
  * @author Emil Forslund
  * @param <T> The extending type
  */
 public interface HasAnnotationUsage<T extends HasAnnotationUsage<T>> {
-    
+
     /**
      * Adds the specified {@link AnnotationUsage} to this model.
-     * 
+     *
      * @param annotation  the new child
      * @return            a reference to this
      */
     @SuppressWarnings("unchecked")
     default T add(final AnnotationUsage annotation) {
-        getAnnotations().add(annotation);
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,7 +50,7 @@ public interface HasAnnotationUsage<T extends HasAnnotationUsage<T>> {
      * @since 2.5
      */
     default T annotate(final AnnotationUsage annotation) {
-        return add(annotation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +63,7 @@ public interface HasAnnotationUsage<T extends HasAnnotationUsage<T>> {
      * @since 2.5
      */
     default T annotate(final Type annotation) {
-        return annotate(AnnotationUsage.of(annotation));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,15 +78,15 @@ public interface HasAnnotationUsage<T extends HasAnnotationUsage<T>> {
      * @since 2.5
      */
     default T annotate(final Type annotation, String textValue) {
-        return annotate(AnnotationUsage.of(annotation).set(ofText(textValue)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a list of all the annotation usages in this model.
      * <p>
      * The list returned must be mutable for changes!
-     * 
-     * @return  the annotations. 
+     *
+     * @return  the annotations.
      */
-	List<AnnotationUsage> getAnnotations();
+    List<AnnotationUsage> getAnnotations();
 }

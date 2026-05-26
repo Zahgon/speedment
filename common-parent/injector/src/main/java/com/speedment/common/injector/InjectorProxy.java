@@ -21,7 +21,6 @@ import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.function.Predicate;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -126,8 +125,7 @@ public interface InjectorProxy {
      * @exception ExceptionInInitializerError if the initialization provoked
      *              by this method fails.
      */
-    <T> T newInstance(Constructor<T> constructor, Object... args)
-        throws InstantiationException, IllegalAccessException, InvocationTargetException;
+    <T> T newInstance(Constructor<T> constructor, Object... args) throws InstantiationException, IllegalAccessException, InvocationTargetException;
 
     /**
      * Invokes the underlying method represented by this {@code Method}
@@ -202,8 +200,7 @@ public interface InjectorProxy {
      *         provided {@code classInRootPackage}
      */
     static Predicate<? super Class<?>> samePackageOrBelow(Class<?> classInRootPackage) {
-        requireNonNull(classInRootPackage);
-        return samePackageOrBelow(classInRootPackage.getPackage().getName(), false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,8 +221,7 @@ public interface InjectorProxy {
      *         provided {@code classInRootPackage}
      */
     static Predicate<? super Class<?>> samePackageOrBelow(Class<?> classInRootPackage, boolean excludeInternalPackages) {
-        requireNonNull(classInRootPackage);
-        return samePackageOrBelow(classInRootPackage.getPackage().getName(), excludeInternalPackages);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,14 +242,6 @@ public interface InjectorProxy {
      *         provided {@code rootPackage}
      */
     static Predicate<? super Class<?>> samePackageOrBelow(String rootPackage, boolean excludeInternalPackages) {
-        requireNonNull(rootPackage);
-        return clazz -> {
-            final String className = clazz.getName();
-            if (excludeInternalPackages && className.contains(".internal.")) {
-                return false;
-            }
-            return className.startsWith(rootPackage);
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

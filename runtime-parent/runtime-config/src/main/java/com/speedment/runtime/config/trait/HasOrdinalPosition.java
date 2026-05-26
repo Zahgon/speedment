@@ -17,15 +17,13 @@
 package com.speedment.runtime.config.trait;
 
 import com.speedment.runtime.config.Document;
-
 import java.util.Map;
-
 import static com.speedment.runtime.config.util.TraitUtil.viewOf;
 
 /**
- * Trait for {@link Document} implementations that implement the 
+ * Trait for {@link Document} implementations that implement the
  * {@link #getOrdinalPosition()} method.
- * 
+ *
  * @author   Emil Forslund
  * @version  2.3.0
  */
@@ -33,39 +31,39 @@ public interface HasOrdinalPosition extends Document {
 
     /**
      * Returns the position to use when ordering this node.
-     * 
+     *
      * @return the ordinal position.
      */
     default int getOrdinalPosition() {
-        return getAsInt(HasOrdinalPositionUtil.ORDINAL_POSITION).orElse(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Returns a wrapper of the specified document that implements the 
-     * {@link HasOrdinalPosition} trait. If the specified document already 
+     * Returns a wrapper of the specified document that implements the
+     * {@link HasOrdinalPosition} trait. If the specified document already
      * implements the trait, it is returned unwrapped.
-     * 
+     *
      * @param document  the document to wrap
      * @return          the wrapper
      */
     static HasOrdinalPosition of(Document document) {
-        return viewOf(document, HasOrdinalPosition.class, HasOrdinalPositionView::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
 
 /**
  * A wrapper class that makes sure that a given {@link Document} implements the
  * {@link HasOrdinalPosition} trait.
- * 
+ *
  * @author  Emil Forslund
  * @since   2.3
  */
 class HasOrdinalPositionView extends AbstractTraitView implements HasOrdinalPosition {
 
     /**
-     * Constructs a new ordinal position view of with the specified parent and 
+     * Constructs a new ordinal position view of with the specified parent and
      * data.
-     * 
+     *
      * @param parent         the parent of the wrapped document
      * @param data           the data of the wrapped document
      * @param mainInterface  the main interface of the wrapped document

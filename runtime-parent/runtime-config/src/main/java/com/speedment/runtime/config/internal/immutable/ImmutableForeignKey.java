@@ -21,57 +21,57 @@ import com.speedment.runtime.config.ForeignKeyColumn;
 import com.speedment.runtime.config.ForeignKeyUtil;
 import com.speedment.runtime.config.Table;
 import com.speedment.runtime.config.internal.ForeignKeyImpl;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import static java.util.Collections.unmodifiableList;
 import static java.util.stream.Collectors.toList;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class ImmutableForeignKey extends ImmutableDocument implements ForeignKey {
 
     private final String id;
+
     private final String name;
+
     private final boolean enabled;
+
     private final List<ForeignKeyColumn> foreignKeyColumns;
 
     ImmutableForeignKey(ImmutableTable parent, Map<String, Object> data) {
         super(parent, data);
         final ForeignKey prototype = new ForeignKeyImpl(parent, data);
-        this.id      = prototype.getId();
-        this.name    = prototype.getName();
+        this.id = prototype.getId();
+        this.name = prototype.getName();
         this.enabled = prototype.isEnabled();
         this.foreignKeyColumns = unmodifiableList(super.children(ForeignKeyUtil.FOREIGN_KEY_COLUMNS, ImmutableForeignKeyColumn::new).collect(toList()));
     }
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEnabled() {
-        return enabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<ForeignKeyColumn> foreignKeyColumns() {
-        return foreignKeyColumns.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Optional<Table> getParent() {
-        return super.getParent().map(Table.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

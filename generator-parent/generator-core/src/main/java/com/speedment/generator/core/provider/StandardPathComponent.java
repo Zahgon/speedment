@@ -19,7 +19,6 @@ package com.speedment.generator.core.provider;
 import com.speedment.generator.core.component.PathComponent;
 import com.speedment.generator.core.internal.component.PathComponentImpl;
 import com.speedment.runtime.core.component.ProjectComponent;
-
 import java.nio.file.Path;
 
 public final class StandardPathComponent implements PathComponent {
@@ -32,11 +31,11 @@ public final class StandardPathComponent implements PathComponent {
 
     @Override
     public Path baseDir() {
-        return inner.baseDir();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Path packageLocation() {
-        return inner.packageLocation();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

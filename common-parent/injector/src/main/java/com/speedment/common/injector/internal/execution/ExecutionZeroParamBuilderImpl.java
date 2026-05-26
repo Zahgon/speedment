@@ -23,60 +23,38 @@ import com.speedment.common.injector.execution.Execution;
 import com.speedment.common.injector.execution.ExecutionBuilder;
 import com.speedment.common.injector.execution.ExecutionOneParamBuilder;
 import com.speedment.common.injector.execution.ExecutionZeroParamBuilder;
-
 import java.util.function.Consumer;
-
 import static java.util.Collections.emptySet;
 import static java.util.Objects.requireNonNull;
 
 /**
  * Zeroth step of an {@link ExecutionBuilder}-chain.
- * 
+ *
  * @param <T>  the component to execute on
- * 
+ *
  * @author Emil Forslund
  * @since  1.2.0
  */
-public final class ExecutionZeroParamBuilderImpl<T> 
-    extends AbstractExecutionBuilder<T>
-    implements ExecutionZeroParamBuilder<T> {
+public final class ExecutionZeroParamBuilderImpl<T> extends AbstractExecutionBuilder<T> implements ExecutionZeroParamBuilder<T> {
 
     private Consumer<T> executeAction;
-    
+
     public ExecutionZeroParamBuilderImpl(Class<T> component, State state) {
         super(component, state);
     }
 
     @Override
-    public <P0> ExecutionOneParamBuilder<T, P0> withState(
-            State state0, Class<P0> param0) {
-        
-        return new ExecutionOneParamBuilderImpl<>(
-            getComponent(), getState(), 
-            param0, state0
-        );
+    public <P0> ExecutionOneParamBuilder<T, P0> withState(State state0, Class<P0> param0) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ExecutionBuilder<T> withExecute(Consumer<T> executeAction) {
-        this.executeAction = requireNonNull(executeAction);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Execution<T> build(DependencyGraph graph) {
-        
-        requireNonNull(executeAction, "No execution has been specified.");
-        
-        return new AbstractExecution<T>(
-                getComponent(), getState(), emptySet(),
-                MissingArgumentStrategy.THROW_EXCEPTION) {
-                    
-            @Override
-            public boolean invoke(T component, ClassMapper classMapper) {
-                executeAction.accept(component);
-                return true;
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

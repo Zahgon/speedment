@@ -22,7 +22,6 @@ import com.speedment.common.codegen.model.trait.HasCopy;
 import com.speedment.common.codegen.model.trait.HasImports;
 import com.speedment.common.codegen.model.trait.HasParent;
 import com.speedment.common.codegen.model.trait.HasType;
-
 import java.lang.reflect.Type;
 import java.util.Optional;
 
@@ -32,11 +31,7 @@ import java.util.Optional;
  * @author Emil Forslund
  * @since  2.0
  */
-public interface Import
-extends HasParent<HasImports<?>, Import>,
-        HasCopy<Import>,
-        HasType<Import>,
-        ImportModifier<Import> {
+public interface Import extends HasParent<HasImports<?>, Import>, HasCopy<Import>, HasType<Import>, ImportModifier<Import> {
 
     /**
      * Returns any static member referenced in this import. For non-static
@@ -63,6 +58,6 @@ extends HasParent<HasImports<?>, Import>,
      * @return the new instance
      */
     static Import of(Type type) {
-        return new ImportImpl(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

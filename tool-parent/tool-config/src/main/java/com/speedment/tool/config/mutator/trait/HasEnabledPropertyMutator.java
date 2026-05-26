@@ -16,22 +16,19 @@
  */
 package com.speedment.tool.config.mutator.trait;
 
-
 import com.speedment.runtime.config.mutator.trait.HasEnabledMutator;
 import com.speedment.tool.config.trait.HasEnabledProperty;
 
 /**
- *
  * @param <DOC>  document type
- * 
+ *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-
 public interface HasEnabledPropertyMutator<DOC extends HasEnabledProperty> extends HasEnabledMutator<DOC> {
-    
+
     @Override
     default void setEnabled(Boolean enabled) {
-        document().enabledProperty().setValue(enabled);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

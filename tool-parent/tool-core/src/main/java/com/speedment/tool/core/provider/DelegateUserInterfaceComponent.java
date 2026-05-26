@@ -46,7 +46,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TreeItem;
 import javafx.stage.Stage;
-
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
@@ -54,228 +53,220 @@ public final class DelegateUserInterfaceComponent implements UserInterfaceCompon
 
     private final UserInterfaceComponentImpl inner;
 
-    public DelegateUserInterfaceComponent(
-        final DocumentPropertyComponent documentPropertyComponent,
-        final PasswordComponent passwordComponent,
-        final ProjectComponent projectComponent,
-        final ConfigFileHelper configFileHelper,
-        final InjectionLoader loader,
-        final RuleComponent rules,
-        final InfoComponent info
-    ) {
-        this.inner = new UserInterfaceComponentImpl(documentPropertyComponent, passwordComponent, projectComponent, configFileHelper,loader, rules, info);
+    public DelegateUserInterfaceComponent(final DocumentPropertyComponent documentPropertyComponent, final PasswordComponent passwordComponent, final ProjectComponent projectComponent, final ConfigFileHelper configFileHelper, final InjectionLoader loader, final RuleComponent rules, final InfoComponent info) {
+        this.inner = new UserInterfaceComponentImpl(documentPropertyComponent, passwordComponent, projectComponent, configFileHelper, loader, rules, info);
     }
 
     @ExecuteBefore(State.INITIALIZED)
     public void setInjector(Injector injector) {
-        inner.setInjector(injector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static InjectBundle include() {
-        return UserInterfaceComponentImpl.include();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void start(Application application, Stage stage) {
-        inner.start(application, stage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProjectProperty projectProperty() {
-        return inner.projectProperty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Application getApplication() {
-        return inner.getApplication();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stage getStage() {
-        return inner.getStage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ObservableList<Notification> notifications() {
-        return inner.notifications();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ObservableList<Node> outputMessages() {
-        return inner.outputMessages();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ObservableList<TreeItem<DocumentProperty>> getSelectedTreeItems() {
-        return inner.getSelectedTreeItems();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ObservableList<PropertyEditor.Item> getProperties() {
-        return inner.getProperties();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void newProject() {
-        inner.newProject();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void openProject() {
-        inner.openProject();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void openProject(ReuseStage reuse) {
-        inner.openProject(reuse);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void saveProject() {
-        inner.saveProject();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void saveProjectAs() {
-        inner.saveProjectAs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void quit() {
-        inner.quit();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void reload() {
-        inner.reload();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void generate() {
-        inner.generate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void showManual() {
-        inner.showManual();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void showGitter() {
-        inner.showGitter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void reportIssue() {
-        inner.reportIssue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void showGithub() {
-        inner.showGithub();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BooleanProperty projectTreeVisibleProperty() {
-        return inner.projectTreeVisibleProperty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BooleanProperty workspaceVisibleProperty() {
-        return inner.workspaceVisibleProperty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BooleanProperty outputVisibleProperty() {
-        return inner.outputVisibleProperty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void prepareProjectTree(SplitPane parent, Node projectTree) {
-        inner.prepareProjectTree(parent, projectTree);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void prepareWorkspace(SplitPane parent, Node workspace) {
-        inner.prepareWorkspace(parent, workspace);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void prepareOutput(SplitPane parent, Node output) {
-        inner.prepareOutput(parent, output);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void showError(String title, String message) {
-        inner.showError(title, message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void showError(String title, String message, Throwable ex) {
-        inner.showError(title, message, ex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ButtonType> showWarning(String title, String message) {
-        return inner.showWarning(title, message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void showPasswordDialog(DbmsProperty dbms) {
-        inner.showPasswordDialog(dbms);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void showProgressDialog(String title, ProgressMeasure progress, CompletableFuture<Boolean> task) {
-        inner.showProgressDialog(title, progress, task);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void showIssues() {
-        inner.showIssues();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void showNotification(String message) {
-        inner.showNotification(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void showNotification(String message, Icon icon) {
-        inner.showNotification(message, icon);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void showNotification(String message, Runnable action) {
-        inner.showNotification(message, action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void showNotification(String message, Palette palette) {
-        inner.showNotification(message, palette);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void showNotification(String message, Icon icon, Palette palette) {
-        inner.showNotification(message, icon, palette);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void showNotification(String message, Icon icon, Palette palette, Runnable action) {
-        inner.showNotification(message, icon, palette, action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clearLog() {
-        inner.clearLog();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void log(Label line) {
-        inner.log(line);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void browse(String url) {
-        inner.browse(url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

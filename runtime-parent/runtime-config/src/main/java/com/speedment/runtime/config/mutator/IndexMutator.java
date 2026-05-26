@@ -16,38 +16,31 @@
  */
 package com.speedment.runtime.config.mutator;
 
-
 import com.speedment.runtime.config.Index;
 import com.speedment.runtime.config.IndexColumn;
 import com.speedment.runtime.config.internal.IndexColumnImpl;
 import com.speedment.runtime.config.mutator.trait.HasEnabledMutator;
 import com.speedment.runtime.config.mutator.trait.HasNameMutator;
-
 import static com.speedment.runtime.config.IndexUtil.INDEX_COLUMNS;
 import static com.speedment.runtime.config.IndexUtil.UNIQUE;
 import com.speedment.runtime.config.mutator.trait.HasIdMutator;
 import static com.speedment.runtime.config.util.DocumentUtil.newDocument;
 
 /**
- *
  * @author       Per Minborg
  * @param <DOC>  document type
  */
-
-public class IndexMutator<DOC extends Index> extends DocumentMutatorImpl<DOC> implements 
-        HasIdMutator<DOC>,    
-        HasEnabledMutator<DOC>, 
-        HasNameMutator<DOC> {
+public class IndexMutator<DOC extends Index> extends DocumentMutatorImpl<DOC> implements HasIdMutator<DOC>, HasEnabledMutator<DOC>, HasNameMutator<DOC> {
 
     public IndexMutator(DOC index) {
         super(index);
     }
 
     public void setUnique(Boolean unique) {
-        put(UNIQUE, unique);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IndexColumn addNewIndexColumn() {
-        return new IndexColumnImpl(document(), newDocument(document(), INDEX_COLUMNS));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

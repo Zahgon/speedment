@@ -26,37 +26,37 @@ import static java.util.Objects.requireNonNull;
  * field {@link #getField()} of any instance passed to it.
  * <p>
  * This particular implementation is for values of type {@code long}.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
 public final class SetToLongImpl<ENTITY, D> implements SetToLong<ENTITY, D> {
-    
+
     private final HasLongValue<ENTITY, D> field;
+
     private final long newValue;
-    
+
     public SetToLongImpl(HasLongValue<ENTITY, D> field, long newValue) {
-        this.field    = requireNonNull(field);
+        this.field = requireNonNull(field);
         this.newValue = requireNonNull(newValue);
     }
-    
+
     @Override
     public HasLongValue<ENTITY, D> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public long getValue() {
-        return newValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public ENTITY apply(ENTITY entity) {
-        field.setter().setAsLong(entity, newValue);
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

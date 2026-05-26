@@ -21,7 +21,6 @@ import com.speedment.runtime.field.Field;
 import com.speedment.runtime.field.comparator.FieldComparator;
 import com.speedment.runtime.field.predicate.Inclusion;
 import com.speedment.runtime.field.predicate.SpeedmentPredicate;
-
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.function.Function;
@@ -29,7 +28,6 @@ import java.util.function.ToDoubleFunction;
 import java.util.function.ToIntFunction;
 import java.util.function.ToLongFunction;
 import java.util.stream.Stream;
-
 import static java.util.stream.Collectors.toSet;
 
 /**
@@ -43,8 +41,7 @@ import static java.util.stream.Collectors.toSet;
  * @author Emil Forslund
  * @since 2.2.0
  */
-public interface HasComparableOperators<ENTITY, V extends Comparable<? super V>>
-extends Field<ENTITY>, HasCompare<ENTITY> {
+public interface HasComparableOperators<ENTITY, V extends Comparable<? super V>> extends Field<ENTITY>, HasCompare<ENTITY> {
 
     /**
      * Returns a {@link Comparator} that will compare to this field using this
@@ -155,7 +152,7 @@ extends Field<ENTITY>, HasCompare<ENTITY> {
      * value but exclusive the end value)
      */
     default SpeedmentPredicate<ENTITY> between(V start, V end) {
-        return between(start, end, Inclusion.START_INCLUSIVE_END_EXCLUSIVE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,7 +191,7 @@ extends Field<ENTITY>, HasCompare<ENTITY> {
      * value but exclusive the end value)
      */
     default SpeedmentPredicate<ENTITY> notBetween(V start, V end) {
-        return notBetween(start, end, Inclusion.START_INCLUSIVE_END_EXCLUSIVE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -232,7 +229,7 @@ extends Field<ENTITY>, HasCompare<ENTITY> {
      */
     @SuppressWarnings("unchecked")
     default SpeedmentPredicate<ENTITY> in(V... values) {
-        return in(Stream.of(values).collect(toSet()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,7 +261,7 @@ extends Field<ENTITY>, HasCompare<ENTITY> {
      */
     @SuppressWarnings("unchecked")
     default SpeedmentPredicate<ENTITY> notIn(V... values) {
-        return notIn(Stream.of(values).collect(toSet()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -284,36 +281,36 @@ extends Field<ENTITY>, HasCompare<ENTITY> {
 
     @Override
     default Comparator<ENTITY> reversed() {
-        return comparator().reversed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Comparator<ENTITY> thenComparing(Comparator<? super ENTITY> other) {
-        return comparator().thenComparing(other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Comparator<ENTITY> thenComparing(Function<? super ENTITY, ? extends U> keyExtractor, Comparator<? super U> keyComparator) {
-        return comparator().thenComparing(keyExtractor, keyComparator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U extends Comparable<? super U>> Comparator<ENTITY> thenComparing(Function<? super ENTITY, ? extends U> keyExtractor) {
-        return comparator().thenComparing(keyExtractor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Comparator<ENTITY> thenComparingInt(ToIntFunction<? super ENTITY> keyExtractor) {
-        return comparator().thenComparingInt(keyExtractor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Comparator<ENTITY> thenComparingLong(ToLongFunction<? super ENTITY> keyExtractor) {
-        return comparator().thenComparingLong(keyExtractor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Comparator<ENTITY> thenComparingDouble(ToDoubleFunction<? super ENTITY> keyExtractor) {
-        return comparator().thenComparingDouble(keyExtractor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

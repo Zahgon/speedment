@@ -19,25 +19,18 @@ package com.speedment.tool.propertyeditor.editor;
 import com.speedment.tool.config.trait.HasEnabledProperty;
 import com.speedment.tool.propertyeditor.PropertyEditor;
 import com.speedment.tool.propertyeditor.item.SimpleCheckBoxItem;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @param <T>  the document type
- * 
+ *
  * @author  Simon Jonasson
  * @since   3.0.0
  */
-public class EnabledPropertyEditor<T extends HasEnabledProperty> implements PropertyEditor<T>{
+public class EnabledPropertyEditor<T extends HasEnabledProperty> implements PropertyEditor<T> {
 
     @Override
     public Stream<PropertyEditor.Item> fieldsFor(T document) {
-        return Stream.of(new SimpleCheckBoxItem(
-                "Enabled", 
-                document.enabledProperty(),
-                "True if this node should be included in the code generation."
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

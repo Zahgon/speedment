@@ -22,62 +22,47 @@
 package com.speedment.common.codegen.internal.model;
 
 import com.speedment.common.codegen.model.Value;
-
 import java.util.Objects;
 
 /**
  * The default implementation of the {@link Value} interface.
- * 
+ *
  * @author Emil Forslund
  * @param <V> The extending type
  */
 public abstract class ValueImpl<V> implements Value<V> {
-    
-	private V value;
-	
+
+    private V value;
+
     /**
      * Initializes this value.
-     * 
+     *
      * @param val  the inner value
      */
-	public ValueImpl(V val) {
-		value = val;
-	}
+    public ValueImpl(V val) {
+        value = val;
+    }
 
     @Override
-	public Value<V> setValue(V value) {
-		this.value = value;
-		return this;
-	}
+    public Value<V> setValue(V value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-	public V getValue() {
-		return value;
-	}
+    public V getValue() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public abstract ValueImpl<V> copy();
+    @Override
+    public abstract ValueImpl<V> copy();
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 31 * hash + Objects.hashCode(this.value);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final ValueImpl<?> other = (ValueImpl<?>) obj;
-        return Objects.equals(this.value, other.value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

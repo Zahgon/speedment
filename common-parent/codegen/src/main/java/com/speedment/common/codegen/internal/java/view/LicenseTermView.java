@@ -20,10 +20,8 @@ import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.Javadoc;
 import com.speedment.common.codegen.model.LicenseTerm;
-
 import java.util.*;
 import java.util.stream.Stream;
-
 import static com.speedment.common.codegen.internal.util.NullUtil.requireNonNulls;
 import static com.speedment.common.codegen.util.Formatting.*;
 import static java.util.Objects.requireNonNull;
@@ -31,28 +29,19 @@ import static java.util.stream.Collectors.joining;
 
 /**
  * Transforms from a {@link Javadoc} to java code.
- * 
+ *
  * @author Emil Forslund
  */
 public final class LicenseTermView implements Transform<LicenseTerm, String> {
-    
-	private static final String LICENSE_DELIMITER = nl() + " *";
-	private static final String LICENSE_PREFIX = "/*" + LICENSE_DELIMITER;
+
+    private static final String LICENSE_DELIMITER = nl() + " *";
+
+    private static final String LICENSE_PREFIX = "/*" + LICENSE_DELIMITER;
+
     private static final String LICENSE_SUFFIX = nl() + " */";
 
-	@Override
-	public Optional<String> transform(Generator gen, LicenseTerm model) {
-        requireNonNull(gen);
-        requireNonNull(model);
-
-		return Optional.of(
-			Stream.of(model.getText().split(nl()))
-/*				.filter(s -> !s.isEmpty())*/
-/*				.filter(s -> !nl().equals(s))*/
-                .map(s -> s.isEmpty() ? s : " " + s)
-				.collect(joining(LICENSE_DELIMITER, LICENSE_PREFIX, LICENSE_SUFFIX))
-		);
-	}
-    
-
+    @Override
+    public Optional<String> transform(Generator gen, LicenseTerm model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

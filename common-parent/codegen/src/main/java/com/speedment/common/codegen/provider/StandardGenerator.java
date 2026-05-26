@@ -18,7 +18,6 @@ package com.speedment.common.codegen.provider;
 
 import com.speedment.common.codegen.*;
 import com.speedment.common.codegen.internal.GeneratorImpl;
-
 import java.util.Optional;
 import java.util.stream.Stream;
 
@@ -26,31 +25,27 @@ public class StandardGenerator implements Generator {
 
     private final GeneratorImpl defaultGenerator;
 
-    public StandardGenerator(
-        final DependencyManager dependencyManager,
-        final TransformFactory transformFactory
-    ) {
+    public StandardGenerator(final DependencyManager dependencyManager, final TransformFactory transformFactory) {
         this.defaultGenerator = new GeneratorImpl(dependencyManager, transformFactory);
     }
 
     @Override
     public DependencyManager getDependencyMgr() {
-        return defaultGenerator.getDependencyMgr();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RenderStack getRenderStack() {
-        return defaultGenerator.getRenderStack();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A, B> Stream<Meta<A, B>> metaOn(A from, Class<B> to) {
-        return defaultGenerator.metaOn(from, to);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <A, B> Optional<Meta<A, B>> transform(Transform<A, B> transform, A model,
-            TransformFactory factory) {
-        return defaultGenerator.transform(transform, model, factory);
+    public <A, B> Optional<Meta<A, B>> transform(Transform<A, B> transform, A model, TransformFactory factory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,6 +19,7 @@ package com.speedment.runtime.core.manager;
 import com.speedment.runtime.core.exception.SpeedmentException;
 
 public interface PersistenceProvider<ENTITY> {
+
     /**
      * Returns a {@link Persister} which can be used to persist
      * entities in the underlying database.
@@ -74,14 +75,6 @@ public interface PersistenceProvider<ENTITY> {
      * @return a Merger
      */
     default Merger<ENTITY> merger() {
-        return entity -> {
-            try {
-                persister().apply(entity);
-                return entity;
-            } catch (SpeedmentException se) {
-                updater().apply(entity);
-                return entity;
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

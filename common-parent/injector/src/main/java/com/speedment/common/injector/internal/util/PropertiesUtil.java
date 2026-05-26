@@ -20,83 +20,50 @@ import com.speedment.common.injector.InjectorProxy;
 import com.speedment.common.injector.annotation.Config;
 import com.speedment.common.injector.exception.InjectorException;
 import com.speedment.common.logger.Logger;
-
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.util.Properties;
-
 import static com.speedment.common.injector.internal.util.ReflectionUtil.traverseFields;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Emil Forslund
  * @since  1.2.0
  */
 public final class PropertiesUtil {
 
-    private PropertiesUtil() {}
+    private PropertiesUtil() {
+    }
 
     public static Properties loadProperties(Logger logger, File configFile) {
-        final Properties properties = new Properties();
-        if (configFile.exists() && configFile.canRead()) {
-
-            try (final InputStream in = new FileInputStream(configFile)) {
-                properties.load(in);
-            } catch (final IOException ex) {
-                final String err = "Error loading default settings from " + configFile.getAbsolutePath() + "-file.";
-                logger.error(ex, err);
-                throw new InjectorException(err, ex);
-            }
-        } else {
-            logger.info(
-                "No configuration file '"
-                + configFile.getAbsolutePath() + "' found."
-            );
-        }
-
-        return properties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    public static <T> void configureParams(T instance, Properties properties, InjectorProxy injectorProxy) {
-        requireNonNull(instance);
-        requireNonNull(properties);
-        requireNonNull(injectorProxy);
 
-        traverseFields(instance.getClass())
-            .filter(f -> f.isAnnotationPresent(Config.class))
-            .forEach(f -> configure(instance, properties, injectorProxy, f));
+    public static <T> void configureParams(T instance, Properties properties, InjectorProxy injectorProxy) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <T> void configure(T instance, Properties properties, InjectorProxy injectorProxy, Field f) {
         final Config config = f.getAnnotation(Config.class);
-
         final String serialized;
         if (properties.containsKey(config.name())) {
             serialized = properties.getProperty(config.name());
         } else {
             serialized = config.value();
         }
-
         trySetField(instance, f, serialized, injectorProxy, config);
     }
 
     private static <T> void trySetField(T instance, Field f, String serialized, InjectorProxy injectorProxy, Config config) {
-        ReflectionUtil.parse(f.getType(), serialized)
-            .ifPresent(object -> {
-                try {
-                    injectorProxy.set(f, instance, object);
-                } catch (final ReflectiveOperationException ex) {
-                    throw new InjectorException(
-                        "Failed to set config parameter '" + config.name() +
-                            "' in class '" + instance.getClass().getName() +
-                            "'.", ex
-                    );
-                }
-            });
+        ReflectionUtil.parse(f.getType(), serialized).ifPresent(object -> {
+            try {
+                injectorProxy.set(f, instance, object);
+            } catch (final ReflectiveOperationException ex) {
+                throw new InjectorException("Failed to set config parameter '" + config.name() + "' in class '" + instance.getClass().getName() + "'.", ex);
+            }
+        });
     }
-
 }

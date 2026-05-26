@@ -32,7 +32,6 @@ import java.util.function.*;
 import java.util.stream.BaseStream;
 
 /**
- *
  * @author pemi
  * @param <T> The type of the super class
  * @param <P> Pipeline type
@@ -42,10 +41,17 @@ public abstract class AbstractStreamBuilder<T extends AbstractStreamBuilder<T, P
     private static final Logger LOGGER = LoggerManager.getLogger(AbstractStreamBuilder.class);
 
     protected final PipelineImpl<?> pipeline;
+
     protected final StreamTerminator streamTerminator;
-    protected final Set<BaseStream<?, ?>> streamSet; // Keeps track of the chain of streams so that we can auto-close them all
-    private final List<Runnable> closeHandlers;  // The close handlers for this particular stream
+
+    // Keeps track of the chain of streams so that we can auto-close them all
+    protected final Set<BaseStream<?, ?>> streamSet;
+
+    // The close handlers for this particular stream
+    private final List<Runnable> closeHandlers;
+
     private boolean closed;
+
     private boolean linkedOrConsumed;
 
     AbstractStreamBuilder(PipelineImpl<?> pipeline, StreamTerminator streamTerminator, Set<BaseStream<?, ?>> streamSet) {
@@ -57,62 +63,39 @@ public abstract class AbstractStreamBuilder<T extends AbstractStreamBuilder<T, P
     }
 
     protected T append(Action<?, ?> newAction) {
-        requireNonNull(newAction);
-        pipeline.add(newAction);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T sequential() {
-        pipeline.setParallel(false);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T parallel() {
-        pipeline.setParallel(true);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isParallel() {
-        return pipeline.isParallel();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T unordered() {
-        pipeline.setOrdered(false);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T onClose(Runnable closeHandler) {
-        requireNonNull(closeHandler);
-        closeHandlers.add(closeHandler);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void close() {
-        if (!closed) {
-            closed = true;
-            try {
-                if (!closeHandlers.isEmpty()) {
-                    ComposeRunnableUtil.composedRunnable(closeHandlers); // Run this stream's close handlers
-                }
-            } catch (Exception e) {
-                throw new SpeedmentException(e);
-            } finally {
-                ComposeRunnableUtil.composedClose(streamSet.toArray(new AutoCloseable[0])); // Close the other streams
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     protected void assertNotLinkedOrConsumedAndSet() {
-        if (linkedOrConsumed) {
-            throw new IllegalStateException("stream has already been operated upon or has been consumed");
-        }
-        linkedOrConsumed = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected P pipeline() {
-        @SuppressWarnings("unchecked")
-        final P result = (P) pipeline;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private T self() {
@@ -122,73 +105,30 @@ public abstract class AbstractStreamBuilder<T extends AbstractStreamBuilder<T, P
     }
 
     protected boolean finallyCloseBoolean(BooleanSupplier bs) {
-        try {
-            return bs.getAsBoolean();
-        } catch (Exception e) {
-            LOGGER.error(e);
-            throw e;
-        } finally {
-            close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected long finallyCloseLong(LongSupplier lp) {
-        try {
-            return lp.getAsLong();
-        } catch (Exception e) {
-            LOGGER.error(e);
-            throw e;
-        } finally {
-            close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected int finallyCloseInt(IntSupplier is) {
-        try {
-            return is.getAsInt();
-        } catch (Exception e) {
-            LOGGER.error(e);
-            throw e;
-        } finally {
-            close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected double finallyCloseDouble(DoubleSupplier ds) {
-        try {
-            return ds.getAsDouble();
-        } catch (Exception e) {
-            LOGGER.error(e);
-            throw e;
-        } finally {
-            close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void finallyClose(Runnable r) {
-        try {
-            r.run();
-        } catch (Exception e) {
-            LOGGER.error(e);
-            throw e;
-        } finally {
-            close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected <T> T finallyCloseReference(Supplier<T> s) {
-        try {
-            return s.get();
-        } catch (Exception e) {
-            LOGGER.error(e);
-            throw e;
-        } finally {
-            close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected static Set<BaseStream<?, ?>> newStreamSet() {
-        return new HashSet<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

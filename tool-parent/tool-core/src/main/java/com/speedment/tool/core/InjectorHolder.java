@@ -17,20 +17,19 @@
 package com.speedment.tool.core;
 
 import com.speedment.common.injector.Injector;
-
 import static java.util.Objects.requireNonNull;
 
-public final class  InjectorHolder {
+public final class InjectorHolder {
 
     public static final InjectorHolder INSTANCE = new InjectorHolder();
 
     private Injector injector;
 
     public Injector getInjector() {
-        return injector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInjector(Injector injector) {
-        this.injector = requireNonNull(injector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

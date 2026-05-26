@@ -20,10 +20,8 @@ import com.speedment.common.injector.annotation.InjectKey;
 import com.speedment.runtime.config.identifier.TableIdentifier;
 import com.speedment.runtime.core.stream.parallel.ParallelStrategy;
 import com.speedment.runtime.field.trait.HasComparableOperators;
-
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import static com.speedment.runtime.core.stream.parallel.ParallelStrategy.computeIntensityDefault;
 
 /**
@@ -46,9 +44,9 @@ public interface StreamSupplierComponent {
      * @since 3.0.15
      */
     default <ENTITY> Stream<ENTITY> stream(TableIdentifier<ENTITY> tableId) {
-        return stream(tableId, computeIntensityDefault());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Basic stream over all entities.
      *
@@ -60,10 +58,10 @@ public interface StreamSupplierComponent {
     <ENTITY> Stream<ENTITY> stream(TableIdentifier<ENTITY> tableIdentifier, ParallelStrategy strategy);
 
     /**
-     * Finds a particular entity in the source where the specified field has 
-     * the specified value. This is a form of key-value lookup than can 
+     * Finds a particular entity in the source where the specified field has
+     * the specified value. This is a form of key-value lookup than can
      * potentially be more efficient with for an example foreign key references.
-     * 
+     *
      * @param <ENTITY>        the entity type
      * @param <V>             the java type of the column
      * @param tableIdentifier the identifier to use
@@ -71,15 +69,8 @@ public interface StreamSupplierComponent {
      * @param value           the value of that field for the entity to return
      * @return                entity found or empty if none existed with that value
      */
-    default <ENTITY, V extends Comparable<? super V>> 
-    Optional<ENTITY> findAny(
-            TableIdentifier<ENTITY>  tableIdentifier, 
-            HasComparableOperators<ENTITY, V> field, 
-            V value) {
-        
-        return stream(tableIdentifier, ParallelStrategy.computeIntensityDefault())
-            .filter(field.equal(value))
-            .findAny();
+    default <ENTITY, V extends Comparable<? super V>> Optional<ENTITY> findAny(TableIdentifier<ENTITY> tableIdentifier, HasComparableOperators<ENTITY, V> field, V value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,19 +80,23 @@ public interface StreamSupplierComponent {
      * @return  {@code true} if the source is immutable
      */
     default boolean isImmutable() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Starts the stream suppler and initialized any resources needed for its
      * operation.
      */
-    default void start(){}
+    default void start() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Stops the stream suppler and releases any previously allocated resources.
      */
-    default void stop(){}
+    default void stop() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Creates and returns a new Stream of underlying {@code StreamSupplierComponent} objects
@@ -113,7 +108,6 @@ public interface StreamSupplierComponent {
      * that provides data to this {@code StreamSupplierComponent}
      */
     default Stream<StreamSupplierComponent> sourceStreamSupplierComponents() {
-        return Stream.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

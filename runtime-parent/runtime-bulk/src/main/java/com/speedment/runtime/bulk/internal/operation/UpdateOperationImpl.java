@@ -27,22 +27,18 @@ import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  * @param <ENTITY> type
  */
 public final class UpdateOperationImpl<ENTITY> extends AbstractOperation<ENTITY> implements UpdateOperation<ENTITY> {
 
     private final List<Predicate<ENTITY>> predicates;
+
     private final List<Function<? super ENTITY, ? extends ENTITY>> mappers;
+
     private final List<Consumer<? super ENTITY>> consumers;
 
-    public UpdateOperationImpl(
-        final Manager<ENTITY> manager,
-        final List<Predicate<ENTITY>> predicates,
-        final List<Function<? super ENTITY, ? extends ENTITY>> mappers,
-        final List<Consumer<? super ENTITY>> consumers
-    ) {
+    public UpdateOperationImpl(final Manager<ENTITY> manager, final List<Predicate<ENTITY>> predicates, final List<Function<? super ENTITY, ? extends ENTITY>> mappers, final List<Consumer<? super ENTITY>> consumers) {
         super(Type.UPDATE, manager);
         this.predicates = new ArrayList<>(requireNonNull(predicates));
         this.mappers = new ArrayList<>(requireNonNull(mappers));
@@ -51,17 +47,16 @@ public final class UpdateOperationImpl<ENTITY> extends AbstractOperation<ENTITY>
 
     @Override
     public Stream<Predicate<ENTITY>> predicates() {
-        return predicates.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Consumer<? super ENTITY>> consumers() {
-        return consumers.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Function<? super ENTITY, ? extends ENTITY>> mappers() {
-        return mappers.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

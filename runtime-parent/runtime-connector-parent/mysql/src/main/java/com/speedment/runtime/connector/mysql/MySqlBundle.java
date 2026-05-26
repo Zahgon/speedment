@@ -19,11 +19,9 @@ package com.speedment.runtime.connector.mysql;
 import com.speedment.common.injector.InjectBundle;
 import com.speedment.runtime.connector.mysql.provider.DelegateMySqlDbmsType;
 import com.speedment.runtime.connector.mysql.provider.StandardMySqlComponent;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  * @since 3.0.0
  */
@@ -31,9 +29,6 @@ public final class MySqlBundle implements InjectBundle {
 
     @Override
     public Stream<Class<?>> injectables() {
-        return Stream.of(
-            StandardMySqlComponent.class,
-            DelegateMySqlDbmsType.class
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,88 +18,105 @@ package com.speedment.runtime.config.internal.immutable;
 
 import com.speedment.runtime.config.*;
 import com.speedment.runtime.config.internal.TableImpl;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import static java.util.Collections.unmodifiableList;
 import static java.util.stream.Collectors.toList;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class ImmutableTable extends ImmutableDocument implements Table {
 
     private final boolean enabled;
+
     private final String id;
+
     private final String name;
+
     private final String alias;
+
     private final String packageName;
+
     private final boolean view;
-    
+
     private final List<Column> columns;
+
     private final List<Index> indexes;
+
     private final List<ForeignKey> foreignKeys;
+
     private final List<PrimaryKeyColumn> primaryKeyColumns;
 
     ImmutableTable(ImmutableSchema parent, Map<String, Object> table) {
         super(parent, table);
         final Table prototype = new TableImpl(parent, table);
-        this.enabled     = prototype.isEnabled();
-        this.id          = prototype.getId();
-        this.name        = prototype.getName();
-        this.alias       = prototype.getAlias().orElse(null);
+        this.enabled = prototype.isEnabled();
+        this.id = prototype.getId();
+        this.name = prototype.getName();
+        this.alias = prototype.getAlias().orElse(null);
         this.packageName = prototype.getPackageName().orElse(null);
-        this.view        = prototype.isView();
-        this.columns           = unmodifiableList(super.children(TableUtil.COLUMNS, ImmutableColumn::new).collect(toList()));
-        this.indexes           = unmodifiableList(super.children(TableUtil.INDEXES, ImmutableIndex::new).collect(toList()));
-        this.foreignKeys       = unmodifiableList(super.children(TableUtil.FOREIGN_KEYS, ImmutableForeignKey::new).collect(toList()));
+        this.view = prototype.isView();
+        this.columns = unmodifiableList(super.children(TableUtil.COLUMNS, ImmutableColumn::new).collect(toList()));
+        this.indexes = unmodifiableList(super.children(TableUtil.INDEXES, ImmutableIndex::new).collect(toList()));
+        this.foreignKeys = unmodifiableList(super.children(TableUtil.FOREIGN_KEYS, ImmutableForeignKey::new).collect(toList()));
         this.primaryKeyColumns = unmodifiableList(super.children(TableUtil.PRIMARY_KEY_COLUMNS, ImmutablePrimaryKeyColumn::new).collect(toList()));
     }
 
     @Override
-    public boolean isEnabled() { return enabled; }
-   
-    @Override
-    public String getId() { return id; }
+    public boolean isEnabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-    public String getName() { return name; }
+    public String getId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-    public Optional<String> getAlias() { return Optional.ofNullable(alias); }
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-    public Optional<String> getPackageName() { return Optional.ofNullable(packageName); }
+    public Optional<String> getAlias() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-    public boolean isView() { return view; }
+    public Optional<String> getPackageName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean isView() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public Stream<Column> columns() {
-        return columns.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Index> indexes() {
-        return indexes.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<ForeignKey> foreignKeys() {
-        return foreignKeys.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<PrimaryKeyColumn> primaryKeyColumns() {
-        return primaryKeyColumns.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Schema> getParent() {
-        return super.getParent().map(Schema.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

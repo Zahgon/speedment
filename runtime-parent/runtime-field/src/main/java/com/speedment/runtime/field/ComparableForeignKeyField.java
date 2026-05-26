@@ -28,26 +28,24 @@ import com.speedment.runtime.typemapper.TypeMapper;
 /**
  * A field that represents an object value that implements {@code Comparable}
  * and that references another field using a foreign key.
- * 
+ *
  * @param <ENTITY>  the entity type
  * @param <D>       the database type
  * @param <V>       the field value type
  * @param <FK>      the foreign entity type
- * 
+ *
  * @author  Per Minborg
  * @author  Emil Forslund
  * @since   2.2.0
- * 
+ *
  * @see  ComparableField
  * @see  HasFinder
  */
-public interface ComparableForeignKeyField<ENTITY, D, V extends Comparable<? super V>, FK> 
-extends ComparableField<ENTITY, D, V>,
-        HasNullableFinder<ENTITY, FK> {
+public interface ComparableForeignKeyField<ENTITY, D, V extends Comparable<? super V>, FK> extends ComparableField<ENTITY, D, V>, HasNullableFinder<ENTITY, FK> {
 
     /**
-     * Creates a new {@link ComparableField} using the default implementation. 
-     * 
+     * Creates a new {@link ComparableField} using the default implementation.
+     *
      * @param <ENTITY>    entity type
      * @param <D>         database type
      * @param <V>         field value type
@@ -58,24 +56,13 @@ extends ComparableField<ENTITY, D, V>,
      * @param referenced  field in the foreign entity that is referenced
      * @param typeMapper  type mapper that is applied
      * @param unique      represented column only contains unique values
-     * 
+     *
      * @return            the created field
      */
-    static <ENTITY, D, V extends Comparable<? super V>, FK> 
-    ComparableForeignKeyField<ENTITY, D, V, FK> create(
-            ColumnIdentifier<ENTITY> identifier,
-            ReferenceGetter<ENTITY, V> getter,
-            ReferenceSetter<ENTITY, V> setter,
-            HasComparableOperators<FK, V> referenced,
-            TypeMapper<D, V> typeMapper,
-            boolean unique) {
-        
-        return new ComparableForeignKeyFieldImpl<>(
-            identifier, getter, setter, referenced, typeMapper, unique
-        );
+    static <ENTITY, D, V extends Comparable<? super V>, FK> ComparableForeignKeyField<ENTITY, D, V, FK> create(ColumnIdentifier<ENTITY> identifier, ReferenceGetter<ENTITY, V> getter, ReferenceSetter<ENTITY, V> setter, HasComparableOperators<FK, V> referenced, TypeMapper<D, V> typeMapper, boolean unique) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     ComparableForeignKeyField<ENTITY, D, V, FK> tableAlias(String tableAlias);
-
 }

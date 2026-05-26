@@ -23,30 +23,31 @@ import static java.util.Objects.requireNonNull;
 
 /**
  * Default implementation of the {@link GetShort}-interface.
- * 
+ *
  * @param <ENTITY> the entity type
  * @param <D>      the database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.2
  */
 public final class GetShortImpl<ENTITY, D> implements GetShort<ENTITY, D> {
-    
+
     private final HasShortValue<ENTITY, D> field;
+
     private final ShortGetter<ENTITY> getter;
-    
+
     public GetShortImpl(HasShortValue<ENTITY, D> field, ShortGetter<ENTITY> getter) {
-        this.field  = requireNonNull(field);
+        this.field = requireNonNull(field);
         this.getter = requireNonNull(getter);
     }
-    
+
     @Override
     public HasShortValue<ENTITY, D> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public short applyAsShort(ENTITY instance) {
-        return getter.applyAsShort(instance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,7 +20,6 @@ import com.speedment.common.codegen.constant.DefaultAnnotationUsage;
 import com.speedment.common.codegen.internal.model.MethodImpl;
 import com.speedment.common.codegen.model.modifier.MethodModifier;
 import com.speedment.common.codegen.model.trait.*;
-
 import java.lang.reflect.Type;
 
 /**
@@ -29,20 +28,7 @@ import java.lang.reflect.Type;
  * @author Emil Forslund
  * @since  2.0
  */
-public interface Method
-extends HasParent<HasMethods<?>, Method>,
-        HasImports<Method>,
-        HasName<Method>,
-        HasType<Method>,
-        HasThrows<Method>,
-        HasGenerics<Method>,
-        HasFields<Method>,
-        HasJavadoc<Method>,
-        HasAnnotationUsage<Method>,
-        HasCode<Method>,
-        HasCall<Method>,
-        MethodModifier<Method>,
-        HasCopy<Method> {
+public interface Method extends HasParent<HasMethods<?>, Method>, HasImports<Method>, HasName<Method>, HasType<Method>, HasThrows<Method>, HasGenerics<Method>, HasFields<Method>, HasJavadoc<Method>, HasAnnotationUsage<Method>, HasCode<Method>, HasCall<Method>, MethodModifier<Method>, HasCopy<Method> {
 
     /**
      * Creates a new instance implementing this interface by using the default
@@ -53,7 +39,7 @@ extends HasParent<HasMethods<?>, Method>,
      * @return the new instance
      */
     static Method of(String name, Type type) {
-        return new MethodImpl(name, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,6 +48,6 @@ extends HasParent<HasMethods<?>, Method>,
      * @return  this instance
      */
     default Method override() {
-        return add(DefaultAnnotationUsage.OVERRIDE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

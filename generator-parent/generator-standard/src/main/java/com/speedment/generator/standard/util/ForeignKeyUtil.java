@@ -22,52 +22,36 @@ import com.speedment.generator.standard.internal.util.InternalForeignKeyUtil;
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.config.ForeignKeyColumn;
 import com.speedment.runtime.config.Table;
-
 import java.lang.reflect.Type;
 import java.util.Optional;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
 public final class ForeignKeyUtil {
 
-    private ForeignKeyUtil() {}
+    private ForeignKeyUtil() {
+    }
 
     public static class ReferenceFieldType {
 
         private final Type type;
 
         public ReferenceFieldType(Type type) {
-            this.type     = requireNonNull(type);
+            this.type = requireNonNull(type);
         }
 
         public Type getType() {
-            return type;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    public static ReferenceFieldType getReferenceFieldType(
-        final File file,
-        final Table table,
-        final Column column,
-        final Type entityType,
-        final Injector injector
-    ) {
-        requireNonNull(file);
-        requireNonNull(table);
-        requireNonNull(column);
-        requireNonNull(entityType);
-        requireNonNull(injector);
-        return InternalForeignKeyUtil.getReferenceFieldType(file,table,column,entityType,injector);
+    public static ReferenceFieldType getReferenceFieldType(final File file, final Table table, final Column column, final Type entityType, final Injector injector) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Optional<? extends ForeignKeyColumn> getForeignKey(Table table, Column column) {
-        requireNonNull(table);
-        requireNonNull(column);
-        return InternalForeignKeyUtil.getForeignKey(table, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

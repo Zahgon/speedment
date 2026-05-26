@@ -23,24 +23,16 @@ import com.speedment.runtime.core.internal.stream.builder.pipeline.ReferencePipe
 import java.util.function.BinaryOperator;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 @FunctionalInterface
 public interface ReduceIdentityTerminator<ENTITY> extends ReferenceTerminator {
 
-    <T> T apply(
-        SqlStreamOptimizerInfo<ENTITY> info,
-        SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        ReferencePipeline<T> pipeline,
-        T identity,
-        BinaryOperator<T> accumulator
-    );
+    <T> T apply(SqlStreamOptimizerInfo<ENTITY> info, SqlStreamTerminator<ENTITY> sqlStreamTerminator, ReferencePipeline<T> pipeline, T identity, BinaryOperator<T> accumulator);
 
     @SuppressWarnings("unchecked")
     static <ENTITY> ReduceIdentityTerminator<ENTITY> defaultTerminator() {
-        return (ReduceIdentityTerminator<ENTITY>) DEFAULT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

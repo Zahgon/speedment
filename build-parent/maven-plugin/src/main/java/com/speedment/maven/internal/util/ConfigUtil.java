@@ -17,15 +17,14 @@
 package com.speedment.maven.internal.util;
 
 import org.apache.maven.plugin.logging.Log;
-
 import java.nio.file.Files;
 import java.nio.file.Path;
-
 import static java.util.Objects.requireNonNull;
 
 public final class ConfigUtil {
 
-    private ConfigUtil() {}
+    private ConfigUtil() {
+    }
 
     /**
      * Returns if the specified file is non-null, exists and is readable. If,
@@ -37,24 +36,6 @@ public final class ConfigUtil {
      * @return {@code true} if available, else {@code false}
      */
     public static boolean hasConfigFile(Path file, Log log) {
-        requireNonNull(log);
-
-        if (file == null) {
-            final String msg = "The expected .json-file is null.";
-            log.info(msg);
-            return false;
-        } else if (!file.toFile().exists()) {
-            final String msg = "The expected .json-file '"
-                + file + "' does not exist.";
-            log.info(msg);
-            return false;
-        } else if (!Files.isReadable(file)) {
-            final String err = "The expected .json-file '"
-                + file + "' is not readable.";
-            log.error(err);
-            return false;
-        } else {
-            return true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

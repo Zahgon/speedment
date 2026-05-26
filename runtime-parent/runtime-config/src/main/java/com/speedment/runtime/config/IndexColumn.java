@@ -29,43 +29,31 @@ import com.speedment.runtime.config.trait.HasOrderType;
 import com.speedment.runtime.config.trait.HasOrdinalPosition;
 import com.speedment.runtime.config.trait.HasParent;
 import com.speedment.runtime.config.util.DocumentUtil;
-
 import java.util.Map;
 
 /**
- * A typed {@link Document} that represents the column referenced by an index 
+ * A typed {@link Document} that represents the column referenced by an index
  * key instance in the database. An {@code IndexColumn} is located inside an
  * {@link Index}.
- * 
+ *
  * @author  Emil Forslund
  * @since   2.0.0
  */
-public interface IndexColumn extends
-        Document,
-        HasParent<Index>,
-        HasDeepCopy,
-        HasId,        
-        HasName,
-        HasOrdinalPosition,
-        HasOrderType,
-        HasColumn,
-        HasMainInterface,
-        HasMutator<IndexColumnMutator<? extends IndexColumn>> {
+public interface IndexColumn extends Document, HasParent<Index>, HasDeepCopy, HasId, HasName, HasOrdinalPosition, HasOrderType, HasColumn, HasMainInterface, HasMutator<IndexColumnMutator<? extends IndexColumn>> {
 
     @Override
     default Class<IndexColumn> mainInterface() {
-        return IndexColumn.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default IndexColumnMutator<? extends IndexColumn> mutator() {
-        return DocumentMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     default IndexColumn deepCopy() {
-        return DocumentUtil.deepCopy(this, IndexColumnImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,6 +67,6 @@ public interface IndexColumn extends
      * @throws NullPointerException if the provided {@code data} is {@code null}
      */
     static IndexColumn create(Index parent, Map<String, Object> data) {
-        return new IndexColumnImpl(parent, data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

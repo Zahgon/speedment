@@ -19,18 +19,20 @@ package com.speedment.runtime.join.stage;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
 public enum JoinType {
+
     INNER_JOIN("INNER JOIN", false, false),
     LEFT_JOIN("LEFT JOIN", true, false),
     RIGHT_JOIN("RIGHT JOIN", false, true),
     //FULL_OUTER_JOIN("FULL OUTER JOIN", true, true),
-     CROSS_JOIN("CROSS JOIN", false, false);
+    CROSS_JOIN("CROSS JOIN", false, false);
 
     private final String sql;
+
     private final boolean nullableSelf;
+
     private final boolean nullableOther;
 
     JoinType(String sql, boolean nullableSelf, boolean nullableOther) {
@@ -45,7 +47,7 @@ public enum JoinType {
      * @return the SQL representation of the JoinType
      */
     public String sql() {
-        return sql;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +58,7 @@ public enum JoinType {
      * entities belonging to the same Stage where this JoinType is present
      */
     public boolean isNullableSelf() {
-        return nullableSelf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,7 +69,7 @@ public enum JoinType {
      * entities belonging to another Stage
      */
     public boolean isNullableOther() {
-        return nullableOther;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,7 +80,6 @@ public enum JoinType {
      * {@code null} for entities belonging to another Stage.
      */
     public boolean isNeverNullable() {
-        return !nullableSelf && !nullableOther;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

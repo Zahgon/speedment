@@ -19,11 +19,9 @@ package com.speedment.common.codegen.internal.java.view;
 import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.AnnotationUsage;
-
 import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import static com.speedment.common.codegen.util.CollectorUtil.joinIfNotEmpty;
 import static java.util.Objects.requireNonNull;
 
@@ -36,25 +34,6 @@ public final class AnnotationUsageView implements Transform<AnnotationUsage, Str
 
     @Override
     public Optional<String> transform(Generator gen, AnnotationUsage model) {
-        requireNonNull(gen);
-        requireNonNull(model);
-
-        final Optional<String> value = gen.on(model.getValue());
-        final Stream<String> valueStream = value.map(Stream::of).orElseGet(Stream::empty);
-
-        return Optional.of(
-                "@" + gen.on(model.getType()).orElseThrow(NoSuchElementException::new)
-                + Stream.of(
-                    model.getValues().stream()
-                        .map(e -> e.getKey() + 
-                            gen.on(e.getValue())
-                                .map(s -> " = " + s)
-                                .orElse("")
-                        ),
-                    valueStream
-                ).flatMap(s -> s).collect(
-                joinIfNotEmpty(", ", "(", ")")
-        )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

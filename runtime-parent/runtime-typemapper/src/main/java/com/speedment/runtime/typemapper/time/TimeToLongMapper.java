@@ -16,43 +16,39 @@
  */
 package com.speedment.runtime.typemapper.time;
 
-
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.lang.reflect.Type;
 import java.sql.Time;
 
 /**
- *
  * @author  Maria Sparenberg
  * @author  Patrick Hobusch
  */
-
 public final class TimeToLongMapper implements TypeMapper<Time, Long> {
 
     @Override
     public String getLabel() {
-        return "Time to Long";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Type getJavaType(Column column) {
-        return Long.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Long toJavaType(Column column, Class<?> entityType, Time value) {
-        return value == null ? null : value.getTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Time toDatabaseType(Long value) {
-        return value == null ? null : new Time(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Ordering getOrdering() {
-        return Ordering.RETAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

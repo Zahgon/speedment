@@ -27,7 +27,6 @@ import com.speedment.tool.config.trait.HasEnumConstantsProperty;
 import com.speedment.tool.config.trait.HasTypeMapperProperty;
 import com.speedment.tool.propertyeditor.PropertyEditor;
 import javafx.beans.binding.Bindings;
-
 import java.util.stream.Stream;
 
 /**
@@ -36,41 +35,19 @@ import java.util.stream.Stream;
  * We parse what values an enum should be able to take from a string, where
  * each element is separated by a comma. This editor allows the user
  * to easily edit such a string.
- * 
+ *
  * @param <DOC>  the column property type
- * 
+ *
  * @author  Simon Jonasson
  * @since   3.0.0
  */
-public class CommaSeparatedStringEditor
-    <DOC extends HasEnumConstantsProperty
-               & HasTypeMapperProperty
-               & HasParent<? extends Table>
-               & HasName>
-implements PropertyEditor<HasEnumConstantsProperty> {
+public class CommaSeparatedStringEditor<DOC extends HasEnumConstantsProperty & HasTypeMapperProperty & HasParent<? extends Table> & HasName> implements PropertyEditor<HasEnumConstantsProperty> {
 
-    @Inject public Injector injector;
+    @Inject
+    public Injector injector;
 
     @Override
     public Stream<Item> fieldsFor(HasEnumConstantsProperty column) {
-
-        final DOC document;
-        try {
-            @SuppressWarnings("unchecked")
-            final DOC doc = (DOC) column;
-            document = doc;
-        } catch (final ClassCastException ex) {
-            throw new SpeedmentException("Expected document to be a valid column, but was a '" + column.getClass().getName() + "'.");
-        }
-
-        return Stream.of(
-            new AddRemoveStringItem<>(
-                document,
-                "Enum Constants", 
-                document.enumConstantsProperty(),
-                "Used for defining what constants the generated enum can have",
-                Bindings.equal(document.typeMapperProperty(), StringToEnumTypeMapper.class.getName())
-            )
-        ).map(injector::inject);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

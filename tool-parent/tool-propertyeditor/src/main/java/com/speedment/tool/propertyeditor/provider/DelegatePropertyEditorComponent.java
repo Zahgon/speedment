@@ -17,7 +17,6 @@
 package com.speedment.tool.propertyeditor.provider;
 
 import static com.speedment.common.injector.State.INITIALIZED;
-
 import com.speedment.common.injector.Injector;
 import com.speedment.common.injector.annotation.ExecuteBefore;
 import com.speedment.tool.config.DocumentProperty;
@@ -25,7 +24,6 @@ import com.speedment.tool.propertyeditor.PropertyEditor;
 import com.speedment.tool.propertyeditor.PropertyEditor.Item;
 import com.speedment.tool.propertyeditor.component.PropertyEditorComponent;
 import com.speedment.tool.propertyeditor.internal.component.PropertyEditorComponentImpl;
-
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
@@ -39,24 +37,21 @@ public class DelegatePropertyEditorComponent implements PropertyEditorComponent 
 
     @ExecuteBefore(INITIALIZED)
     public void setInjector(Injector injector) {
-        propertyEditorComponent.setInjector(injector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @ExecuteBefore(INITIALIZED)
     public void installEditors() {
-        propertyEditorComponent.installEditors();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <DOC extends DocumentProperty> Stream<Item> getUiVisibleProperties(DOC document) {
-        return propertyEditorComponent.getUiVisibleProperties(document);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <DOC extends DocumentProperty> void install(Class<DOC> documentType,
-            String propertyKey,
-            Supplier<PropertyEditor<DOC>> factory) {
-        propertyEditorComponent.install(documentType, propertyKey, factory);
+    public <DOC extends DocumentProperty> void install(Class<DOC> documentType, String propertyKey, Supplier<PropertyEditor<DOC>> factory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

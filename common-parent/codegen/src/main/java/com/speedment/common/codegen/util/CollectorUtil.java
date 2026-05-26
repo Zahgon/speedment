@@ -29,10 +29,11 @@ import java.util.stream.Collectors;
  */
 public final class CollectorUtil {
 
-    private CollectorUtil() { }
+    private CollectorUtil() {
+    }
 
     /**
-     * Similar to the 
+     * Similar to the
      * {@link Collectors#joining(CharSequence, CharSequence, CharSequence)}
      * method except that this method surrounds the result with the specified
      * {@code prefix} and {@code suffix} even if the stream is empty.
@@ -43,14 +44,6 @@ public final class CollectorUtil {
      * @return           a {@link Collector} for joining string elements
      */
     public static Collector<String, ?, String> joinIfNotEmpty(String delimiter, String prefix, String suffix) {
-        return Collector.of(
-                () -> new StringJoiner(delimiter),
-                StringJoiner::add,
-                StringJoiner::merge,
-                s -> s.length() > 0
-                        ? prefix + s + suffix
-                        : s.toString()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

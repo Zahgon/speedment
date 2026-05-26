@@ -24,12 +24,10 @@ import com.speedment.runtime.compute.internal.expression.OrElseGetUtil;
 import com.speedment.runtime.compute.internal.expression.OrElseThrowUtil;
 import com.speedment.runtime.compute.internal.expression.OrElseUtil;
 import com.speedment.runtime.compute.trait.*;
-
 import java.util.function.Function;
 import java.util.function.IntToDoubleFunction;
 import java.util.function.IntUnaryOperator;
 import java.util.function.ToIntFunction;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -45,21 +43,8 @@ import static java.util.Objects.requireNonNull;
  * @since 3.1.0
  */
 @FunctionalInterface
-public interface ToIntNullable<T>
-extends Expression<T>,
-        ToIntFunction<T>,
-        ToNullable<T, Integer, ToInt<T>>,
-        HasAbs<ToIntNullable<T>>,
-        HasSign<ToByteNullable<T>>,
-        HasSqrt<ToDoubleNullable<T>>,
-        HasNegate<ToIntNullable<T>>,
-        HasMapToDoubleIfPresent<T, IntToDoubleFunction>,
-        HasMapIfPresent<T, IntUnaryOperator, ToIntNullable<T>>,
-        HasHash<T>,
-        HasCompare<T>,
-        HasCompose<T> {
+public interface ToIntNullable<T> extends Expression<T>, ToIntFunction<T>, ToNullable<T, Integer, ToInt<T>>, HasAbs<ToIntNullable<T>>, HasSign<ToByteNullable<T>>, HasSqrt<ToDoubleNullable<T>>, HasNegate<ToIntNullable<T>>, HasMapToDoubleIfPresent<T, IntToDoubleFunction>, HasMapIfPresent<T, IntUnaryOperator, ToIntNullable<T>>, HasHash<T>, HasCompare<T>, HasCompose<T> {
 
-    
     /**
      * Returns a typed {@code ToIntNullable<T>} using the provided
      * {@code lambda}.
@@ -75,164 +60,76 @@ extends Expression<T>,
     // Note that Function<T, Integer> is not the same as ToIntFunction<T>
     // since the former returns Integer and the later int
     static <T> ToIntNullable<T> of(Function<T, Integer> lambda) {
-        requireNonNull(lambda);
-        if (lambda instanceof ToIntNullable) {
-            return (ToIntNullable<T>) lambda;
-        } else {
-            return lambda::apply;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     default ExpressionType expressionType() {
-        return ExpressionType.INT_NULLABLE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int applyAsInt(T object) {
-        return apply(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToInt<T> orThrow() {
-        return OrElseThrowUtil.intOrElseThrow(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToInt<T> orElseGet(ToInt<T> getter) {
-        return OrElseGetUtil.intOrElseGet(this, getter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToInt<T> orElse(Integer value) {
-        return OrElseUtil.intOrElse(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToIntNullable<T> abs() {
-        return Expressions.absOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToIntNullable<T> negate() {
-        return Expressions.negateOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToByteNullable<T> sign() {
-        return Expressions.signOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDoubleNullable<T> sqrt() {
-        return Expressions.sqrtOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDoubleNullable<T> mapToDoubleIfPresent(IntToDoubleFunction mapper) {
-        final ToIntNullable<T> delegate = this;
-        return new ToDoubleNullable<T>() {
-            @Override
-            public Double apply(T object) {
-                return delegate.isNull(object) ? null
-                    : mapper.applyAsDouble(delegate.applyAsInt(object));
-            }
-
-            @Override
-            public double applyAsDouble(T object) {
-                return mapper.applyAsDouble(delegate.applyAsInt(object));
-            }
-
-            @Override
-            public ToDouble<T> orElseGet(ToDouble<T> getter) {
-                return object -> delegate.isNull(object)
-                    ? getter.applyAsDouble(object)
-                    : mapper.applyAsDouble(delegate.applyAsInt(object));
-            }
-
-            @Override
-            public ToDouble<T> orElse(Double value) {
-                return object -> delegate.isNull(object)
-                    ? value
-                    : mapper.applyAsDouble(delegate.applyAsInt(object));
-            }
-
-            @Override
-            public boolean isNull(T object) {
-                return delegate.isNull(object);
-            }
-
-            @Override
-            public boolean isNotNull(T object) {
-                return delegate.isNotNull(object);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToIntNullable<T> mapIfPresent(IntUnaryOperator mapper) {
-        final ToIntNullable<T> delegate = this;
-        return new ToIntNullable<T>() {
-            @Override
-            public Integer apply(T object) {
-                return delegate.isNull(object) ? null
-                    : mapper.applyAsInt(delegate.applyAsInt(object));
-            }
-
-            @Override
-            public int applyAsInt(T object) {
-                return mapper.applyAsInt(delegate.applyAsInt(object));
-            }
-
-            @Override
-            public ToInt<T> orElseGet(ToInt<T> getter) {
-                return object -> delegate.isNull(object)
-                    ? getter.applyAsInt(object)
-                    : mapper.applyAsInt(delegate.applyAsInt(object));
-            }
-
-            @Override
-            public ToInt<T> orElse(Integer value) {
-                return object -> delegate.isNull(object)
-                    ? value
-                    : mapper.applyAsInt(delegate.applyAsInt(object));
-            }
-
-            @Override
-            public boolean isNull(T object) {
-                return delegate.isNull(object);
-            }
-
-            @Override
-            public boolean isNotNull(T object) {
-                return delegate.isNotNull(object);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default long hash(T object) {
-        return isNull(object) ? 0 : applyAsInt(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int compare(T first, T second) {
-        if (isNull(first)) {
-            return isNull(second) ? 0 : 1;
-        } else if (isNull(second)) {
-            return -1;
-        } else {
-            return Integer.compare(
-                applyAsInt(first),
-                applyAsInt(second)
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <V> ToIntNullable<V> compose(Function<? super V, ? extends T> before) {
-        @SuppressWarnings("unchecked")
-        final Function<V, T> casted = (Function<V, T>) before;
-        return ComposedUtil.composeToIntNullable(casted, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

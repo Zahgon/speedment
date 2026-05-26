@@ -18,7 +18,6 @@ package com.speedment.runtime.connector.sqlite.internal;
 
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.core.db.DbmsColumnHandler;
-
 import java.util.function.Predicate;
 
 /**
@@ -28,13 +27,14 @@ import java.util.function.Predicate;
  * @since  3.1.10
  */
 final class SqliteColumnHandler implements DbmsColumnHandler {
+
     @Override
     public Predicate<Column> excludedInInsertStatement() {
-        return col -> false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Predicate<Column> excludedInUpdateStatement() {
-        return col -> false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

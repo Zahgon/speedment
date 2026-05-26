@@ -25,7 +25,6 @@ import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
-
 import java.util.function.Consumer;
 
 /*
@@ -37,87 +36,92 @@ public abstract class AbstractClearMojo extends AbstractSpeedmentMojo {
 
     @Parameter(defaultValue = "${project}", required = true, readonly = true)
     private MavenProject mavenProject;
-    
-    private @Parameter(defaultValue = "${debug}") Boolean debug;
-    private @Parameter(defaultValue = "${dbms.host}") String dbmsHost;
-    private @Parameter(defaultValue = "${dbms.port}") int dbmsPort;
-    private @Parameter(defaultValue = "${dbms.username}") String dbmsUsername;
-    private @Parameter(defaultValue = "${dbms.password}") String dbmsPassword;
-    private @Parameter(defaultValue = "${components}") String[] components;
-    private @Parameter(defaultValue = "${typeMappers}") Mapping[] typeMappers;
-    private @Parameter ConfigParam[] parameters;
-    private @Parameter(defaultValue = "${configFile}") String configFile;
-    
-    protected AbstractClearMojo() {}
-    
-    protected AbstractClearMojo(Consumer<ApplicationBuilder<?, ?>> configurer) { super(configurer);}
-    
+
+    @Parameter(defaultValue = "${debug}")
+    private Boolean debug;
+
+    @Parameter(defaultValue = "${dbms.host}")
+    private String dbmsHost;
+
+    @Parameter(defaultValue = "${dbms.port}")
+    private int dbmsPort;
+
+    @Parameter(defaultValue = "${dbms.username}")
+    private String dbmsUsername;
+
+    @Parameter(defaultValue = "${dbms.password}")
+    private String dbmsPassword;
+
+    @Parameter(defaultValue = "${components}")
+    private String[] components;
+
+    @Parameter(defaultValue = "${typeMappers}")
+    private Mapping[] typeMappers;
+
+    @Parameter
+    private ConfigParam[] parameters;
+
+    @Parameter(defaultValue = "${configFile}")
+    private String configFile;
+
+    protected AbstractClearMojo() {
+    }
+
+    protected AbstractClearMojo(Consumer<ApplicationBuilder<?, ?>> configurer) {
+        super(configurer);
+    }
+
     @Override
     public void execute(Speedment speedment) throws MojoExecutionException, MojoFailureException {
-        getLog().info("Clear any unmodified files generated using configuration file: '" + configLocation().toAbsolutePath() + "'.");
-
-        if (hasConfigFile()) {
-            try {
-                speedment.getOrThrow(TranslatorManager.class).clearExistingFiles();
-            } catch (final Exception ex) {
-                final String err = "Error parsing configFile file.";
-                getLog().error(err);
-                throw new MojoExecutionException(err, ex);
-            }
-        } else {
-            final String err = "To run speedment:clear a valid configFile needs to be specified.";
-            getLog().error(err);
-            throw new MojoExecutionException(err);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected MavenProject project() {
-        return mavenProject;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String[] components() {
-        return components;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
-    protected  Mapping[] typeMappers() {
-        return typeMappers;
+    protected Mapping[] typeMappers() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ConfigParam[] parameters() {
-        return parameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getConfigFile() {
-        return configFile;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     protected boolean debug() {
-        return (debug != null) && debug;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     protected String dbmsHost() {
-        return dbmsHost;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected int dbmsPort() {
-        return dbmsPort;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String dbmsUsername() {
-        return dbmsUsername;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String dbmsPassword() {
-        return dbmsPassword;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

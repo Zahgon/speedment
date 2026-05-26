@@ -16,40 +16,32 @@
  */
 package com.speedment.runtime.config.mutator;
 
-
 import com.speedment.runtime.config.Schema;
 import com.speedment.runtime.config.Table;
 import com.speedment.runtime.config.internal.TableImpl;
 import com.speedment.runtime.config.mutator.trait.HasAliasMutator;
 import com.speedment.runtime.config.mutator.trait.HasEnabledMutator;
 import com.speedment.runtime.config.mutator.trait.HasNameMutator;
-
 import static com.speedment.runtime.config.SchemaUtil.DEFAULT_SCHEMA;
 import static com.speedment.runtime.config.SchemaUtil.TABLES;
 import com.speedment.runtime.config.mutator.trait.HasIdMutator;
 import static com.speedment.runtime.config.util.DocumentUtil.newDocument;
 
 /**
- *
  * @author       Per Minborg
  * @param <DOC>  document type
  */
-
-public class SchemaMutator<DOC extends Schema> extends DocumentMutatorImpl<DOC> implements 
-        HasEnabledMutator<DOC>, 
-        HasIdMutator<DOC>,    
-        HasNameMutator<DOC>, 
-        HasAliasMutator<DOC> {
+public class SchemaMutator<DOC extends Schema> extends DocumentMutatorImpl<DOC> implements HasEnabledMutator<DOC>, HasIdMutator<DOC>, HasNameMutator<DOC>, HasAliasMutator<DOC> {
 
     public SchemaMutator(DOC schema) {
         super(schema);
     }
 
     public void setDefaultSchema(Boolean defaultSchema) {
-        put(DEFAULT_SCHEMA, defaultSchema);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public Table addNewTable() {
-        return new TableImpl(document(), newDocument(document(), TABLES));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

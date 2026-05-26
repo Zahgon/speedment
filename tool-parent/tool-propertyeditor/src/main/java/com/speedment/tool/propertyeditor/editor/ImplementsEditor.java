@@ -14,14 +14,12 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-
 package com.speedment.tool.propertyeditor.editor;
 
 import com.speedment.runtime.config.TableUtil;
 import com.speedment.tool.config.TableProperty;
 import com.speedment.tool.propertyeditor.PropertyEditor;
 import com.speedment.tool.propertyeditor.item.SimpleTextFieldItem;
-
 import java.util.stream.Stream;
 
 /**
@@ -31,19 +29,10 @@ import java.util.stream.Stream;
  */
 public class ImplementsEditor<T extends TableProperty> implements PropertyEditor<T> {
 
-    private static final String TOOLTIP =
-        "A comma-separated list of interfaces that this table will implement upon generation.\n"
-        + "\n"
-        + "Example: com.company.custom.MyInterface, com.company.custom.AnotherInterface";
+    private static final String TOOLTIP = "A comma-separated list of interfaces that this table will implement upon generation.\n" + "\n" + "Example: com.company.custom.MyInterface, com.company.custom.AnotherInterface";
 
     @Override
     public Stream<Item> fieldsFor(T document) {
-        return Stream.of(
-            new SimpleTextFieldItem(
-                "Implements",
-                document.stringPropertyOf(TableUtil.IMPLEMENTS, () -> ""),
-                TOOLTIP
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,17 +20,15 @@ import com.speedment.common.rest.Rest;
 import com.speedment.runtime.core.component.InfoComponent;
 import com.speedment.tool.core.component.VersionComponent;
 import com.speedment.tool.core.exception.SpeedmentToolException;
-
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
-
 import static java.lang.String.format;
 import static java.util.Objects.requireNonNull;
 
 /**
- * The default implementation of the {@link VersionComponent} interface that 
+ * The default implementation of the {@link VersionComponent} interface that
  * uses the public GitHub API to establish the latest released version.
- * 
+ *
  * @author  Emil Forslund
  * @since   3.0.0
  */
@@ -45,22 +43,6 @@ public final class VersionComponentImpl implements VersionComponent {
     @Override
     @SuppressWarnings("unchecked")
     public CompletableFuture<String> latestVersion() {
-        return Rest.connectHttps("service.speedment.com")
-            .get(format("version/%s/latest", info.getRepository()))
-            .thenApplyAsync(res -> {
-                if (res.success()) {
-                    return res.decodeJson()
-                        .map(m -> (Map<String, String>) m)
-                        .map(m -> m.get("tag"))
-                        .orElseThrow(() -> new SpeedmentToolException(
-                            "Could not establish the latest version."
-                        ));
-                } else {
-                    throw new SpeedmentToolException(
-                        "Received an error '" + res.getText() + 
-                        "' from the GitHub API."
-                    );
-                }
-            });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

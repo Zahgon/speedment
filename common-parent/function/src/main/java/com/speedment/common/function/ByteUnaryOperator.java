@@ -47,7 +47,7 @@ public interface ByteUnaryOperator {
      * @return        the combined function
      */
     default ByteUnaryOperator compose(ByteUnaryOperator before) {
-        return input -> applyAsByte(before.applyAsByte(input));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,6 +58,6 @@ public interface ByteUnaryOperator {
      * @return       the combined function
      */
     default ByteUnaryOperator andThen(ByteUnaryOperator after) {
-        return input -> after.applyAsByte(applyAsByte(input));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

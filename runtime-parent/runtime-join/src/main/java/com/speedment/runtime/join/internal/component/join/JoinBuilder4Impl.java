@@ -24,18 +24,13 @@ import com.speedment.runtime.join.builder.JoinBuilder4;
 import com.speedment.runtime.join.builder.JoinBuilder5;
 import com.speedment.runtime.join.stage.JoinType;
 import com.speedment.runtime.join.stage.Stage;
-
 import java.util.List;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
-final class JoinBuilder4Impl<T0, T1, T2, T3>
-    extends AbstractJoinBuilder<T3, JoinBuilder4<T0, T1, T2, T3>>
-    implements JoinBuilder4<T0, T1, T2, T3> {
+final class JoinBuilder4Impl<T0, T1, T2, T3> extends AbstractJoinBuilder<T3, JoinBuilder4<T0, T1, T2, T3>> implements JoinBuilder4<T0, T1, T2, T3> {
 
     JoinBuilder4Impl(AbstractJoinBuilder<?, ?> previousStage, StageBean<T3> current) {
         super(previousStage, current);
@@ -43,47 +38,34 @@ final class JoinBuilder4Impl<T0, T1, T2, T3>
 
     @Override
     public <T4> AfterJoin<T0, T1, T2, T3, T4> innerJoinOn(HasComparableOperators<T4, ?> joinedField) {
-        return new AfterJoinImpl<>(addStageBeanOf(JoinType.INNER_JOIN, joinedField));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T4> AfterJoin<T0, T1, T2, T3, T4> leftJoinOn(HasComparableOperators<T4, ?> joinedField) {
-        return new AfterJoinImpl<>(addStageBeanOf(JoinType.LEFT_JOIN, joinedField));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T4> AfterJoin<T0, T1, T2, T3, T4> rightJoinOn(HasComparableOperators<T4, ?> joinedField) {
-        return new AfterJoinImpl<>(addStageBeanOf(JoinType.RIGHT_JOIN, joinedField));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T4> JoinBuilder5<T0, T1, T2, T3, T4> crossJoin(TableIdentifier<T4> joinedTable) {
-        return new JoinBuilder5Impl<>(this, addStageBeanOf(joinedTable, JoinType.CROSS_JOIN));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private final class AfterJoinImpl<T4>
-        extends BaseAfterJoin<T4, JoinBuilder5<T0, T1, T2, T3, T4>>
-        implements AfterJoin<T0, T1, T2, T3, T4> {
+    private final class AfterJoinImpl<T4> extends BaseAfterJoin<T4, JoinBuilder5<T0, T1, T2, T3, T4>> implements AfterJoin<T0, T1, T2, T3, T4> {
 
         private AfterJoinImpl(StageBean<T4> stageBean) {
             super(JoinBuilder4Impl.this, stageBean, JoinBuilder5Impl::new);
         }
-
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <T> Join<T> build(QuadFunction<T0, T1, T2, T3, T> constructor) {
-        requireNonNull(constructor);
-        final List<Stage<?>> stages = stages();
-        return streamSuppler().createJoin(
-            stages,
-            constructor,
-            (TableIdentifier<T0>) stages.get(0).identifier(),
-            (TableIdentifier<T1>) stages.get(1).identifier(),
-            (TableIdentifier<T2>) stages.get(2).identifier(),
-            (TableIdentifier<T3>) stages.get(3).identifier()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -16,7 +16,6 @@
  */
 package com.speedment.runtime.config;
 
-
 import com.speedment.runtime.config.internal.PrimaryKeyColumnImpl;
 import com.speedment.runtime.config.mutator.DocumentMutator;
 import com.speedment.runtime.config.mutator.PrimaryKeyColumnMutator;
@@ -30,7 +29,6 @@ import com.speedment.runtime.config.trait.HasName;
 import com.speedment.runtime.config.trait.HasOrdinalPosition;
 import com.speedment.runtime.config.trait.HasParent;
 import com.speedment.runtime.config.util.DocumentUtil;
-
 import java.util.Map;
 
 /**
@@ -40,33 +38,21 @@ import java.util.Map;
  * @author  Emil Forslund
  * @since   2.0.0
  */
-
-public interface PrimaryKeyColumn extends
-    Document,
-    HasParent<Table>,
-    HasDeepCopy,
-    HasId,    
-    HasName,
-    HasEnabled,
-    HasOrdinalPosition,
-    HasColumn,
-    HasMainInterface,
-    HasMutator<PrimaryKeyColumnMutator<? extends PrimaryKeyColumn>> {
+public interface PrimaryKeyColumn extends Document, HasParent<Table>, HasDeepCopy, HasId, HasName, HasEnabled, HasOrdinalPosition, HasColumn, HasMainInterface, HasMutator<PrimaryKeyColumnMutator<? extends PrimaryKeyColumn>> {
 
     @Override
     default Class<PrimaryKeyColumn> mainInterface() {
-        return PrimaryKeyColumn.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default PrimaryKeyColumnMutator<? extends PrimaryKeyColumn> mutator() {
-        return DocumentMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     default PrimaryKeyColumn deepCopy() {
-        return DocumentUtil.deepCopy(this, PrimaryKeyColumnImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,6 +66,6 @@ public interface PrimaryKeyColumn extends
      * @throws NullPointerException if the provided {@code data} is {@code null}
      */
     static PrimaryKeyColumn create(Table parent, Map<String, Object> data) {
-        return new PrimaryKeyColumnImpl(parent, data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

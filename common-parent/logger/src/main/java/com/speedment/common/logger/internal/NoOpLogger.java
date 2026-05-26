@@ -19,7 +19,6 @@ package com.speedment.common.logger.internal;
 import com.speedment.common.logger.internal.formatter.StandardFormatters;
 
 /**
- *
  * @author pemi
  */
 public final class NoOpLogger extends AbstractLogger {
@@ -29,5 +28,7 @@ public final class NoOpLogger extends AbstractLogger {
     }
 
     @Override
-    protected void output(String message) { /* Do Nothing */ }
+    protected void output(String message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

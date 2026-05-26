@@ -26,84 +26,70 @@ import com.speedment.runtime.config.ForeignKey;
 import com.speedment.runtime.config.ForeignKeyColumn;
 import com.speedment.runtime.config.Table;
 import com.speedment.runtime.core.exception.SpeedmentException;
-
 import java.util.NoSuchElementException;
-
 import static com.speedment.runtime.config.util.DocumentUtil.ancestor;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author pemi
  */
 public final class FkHolder {
 
     private final CodeGenerationComponent codeGenerationComponent;
-    
+
     private final ForeignKey fk;
+
     private final ForeignKeyColumn fkc;
+
     private final Column column;
+
     private final Table table;
+
     private final Column foreignColumn;
+
     private final Table foreignTable;
 
     public FkHolder(Injector injector, ForeignKey fk) {
         requireNonNull(injector);
         requireNonNull(fk);
         this.codeGenerationComponent = injector.getOrThrow(CodeGenerationComponent.class);
-        
-        this.fk  = fk;
+        this.fk = fk;
         this.fkc = fk.foreignKeyColumns().findFirst().orElseThrow(this::noEnabledForeignKeyException);
-        
-        this.column        = fkc.findColumnOrThrow();
-        this.table         = ancestor(column, Table.class).orElseThrow(NoSuchElementException::new);
+        this.column = fkc.findColumnOrThrow();
+        this.table = ancestor(column, Table.class).orElseThrow(NoSuchElementException::new);
         this.foreignColumn = fkc.findForeignColumn().orElseThrow(this::foreignKeyWasNullException);
-        this.foreignTable  = fkc.findForeignTable().orElseThrow(this::foreignKeyWasNullException);
+        this.foreignTable = fkc.findForeignTable().orElseThrow(this::foreignKeyWasNullException);
     }
 
     public Column getColumn() {
-        return column;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Table getTable() {
-        return table;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Column getForeignColumn() {
-        return foreignColumn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Table getForeignTable() {
-        return foreignTable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JavaClassTranslator<Table, Interface> getEmt() {
-        @SuppressWarnings("unchecked")
-        final JavaClassTranslator<Table, Interface> translator = 
-            (JavaClassTranslator<Table, Interface>)
-            codeGenerationComponent.findTranslator(getTable(), StandardTranslatorKey.MANAGER);
-        return translator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JavaClassTranslator<Table, Interface> getForeignEmt() {
-        @SuppressWarnings("unchecked")
-        final JavaClassTranslator<Table, Interface> translator = 
-            (JavaClassTranslator<Table, Interface>)
-            codeGenerationComponent.findTranslator(getForeignTable(), StandardTranslatorKey.MANAGER);
-        return translator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private IllegalStateException noEnabledForeignKeyException() {
-        return new IllegalStateException(
-            "FK " + fk.getId() + " does not have an enabled ForeignKeyColumn"
-        );
+        return new IllegalStateException("FK " + fk.getId() + " does not have an enabled ForeignKeyColumn");
     }
 
     private SpeedmentException foreignKeyWasNullException() {
-        return new SpeedmentException(
-            "Could not find referenced foreign column '" + 
-            fkc.getForeignColumnName() + "' in table '" + 
-            fkc.getForeignTableName() + "'."
-        );
+        return new SpeedmentException("Could not find referenced foreign column '" + fkc.getForeignColumnName() + "' in table '" + fkc.getForeignTableName() + "'.");
     }
 }

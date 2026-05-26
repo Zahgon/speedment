@@ -21,33 +21,31 @@ import com.speedment.generator.translator.internal.TranslatorKeyImpl;
 import com.speedment.runtime.config.trait.HasMainInterface;
 
 /**
- * A key associated with a specific {@link Translator}. This is used to 
+ * A key associated with a specific {@link Translator}. This is used to
  * recognize different implementations of the same translator target.
- * 
+ *
  * @author      Per Minborg
  * @param <DOC> Document type
  * @param <T>   CodeGen main model
  * @since       2.3.0
  */
-
 public interface TranslatorKey<DOC extends HasMainInterface, T extends ClassOrInterface<T>> {
 
     /**
      * Returns the key that is used to identify this category of translators.
-     * 
+     *
      * @return  the key
      */
     String getKey();
-    
+
     /**
      * Returns the CodeGen type that the translator will operate on.
-     * 
+     *
      * @return  codegen main model type
      */
     Class<T> getTranslatedType();
-    
-    static <DOC extends HasMainInterface, T extends ClassOrInterface<T>> TranslatorKey<DOC, T> of(String name , Class<T> clazz) {
-        return new TranslatorKeyImpl<>(name, clazz);
+
+    static <DOC extends HasMainInterface, T extends ClassOrInterface<T>> TranslatorKey<DOC, T> of(String name, Class<T> clazz) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

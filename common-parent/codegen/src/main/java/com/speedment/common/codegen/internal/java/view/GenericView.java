@@ -19,41 +19,23 @@ package com.speedment.common.codegen.internal.java.view;
 import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.Generic;
-
 import java.util.Optional;
-
 import static com.speedment.common.codegen.util.CollectorUtil.joinIfNotEmpty;
 import static java.util.Objects.requireNonNull;
 
 /**
  * Transforms from a {@link Generic} to java code.
- * 
+ *
  * @author Emil Forslund
  */
 public final class GenericView implements Transform<Generic, String> {
 
-	@Override
-	public Optional<String> transform(Generator gen, Generic model) {
-        requireNonNull(gen);
-		requireNonNull(model);
-        
-		if (!model.getLowerBound().isPresent() && model.getUpperBounds().isEmpty()) {
-			return Optional.empty();
-		} else {
-			return Optional.of(
-				model.getLowerBound().orElse("") +
-				gen.onEach(model.getUpperBounds()).collect(joinIfNotEmpty("&", 
-						model.getLowerBound().isPresent() ? boundsType(model) : "",
-						""
-					)
-				)
-			);
-		}
-	}
+    @Override
+    public Optional<String> transform(Generator gen, Generic model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private String boundsType(Generic model) {
-		return model.getBoundType() == Generic.BoundType.EXTENDS
-			? " extends "
-			: " super ";
-	}
+    private String boundsType(Generic model) {
+        return model.getBoundType() == Generic.BoundType.EXTENDS ? " extends " : " super ";
+    }
 }

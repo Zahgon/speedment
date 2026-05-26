@@ -19,23 +19,18 @@ package com.speedment.common.codegen.internal.java.view.value;
 import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.value.NumberValue;
-
 import java.util.Optional;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * Transforms from an {@link NumberValue} to java code.
- * 
+ *
  * @author Emil Forslund
  */
 public final class NumberValueView implements Transform<NumberValue, String> {
 
-	@Override
-	public Optional<String> transform(Generator gen, NumberValue model) {
-        requireNonNull(gen);
-        requireNonNull(model);
-        
-		return Optional.of(model.getValue().toString());
-	}
+    @Override
+    public Optional<String> transform(Generator gen, NumberValue model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

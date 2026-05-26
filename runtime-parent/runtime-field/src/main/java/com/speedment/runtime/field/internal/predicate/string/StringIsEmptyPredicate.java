@@ -18,23 +18,18 @@ package com.speedment.runtime.field.internal.predicate.string;
 
 import com.speedment.runtime.field.internal.predicate.AbstractFieldPredicate;
 import com.speedment.runtime.field.trait.HasReferenceValue;
-
 import static com.speedment.runtime.field.predicate.PredicateType.IS_EMPTY;
 
 /**
- *
  * @param <ENTITY> the entity type
  * @param <D>      the database type
- * 
+ *
  * @author  Per Minborg
  * @since   2.2.0
  */
-public final class StringIsEmptyPredicate<ENTITY, D> 
-extends AbstractFieldPredicate<ENTITY, HasReferenceValue<ENTITY, D, String>> {
-    
-    public StringIsEmptyPredicate(
-            final HasReferenceValue<ENTITY, D, String> field) {
+public final class StringIsEmptyPredicate<ENTITY, D> extends AbstractFieldPredicate<ENTITY, HasReferenceValue<ENTITY, D, String>> {
 
+    public StringIsEmptyPredicate(final HasReferenceValue<ENTITY, D, String> field) {
         super(IS_EMPTY, field, entity -> {
             final String result = field.get(entity);
             return result == null || result.isEmpty();
@@ -43,6 +38,6 @@ extends AbstractFieldPredicate<ENTITY, HasReferenceValue<ENTITY, D, String>> {
 
     @Override
     public StringIsNotEmptyPredicate<ENTITY, D> negate() {
-        return new StringIsNotEmptyPredicate<>(getField());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,59 +20,30 @@ import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.trait.HasImports;
 import com.speedment.common.codegen.util.Formatting;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.StringJoiner;
-
 import static com.speedment.common.codegen.internal.util.ModelTreeUtil.importsOf;
 
 /**
- * A trait with the functionality to render models with the trait 
+ * A trait with the functionality to render models with the trait
  * {@link HasImports}.
- * 
+ *
  * @author     Emil Forslund
  * @param <M>  The model type
  * @see        Transform
  */
-public interface HasImportsView<M extends HasImports<M>> extends 
-    Transform<M, String> {
-    
+public interface HasImportsView<M extends HasImports<M>> extends Transform<M, String> {
+
     /**
      * Render the imports-part of the model separated by new-line characters and
      * appended by two new-line characters.
-     * 
+     *
      * @param gen    the generator
      * @param model  the model
      * @return       the generated code
      */
     default String renderImports(Generator gen, M model) {
-        final List<String> customImports         = new ArrayList<>();
-        final List<String> standardImports       = new ArrayList<>();
-        final List<String> staticImports         = new ArrayList<>();
-        final List<String> staticStandardImports = new ArrayList<>();
-
-        gen.onEach(importsOf(model))
-            .distinct().sorted()
-            .forEachOrdered(line ->
-                TraitUtil.renderImportToLists(customImports, standardImports, staticImports, staticStandardImports, line)
-            );
-
-        final StringJoiner result = new StringJoiner(Formatting.nl());
-        customImports.forEach(result::add);
-        if (!customImports.isEmpty() && !standardImports.isEmpty()) {
-            result.add("");
-        }
-        standardImports.forEach(result::add);
-        if (!standardImports.isEmpty() && (staticImports.size() + staticStandardImports.size()) > 0) {
-            result.add("");
-        }
-        staticImports.forEach(result::add);
-        staticStandardImports.forEach(result::add);
-        if (result.length() > 0) {
-            result.add(Formatting.nl());
-        }
-
-        return result.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

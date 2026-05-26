@@ -17,29 +17,26 @@
 package com.speedment.common.codegenxml.internal;
 
 import com.speedment.common.codegenxml.DocType;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
 public final class DocTypeImpl implements DocType {
-    
+
     private String rootType;
-    
+
     public DocTypeImpl(String rootType) {
         this.rootType = requireNonNull(rootType);
     }
 
     @Override
     public String getRootType() {
-        return rootType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DocType setRootType(String rootType) {
-        this.rootType = requireNonNull(rootType);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

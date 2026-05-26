@@ -16,44 +16,38 @@
  */
 package com.speedment.runtime.typemapper.time;
 
-
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.lang.reflect.Type;
 import java.sql.Date;
 
-
 /**
- *
  * @author Emil Forslund
  */
-
 public final class DateToIntMapper implements TypeMapper<Date, Integer> {
 
     @Override
     public String getLabel() {
-        return "Date to Integer";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Type getJavaType(Column column) {
-        return Integer.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer toJavaType(Column column, Class<?> entityType, Date value) {
-        return value == null ? null : (int) (value.getTime() / 1000);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date toDatabaseType(Integer value) {
-        return value == null ? null : new Date(value * 1000L);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Ordering getOrdering() {
-        return Ordering.RETAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

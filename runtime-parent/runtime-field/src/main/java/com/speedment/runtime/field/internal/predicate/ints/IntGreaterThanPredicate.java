@@ -24,32 +24,30 @@ import com.speedment.runtime.field.trait.HasIntValue;
 
 /**
  * A predicate that evaluates if a value is {@code >} a specified {@code int}.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
-public final class IntGreaterThanPredicate<ENTITY, D> 
-extends AbstractFieldPredicate<ENTITY, HasIntValue<ENTITY, D>> 
-implements Tuple1<Integer> {
-    
+public final class IntGreaterThanPredicate<ENTITY, D> extends AbstractFieldPredicate<ENTITY, HasIntValue<ENTITY, D>> implements Tuple1<Integer> {
+
     private final int value;
-    
+
     public IntGreaterThanPredicate(HasIntValue<ENTITY, D> field, int value) {
         super(PredicateType.GREATER_THAN, field, entity -> field.getAsInt(entity) > value);
         this.value = value;
     }
-    
+
     @Override
     public Integer get0() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public IntLessOrEqualPredicate<ENTITY, D> negate() {
-        return new IntLessOrEqualPredicate<>(getField(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

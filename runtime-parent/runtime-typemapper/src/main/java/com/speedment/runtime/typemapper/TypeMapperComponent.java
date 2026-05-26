@@ -19,7 +19,6 @@ package com.speedment.runtime.typemapper;
 import com.speedment.common.injector.annotation.InjectKey;
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.config.trait.HasTypeMapper;
-
 import java.lang.reflect.Type;
 import java.util.Optional;
 import java.util.function.Supplier;
@@ -45,7 +44,7 @@ public interface TypeMapperComponent {
      * @return        the database type
      */
     default Type typeOf(Column column) {
-        return get(column).getJavaType(column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,41 +54,41 @@ public interface TypeMapperComponent {
      * @return        the database type
      */
     default TypeMapper.Category categoryOf(Column column) {
-        return get(column).getJavaTypeCategory(column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Installs the specified type mapper in this component.
-     * 
+     *
      * @param databaseType        the type to install it for
      * @param typeMapperSupplier  the constructor for a mapper to install
      */
     void install(Class<?> databaseType, Supplier<TypeMapper<?, ?>> typeMapperSupplier);
-    
+
     /**
      * Streams over all the type mappers installed in this component.
-     * 
+     *
      * @param databaseType  the type to get mappers for
      * @return              all mappers
      */
     Stream<TypeMapper<?, ?>> mapFrom(Class<?> databaseType);
-    
+
     /**
      * Streams over all the installed type mappers.
-     * 
-     * @return  stream of type mappers 
+     *
+     * @return  stream of type mappers
      */
     Stream<TypeMapper<?, ?>> stream();
-    
+
     /**
      * Retrieve and return the type mapper with the specified absolute class
      * name. If it is not installed, return an empty optional.
-     * 
+     *
      * @param absoluteClassName  the name as returned by {@code Class.getName()}
      * @return                   the type mapper or empty
      */
     Optional<TypeMapper<?, ?>> get(String absoluteClassName);
-    
+
     /**
      * Returns the mapper class that will be used to generate a java
      * representation of the database types. If no type mapper is
@@ -100,7 +99,7 @@ public interface TypeMapperComponent {
      * @return        the mapper class
      */
     TypeMapper<?, ?> get(HasTypeMapper column);
-    
+
     /**
      * Locates the specified type mapper in the store and returns the database
      * type that it is been installed for. If the same {@code TypeMapper} has
@@ -111,7 +110,7 @@ public interface TypeMapperComponent {
      * an empty optional is returned.
      * <p>
      * Warning! This is potentially a very expensive operation.
-     * 
+     *
      * @param <DB_TYPE>    the database type
      * @param <JAVA_TYPE>  the java type
      * @param typeMapper   the type mapper to locate

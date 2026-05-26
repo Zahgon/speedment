@@ -24,7 +24,6 @@ import com.speedment.generator.translator.internal.component.TypeMapperComponent
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.config.trait.HasTypeMapper;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.lang.reflect.Type;
 import java.util.Optional;
 import java.util.function.Supplier;
@@ -40,40 +39,40 @@ public final class StandardTypeMapperComponent implements TypeMapperComponent {
 
     @ExecuteBefore(State.INITIALIZED)
     public void setInjector(Injector injector) {
-        inner.setInjector(injector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void install(Class<?> databaseType, Supplier<TypeMapper<?, ?>> typeMapperConstructor) {
-        inner.install(databaseType, typeMapperConstructor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Stream<TypeMapper<?, ?>> mapFrom(Class<?> databaseType) {
-        return inner.mapFrom(databaseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Stream<TypeMapper<?, ?>> stream() {
-        return inner.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<TypeMapper<?, ?>> get(String absoluteClassName) {
-        return inner.get(absoluteClassName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TypeMapper<?, ?> get(HasTypeMapper column) {
-        return inner.get(column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <DB_TYPE, JAVA_TYPE> Optional<Class<DB_TYPE>> findDatabaseTypeOf(TypeMapper<DB_TYPE, JAVA_TYPE> typeMapper) {
-        return inner.findDatabaseTypeOf(typeMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type typeOf(Column column) {
-        return inner.typeOf(column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TypeMapper.Category categoryOf(Column column) {
-        return inner.categoryOf(column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,7 +18,6 @@ package com.speedment.runtime.typemapper.time;
 
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.lang.reflect.Type;
 import java.time.LocalDate;
 
@@ -29,31 +28,30 @@ import java.time.LocalDate;
  * @author Emil Forslund
  * @since  3.0.18
  */
-public final class IntEpochDaysToLocalDateMapper
-implements TypeMapper<Integer, LocalDate> {
+public final class IntEpochDaysToLocalDateMapper implements TypeMapper<Integer, LocalDate> {
 
     @Override
     public String getLabel() {
-        return "Int (Epoch Day) to LocalDate";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getJavaType(Column column) {
-        return LocalDate.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LocalDate toJavaType(Column column, Class<?> entityType, Integer value) {
-        return value == null ? null : LocalDate.ofEpochDay(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer toDatabaseType(LocalDate value) {
-        return value == null ? null : (int) value.toEpochDay();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Ordering getOrdering() {
-        return Ordering.RETAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

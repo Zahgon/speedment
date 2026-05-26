@@ -22,35 +22,32 @@ import com.speedment.tool.propertyeditor.PropertyEditor;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.scene.control.TreeItem;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * An event that is published when the user selects a new span
  * of nodes in the "Project Tree" section. This can be used to
  * add additional items to the workspace from a plugin.
- * 
+ *
  * @author  Emil Forslund
  * @since   2.2.0
  */
 public final class TreeSelectionChange implements Event {
 
     private final ListChangeListener.Change<TreeItem<DocumentProperty>> changeEvent;
+
     private final ObservableList<PropertyEditor.Item> properties;
 
-    public TreeSelectionChange(
-        final ListChangeListener.Change<TreeItem<DocumentProperty>> changeEvent,
-        final ObservableList<PropertyEditor.Item> properties
-    ) {
+    public TreeSelectionChange(final ListChangeListener.Change<TreeItem<DocumentProperty>> changeEvent, final ObservableList<PropertyEditor.Item> properties) {
         this.changeEvent = requireNonNull(changeEvent);
-        this.properties  = requireNonNull(properties);
+        this.properties = requireNonNull(properties);
     }
-    
+
     public ListChangeListener.Change<TreeItem<DocumentProperty>> changeEvent() {
-        return changeEvent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public ObservableList<PropertyEditor.Item> properties() {
-        return properties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

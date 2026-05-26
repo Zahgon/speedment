@@ -17,14 +17,12 @@
 package com.speedment.common.codegen.internal;
 
 import com.speedment.common.codegen.DependencyManager;
-
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
-
 import static java.util.Collections.emptySet;
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.collectingAndThen;
@@ -38,7 +36,9 @@ import static java.util.stream.Collectors.toSet;
 public class DefaultDependencyManager implements DependencyManager {
 
     private final Set<String> dependencies = new HashSet<>();
+
     private final Set<Pattern> ignorePatterns;
+
     private String currentPackage;
 
     /**
@@ -55,51 +55,41 @@ public class DefaultDependencyManager implements DependencyManager {
      */
     public DefaultDependencyManager(Pattern... ignoredPatterns) {
         requireNonNull(ignoredPatterns);
-        ignorePatterns = Stream.of(ignoredPatterns)
-            .collect(collectingAndThen(toSet(), Collections::unmodifiableSet));
+        ignorePatterns = Stream.of(ignoredPatterns).collect(collectingAndThen(toSet(), Collections::unmodifiableSet));
     }
 
     @Override
     public boolean load(String fullname) {
-        return dependencies.add(requireNonNull(fullname));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isLoaded(String fullname) {
-        return dependencies.contains(requireNonNull(fullname));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clearDependencies() {
-        dependencies.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isIgnored(String fullname) {
-        return  ignorePatterns.stream()
-            .map(Pattern::asPredicate)
-            .anyMatch(p -> p.test(requireNonNull(fullname)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean setCurrentPackage(String pack) {
-        if (currentPackage == null) {
-            currentPackage = requireNonNull(pack);
-            return true;
-        } else return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean unsetCurrentPackage(String pack) {
-        if (currentPackage != null 
-        &&  currentPackage.equals(requireNonNull(pack))) {
-            currentPackage = null;
-            return true;
-        } else return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getCurrentPackage() {
-        return Optional.ofNullable(currentPackage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

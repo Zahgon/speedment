@@ -21,7 +21,6 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**
- *
  * @author Per Minborg
  * @since 3.0.17
  */
@@ -74,10 +73,7 @@ public interface TransactionHandler {
      * @throws NullPointerException if the provided mapper is null
      */
     default void createAndAccept(Consumer<? super Transaction> action) {
-        createAndApply(tx -> {
-            action.accept(tx);
-            return null;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,5 +110,4 @@ public interface TransactionHandler {
      * @throws NullPointerException if the provided mapper is null
      */
     <R> R createAndApply(Function<? super Transaction, ? extends R> mapper);
-
 }

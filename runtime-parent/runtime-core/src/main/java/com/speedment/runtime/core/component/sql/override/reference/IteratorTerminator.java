@@ -23,22 +23,16 @@ import com.speedment.runtime.core.internal.stream.builder.pipeline.ReferencePipe
 import java.util.Iterator;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 @FunctionalInterface
 public interface IteratorTerminator<ENTITY> extends ReferenceTerminator {
 
-    <T> Iterator<T> apply(
-        SqlStreamOptimizerInfo<ENTITY> info,
-        SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        ReferencePipeline<T> pipeline
-    );
+    <T> Iterator<T> apply(SqlStreamOptimizerInfo<ENTITY> info, SqlStreamTerminator<ENTITY> sqlStreamTerminator, ReferencePipeline<T> pipeline);
 
     @SuppressWarnings("unchecked")
     static <ENTITY> IteratorTerminator<ENTITY> defaultTerminator() {
-        return (IteratorTerminator<ENTITY>) DEFAULT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

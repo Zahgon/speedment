@@ -22,14 +22,11 @@ import com.speedment.runtime.bulk.internal.builder.PersistOperationBuilderImpl;
 import com.speedment.runtime.bulk.internal.builder.RemoveOperationBuilderImpl;
 import com.speedment.runtime.bulk.internal.builder.UpdateOperationBuilderImpl;
 import com.speedment.runtime.core.manager.Manager;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
 public final class BulkOperationBuilder implements BulkOperation.Builder {
@@ -42,26 +39,25 @@ public final class BulkOperationBuilder implements BulkOperation.Builder {
 
     @Override
     public <ENTITY> Persist<ENTITY> persist(Manager<ENTITY> manager) {
-        return new PersistOperationBuilderImpl<>(requireNonNull(manager), this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> Update<ENTITY> update(Manager<ENTITY> manager) {
-        return new UpdateOperationBuilderImpl<>(requireNonNull(manager), this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> Remove<ENTITY> remove(Manager<ENTITY> manager) {
-        return new RemoveOperationBuilderImpl<>(requireNonNull(manager), this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BulkOperation build() {
-        return new BulkOperationImpl(operations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <ENTITY> void add(Operation<ENTITY> operation) {
-        operations.add(operation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

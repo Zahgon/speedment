@@ -25,54 +25,59 @@ import com.speedment.runtime.core.db.SqlFunction;
 import com.speedment.runtime.core.exception.SpeedmentException;
 import com.speedment.runtime.core.internal.stream.InternalStreamUtil;
 import com.speedment.runtime.core.stream.parallel.ParallelStrategy;
-
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 import static java.util.Objects.requireNonNull;
-
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 /**
- *
  * @author pemi
  * @param <T> The type that the ResultSet shall be mapped to
  */
 public final class AsynchronousQueryResultImpl<T> implements AsynchronousQueryResult<T> {
 
     private static final Logger LOGGER = LoggerManager.getLogger(AsynchronousQueryResultImpl.class);
+
     private static final Logger LOGGER_STREAM = LoggerManager.getLogger(ApplicationBuilder.LogType.STREAM.getLoggerName());
 
     private String sql;
+
     private List<?> values;
+
     private SqlFunction<ResultSet, T> rsMapper;
+
     private final Supplier<ConnectionInfo> connectionInfoSupplier;
+
     private final ParallelStrategy parallelStrategy;
+
     private final SqlConsumer<PreparedStatement> statementConfigurator;
+
     private final SqlConsumer<ResultSet> resultSetConfigurator;
-    private ConnectionInfo connectionInfo;  // null allowed if the stream() method is not run
+
+    // null allowed if the stream() method is not run
+    private ConnectionInfo connectionInfo;
+
     private PreparedStatement ps;
+
     private ResultSet rs;
+
     private State state;
 
     public enum State {
+
         INIT, ESTABLISH, OPEN, CLOSED
     }
 
-    public AsynchronousQueryResultImpl(
-        final String sql,
-        final List<?> values,
-        final SqlFunction<ResultSet, T> rsMapper,
-        final Supplier<ConnectionInfo> connectionSupplier,
-        final ParallelStrategy parallelStrategy,
-        final SqlConsumer<PreparedStatement> statementConfigurator,
-        final SqlConsumer<ResultSet> resultSetConfigurator
-    ) {
-        setSql(sql); // requireNonNull in setter
-        setValues(values); // requireNonNull in setter
-        setRsMapper(rsMapper); // requireNonNull in setter
+    public AsynchronousQueryResultImpl(final String sql, final List<?> values, final SqlFunction<ResultSet, T> rsMapper, final Supplier<ConnectionInfo> connectionSupplier, final ParallelStrategy parallelStrategy, final SqlConsumer<PreparedStatement> statementConfigurator, final SqlConsumer<ResultSet> resultSetConfigurator) {
+        // requireNonNull in setter
+        setSql(sql);
+        // requireNonNull in setter
+        setValues(values);
+        // requireNonNull in setter
+        setRsMapper(rsMapper);
         this.connectionInfoSupplier = requireNonNull(connectionSupplier);
         this.parallelStrategy = requireNonNull(parallelStrategy);
         setState(State.INIT);
@@ -82,41 +87,12 @@ public final class AsynchronousQueryResultImpl<T> implements AsynchronousQueryRe
 
     @Override
     public Stream<T> stream() {
-        setState(State.ESTABLISH);
-        try {
-            SqlQueryLoggerUtil.logOperation(LOGGER_STREAM, getSql(), getValues());
-
-            connectionInfo = connectionInfoSupplier.get();
-            connectionInfo.ifNotInTransaction(c -> c.setAutoCommit(false)); // Streaming results must be autocommit false for PostgreSQL
-            ps = connectionInfo.connection().prepareStatement(getSql(), java.sql.ResultSet.TYPE_FORWARD_ONLY, java.sql.ResultSet.CONCUR_READ_ONLY);
-            statementConfigurator.accept(ps);
-
-            //System.out.format("*** PreparedStatement: fetchDirection %d, fetchSize %d%n", ps.getFetchDirection(), ps.getFetchSize());
-
-            int i = 1;
-            for (final Object o : getValues()) {
-                ps.setObject(i++, o);
-            }
-            rs = ps.executeQuery();
-            resultSetConfigurator.accept(rs);
-
-            //System.out.format("*** ResultSet: fetchDirection %d, fetchSize %d%n", rs.getFetchDirection(), rs.getFetchSize());
-
-        } catch (SQLException sqle) {
-            LOGGER.error(sqle, "Error executing " + getSql() + ", values=" + getValues());
-            throw new SpeedmentException(sqle);
-        }
-        setState(State.OPEN);
-        return InternalStreamUtil.asStream(rs, getRsMapper(), parallelStrategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        closeSilently(rs);
-        closeSilently(ps);
-        commitSilently(connectionInfo);
-        actionSilently(connectionInfo, ConnectionInfo::close, "closing");
-        setState(State.CLOSED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void commitSilently(ConnectionInfo connectionInfo) {
@@ -142,7 +118,8 @@ public final class AsynchronousQueryResultImpl<T> implements AsynchronousQueryRe
     }
 
     @FunctionalInterface
-    private interface ThrowingConsumer<T>  {
+    private interface ThrowingConsumer<T> {
+
         void accept(T t) throws Exception;
     }
 
@@ -157,40 +134,39 @@ public final class AsynchronousQueryResultImpl<T> implements AsynchronousQueryRe
         }
     }
 
-
     @Override
     public String toString() {
-        return getState() + " \"" + getSql() + "\" <- " + getValues();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSql() {
-        return sql;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSql(String sql) {
-        this.sql = requireNonNull(sql);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<?> getValues() {
-        return values; // Intentionally expose the modifiable collection here. 
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setValues(List<?> values) {
-        this.values = requireNonNull(values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SqlFunction<ResultSet, T> getRsMapper() {
-        return rsMapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setRsMapper(SqlFunction<ResultSet, T> rsMapper) {
-        this.rsMapper = requireNonNull(rsMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private State getState() {

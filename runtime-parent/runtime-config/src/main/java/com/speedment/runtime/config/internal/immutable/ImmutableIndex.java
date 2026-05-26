@@ -21,68 +21,65 @@ import com.speedment.runtime.config.IndexColumn;
 import com.speedment.runtime.config.IndexUtil;
 import com.speedment.runtime.config.Table;
 import com.speedment.runtime.config.internal.IndexImpl;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import static java.util.Collections.unmodifiableList;
 import static java.util.stream.Collectors.toList;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class ImmutableIndex extends ImmutableDocument implements Index {
-    
+
     private final boolean enabled;
+
     private final String id;
+
     private final String name;
+
     private final boolean unique;
-    
+
     private final List<IndexColumn> indexColumns;
-    
+
     ImmutableIndex(ImmutableTable parent, Map<String, Object> index) {
         super(parent, index);
-        
         final Index prototype = new IndexImpl(parent, index);
-        
         this.enabled = prototype.isEnabled();
-        this.id      = prototype.getId();
-        this.name    = prototype.getName();
-        this.unique  = prototype.isUnique();
-        
+        this.id = prototype.getId();
+        this.name = prototype.getName();
+        this.unique = prototype.isUnique();
         this.indexColumns = unmodifiableList(super.children(IndexUtil.INDEX_COLUMNS, ImmutableIndexColumn::new).collect(toList()));
     }
 
     @Override
     public boolean isEnabled() {
-        return enabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public boolean isUnique() {
-        return unique;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<IndexColumn> indexColumns() {
-        return indexColumns.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Table> getParent() {
-        return super.getParent().map(Table.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

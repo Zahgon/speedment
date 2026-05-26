@@ -24,26 +24,22 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- *
  * @author          Emil Forslund
  * @param <PARENT>  the parent interface
  */
-public abstract class AbstractChildDocument<PARENT extends Document> 
-extends BaseDocument implements HasParent<PARENT> {
+public abstract class AbstractChildDocument<PARENT extends Document> extends BaseDocument implements HasParent<PARENT> {
 
     AbstractChildDocument(PARENT parent, Map<String, Object> data) {
         super(parent, data);
     }
-    
+
     @Override
     public Optional<PARENT> getParent() {
-        @SuppressWarnings("unchecked")
-        final Optional<PARENT> parent = (Optional<PARENT>) super.getParent();
-        return parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public String toString() {
-        return toStringHelper(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

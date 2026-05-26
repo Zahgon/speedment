@@ -16,7 +16,6 @@
  */
 package com.speedment.runtime.field;
 
-
 import com.speedment.runtime.compute.ToStringNullable;
 import com.speedment.runtime.config.identifier.ColumnIdentifier;
 import com.speedment.runtime.field.internal.StringFieldImpl;
@@ -29,25 +28,22 @@ import com.speedment.runtime.typemapper.TypeMapper;
 
 /**
  * A field that represents a string column.
- * 
+ *
  * @param <ENTITY>  the entity type
  * @param <D>       the database type
- * 
+ *
  * @author  Per Minborg
  * @author  Emil Forslund
  * @since   2.2.0
- * 
+ *
  * @see  ComparableField
  * @see  HasStringOperators
  */
-public interface StringField<ENTITY, D> extends
-    ComparableField<ENTITY, D, String>, 
-    HasStringOperators<ENTITY>,
-    ToStringNullable<ENTITY> {
+public interface StringField<ENTITY, D> extends ComparableField<ENTITY, D, String>, HasStringOperators<ENTITY>, ToStringNullable<ENTITY> {
 
     /**
-     * Creates a new {@link StringField} using the default implementation. 
-     * 
+     * Creates a new {@link StringField} using the default implementation.
+     *
      * @param <ENTITY>    the entity type
      * @param <D>         the database type
      * @param identifier  the column that this field represents
@@ -55,19 +51,11 @@ public interface StringField<ENTITY, D> extends
      * @param setter      method reference to the setter in the entity
      * @param typeMapper  the type mapper that is applied
      * @param unique      represented column only contains unique values
-     * 
+     *
      * @return            the created field
      */
-    static <ENTITY, D> StringField<ENTITY, D> create(
-            ColumnIdentifier<ENTITY> identifier,
-            ReferenceGetter<ENTITY, String> getter,
-            ReferenceSetter<ENTITY, String> setter,
-            TypeMapper<D, String> typeMapper,
-            boolean unique) {
-        
-        return new StringFieldImpl<>(
-            identifier, getter, setter, typeMapper, unique
-        );
+    static <ENTITY, D> StringField<ENTITY, D> create(ColumnIdentifier<ENTITY> identifier, ReferenceGetter<ENTITY, String> getter, ReferenceSetter<ENTITY, String> setter, TypeMapper<D, String> typeMapper, boolean unique) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -78,11 +66,11 @@ public interface StringField<ENTITY, D> extends
 
     @Override
     default FieldIsNotNullPredicate<ENTITY, String> isNotNull() {
-        return isNull().negate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default String apply(ENTITY object) {
-        return get(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

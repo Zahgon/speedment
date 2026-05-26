@@ -18,9 +18,7 @@ package com.speedment.runtime.field.internal.predicate;
 
 import com.speedment.runtime.field.predicate.CombinedPredicate;
 import com.speedment.runtime.field.predicate.SpeedmentPredicate;
-
 import java.util.function.Predicate;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -28,23 +26,22 @@ import static java.util.Objects.requireNonNull;
  * of predicates.
  *
  * @param <T>  the type being evaluated
- * 
+ *
  * @author  Per Minborg
  * @since   2.1.0
  */
 abstract class AbstractPredicate<T> implements SpeedmentPredicate<T> {
 
-    AbstractPredicate() {}
+    AbstractPredicate() {
+    }
 
     @Override
     public SpeedmentPredicate<T> and(Predicate<? super T> other) {
-        requireNonNull(other);
-        return CombinedPredicate.and(this, other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<T> or(Predicate<? super T> other) {
-        requireNonNull(other);
-        return CombinedPredicate.or(this, other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,26 +17,24 @@
 package com.speedment.runtime.config.trait;
 
 import com.speedment.runtime.config.Document;
-
 import java.util.Map;
-
 import static com.speedment.runtime.config.util.TraitUtil.viewOf;
 
 /**
- * Trait for {@link Document} implementations that implement the 
+ * Trait for {@link Document} implementations that implement the
  * {@link #isNullable()} method.
- * 
+ *
  * @author   Emil Forslund
  * @version  2.3.0
  */
 public interface HasNullable extends Document {
-    
+
     /**
      * The various ways a nullable column can be implemented in the generated
      * code.
      */
     enum ImplementAs {
-        
+
         /**
          * This option means that the getter for a column will return an
          * {@code Optional<T>} where {@code T} is the java type. If a primitive
@@ -44,7 +42,6 @@ public interface HasNullable extends Document {
          * {@code OptionalInt} might be used instead.
          */
         OPTIONAL,
-        
         /**
          * This option means that the getter for a column will return the value
          * straight off. If the value is a {@code Long}, then a {@code Long}
@@ -59,47 +56,42 @@ public interface HasNullable extends Document {
      * @return  {@code true} if null values are tolerated, else {@code false}
      */
     default boolean isNullable() {
-        return getAsBoolean(HasNullableUtil.NULLABLE).orElse(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the implementation that should be used when generating getters
      * for this column. If {@link ImplementAs#OPTIONAL}, every getter will
-     * return an {@code Optional<T>}, {@code OptionalInt}, etc. If 
-     * {@link ImplementAs#WRAPPER}, every getter will return the type as it is, 
+     * return an {@code Optional<T>}, {@code OptionalInt}, etc. If
+     * {@link ImplementAs#WRAPPER}, every getter will return the type as it is,
      * {@code Long} for an example.
      * <p>
      * If no value is specified, {@link ImplementAs#OPTIONAL} is returned.
-     * 
+     *
      * @return  the nullable implementation or {@link ImplementAs#OPTIONAL} if
      *          it is not specified
      */
     default ImplementAs getNullableImplementation() {
-        final String impl = getAsString(HasNullableUtil.NULLABLE_IMPLEMENTATION).orElse(null);
-        if (impl == null) {
-            return ImplementAs.OPTIONAL;
-        } else {
-            return ImplementAs.valueOf(impl);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Returns a wrapper of the specified document that implements the 
-     * {@link HasNullable} trait. If the specified document already implements 
+     * Returns a wrapper of the specified document that implements the
+     * {@link HasNullable} trait. If the specified document already implements
      * the trait, it is returned unwrapped.
-     * 
+     *
      * @param document  the document to wrap
      * @return          the wrapper
      */
     static HasNullable of(Document document) {
-        return viewOf(document, HasNullable.class, HasNullableView::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
 
 /**
  * A wrapper class that makes sure that a given {@link Document} implements the
  * {@link HasNullable} trait.
- * 
+ *
  * @author  Emil Forslund
  * @since   2.3
  */
@@ -107,7 +99,7 @@ class HasNullableView extends AbstractTraitView implements HasNullable {
 
     /**
      * Constructs a new nullable view of with the specified parent and data.
-     * 
+     *
      * @param parent         the parent of the wrapped document
      * @param data           the data of the wrapped document
      * @param mainInterface  the main interface of the wrapped document

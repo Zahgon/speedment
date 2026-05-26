@@ -25,7 +25,6 @@ import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  * @param <ENTITY> type
  */
@@ -33,17 +32,13 @@ public final class RemoveOperationImpl<ENTITY> extends AbstractOperation<ENTITY>
 
     private final List<Predicate<ENTITY>> predicates;
 
-    public RemoveOperationImpl(
-        final Manager<ENTITY> manager,
-        final List<Predicate<ENTITY>> predicates
-    ) {
+    public RemoveOperationImpl(final Manager<ENTITY> manager, final List<Predicate<ENTITY>> predicates) {
         super(Type.REMOVE, manager);
         this.predicates = new ArrayList<>(requireNonNull(predicates));
     }
 
     @Override
     public Stream<Predicate<ENTITY>> predicates() {
-        return predicates.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

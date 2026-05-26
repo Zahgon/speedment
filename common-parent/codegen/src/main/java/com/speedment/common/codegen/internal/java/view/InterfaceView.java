@@ -23,38 +23,38 @@ import com.speedment.common.codegen.model.*;
 
 /**
  * Transforms from an {@link Interface} to java code.
- * 
+ *
  * @author Emil Forslund
  */
 public final class InterfaceView extends ClassOrInterfaceView<Interface> {
 
-	@Override
-	protected String renderDeclarationType() {
-		return INTERFACE_STRING;
-	}
+    @Override
+    protected String renderDeclarationType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String extendsOrImplementsInterfaces() {
-		return EXTENDS_STRING;
-	}
+    @Override
+    public String extendsOrImplementsInterfaces() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected String renderSupertype(Generator gen, Interface model) {
-		return "";
-	}
+    @Override
+    protected String renderSupertype(Generator gen, Interface model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public InterfaceMethod wrapMethod(Method method) {
-        return new InterfaceMethodImpl(method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-	@Override
-	public InterfaceField wrapField(Field field) {
-		return new InterfaceFieldImpl(field);
-	}
+    @Override
+    public InterfaceField wrapField(Field field) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     protected String renderConstructors(Generator gen, Interface model) {
-        return "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

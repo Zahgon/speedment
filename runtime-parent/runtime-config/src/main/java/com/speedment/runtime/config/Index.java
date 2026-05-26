@@ -28,29 +28,18 @@ import com.speedment.runtime.config.trait.HasMutator;
 import com.speedment.runtime.config.trait.HasName;
 import com.speedment.runtime.config.trait.HasParent;
 import com.speedment.runtime.config.util.DocumentUtil;
-
 import java.util.Map;
 import java.util.stream.Stream;
 
 /**
- * A typed {@link Document} that represents an index instance in the database. 
- * An {@code Index} is located inside a {@link Table} and can have 
+ * A typed {@link Document} that represents an index instance in the database.
+ * An {@code Index} is located inside a {@link Table} and can have
  * multiple {@link IndexColumn IndexColumns} as children.
- * 
+ *
  * @author  Emil Forslund
  * @since   2.0.0
  */
-
-public interface Index extends 
-        Document,
-        HasParent<Table>,
-        HasDeepCopy,
-        HasEnabled,
-        HasId,        
-        HasName,
-        HasChildren,
-        HasMainInterface,
-        HasMutator<IndexMutator<? extends Index>> {
+public interface Index extends Document, HasParent<Table>, HasDeepCopy, HasEnabled, HasId, HasName, HasChildren, HasMainInterface, HasMutator<IndexMutator<? extends Index>> {
 
     /**
      * Returns whether or not this index is an {@code UNIQUE} index.
@@ -60,29 +49,29 @@ public interface Index extends
      * @return {@code true} if this index is {@code UNIQUE}
      */
     default boolean isUnique() {
-        return getAsBoolean(IndexUtil.UNIQUE).orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Creates a stream of index columns located in this document.
-     * 
+     *
      * @return  index columns
      */
     Stream<IndexColumn> indexColumns();
 
     @Override
     default Class<Index> mainInterface() {
-        return Index.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default IndexMutator<? extends Index> mutator() {
-        return DocumentMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Index deepCopy() {
-        return DocumentUtil.deepCopy(this, IndexImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,6 +85,6 @@ public interface Index extends
      * @throws NullPointerException if the provided {@code data} is {@code null}
      */
     static Index create(Table parent, Map<String, Object> data) {
-        return new IndexImpl(parent, data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

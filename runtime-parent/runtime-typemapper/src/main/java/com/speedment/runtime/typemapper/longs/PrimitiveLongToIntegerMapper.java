@@ -23,7 +23,7 @@ import java.lang.reflect.Type;
 /**
  * Maps between {@code Long} and {@code int} values by simply casting to
  * lower precision.
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.2
  */
@@ -31,27 +31,26 @@ public final class PrimitiveLongToIntegerMapper implements TypeMapper<Long, Inte
 
     @Override
     public String getLabel() {
-        return "Long to int (primitive)";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getJavaType(Column column) {
-        return int.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer toJavaType(Column column, Class<?> entityType, Long value) {
-        return value == null ? null : ((int) (long) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Long toDatabaseType(Integer value) {
-        return value == null ? null : ((long) (int) value);
-    }
-    
-    @Override
-    public Ordering getOrdering() {
-        return Ordering.RETAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
+    @Override
+    public Ordering getOrdering() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

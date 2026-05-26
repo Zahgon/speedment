@@ -28,10 +28,8 @@ import com.speedment.runtime.config.trait.HasName;
 import com.speedment.runtime.config.trait.HasOrdinalPosition;
 import com.speedment.runtime.config.trait.HasParent;
 import com.speedment.runtime.config.util.DocumentUtil;
-
 import java.util.Map;
 import java.util.Optional;
-
 import static com.speedment.runtime.config.util.DocumentUtil.newNoSuchElementExceptionFor;
 
 /**
@@ -42,45 +40,33 @@ import static com.speedment.runtime.config.util.DocumentUtil.newNoSuchElementExc
  * @author  Emil Forslund
  * @since   2.0.0
  */
-public interface ForeignKeyColumn extends
-    Document,
-    HasParent<ForeignKey>,
-    HasDeepCopy,
-    HasId,    
-    HasName,
-    HasOrdinalPosition,
-    HasColumn,
-    HasMainInterface,
-    HasMutator<ForeignKeyColumnMutator<? extends ForeignKeyColumn>> {
+public interface ForeignKeyColumn extends Document, HasParent<ForeignKey>, HasDeepCopy, HasId, HasName, HasOrdinalPosition, HasColumn, HasMainInterface, HasMutator<ForeignKeyColumnMutator<? extends ForeignKeyColumn>> {
 
     /**
      * Returns the name of the foreign database referenced by this column.
-     * 
+     *
      * @return the name of the foreign database
      */
     default String getForeignDatabaseName() {
-    	return getAsString(ForeignKeyColumnUtil.FOREIGN_DATABASE_NAME)
-    			.orElseThrow(newNoSuchElementExceptionFor(this, ForeignKeyColumnUtil.FOREIGN_DATABASE_NAME));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the name of the foreign schema(depends on DBMS type) referenced by this column.
-     * 
+     *
      * @return the name of the foreign schema
      */
     default String getForeignSchemaName() {
-    	return getAsString(ForeignKeyColumnUtil.FOREIGN_SCHEMA_NAME)
-    			.orElseThrow(newNoSuchElementExceptionFor(this, ForeignKeyColumnUtil.FOREIGN_SCHEMA_NAME));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the name of the foreign column referenced by this column.
      *
      * @return the name of the foreign column
      */
     default String getForeignTableName() {
-        return getAsString(ForeignKeyColumnUtil.FOREIGN_TABLE_NAME)
-            .orElseThrow(newNoSuchElementExceptionFor(this, ForeignKeyColumnUtil.FOREIGN_TABLE_NAME));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,8 +75,7 @@ public interface ForeignKeyColumn extends
      * @return the name of the foreign table
      */
     default String getForeignColumnName() {
-        return getAsString(ForeignKeyColumnUtil.FOREIGN_COLUMN_NAME)
-            .orElseThrow(newNoSuchElementExceptionFor(this, ForeignKeyColumnUtil.FOREIGN_COLUMN_NAME));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,15 +85,7 @@ public interface ForeignKeyColumn extends
      * @return the foreign {@link Table} referenced by this
      */
     default Optional<? extends Table> findForeignTable() {
-        final Optional<Schema> schema = ancestors()
-            .filter(Schema.class::isInstance)
-            .map(Schema.class::cast)
-            .findFirst();
-
-        return schema.flatMap(s -> s.tables()
-            .filter(tab -> tab.getId().equals(getForeignTableName()))
-            .findAny()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,26 +95,22 @@ public interface ForeignKeyColumn extends
      * @return the foreign {@link Column} referenced by this
      */
     default Optional<? extends Column> findForeignColumn() {
-        return findForeignTable()
-            .flatMap(table -> table.columns()
-                .filter(col -> col.getId().equals(getForeignColumnName()))
-                .findAny()
-            );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Class<ForeignKeyColumn> mainInterface() {
-        return ForeignKeyColumn.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ForeignKeyColumnMutator<? extends ForeignKeyColumn> mutator() {
-        return DocumentMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ForeignKeyColumn deepCopy() {
-        return DocumentUtil.deepCopy(this, ForeignKeyColumnImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,6 +124,6 @@ public interface ForeignKeyColumn extends
      * @throws NullPointerException if the provided {@code data} is {@code null}
      */
     static ForeignKeyColumn create(ForeignKey parent, Map<String, Object> data) {
-        return new ForeignKeyColumnImpl(parent, data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

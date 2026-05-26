@@ -17,22 +17,23 @@
 package com.speedment.maven.parameter;
 
 /**
- * A parameter that can be set in the {@code pom.xml}-file and that will be 
+ * A parameter that can be set in the {@code pom.xml}-file and that will be
  * passed to the {@code Injector}.
- *  
+ *
  * @author Emil Forslund
  * @since  3.0.2
  */
 public final class ConfigParam {
 
     private String name;
+
     private String value;
-    
+
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

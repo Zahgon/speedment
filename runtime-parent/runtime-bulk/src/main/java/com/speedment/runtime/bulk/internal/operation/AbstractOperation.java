@@ -21,13 +21,13 @@ import com.speedment.runtime.core.manager.Manager;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  * @param <ENTITY> type
  */
 public abstract class AbstractOperation<ENTITY> {
 
     private final Type type;
+
     private final Manager<ENTITY> manager;
 
     protected AbstractOperation(Type type, Manager<ENTITY> manager) {
@@ -36,11 +36,10 @@ public abstract class AbstractOperation<ENTITY> {
     }
 
     public Manager<ENTITY> manager() {
-        return manager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type type() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

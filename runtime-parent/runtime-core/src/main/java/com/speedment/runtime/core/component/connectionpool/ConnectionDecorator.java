@@ -17,7 +17,6 @@
 package com.speedment.runtime.core.component.connectionpool;
 
 import com.speedment.common.injector.annotation.InjectKey;
-
 import java.sql.Connection;
 import java.sql.SQLException;
 
@@ -43,8 +42,6 @@ public interface ConnectionDecorator {
      * is {@code null}
      */
     default void cleanup(Connection connection) throws SQLException {
-        // Do nothing by default.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

@@ -24,7 +24,7 @@ import com.speedment.runtime.field.method.SetToReference;
 import com.speedment.runtime.typemapper.TypeMapper;
 
 /**
- * A representation of an Entity field that is a reference type (eg 
+ * A representation of an Entity field that is a reference type (eg
  * {@code Integer} and not {@code int}).
  *
  * @param <ENTITY>  the entity type
@@ -53,7 +53,7 @@ public interface HasReferenceValue<ENTITY, D, V> extends Field<ENTITY> {
      * @return the field value
      */
     default V get(ENTITY e) {
-        return getter().apply(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,8 +64,7 @@ public interface HasReferenceValue<ENTITY, D, V> extends Field<ENTITY> {
      * @return the entity itself
      */
     default ENTITY set(ENTITY e, V value) {
-        setter().accept(e, value);
-        return e;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,6 +74,6 @@ public interface HasReferenceValue<ENTITY, D, V> extends Field<ENTITY> {
      * @return       a SetToReference with a given value
      */
     default SetToReference<ENTITY, D, V> setTo(V value) {
-        return new SetToReferenceImpl<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

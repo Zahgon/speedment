@@ -17,17 +17,17 @@
 package com.speedment.common.injector.internal.util;
 
 /**
- *
  * @author Emil Forslund
  * @since  1.2.0
  */
 public final class PrintUtil {
 
-    private PrintUtil() {}
+    private PrintUtil() {
+    }
 
     public static final String HORIZONTAL_LINE = "+---------------------------------------------------------------------------------+";
-    private static final String DOTS = "...";
 
+    private static final String DOTS = "...";
 
     /**
      * Returns a String that is shortened to at most {@code length} by omitting characters in the given
@@ -41,21 +41,6 @@ public final class PrintUtil {
      *         with "..."
      */
     public static String limit(String in, int length) {
-
-        if (in.length() <= length) {
-            return in;
-        } else {
-            if (length < 5) {
-                return in.substring(0, length);
-            }
-            final int breakpoint = (length - DOTS.length()) / 2;
-            final StringBuilder sb = new StringBuilder();
-            sb.append(in.substring(0, breakpoint));
-            sb.append(DOTS);
-            final int suffixLength = length - sb.length();
-            sb.append(in.substring(in.length() - suffixLength));
-            return sb.toString();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

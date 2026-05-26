@@ -21,7 +21,6 @@ import java.util.Objects;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  * @param <ENTITY> the entity type
  */
@@ -35,28 +34,21 @@ public final class DbmsIdentifierImpl<ENTITY> implements DbmsIdentifier<ENTITY> 
 
     @Override
     public String getDbmsId() {
-        return dbmsName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return dbmsName.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof DbmsIdentifier) {
-            final DbmsIdentifier<?> that = (DbmsIdentifier<?>) obj;
-            return Objects.equals(dbmsName, that.getDbmsId());
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return dbmsName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

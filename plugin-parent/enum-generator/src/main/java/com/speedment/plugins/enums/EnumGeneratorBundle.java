@@ -17,20 +17,15 @@
 package com.speedment.plugins.enums;
 
 import com.speedment.common.injector.InjectBundle;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  */
 public class EnumGeneratorBundle implements InjectBundle {
 
     @Override
     public Stream<Class<?>> injectables() {
-        return EnumGeneratorComponent.include()
-            .withComponent(EnumGeneratorComponent.class)
-            .injectables();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

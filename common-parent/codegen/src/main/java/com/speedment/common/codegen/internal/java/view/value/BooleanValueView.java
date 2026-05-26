@@ -19,23 +19,18 @@ package com.speedment.common.codegen.internal.java.view.value;
 import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.value.BooleanValue;
-
 import java.util.Optional;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * Transforms from an {@link BooleanValue} to java code.
- * 
+ *
  * @author Emil Forslund
  */
 public final class BooleanValueView implements Transform<BooleanValue, String> {
 
-	@Override
-	public Optional<String> transform(Generator gen, BooleanValue model) {
-        requireNonNull(gen);
-        requireNonNull(model);
-        
-		return Optional.of(model.getValue().toString());
-	}
+    @Override
+    public Optional<String> transform(Generator gen, BooleanValue model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

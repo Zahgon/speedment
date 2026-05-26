@@ -16,33 +16,25 @@
  */
 package com.speedment.tool.config.trait;
 
-
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.config.trait.HasColumn;
 import com.speedment.tool.config.DocumentProperty;
 import javafx.beans.binding.ObjectBinding;
-
 import java.util.Optional;
-
 import static javafx.beans.binding.Bindings.createObjectBinding;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-
 public interface HasColumnProperty extends DocumentProperty, HasColumn, HasNameProperty {
-    
+
     default ObjectBinding<Column> columnProperty() {
-        return createObjectBinding(() ->
-            HasColumn.super.findColumn().orElse(null), 
-            nameProperty()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Optional<? extends Column> findColumn() {
-        return Optional.ofNullable(columnProperty().get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -35,40 +35,12 @@ import java.util.stream.Stream;
  */
 public final class MySqlDbmsMetadataHandler extends AbstractDbmsMetadataHandler {
 
-    public MySqlDbmsMetadataHandler(
-        final ConnectionPoolComponent connectionPoolComponent,
-        final DbmsHandlerComponent dbmsHandlerComponent,
-        final ProjectComponent projectComponent
-    ) {
+    public MySqlDbmsMetadataHandler(final ConnectionPoolComponent connectionPoolComponent, final DbmsHandlerComponent dbmsHandlerComponent, final ProjectComponent projectComponent) {
         super(connectionPoolComponent, dbmsHandlerComponent, projectComponent);
     }
 
     @Override
     protected JavaTypeMap newJavaTypeMap() {
-        final JavaTypeMap javaTypeMap = super.newJavaTypeMap();
-
-        javaTypeMap.put("YEAR", Integer.class);
-        javaTypeMap.put("JSON", String.class);
-
-        Stream.of("LONG", "MEDIUM", "TINY").forEach(key -> javaTypeMap.put(key + "BLOB", Blob.class));
-
-        javaTypeMap.addRule((sqlTypeMapping, md) -> {
-            if ("GEOMETRY".equalsIgnoreCase(md.getTypeName())) {
-                return Optional.of(Blob.class);
-            } else {
-                return Optional.empty();
-            }
-        });
-
-        javaTypeMap.addRule((sqlTypeMapping, md) -> {
-            // Map a BIT(1) to boolean
-            if ("BIT".equalsIgnoreCase(md.getTypeName()) && md.getColumnSize() == 1) {
-                return Optional.of(Boolean.class);
-            } else {
-                return Optional.empty();
-            }
-        });
-
-        return javaTypeMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

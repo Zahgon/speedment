@@ -20,30 +20,30 @@ import com.speedment.generator.core.component.EventComponent;
 
 /**
  * An event passed to the {@link EventComponent}.
- * 
+ *
  * @author  Emil Forslund
  * @since   2.3.0
  */
 public interface Event {
-    
+
     /**
      * The name of the event. This is the key that will be used
      * to determine which listeners might be interested.
      * <p>
      * The default name of any event is the simple class name.
-     * 
+     *
      * @return  the name of the event
      */
     default String name() {
-        return getClass().getSimpleName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Publishes this event to the specified {@link EventComponent}.
-     * 
+     *
      * @param eventComponent  the component to publish to
      */
     default void publish(EventComponent eventComponent) {
-        eventComponent.notify(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

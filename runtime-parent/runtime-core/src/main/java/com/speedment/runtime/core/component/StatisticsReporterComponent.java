@@ -28,10 +28,15 @@ import com.speedment.common.injector.annotation.InjectKey;
 @InjectKey(StatisticsReporterComponent.class)
 public interface StatisticsReporterComponent {
 
-    default void reportStarted() {}
+    default void reportStarted() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    default void reportStopped() {}
+    default void reportStopped() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    default void alive() {}
-
+    default void alive() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -19,30 +19,27 @@ package com.speedment.plugins.json.internal;
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.config.Project;
 import com.speedment.runtime.config.identifier.ColumnIdentifier;
-
 import static com.speedment.common.invariant.NullUtil.requireNonNulls;
 import static com.speedment.runtime.config.util.DocumentDbUtil.referencedColumn;
 
 /**
- *
  * @author  Emil Forslund
  * @since   3.0.1
  */
 public final class JsonUtil {
 
-    private JsonUtil() {}
+    private JsonUtil() {
+    }
 
     /**
      * Determines the JSON label for the specified field identifier. This will
      * be the result of {@link Column#getJavaName()}.
-     * 
+     *
      * @param project     the project that the identifier is referencing
      * @param identifier  the identifier for the field to name
      * @return            the JSON label of that field
      */
     public static String jsonField(Project project, ColumnIdentifier<?> identifier) {
-        requireNonNulls(project, identifier);
-        return referencedColumn(project, identifier).getJavaName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

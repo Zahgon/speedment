@@ -16,7 +16,6 @@
  */
 package com.speedment.tool.config.mutator;
 
-
 import com.speedment.runtime.config.mutator.SchemaMutator;
 import com.speedment.tool.config.SchemaProperty;
 import com.speedment.tool.config.TableProperty;
@@ -25,15 +24,10 @@ import com.speedment.tool.config.mutator.trait.HasEnabledPropertyMutator;
 import com.speedment.tool.config.mutator.trait.HasNamePropertyMutator;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-
-public final class SchemaPropertyMutator extends SchemaMutator<SchemaProperty> implements 
-        HasEnabledPropertyMutator<SchemaProperty>, 
-        HasNamePropertyMutator<SchemaProperty>, 
-        HasAliasPropertyMutator<SchemaProperty> {
+public final class SchemaPropertyMutator extends SchemaMutator<SchemaProperty> implements HasEnabledPropertyMutator<SchemaProperty>, HasNamePropertyMutator<SchemaProperty>, HasAliasPropertyMutator<SchemaProperty> {
 
     SchemaPropertyMutator(SchemaProperty schema) {
         super(schema);
@@ -41,13 +35,11 @@ public final class SchemaPropertyMutator extends SchemaMutator<SchemaProperty> i
 
     @Override
     public void setDefaultSchema(Boolean defaultSchema) {
-        document().defaultSchemaProperty().setValue(defaultSchema);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public TableProperty addNewTable() {
-        final TableProperty child = new TableProperty(document());
-        document().tablesProperty().add(child);
-        return child;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -25,22 +25,17 @@ import com.speedment.common.codegen.model.trait.HasJavadocTags;
 import com.speedment.common.codegen.model.trait.HasParent;
 
 /**
- * A model that represents a block of documentation in code. 
- * 
+ * A model that represents a block of documentation in code.
+ *
  * @author  Emil Forslund
  * @see     JavadocTag
  * @since   2.0
  */
-public interface Javadoc
-extends HasParent<HasJavadoc<?>, Javadoc>,
-        HasImports<Javadoc>,
-        HasCopy<Javadoc>,
-        HasCall<Javadoc>,
-        HasJavadocTags<Javadoc> {
-    
+public interface Javadoc extends HasParent<HasJavadoc<?>, Javadoc>, HasImports<Javadoc>, HasCopy<Javadoc>, HasCall<Javadoc>, HasJavadocTags<Javadoc> {
+
     /**
      * Sets the body text shown in the javadoc.
-     * 
+     *
      * @param text  the text
      * @return      a reference to this model
      */
@@ -48,7 +43,7 @@ extends HasParent<HasJavadoc<?>, Javadoc>,
 
     /**
      * Returns the body text shown in the javadoc.
-     * 
+     *
      * @return  the body documentation text
      */
     String getText();
@@ -56,21 +51,21 @@ extends HasParent<HasJavadoc<?>, Javadoc>,
     /**
      * Creates a new instance implementing this interface by using the default
      * implementation.
-
+     *
      * @return  the new instance
      */
     static Javadoc of() {
-        return new JavadocImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Creates a new instance implementing this interface by using the default
      * implementation.
-     * 
+     *
      * @param text  the documentation
      * @return      the new instance
      */
     static Javadoc of(String text) {
-        return of().setText(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

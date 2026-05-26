@@ -18,25 +18,25 @@ package com.speedment.runtime.field.internal.method;
 
 import com.speedment.runtime.field.method.SetToReference;
 import com.speedment.runtime.field.trait.HasReferenceValue;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- * A {@code set} operation that will apply a value {@link #getValue()} 
+ * A {@code set} operation that will apply a value {@link #getValue()}
  * to the field {@link #getField()} of any instance passed to it.
  * <p>
  * This particular implementation is generic so that any non-primitive
  * value type can be used.
- * 
+ *
  * @param <ENTITY>  the entity type
  * @param <V>       the value type
- * 
+ *
  * @author  Per Minborg
  * @since   2.2.0
  */
 public final class SetToReferenceImpl<ENTITY, D, V> implements SetToReference<ENTITY, D, V> {
 
     private final HasReferenceValue<ENTITY, D, V> field;
+
     private final V newValue;
 
     public SetToReferenceImpl(HasReferenceValue<ENTITY, D, V> field, V newValue) {
@@ -46,18 +46,16 @@ public final class SetToReferenceImpl<ENTITY, D, V> implements SetToReference<EN
 
     @Override
     public HasReferenceValue<ENTITY, D, V> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public V getValue() {
-        return newValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ENTITY apply(ENTITY entity) {
-        requireNonNull(entity);
-        field.setter().accept(entity, newValue);
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,47 +19,29 @@ package com.speedment.runtime.typemapper.largeobject;
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.TypeMapper;
 import com.speedment.runtime.typemapper.exception.SpeedmentTypeMapperException;
-
 import java.lang.reflect.Type;
 import java.sql.Blob;
 import java.sql.SQLException;
-
 
 public final class BlobToByteArrayMapper implements TypeMapper<Blob, byte[]> {
 
     @Override
     public String getLabel() {
-        return "Blob to byte Array";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getJavaType(Column column) {
-        return byte[].class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] toJavaType(Column column, Class<?> entityType, Blob value) {
-        if (value == null) {
-            return null;
-        } else try {
-            if (value.length() < Integer.MAX_VALUE) {
-                return value.getBytes(1, (int) value.length());
-            } else {
-                throw new SpeedmentTypeMapperException(
-                    "The provided Blob contains too many characters >" + Integer.MAX_VALUE
-                );
-            }
-        } catch (final SQLException sqle) {
-            throw new SpeedmentTypeMapperException("Unable to convert Blob to byte[].", sqle);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Blob toDatabaseType(byte[] value) {
-        if (value == null) {
-            return null;
-        }
-        return new StandardBlob(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

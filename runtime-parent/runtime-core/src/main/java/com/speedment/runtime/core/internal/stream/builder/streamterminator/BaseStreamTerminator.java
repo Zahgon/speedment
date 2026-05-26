@@ -19,21 +19,19 @@ package com.speedment.runtime.core.internal.stream.builder.streamterminator;
 import com.speedment.runtime.core.stream.Pipeline;
 
 /**
- *
  * @author pemi
  */
 public interface BaseStreamTerminator {
 
     default <P extends Pipeline> P optimize(P initialPipeline) {
-        return initialPipeline;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <P extends Pipeline> P attachTraceData(P initialPipeline) {
-        return initialPipeline;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default String attachTraceData(final String sql) {
-        return sql;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

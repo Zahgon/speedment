@@ -24,10 +24,7 @@ package com.speedment.tool.core.menubar;
  */
 public enum MenuBarTab {
 
-    FILE("_File"),
-    EDIT("_Edit"),
-    WINDOW("_Window"),
-    HELP("_Help");
+    FILE("_File"), EDIT("_Edit"), WINDOW("_Window"), HELP("_Help");
 
     private final String text;
 
@@ -36,6 +33,6 @@ public enum MenuBarTab {
     }
 
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

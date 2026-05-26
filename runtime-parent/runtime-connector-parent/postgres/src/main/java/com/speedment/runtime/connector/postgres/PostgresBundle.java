@@ -19,11 +19,9 @@ package com.speedment.runtime.connector.postgres;
 import com.speedment.common.injector.InjectBundle;
 import com.speedment.runtime.connector.postgres.provider.DelegatePostgresDbmsType;
 import com.speedment.runtime.connector.postgres.provider.StandardPostgresComponent;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  * @since 3.0.0
  */
@@ -31,9 +29,6 @@ public class PostgresBundle implements InjectBundle {
 
     @Override
     public Stream<Class<?>> injectables() {
-        return Stream.of(
-            StandardPostgresComponent.class,
-            DelegatePostgresDbmsType.class
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

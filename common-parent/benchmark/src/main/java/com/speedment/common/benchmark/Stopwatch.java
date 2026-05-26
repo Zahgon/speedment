@@ -20,7 +20,6 @@ import com.speedment.common.benchmark.internal.StopwatchImpl;
 import java.util.concurrent.TimeUnit;
 
 /**
- *
  * @author pemi
  */
 public interface Stopwatch {
@@ -91,11 +90,10 @@ public interface Stopwatch {
     Stopwatch reset();
 
     static Stopwatch createStarted() {
-        return create().start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Stopwatch create() {
-        return new StopwatchImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

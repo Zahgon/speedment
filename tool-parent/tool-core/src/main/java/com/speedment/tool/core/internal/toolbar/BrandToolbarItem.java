@@ -21,7 +21,6 @@ import com.speedment.tool.core.toolbar.ToolbarItem;
 import com.speedment.tool.core.toolbar.ToolbarSide;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -38,17 +37,11 @@ public final class BrandToolbarItem implements ToolbarItem<ImageView> {
 
     @Override
     public ImageView createNode() {
-        final ImageView view = new ImageView();
-        view.setPreserveRatio(true);
-        view.setFitHeight(48);
-        brand.logoLarge()
-            .map(Image::new)
-            .ifPresent(view::setImage);
-        return view;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ToolbarSide getSide() {
-        return ToolbarSide.RIGHT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

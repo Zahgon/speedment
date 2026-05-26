@@ -17,18 +17,15 @@
 package com.speedment.runtime.core.internal.component.sql.override.def.reference;
 
 import static java.util.Objects.requireNonNull;
-
 import com.speedment.runtime.core.component.sql.SqlStreamOptimizerInfo;
 import com.speedment.runtime.core.component.sql.override.reference.ToArrayGeneratorTerminator;
 import com.speedment.runtime.core.internal.manager.sql.SqlStreamTerminator;
 import com.speedment.runtime.core.internal.stream.builder.pipeline.ReferencePipeline;
-
 import java.util.function.IntFunction;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 public final class DefaultToArrayGeneratorTerminator<ENTITY> implements ToArrayGeneratorTerminator<ENTITY> {
 
@@ -36,23 +33,9 @@ public final class DefaultToArrayGeneratorTerminator<ENTITY> implements ToArrayG
     }
 
     @Override
-    public <T, A> A[] apply(
-        final SqlStreamOptimizerInfo<ENTITY> info,        
-        final SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        final ReferencePipeline<T> pipeline,
-        final IntFunction<A[]> generator
-    ) {
-        requireNonNull(info);
-        requireNonNull(sqlStreamTerminator);
-        requireNonNull(pipeline);
-        requireNonNull(generator);
-
-        final ReferencePipeline<T> optimizedPipeline = sqlStreamTerminator.optimize(pipeline);
-        return sqlStreamTerminator
-            .attachTraceData(optimizedPipeline)
-            .getAsReferenceStream().toArray(generator);
+    public <T, A> A[] apply(final SqlStreamOptimizerInfo<ENTITY> info, final SqlStreamTerminator<ENTITY> sqlStreamTerminator, final ReferencePipeline<T> pipeline, final IntFunction<A[]> generator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final ToArrayGeneratorTerminator<?> DEFAULT = new DefaultToArrayGeneratorTerminator<>();
-
 }

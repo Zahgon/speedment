@@ -19,23 +19,18 @@ package com.speedment.runtime.field.internal.predicate.reference;
 import com.speedment.common.tuple.Tuple1;
 import com.speedment.runtime.field.internal.predicate.AbstractFieldPredicate;
 import com.speedment.runtime.field.trait.HasReferenceValue;
-
 import java.util.Objects;
-
 import static com.speedment.runtime.field.predicate.PredicateType.NOT_EQUAL;
 
 /**
- *
  * @param <ENTITY>  the entity type
  * @param <D>       the database type
  * @param <V>       the value type
- * 
+ *
  * @author  Per Minborg
  * @since   2.2.0
  */
-public final class ReferenceNotEqualPredicate<ENTITY, D, V extends Comparable<? super V>>
-extends AbstractFieldPredicate<ENTITY, HasReferenceValue<ENTITY, D, V>>
-implements Tuple1<V> {
+public final class ReferenceNotEqualPredicate<ENTITY, D, V extends Comparable<? super V>> extends AbstractFieldPredicate<ENTITY, HasReferenceValue<ENTITY, D, V>> implements Tuple1<V> {
 
     private final V value;
 
@@ -49,11 +44,11 @@ implements Tuple1<V> {
 
     @Override
     public V get0() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReferenceEqualPredicate<ENTITY, D, V> negate() {
-        return new ReferenceEqualPredicate<>(getField(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

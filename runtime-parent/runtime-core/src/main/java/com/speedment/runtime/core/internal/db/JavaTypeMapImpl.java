@@ -21,7 +21,6 @@ import com.speedment.runtime.core.db.metadata.ColumnMetaData;
 import com.speedment.runtime.core.db.metadata.TypeInfoMetaData;
 import com.speedment.runtime.core.exception.SpeedmentException;
 import com.speedment.runtime.core.internal.component.resultset.StandardJavaTypeMapping;
-
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.sql.Blob;
@@ -31,43 +30,43 @@ import java.sql.Timestamp;
 import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
-
 import static com.speedment.common.invariant.NullUtil.requireNonNulls;
 import static com.speedment.runtime.core.internal.db.RuleUtil.DEFAULT_RULE;
 import static com.speedment.runtime.core.util.CaseInsensitiveMaps.newCaseInsensitiveMap;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author  Emil Forslund
  * @since   3.0.0
  */
 public final class JavaTypeMapImpl implements JavaTypeMap {
 
     private final List<Rule> rules;
+
     private final Map<String, Class<?>> inner;
-    
+
     public JavaTypeMapImpl() {
-        this(map -> {});
+        this(map -> {
+        });
     }
-    
+
     /**
      * Sets up the java type map for this database type
-     * 
+     *
      * @param installer  the installer
      * @see <a href="http://docs.oracle.com/javase/1.5.0/docs/guide/jdbc/getstart/mapping.html">Official Mappings</a>
      */
     private JavaTypeMapImpl(Consumer<Map<String, Class<?>>> installer) {
         rules = new CopyOnWriteArrayList<>();
         inner = newCaseInsensitiveMap();
-        
         inner.put("CHAR", String.class);
         inner.put("VARCHAR", String.class);
         inner.put("LONGVARCHAR", String.class);
         inner.put("NUMERIC", BigDecimal.class);
         inner.put("DECIMAL", BigDecimal.class);
         inner.put("NUMBER", BigDecimal.class);
-        inner.put("BIT", Integer.class); ///
+        ///
+        inner.put("BIT", Integer.class);
         inner.put("TINYINT", Byte.class);
         inner.put("TINYINT UNSIGNED", Short.class);
         inner.put("SMALLINT", Short.class);
@@ -87,90 +86,45 @@ public final class JavaTypeMapImpl implements JavaTypeMap {
         inner.put("BLOB", Blob.class);
         inner.put("BOOLEAN", Boolean.class);
         inner.put("BOOL", Boolean.class);
-
         //MySQL Specific mappings
         inner.put("YEAR", Integer.class);
         inner.put("INT UNSIGNED", Long.class);
-
         //PostgreSQL specific mappings
         inner.put("UUID", UUID.class);
-        
         installer.accept(inner);
         rules.add(DEFAULT_RULE);
         assertJavaTypesKnown();
     }
-    
+
     @Override
     public final void addRule(Rule rule) {
-        rules.add(requireNonNull(rule));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public final Class<?> findJdbcType(Map<String, Class<?>> sqlTypeMapping, ColumnMetaData md) {
-        // Firstly, check if we have any rule for this type.
-        final Optional<Class<?>> ruled = rules.stream()
-            .map(r -> r.findJdbcType(sqlTypeMapping, md))
-            .filter(Optional::isPresent)
-            .map(Optional::get)
-            .findFirst();
-        
-        if (ruled.isPresent()) {
-            return ruled.get();
-        } else {
-            // Secondly, try  md.getTypeName()
-            final String typeName = md.getTypeName();
-            final Class<?> innerType = inner.get(typeName);
-            if (innerType != null) return innerType;
-
-            Class<?> result = sqlTypeMapping.get(typeName);
-            if (result == null) {
-
-                // Type (int) according to java.sql.Types (e.g. 4) that
-                // we got from the ColumnMetaData
-                final int type = md.getDataType();
-
-                // Variable name (String) according to java.sql.Types (e.g. INTEGER)
-                final Optional<String> oTypeName = TypeInfoMetaData.lookupJavaSqlType(type);
-                if (oTypeName.isPresent()) {
-                    final String typeName2 = oTypeName.get();
-                    // Thirdly, try the corresponding name using md.getDataType()
-                    // and then lookup java.sql.Types name
-                    result = sqlTypeMapping.get(typeName2);
-                }
-            }
-
-            return result;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public final void put(String key, Class<?> clazz) {
-        requireNonNulls(key, clazz);
-        inner.put(key, clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public final Class<?> get(String key) {
-        requireNonNull(key);
-        return inner.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private void assertJavaTypesKnown() {
         final Map<String, Class<?>> unmapped = new LinkedHashMap<>();
-        
         inner.forEach((key, clazz) -> {
-            if (StandardJavaTypeMapping.stream()
-                .noneMatch(jtm -> jtm.getJavaClass().equals(clazz))) {
+            if (StandardJavaTypeMapping.stream().noneMatch(jtm -> jtm.getJavaClass().equals(clazz))) {
                 unmapped.put(key, clazz);
             }
         });
-        
         if (!unmapped.isEmpty()) {
-            throw new SpeedmentException(
-                "There are mappings that have no " + 
-                StandardJavaTypeMapping.class.getSimpleName() + 
-                " " + unmapped
-            );
+            throw new SpeedmentException("There are mappings that have no " + StandardJavaTypeMapping.class.getSimpleName() + " " + unmapped);
         }
     }
 }

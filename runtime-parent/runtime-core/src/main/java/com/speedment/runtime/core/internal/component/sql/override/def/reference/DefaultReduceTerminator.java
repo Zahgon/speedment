@@ -17,19 +17,16 @@
 package com.speedment.runtime.core.internal.component.sql.override.def.reference;
 
 import static java.util.Objects.requireNonNull;
-
 import com.speedment.runtime.core.component.sql.SqlStreamOptimizerInfo;
 import com.speedment.runtime.core.component.sql.override.reference.ReduceTerminator;
 import com.speedment.runtime.core.internal.manager.sql.SqlStreamTerminator;
 import com.speedment.runtime.core.internal.stream.builder.pipeline.ReferencePipeline;
-
 import java.util.Optional;
 import java.util.function.BinaryOperator;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 public final class DefaultReduceTerminator<ENTITY> implements ReduceTerminator<ENTITY> {
 
@@ -37,23 +34,9 @@ public final class DefaultReduceTerminator<ENTITY> implements ReduceTerminator<E
     }
 
     @Override
-    public <T> Optional<T> apply(
-        final SqlStreamOptimizerInfo<ENTITY> info,        
-        final SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        final ReferencePipeline<T> pipeline,
-        final BinaryOperator<T> accumulator
-    ) {
-        requireNonNull(info);
-        requireNonNull(sqlStreamTerminator);
-        requireNonNull(pipeline);
-        requireNonNull(accumulator);
-
-        final ReferencePipeline<T> optimizedPipeline = sqlStreamTerminator.optimize(pipeline);
-        return sqlStreamTerminator
-            .attachTraceData(optimizedPipeline)
-            .getAsReferenceStream().reduce(accumulator);
+    public <T> Optional<T> apply(final SqlStreamOptimizerInfo<ENTITY> info, final SqlStreamTerminator<ENTITY> sqlStreamTerminator, final ReferencePipeline<T> pipeline, final BinaryOperator<T> accumulator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final ReduceTerminator<?> DEFAULT = new DefaultReduceTerminator<>();
-
 }

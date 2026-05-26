@@ -25,21 +25,12 @@ import java.net.URL;
  * @author Julia Gustafsson
  * @since  3.2.2
  */
-
 public final class UrlUtil {
 
-    private UrlUtil() {}
-
-    public static Object tryCreateURL(String serialized) {
-        Object object;
-        try {
-            object = new URL(serialized);
-        } catch (final MalformedURLException ex) {
-            throw new IllegalArgumentException(String.format(
-                "Specified URL '%s' is malformed.", serialized
-            ), ex);
-        }
-        return object;
+    private UrlUtil() {
     }
 
+    public static Object tryCreateURL(String serialized) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

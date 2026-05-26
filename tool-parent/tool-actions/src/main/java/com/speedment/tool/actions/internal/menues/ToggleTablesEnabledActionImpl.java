@@ -22,7 +22,6 @@ import com.speedment.tool.actions.menues.ToggleTablesEnabledAction;
 import com.speedment.tool.config.SchemaProperty;
 import com.speedment.tool.config.TableProperty;
 import javafx.scene.control.MenuItem;
-
 import java.util.stream.Stream;
 
 /**
@@ -31,31 +30,14 @@ import java.util.stream.Stream;
  * @author Emil Forslund
  * @since  3.0.17
  */
-public final class ToggleTablesEnabledActionImpl
-    implements AbstractToolAction, ToggleTablesEnabledAction {
+public final class ToggleTablesEnabledActionImpl implements AbstractToolAction, ToggleTablesEnabledAction {
 
-    static final String ENABLE_ALL_TABLES  = "Enable All Tables";
+    static final String ENABLE_ALL_TABLES = "Enable All Tables";
+
     static final String DISABLE_ALL_TABLES = "Disable All Tables";
 
     @Override
     public void installMenuItems(ProjectTreeComponent projectTree) {
-        projectTree.installContextMenu(SchemaProperty.class, (treeCell, node) -> {
-            final MenuItem enableTables  = new MenuItem(ENABLE_ALL_TABLES);
-            final MenuItem disableTables = new MenuItem(DISABLE_ALL_TABLES);
-
-            enableTables.setOnAction(ev ->
-                DocumentUtil.traverseOver(node)
-                    .filter(TableProperty.class::isInstance)
-                    .forEach(doc -> ((TableProperty) doc).enabledProperty().setValue(true))
-            );
-
-            disableTables.setOnAction(ev ->
-                DocumentUtil.traverseOver(node)
-                    .filter(TableProperty.class::isInstance)
-                    .forEach(doc -> ((TableProperty) doc).enabledProperty().setValue(false))
-            );
-
-            return Stream.of(enableTables, disableTables);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

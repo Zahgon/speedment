@@ -25,14 +25,11 @@ import com.speedment.common.injector.Injector;
 import com.speedment.common.injector.InjectorProxy;
 import com.speedment.generator.translator.AbstractJavaClassTranslator;
 import com.speedment.runtime.config.Project;
-
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Type;
-
 import static com.speedment.common.codegen.constant.DefaultType.WILDCARD;
 
 /**
- *
  * @author Emil Forslund
  * @since  2.4.0
  */
@@ -44,84 +41,35 @@ public final class InjectorProxyTranslator extends AbstractJavaClassTranslator<P
 
     @Override
     protected String getClassOrInterfaceName() {
-        return getSupport().typeName(getSupport().projectOrThrow()) + "InjectorProxy";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Class makeCodeGenModel(File file) {
-        return newBuilder(file, getClassOrInterfaceName())
-            .forEveryProject((clazz, project) ->
-                clazz
-                    .public_()
-                    .final_()
-                    .add(InjectorProxy.class)
-                    .add(isApplicable())
-                    .add(set())
-                    .add(newInstance())
-                    .add(invoke())
-            ).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getJavadocRepresentText() {
-        return "The default {@link " + InjectorProxy.class.getName() +
-            "} implementation class for the {@link " + Project.class.getName() + 
-            "} named " + getSupport().projectOrThrow().getId() + "." + Formatting.nl() +
-            "<p>" + Formatting.nl() +
-            "An InjectorProxy is used to reduce the required number of " +
-            "{@code exports} in the module-info.java " +
-            "file for a Speedment project"
-            ;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Method isApplicable() {
-        return Method.of("isApplicable", boolean.class)
-            .add(Field.of("clazz", SimpleParameterizedType.create(java.lang.Class.class, WILDCARD)))
-            .override()
-            .public_()
-            .add("return InjectorProxy.samePackageOrBelow(" + getClassOrInterfaceName() + ".class).test(clazz);")
-            ;
+        return Method.of("isApplicable", boolean.class).add(Field.of("clazz", SimpleParameterizedType.create(java.lang.Class.class, WILDCARD))).override().public_().add("return InjectorProxy.samePackageOrBelow(" + getClassOrInterfaceName() + ".class).test(clazz);");
     }
 
     private Method set() {
-        return Method.of("set", void.class)
-            .add(Field.of("field", java.lang.reflect.Field.class))
-            .add(Field.of("instance", java.lang.Object.class))
-            .add(Field.of("value", java.lang.Object.class))
-            .add(IllegalAccessException.class)
-            .override()
-            .public_()
-            .add(
-                /*"field.setAccessible(true);",*/ // Not required anymore
-                "field.set(instance, value);"
-            );
+        return Method.of("set", void.class).add(Field.of("field", java.lang.reflect.Field.class)).add(Field.of("instance", java.lang.Object.class)).add(Field.of("value", java.lang.Object.class)).add(IllegalAccessException.class).override().public_().add(/*"field.setAccessible(true);",*/
+        // Not required anymore
+        "field.set(instance, value);");
     }
 
     private Method newInstance() {
         final Type t = SimpleType.create("T");
-        return Method.of("newInstance", t)
-            .add(Generic.of(t))
-            .add(Field.of("constructor", SimpleParameterizedType.create(java.lang.reflect.Constructor.class, t)))
-            .add(Field.of("args", java.lang.Object[].class))
-            .add(InstantiationException.class)
-            .add(IllegalAccessException.class)
-            .add(InvocationTargetException.class)
-            .override()
-            .public_()
-            .add("return constructor.newInstance(args);");
+        return Method.of("newInstance", t).add(Generic.of(t)).add(Field.of("constructor", SimpleParameterizedType.create(java.lang.reflect.Constructor.class, t))).add(Field.of("args", java.lang.Object[].class)).add(InstantiationException.class).add(IllegalAccessException.class).add(InvocationTargetException.class).override().public_().add("return constructor.newInstance(args);");
     }
 
     private Method invoke() {
-        return Method.of("invoke", Object.class)
-            .add(Field.of("method", java.lang.reflect.Method.class))
-            .add(Field.of("obj", Object.class))
-            .add(Field.of("args", java.lang.Object[].class))
-            .add(IllegalAccessException.class)
-            .add(IllegalArgumentException.class)
-            .add(InvocationTargetException.class)
-            .override()
-            .public_()
-            .add("return method.invoke(obj, args);");
+        return Method.of("invoke", Object.class).add(Field.of("method", java.lang.reflect.Method.class)).add(Field.of("obj", Object.class)).add(Field.of("args", java.lang.Object[].class)).add(IllegalAccessException.class).add(IllegalArgumentException.class).add(InvocationTargetException.class).override().public_().add("return method.invoke(obj, args);");
     }
-
 }

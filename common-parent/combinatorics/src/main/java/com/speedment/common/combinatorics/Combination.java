@@ -17,7 +17,6 @@
 package com.speedment.common.combinatorics;
 
 import com.speedment.common.combinatorics.internal.CombinationUtil;
-
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Stream;
@@ -29,7 +28,8 @@ import java.util.stream.Stream;
  */
 public final class Combination {
 
-    private Combination() {}
+    private Combination() {
+    }
 
     /**
      * Creates and returns all possible combinations of the given elements.
@@ -41,9 +41,10 @@ public final class Combination {
      * @return all possible combinations of the given elements
      */
     @SafeVarargs
-    @SuppressWarnings("varargs") // Creating a List from an array is safe
+    // Creating a List from an array is safe
+    @SuppressWarnings("varargs")
     public static <T> Stream<List<T>> of(final T... items) {
-        return CombinationUtil.of(items);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +57,6 @@ public final class Combination {
      * @return all possible combinations of the given elements
      */
     public static <T> Stream<List<T>> of(final Collection<T> items) {
-        return CombinationUtil.of(items);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -17,7 +17,6 @@
 package com.speedment.tool.config;
 
 import static com.speedment.tool.config.internal.util.ImmutableListUtil.concat;
-
 import com.speedment.runtime.config.Dbms;
 import com.speedment.runtime.config.DbmsUtil;
 import com.speedment.runtime.config.Project;
@@ -40,132 +39,113 @@ import javafx.beans.binding.StringBinding;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.ObservableList;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.stream.Stream;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-public final class DbmsProperty extends AbstractChildDocumentProperty<Project, DbmsProperty> 
-implements Dbms,
-           HasEnabledProperty,
-           HasExpandedProperty,
-           HasIdProperty,
-           HasNameProperty,
-           HasAliasProperty,
-           HasNameProtectedProperty {
+public final class DbmsProperty extends AbstractChildDocumentProperty<Project, DbmsProperty> implements Dbms, HasEnabledProperty, HasExpandedProperty, HasIdProperty, HasNameProperty, HasAliasProperty, HasNameProtectedProperty {
 
     public DbmsProperty(Project parent) {
         super(parent);
     }
-    
+
     public StringProperty typeNameProperty() {
-        return stringPropertyOf(DbmsUtil.TYPE_NAME, () -> getAsString(DbmsUtil.TYPE_NAME).orElse(null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTypeName() {
-        return typeNameProperty().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StringProperty ipAddressProperty() {
-        return stringPropertyOf(DbmsUtil.IP_ADDRESS,  () -> Dbms.super.getIpAddress().orElse(null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getIpAddress() {
-        return Optional.ofNullable(ipAddressProperty().get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IntegerProperty portProperty() {
-        return integerPropertyOf(DbmsUtil.PORT, () -> Dbms.super.getPort().orElse(0));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     protected IntegerBinding defaultPortProperty(DbmsHandlerComponent dbmsHandlerComponent) {
-        return Bindings.createIntegerBinding(() -> 
-            DatabaseUtil.findDbmsType(dbmsHandlerComponent, this).getDefaultPort(),
-            typeNameProperty()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalInt getPort() {
-        return OptionalUtil.ofNullable(portProperty().get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StringProperty localPathProperty() {
-        return stringPropertyOf(DbmsUtil.LOCAL_PATH,  () -> Dbms.super.getLocalPath().orElse(null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getLocalPath() {
-        return Optional.ofNullable(localPathProperty().get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public StringProperty connectionUrlProperty() {
-        return stringPropertyOf(DbmsUtil.CONNECTION_URL,  () -> Dbms.super.getConnectionUrl().orElse(null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getConnectionUrl() {
-        return Optional.ofNullable(connectionUrlProperty().get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected StringBinding defaultConnectionUrlProperty(DbmsHandlerComponent dbmsHandlerComponent) {
-        return Bindings.createStringBinding(() -> 
-            DatabaseUtil.findDbmsType(dbmsHandlerComponent, this).getConnectionUrlGenerator().from(this), 
-            typeNameProperty(),
-            ipAddressProperty(),
-            portProperty(),
-            usernameProperty()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StringProperty usernameProperty() {
-        return stringPropertyOf(DbmsUtil.USERNAME, () -> Dbms.super.getUsername().orElse(null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getUsername() {
-        return Optional.ofNullable(usernameProperty().get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StringProperty serverNameProperty() {
-        return stringPropertyOf(DbmsUtil.SERVER_NAME, () -> Dbms.super.getServerName().orElse(null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getServerName() {
-        return Optional.ofNullable(serverNameProperty().get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObservableList<SchemaProperty> schemasProperty() {
-        return observableListOf(DbmsUtil.SCHEMAS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Schema> schemas() {
-        return schemasProperty().stream().map(Schema.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public DbmsPropertyMutator mutator() {
-        return DocumentPropertyMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     protected List<String> keyPathEndingWith(String key) {
-        return concat(DocumentPropertyComponentUtil.DBMSES, key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StringProperty nameProperty() {
-        return HasNameProtectedProperty.super.nameProperty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

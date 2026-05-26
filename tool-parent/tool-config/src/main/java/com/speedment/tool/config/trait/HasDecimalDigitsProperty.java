@@ -23,27 +23,17 @@ import java.util.OptionalInt;
 import javafx.beans.property.IntegerProperty;
 
 /**
- *
  * @author  Emil Forslund
  * @since   3.0.2
  */
-public interface HasDecimalDigitsProperty 
-extends HasDecimalDigits, DocumentProperty {
+public interface HasDecimalDigitsProperty extends HasDecimalDigits, DocumentProperty {
 
     default IntegerProperty decimalDigitsProperty() {
-        return integerPropertyOf(HasDecimalDigitsUtil.DECIMAL_DIGITS,
-            () -> HasDecimalDigits.super.getDecimalDigits()
-                .orElse(ConstantUtil.DEFAULT_DECIMAL_DIGITS)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default OptionalInt getDecimalDigits() {
-        final Integer value = decimalDigitsProperty().getValue();
-        if (value == null) {
-            return OptionalInt.empty();
-        } else {
-            return OptionalInt.of(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -14,11 +14,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-
 package com.speedment.runtime.core.db;
 
 import static java.util.Objects.requireNonNull;
-
 import java.util.Optional;
 
 /**
@@ -37,6 +35,7 @@ public enum DatabaseCommentStyle {
     C_STYLE("/*", "*/");
 
     private final String prefix;
+
     private final String suffix;
 
     DatabaseCommentStyle(final String prefix) {
@@ -49,10 +48,10 @@ public enum DatabaseCommentStyle {
     }
 
     public String getPrefix() {
-        return prefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getSuffix() {
-        return Optional.ofNullable(suffix);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,7 @@ import java.lang.reflect.Type;
 /**
  * Maps between {@code Integer} and {@code byte} values by simply casting to
  * lower precision.
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.2
  */
@@ -31,27 +31,26 @@ public final class PrimitiveIntegerToByteMapper implements TypeMapper<Integer, B
 
     @Override
     public String getLabel() {
-        return "Integer to byte (primitive)";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getJavaType(Column column) {
-        return byte.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Byte toJavaType(Column column, Class<?> entityType, Integer value) {
-        return value == null ? null : ((byte) (int) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer toDatabaseType(Byte value) {
-        return value == null ? null : ((int) (byte) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Ordering getOrdering() {
-        return Ordering.RETAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

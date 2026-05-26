@@ -19,51 +19,41 @@ package com.speedment.tool.config;
 import com.speedment.runtime.config.Document;
 import com.speedment.tool.config.trait.HasExpandedProperty;
 import com.speedment.tool.config.trait.HasNameProperty;
-
 import java.util.List;
 import java.util.Optional;
-
 import static com.speedment.tool.config.internal.util.ImmutableListUtil.concat;
 import static java.util.Collections.emptyList;
 import static java.util.Collections.singletonList;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-public final class DefaultDocumentProperty extends 
-    AbstractDocumentProperty<DefaultDocumentProperty> implements HasExpandedProperty, HasNameProperty {
-    
+public final class DefaultDocumentProperty extends AbstractDocumentProperty<DefaultDocumentProperty> implements HasExpandedProperty, HasNameProperty {
+
     private final AbstractDocumentProperty<?> parent;
+
     private final String key;
-    
+
     public DefaultDocumentProperty(AbstractDocumentProperty<?> parent, String key) {
-        this.parent = parent; // Can be null.
-        this.key    = key;    // Can be null.
+        // Can be null.
+        this.parent = parent;
+        // Can be null.
+        this.key = key;
     }
-    
+
     @Override
     protected List<String> keyPathEndingWith(String key) {
-        if (parent == null) {
-            if (key == null) {
-                return emptyList();
-            } else {
-                return singletonList(key);
-            }
-        } else {
-            final List<String> path = parent.keyPathEndingWith(this.key);
-            return concat(path, key);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<? extends Document> getParent() {
-        return Optional.ofNullable(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends Document> mainInterface() {
-        return Document.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

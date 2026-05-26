@@ -19,26 +19,19 @@ package com.speedment.runtime.core.component.sql.override.ints;
 import com.speedment.runtime.core.component.sql.SqlStreamOptimizerInfo;
 import com.speedment.runtime.core.internal.manager.sql.SqlStreamTerminator;
 import com.speedment.runtime.core.internal.stream.builder.pipeline.IntPipeline;
-
 import static com.speedment.runtime.core.internal.component.sql.override.def.ints.DefaultIntCountTerminator.DEFAULT;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 @FunctionalInterface
 public interface IntCountTerminator<ENTITY> extends IntTerminator {
 
-    long apply(
-        SqlStreamOptimizerInfo<ENTITY> info,        
-        SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        IntPipeline pipeline
-    );
+    long apply(SqlStreamOptimizerInfo<ENTITY> info, SqlStreamTerminator<ENTITY> sqlStreamTerminator, IntPipeline pipeline);
 
     @SuppressWarnings("unchecked")
     static <ENTITY> IntCountTerminator<ENTITY> defaultTerminator() {
-        return (IntCountTerminator<ENTITY>) DEFAULT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

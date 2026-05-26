@@ -23,7 +23,6 @@ import com.speedment.generator.core.event.FileGenerated;
 import com.speedment.tool.core.toolbar.ToolbarItem;
 import com.speedment.tool.core.toolbar.ToolbarSide;
 import javafx.scene.control.Label;
-
 import static java.util.Objects.requireNonNull;
 import static javafx.application.Platform.runLater;
 
@@ -43,15 +42,11 @@ public final class GenerationProgressToolbarItem implements ToolbarItem<Label> {
 
     @Override
     public Label createNode() {
-        final Label label = new Label("");
-        events.on(BeforeGenerate.class, bg -> runLater(() -> label.setText("Generating...")));
-        events.on(FileGenerated.class, fg -> runLater(() -> label.setText(fg.meta().getModel().getName())));
-        events.on(AfterGenerate.class, ag -> runLater(() -> label.setText("")));
-        return label;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ToolbarSide getSide() {
-        return ToolbarSide.LEFT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

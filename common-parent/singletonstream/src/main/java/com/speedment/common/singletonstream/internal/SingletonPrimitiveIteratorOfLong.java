@@ -19,12 +19,12 @@ package com.speedment.common.singletonstream.internal;
 import java.util.NoSuchElementException;
 import java.util.PrimitiveIterator;
 import java.util.function.LongConsumer;
-
 import static java.util.Objects.requireNonNull;
 
 public final class SingletonPrimitiveIteratorOfLong implements PrimitiveIterator.OfLong {
 
     private final long element;
+
     private boolean hasNext = true;
 
     public SingletonPrimitiveIteratorOfLong(long element) {
@@ -33,37 +33,26 @@ public final class SingletonPrimitiveIteratorOfLong implements PrimitiveIterator
 
     @Override
     public boolean hasNext() {
-        return hasNext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long nextLong() {
-        if (hasNext) {
-            hasNext = false;
-            return element;
-        }
-        throw new NoSuchElementException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Long next() {
-        if (!hasNext) {
-            throw new NoSuchElementException();
-        }
-        return nextLong();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forEachRemaining(LongConsumer action) {
-        requireNonNull(action);
-        if (hasNext) {
-            action.accept(element);
-            hasNext = false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

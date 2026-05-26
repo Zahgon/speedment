@@ -18,24 +18,19 @@ package com.speedment.runtime.core.internal.stream.parallel;
 
 import com.speedment.runtime.core.stream.parallel.ConfigurableIteratorSpliterator;
 import com.speedment.runtime.core.stream.parallel.ParallelStrategy;
-
 import java.util.Iterator;
 import java.util.Spliterator;
 import java.util.stream.IntStream;
 
 /**
- *
  * @author pemi
  */
 public final class ComputeIntensityMediumParallelStrategy implements ParallelStrategy {
 
-    private static final int[] BATCH_SIZES = IntStream.range(4, 14)
-            .map(ComputeIntensityUtil::toThePowerOfTwo)
-            .toArray();
+    private static final int[] BATCH_SIZES = IntStream.range(4, 14).map(ComputeIntensityUtil::toThePowerOfTwo).toArray();
 
     @Override
     public <T> Spliterator<T> spliteratorUnknownSize(Iterator<? extends T> iterator, int characteristics) {
-        return ConfigurableIteratorSpliterator.of(iterator, characteristics, BATCH_SIZES);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

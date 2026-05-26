@@ -21,21 +21,22 @@ import com.speedment.tool.core.toolbar.ToolbarComponent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.layout.HBox;
-
 import java.net.URL;
 import java.util.ResourceBundle;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class ToolbarController implements Initializable {
 
-    public @Inject ToolbarComponent toolbar;
-    private @FXML HBox hBox;
+    @Inject
+    public ToolbarComponent toolbar;
+
+    @FXML
+    private HBox hBox;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        toolbar.populate(hBox);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

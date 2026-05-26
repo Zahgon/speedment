@@ -23,7 +23,6 @@ import com.speedment.generator.translator.AbstractEntityAndManagerTranslator;
 import com.speedment.runtime.config.Table;
 
 /**
- *
  * @author Emil Forslund
  * @author Per-Åke Minborg
  */
@@ -35,20 +34,16 @@ public final class ManagerTranslator extends AbstractEntityAndManagerTranslator<
 
     @Override
     protected Interface makeCodeGenModel(File file) {
-        return newBuilder(file, getSupport().managerName())
-            .forEveryTable((intf, table) ->
-                intf.public_().add(getSupport().generatedManagerType())
-            ).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     protected String getClassOrInterfaceName() {
-        return getSupport().managerName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getJavadocRepresentText() {
-        return "The main interface for the manager of every {@link " + 
-            getSupport().entityType().getTypeName() + "} entity.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,27 +17,24 @@
 package com.speedment.tool.config;
 
 import com.speedment.runtime.config.Document;
-
 import java.util.Optional;
 import java.util.stream.Stream;
 
 /**
- *
  * @param <THIS>  this class type
- * 
+ *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-public abstract class AbstractRootDocumentProperty<THIS extends AbstractRootDocumentProperty<? super THIS>>
-    extends AbstractDocumentProperty<THIS> {
+public abstract class AbstractRootDocumentProperty<THIS extends AbstractRootDocumentProperty<? super THIS>> extends AbstractDocumentProperty<THIS> {
 
     @Override
     public final Optional<? extends DocumentProperty> getParent() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Stream<Document> ancestors() {
-        return Stream.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

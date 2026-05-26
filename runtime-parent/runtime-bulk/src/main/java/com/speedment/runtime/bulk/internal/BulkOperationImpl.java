@@ -18,15 +18,12 @@ package com.speedment.runtime.bulk.internal;
 
 import com.speedment.runtime.bulk.BulkOperation;
 import com.speedment.runtime.bulk.Operation;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.stream.Stream;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
 public class BulkOperationImpl implements BulkOperation {
@@ -39,7 +36,6 @@ public class BulkOperationImpl implements BulkOperation {
 
     @Override
     public Stream<? extends Operation<?>> operations() {
-        return operations.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -17,7 +17,6 @@
 package com.speedment.common.function.collector;
 
 import com.speedment.common.function.internal.collector.LongCollectorImpl;
-
 import java.util.Set;
 import java.util.function.BinaryOperator;
 import java.util.function.Function;
@@ -54,14 +53,8 @@ public interface LongCollector<A, R> {
      *
      * @return  the new collector
      */
-    static <A, R> LongCollector<A, R> create(
-            final Supplier<A> supplier,
-            final ObjLongConsumer<A> accumulator,
-            final BinaryOperator<A> combiner,
-            final Function<A, R> finisher,
-            final Set<Collector.Characteristics> characteristics) {
-        return new LongCollectorImpl<>(
-            supplier, accumulator, combiner, finisher, characteristics);
+    static <A, R> LongCollector<A, R> create(final Supplier<A> supplier, final ObjLongConsumer<A> accumulator, final BinaryOperator<A> combiner, final Function<A, R> finisher, final Set<Collector.Characteristics> characteristics) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,5 +105,4 @@ public interface LongCollector<A, R> {
      * @see Collector#characteristics()
      */
     Set<Characteristics> characteristics();
-
 }

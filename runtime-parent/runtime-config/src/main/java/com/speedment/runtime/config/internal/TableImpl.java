@@ -17,12 +17,10 @@
 package com.speedment.runtime.config.internal;
 
 import com.speedment.runtime.config.*;
-
 import java.util.Map;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class TableImpl extends AbstractChildDocument<Schema> implements Table {
@@ -33,21 +31,21 @@ public final class TableImpl extends AbstractChildDocument<Schema> implements Ta
 
     @Override
     public Stream<Column> columns() {
-        return children(TableUtil.COLUMNS, ColumnImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Index> indexes() {
-        return children(TableUtil.INDEXES, IndexImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<ForeignKey> foreignKeys() {
-        return children(TableUtil.FOREIGN_KEYS, ForeignKeyImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<PrimaryKeyColumn> primaryKeyColumns() {
-        return children(TableUtil.PRIMARY_KEY_COLUMNS, PrimaryKeyColumnImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

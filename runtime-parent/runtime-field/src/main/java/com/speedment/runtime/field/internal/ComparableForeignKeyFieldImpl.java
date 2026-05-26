@@ -37,11 +37,9 @@ import com.speedment.runtime.field.predicate.Inclusion;
 import com.speedment.runtime.field.predicate.SpeedmentPredicate;
 import com.speedment.runtime.field.trait.HasComparableOperators;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.util.Collection;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
-
 import static com.speedment.runtime.field.internal.util.CollectionUtil.collectionToSet;
 import static java.util.Objects.requireNonNull;
 
@@ -50,234 +48,199 @@ import static java.util.Objects.requireNonNull;
  * @param <D>          the database type
  * @param <V>          the field type
  * @param <FK_ENTITY>  the foreign entity type
- * 
+ *
  * @author  Emil Forslund
  * @author  Per Minborg
- * 
+ *
  * @since  2.2.0
  */
-public final class ComparableForeignKeyFieldImpl
-    <ENTITY, D, V extends Comparable<? super V>, FK_ENTITY>
-implements ComparableForeignKeyField<ENTITY, D, V, FK_ENTITY>,
-           FieldComparator<ENTITY> {
+public final class ComparableForeignKeyFieldImpl<ENTITY, D, V extends Comparable<? super V>, FK_ENTITY> implements ComparableForeignKeyField<ENTITY, D, V, FK_ENTITY>, FieldComparator<ENTITY> {
 
     private final ColumnIdentifier<ENTITY> identifier;
+
     private final ReferenceGetter<ENTITY, V> getter;
+
     private final ReferenceSetter<ENTITY, V> setter;
+
     private final HasComparableOperators<FK_ENTITY, V> referenced;
+
     private final TypeMapper<D, V> typeMapper;
+
     private final boolean unique;
+
     private final String tableAlias;
 
-    public ComparableForeignKeyFieldImpl(
-        final ColumnIdentifier<ENTITY> identifier,
-        final ReferenceGetter<ENTITY, V> getter,
-        final ReferenceSetter<ENTITY, V> setter,
-        final HasComparableOperators<FK_ENTITY, V> referenced,
-        final TypeMapper<D, V> typeMapper,
-        final boolean unique
-    ) {
+    public ComparableForeignKeyFieldImpl(final ColumnIdentifier<ENTITY> identifier, final ReferenceGetter<ENTITY, V> getter, final ReferenceSetter<ENTITY, V> setter, final HasComparableOperators<FK_ENTITY, V> referenced, final TypeMapper<D, V> typeMapper, final boolean unique) {
         this.identifier = requireNonNull(identifier);
-        this.getter     = requireNonNull(getter);
-        this.setter     = requireNonNull(setter);
+        this.getter = requireNonNull(getter);
+        this.setter = requireNonNull(setter);
         this.referenced = requireNonNull(referenced);
         this.typeMapper = requireNonNull(typeMapper);
-        this.unique     = unique;
+        this.unique = unique;
         this.tableAlias = identifier.getTableId();
     }
 
-    private ComparableForeignKeyFieldImpl(
-        final ColumnIdentifier<ENTITY> identifier,
-        final ReferenceGetter<ENTITY, V> getter,
-        final ReferenceSetter<ENTITY, V> setter,
-        final HasComparableOperators<FK_ENTITY, V> referenced,
-        final TypeMapper<D, V> typeMapper,
-        final boolean unique,
-        final String tableAlias
-    ) {
+    private ComparableForeignKeyFieldImpl(final ColumnIdentifier<ENTITY> identifier, final ReferenceGetter<ENTITY, V> getter, final ReferenceSetter<ENTITY, V> setter, final HasComparableOperators<FK_ENTITY, V> referenced, final TypeMapper<D, V> typeMapper, final boolean unique, final String tableAlias) {
         this.identifier = requireNonNull(identifier);
-        this.getter     = requireNonNull(getter);
-        this.setter     = requireNonNull(setter);
+        this.getter = requireNonNull(getter);
+        this.setter = requireNonNull(setter);
         this.referenced = requireNonNull(referenced);
         this.typeMapper = requireNonNull(typeMapper);
-        this.unique     = unique;
+        this.unique = unique;
         this.tableAlias = requireNonNull(tableAlias);
     }
-
 
     ////////////////////////////////////////////////////////////////////////////
     //                                Getters                                 //
     ////////////////////////////////////////////////////////////////////////////
-
     @Override
     public ColumnIdentifier<ENTITY> identifier() {
-        return identifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReferenceSetter<ENTITY, V> setter() {
-        return setter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReferenceGetter<ENTITY, V> getter() {
-        return getter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HasComparableOperators<FK_ENTITY, V> getReferencedField() {
-        return referenced;
-    }
-    
-    @Override
-    public BackwardFinder<FK_ENTITY, ENTITY> backwardFinder(
-            TableIdentifier<ENTITY> identifier,
-            Supplier<Stream<ENTITY>> streamSupplier) {
-
-        return new BackwardFinderImpl<>(this, identifier, streamSupplier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public FindFromNullable<ENTITY, FK_ENTITY> nullableFinder(
-            TableIdentifier<FK_ENTITY> identifier,
-            Supplier<Stream<FK_ENTITY>> streamSupplier) {
-
-        return new FindFromNullableReference<>(
-            this, referenced, identifier, streamSupplier
-        );
+    public BackwardFinder<FK_ENTITY, ENTITY> backwardFinder(TableIdentifier<ENTITY> identifier, Supplier<Stream<ENTITY>> streamSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public FindFrom<ENTITY, FK_ENTITY> finder(
-            TableIdentifier<FK_ENTITY> identifier,
-            Supplier<Stream<FK_ENTITY>> streamSupplier) {
+    public FindFromNullable<ENTITY, FK_ENTITY> nullableFinder(TableIdentifier<FK_ENTITY> identifier, Supplier<Stream<FK_ENTITY>> streamSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        return new FindFromReference<>(
-            this, referenced, identifier, streamSupplier
-        );
+    @Override
+    public FindFrom<ENTITY, FK_ENTITY> finder(TableIdentifier<FK_ENTITY> identifier, Supplier<Stream<FK_ENTITY>> streamSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TypeMapper<D, V> typeMapper() {
-        return typeMapper;
-    }
-    
-    @Override
-    public boolean isUnique() {
-        return unique;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
+    @Override
+    public boolean isUnique() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public String tableAlias() {
-        return tableAlias;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ComparableForeignKeyField<ENTITY, D, V, FK_ENTITY> tableAlias(String tableAlias) {
-        return new ComparableForeignKeyFieldImpl<>(identifier, getter, setter, referenced, typeMapper, unique, tableAlias);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                              Comparators                               //
     ////////////////////////////////////////////////////////////////////////////
-    
     @Override
     public FieldComparator<ENTITY> comparator() {
-        return new ReferenceFieldComparatorImpl<>(this, NullOrder.LAST);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldComparator<ENTITY> comparatorNullFieldsFirst() {
-        return new ReferenceFieldComparatorImpl<>(this, NullOrder.FIRST);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Field<ENTITY> getField() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NullOrder getNullOrder() {
-        return NullOrder.LAST;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReversed() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldComparator<ENTITY> reversed() {
-        return comparator().reversed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compare(ENTITY first, ENTITY second) {
-        final V f = get(first);
-        final V s = get(second);
-        if (f == null && s == null) return 0;
-        else if (f == null) return 1;
-        else if (s == null) return -1;
-        else return f.compareTo(s);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                               Operators                                //
     ////////////////////////////////////////////////////////////////////////////
-
     @Override
     public FieldPredicate<ENTITY> isNull() {
-        return new ReferenceIsNullPredicate<>(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldPredicate<ENTITY> equal(V value) {
-        return new ReferenceEqualPredicate<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> greaterThan(V value) {
-        return new ReferenceGreaterThanPredicate<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> greaterOrEqual(V value) {
-        return new ReferenceGreaterOrEqualPredicate<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> between(V start, V end, Inclusion inclusion) {
-        return new ReferenceBetweenPredicate<>(this, start, end, inclusion);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> in(Collection<V> values) {
-        return new ReferenceInPredicate<>(this, collectionToSet(values));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public SpeedmentPredicate<ENTITY> notEqual(V value) {
-        return new ReferenceNotEqualPredicate<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> lessThan(V value) {
-        return new ReferenceLessThanPredicate<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> lessOrEqual(V value) {
-        return new ReferenceLessOrEqualPredicate<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> notBetween(V start, V end, Inclusion inclusion) {
-        return new ReferenceNotBetweenPredicate<>(this, start, end, inclusion);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> notIn(Collection<V> values) {
-        return new ReferenceNotInPredicate<>(this, collectionToSet(values));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,10 +20,8 @@ import com.speedment.common.injector.Injector;
 import com.speedment.common.injector.annotation.ExecuteBefore;
 import com.speedment.runtime.core.db.DriverComponent;
 import com.speedment.runtime.core.internal.db.DriverComponentImpl;
-
 import java.sql.Driver;
 import java.util.Optional;
-
 import static com.speedment.common.injector.State.STARTED;
 import static java.util.Objects.requireNonNull;
 
@@ -40,11 +38,11 @@ public final class DelegateDriverComponent implements DriverComponent {
 
     @ExecuteBefore(STARTED)
     public void setInjector(Injector injector) {
-        inner.setInjector(injector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Driver> driver(String driverName) {
-        return inner.driver(driverName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,18 +18,15 @@ package com.speedment.common.codegen.internal;
 
 import com.speedment.common.codegen.Meta;
 import com.speedment.common.codegen.RenderTree;
-
 import java.util.LinkedList;
 import java.util.List;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class DefaultRenderTree implements RenderTree {
-    
+
     private final List<Meta<?, ?>> branches;
 
     private DefaultRenderTree(List<Meta<?, ?>> branches) {
@@ -38,26 +35,25 @@ public final class DefaultRenderTree implements RenderTree {
 
     @Override
     public List<Meta<?, ?>> branches() {
-        return branches;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public static final class RenderTreeBuilder implements RenderTree.Builder {
-        
+
         private final List<Meta<?, ?>> branches;
-        
+
         public RenderTreeBuilder() {
             branches = new LinkedList<>();
         }
 
         @Override
         public RenderTreeBuilder withBranch(Meta<?, ?> meta) {
-            branches.add(requireNonNull(meta));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public RenderTree build() {
-            return new DefaultRenderTree(branches);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

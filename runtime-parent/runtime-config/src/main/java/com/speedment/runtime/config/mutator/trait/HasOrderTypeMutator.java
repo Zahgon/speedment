@@ -16,21 +16,18 @@
  */
 package com.speedment.runtime.config.mutator.trait;
 
-
 import com.speedment.runtime.config.mutator.DocumentMutator;
 import com.speedment.runtime.config.parameter.OrderType;
 import com.speedment.runtime.config.trait.HasOrderType;
 import com.speedment.runtime.config.trait.HasOrderTypeUtil;
 
 /**
- *
  * @author       Per Minborg
  * @param <DOC>  document type
  */
-
 public interface HasOrderTypeMutator<DOC extends HasOrderType> extends DocumentMutator<DOC> {
-    
+
     default void setOrderType(OrderType orderType) {
-         put(HasOrderTypeUtil.ORDER_TYPE, orderType.name());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,12 +19,10 @@ package com.speedment.common.codegen.internal.model;
 import com.speedment.common.codegen.internal.util.Copier;
 import com.speedment.common.codegen.model.Import;
 import com.speedment.common.codegen.model.JavadocTag;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -93,114 +91,89 @@ public final class JavadocTagImpl extends JavadocTagBase {
 abstract class JavadocTagBase implements JavadocTag {
 
     private String name;
+
     private String value;
+
     private String text;
+
     private final List<Import> imports;
 
     JavadocTagBase(String name) {
-        this.name    = requireNonNull(name);
-        this.value   = null;
-        this.text    = null;
+        this.name = requireNonNull(name);
+        this.value = null;
+        this.text = null;
         this.imports = new ArrayList<>();
     }
 
     JavadocTagBase(String name, String text) {
-        this.name    = requireNonNull(name);
-        this.value   = null;
-        this.text    = text;
+        this.name = requireNonNull(name);
+        this.value = null;
+        this.text = text;
         this.imports = new ArrayList<>();
     }
 
     JavadocTagBase(String name, String value, String text) {
-        this.name    = requireNonNull(name);
-        this.value   = value;
-        this.text    = text;
+        this.name = requireNonNull(name);
+        this.value = value;
+        this.text = text;
         this.imports = new ArrayList<>();
     }
 
     JavadocTagBase(JavadocTag prototype) {
         requireNonNull(prototype);
-        this.name    = prototype.getName();
-        this.value   = prototype.getValue().orElse(null);
-        this.text    = prototype.getText().orElse(null);
+        this.name = prototype.getName();
+        this.value = prototype.getValue().orElse(null);
+        this.text = prototype.getText().orElse(null);
         this.imports = Copier.copy(prototype.getImports());
     }
 
     @Override
     public Optional<String> getValue() {
-        return Optional.ofNullable(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JavadocTag setValue(String value) {
-        this.value = value;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Import> getImports() {
-        return imports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getText() {
-        return Optional.ofNullable(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JavadocTag setText(String text) {
-        this.text = text;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JavadocTag setName(String name) {
-        this.name = requireNonNull(name);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JavadocTagImpl copy() {
-        return new JavadocTagImpl(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 3;
-        hash = 67 * hash + Objects.hashCode(this.name);
-        hash = 67 * hash + Objects.hashCode(this.value);
-        hash = 67 * hash + Objects.hashCode(this.text);
-        hash = 67 * hash + Objects.hashCode(this.imports);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final JavadocTagBase other = (JavadocTagBase) obj;
-        if (!Objects.equals(this.name, other.name)) {
-            return false;
-        }
-        if (!Objects.equals(this.value, other.value)) {
-            return false;
-        }
-        if (!Objects.equals(this.imports, other.imports)) {
-            return false;
-        }
-        return Objects.equals(this.text, other.text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

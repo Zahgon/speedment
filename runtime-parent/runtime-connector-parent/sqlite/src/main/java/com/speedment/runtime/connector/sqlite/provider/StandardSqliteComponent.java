@@ -21,7 +21,6 @@ import com.speedment.common.injector.annotation.WithState;
 import com.speedment.runtime.connector.sqlite.SqliteComponent;
 import com.speedment.runtime.connector.sqlite.SqliteDbmsType;
 import com.speedment.runtime.core.component.DbmsHandlerComponent;
-
 import static com.speedment.common.injector.State.INITIALIZED;
 
 /**
@@ -31,11 +30,7 @@ import static com.speedment.common.injector.State.INITIALIZED;
 public final class StandardSqliteComponent implements SqliteComponent {
 
     @ExecuteBefore(INITIALIZED)
-    public void onInitialize(
-        final @WithState(INITIALIZED) DbmsHandlerComponent dbmsHandlerComponent,
-        final @WithState(INITIALIZED) SqliteDbmsType sqliteDbmsType
-    ) {
-        dbmsHandlerComponent.install(sqliteDbmsType);
+    public void onInitialize(@WithState(INITIALIZED) final DbmsHandlerComponent dbmsHandlerComponent, @WithState(INITIALIZED) final SqliteDbmsType sqliteDbmsType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

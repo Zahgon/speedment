@@ -21,71 +21,35 @@ import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.internal.java.view.trait.*;
 import com.speedment.common.codegen.model.InterfaceMethod;
 import com.speedment.common.codegen.util.Formatting;
-
 import java.util.Optional;
-
 import static com.speedment.common.codegen.model.modifier.Modifier.DEFAULT;
 import static com.speedment.common.codegen.model.modifier.Modifier.STATIC;
 import static java.util.Objects.requireNonNull;
 
 /**
  * Transforms from an {@link InterfaceMethod} to java code.
- * 
+ *
  * @author Emil Forslund
  */
-public final class InterfaceMethodView 
-implements Transform<InterfaceMethod, String>,
-        HasModifiersView<InterfaceMethod>,
-        HasNameView<InterfaceMethod>,
-        HasTypeView<InterfaceMethod>,
-        HasThrowsView<InterfaceMethod>,
-        HasGenericsView<InterfaceMethod>,
-        HasFieldsView<InterfaceMethod>,
-        HasJavadocView<InterfaceMethod>, 
-        HasAnnotationUsageView<InterfaceMethod>,
-        HasCodeView<InterfaceMethod> {
+public final class InterfaceMethodView implements Transform<InterfaceMethod, String>, HasModifiersView<InterfaceMethod>, HasNameView<InterfaceMethod>, HasTypeView<InterfaceMethod>, HasThrowsView<InterfaceMethod>, HasGenericsView<InterfaceMethod>, HasFieldsView<InterfaceMethod>, HasJavadocView<InterfaceMethod>, HasAnnotationUsageView<InterfaceMethod>, HasCodeView<InterfaceMethod> {
 
-	@Override
-	public Optional<String> transform(Generator gen, InterfaceMethod model) {
-        requireNonNull(gen);
-        requireNonNull(model);
-        
-        final Optional<String> body = Optional.of(renderCode(gen, model))
-            .filter(s -> model.getModifiers().contains(DEFAULT)
-                      || model.getModifiers().contains(STATIC)
-            );
-
-        final String spacing = body.map(unused -> " ").orElse("");
-
-        return Optional.of(
-            renderJavadoc(gen, model) +
-            renderAnnotations(gen, model) +
-			renderModifiers(gen, model, STATIC, DEFAULT) +
-            renderGenerics(gen, model) +
-            renderType(gen, model) +
-            renderName(gen, model) + ((model.getFields().size() > 3) ? "(" + Formatting.nl() : "(") +
-            renderFields(gen, model) + ")" + spacing +
-            renderThrows(gen, model) + 
-            body.orElse(";")
-        );
-	}
+    @Override
+    public Optional<String> transform(Generator gen, InterfaceMethod model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public String fieldSeparator(InterfaceMethod model) {
-        if (model.getFields().size() > 3) {
-            return "," + Formatting.nl() + Formatting.tab() + Formatting.tab();
-        } else return ", ";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String throwsSuffix(InterfaceMethod model) {
-        return (model.getModifiers().contains(DEFAULT)
-             || model.getModifiers().contains(STATIC))
-            ? " " : "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean useTripleDot() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

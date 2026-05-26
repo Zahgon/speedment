@@ -17,55 +17,24 @@
 package com.speedment.common.injector.internal.util;
 
 import com.speedment.common.injector.Injector;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Emil Forslund
  * @since  1.2.0
  */
 public final class InjectorUtil {
 
-    private InjectorUtil() {}
-
-    public static <T> T findIn(
-            Class<T> type, 
-            Injector injector, 
-            List<Object> instances, 
-            boolean required) {
-        
-        final Optional<T> found = findAll(type, injector, instances)
-            .findFirst(); // Order is important.
-
-        if (required) {
-            return found.orElseThrow(() -> 
-                new IllegalArgumentException(
-                    "Could not find any installed implementation of " + 
-                    type.getName() + "."
-                )
-            );
-        } else {
-            return found.orElse(null);
-        }
+    private InjectorUtil() {
     }
-    
-    public static <T> Stream<T> findAll(
-            Class<T> type, 
-            Injector injector, 
-            List<Object> instances) {
-        
-        if (Injector.class.isAssignableFrom(type)) {
-            @SuppressWarnings("unchecked")
-            final T casted = (T) injector;
-            return Stream.of(casted);
-        }
 
-        return instances.stream()
-            .filter(inst -> type.isAssignableFrom(inst.getClass()))
-            .map(type::cast);
+    public static <T> T findIn(Class<T> type, Injector injector, List<Object> instances, boolean required) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
+    public static <T> Stream<T> findAll(Class<T> type, Injector injector, List<Object> instances) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

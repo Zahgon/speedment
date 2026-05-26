@@ -19,9 +19,7 @@ package com.speedment.runtime.typemapper.other;
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.TypeMapper;
 import com.speedment.runtime.typemapper.exception.SpeedmentTypeMapperException;
-
 import java.lang.reflect.Type;
-
 import static java.lang.String.format;
 
 /**
@@ -35,35 +33,26 @@ public final class BinaryToByteArrayMapper implements TypeMapper<Object, byte[]>
 
     @Override
     public String getLabel() {
-        return "BINARY to byte[] Mapper";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getJavaType(Column column) {
-        return byte[].class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Category getJavaTypeCategory(Column column) {
-        return Category.REFERENCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] toJavaType(Column column, Class<?> entityType, Object binary) {
-        if (binary == null) return null;
-
-        try {
-            return (byte[]) binary;
-        } catch (final ClassCastException ex) {
-            throw new SpeedmentTypeMapperException(format(
-                "Expected database input to be a byte[] but was a %s.",
-                binary.getClass()
-            ), ex);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object toDatabaseType(byte[] array) {
-        return array;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

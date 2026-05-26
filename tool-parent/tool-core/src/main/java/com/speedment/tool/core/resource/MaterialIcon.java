@@ -28,8 +28,7 @@ import javafx.scene.control.Label;
  */
 public enum MaterialIcon implements Icon {
 
-    WRAP_TEXT('\ue25b'),
-    SCROLL_TEXT('\ue258');
+    WRAP_TEXT('\ue25b'), SCROLL_TEXT('\ue258');
 
     private final char character;
 
@@ -39,8 +38,6 @@ public enum MaterialIcon implements Icon {
 
     @Override
     public Node view() {
-        final Label label = new Label(String.valueOf(character));
-        label.getStyleClass().add("material-icon");
-        return label;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

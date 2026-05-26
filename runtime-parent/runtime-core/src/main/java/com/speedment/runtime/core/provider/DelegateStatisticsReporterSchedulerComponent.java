@@ -24,7 +24,6 @@ import com.speedment.runtime.core.component.StatisticsReporterSchedulerComponent
 import com.speedment.runtime.core.internal.component.StatisticsReporterSchedulerComponentImpl;
 
 /**
- *
  * @author Per Minborg
  * @since 3.2.0
  */
@@ -38,12 +37,11 @@ public final class DelegateStatisticsReporterSchedulerComponent implements Stati
 
     @ExecuteBefore(State.STARTED)
     public void start(StatisticsReporterComponent src) {
-        inner.start(src);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @ExecuteBefore(State.STOPPED)
     public void stop(StatisticsReporterComponent src) {
-        inner.stop(src);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -29,7 +29,6 @@ import com.speedment.runtime.config.identifier.trait.HasSchemaId;
 import com.speedment.runtime.config.identifier.trait.HasTableId;
 import com.speedment.runtime.config.trait.HasEnabled;
 import com.speedment.runtime.core.manager.Manager;
-
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -43,8 +42,7 @@ import java.util.function.Supplier;
  * @author Emil Forslund
  * @since 3.0.0
  */
-public interface ApplicationBuilder<
-        APP extends Speedment, BUILDER extends ApplicationBuilder<APP, BUILDER>> {
+public interface ApplicationBuilder<APP extends Speedment, BUILDER extends ApplicationBuilder<APP, BUILDER>> {
 
     /**
      * Configures a parameter for the identified dbms. The consumer will then be
@@ -57,7 +55,7 @@ public interface ApplicationBuilder<
      * @return this instance
      */
     default <I extends HasDbmsId> BUILDER withDbms(I id, Consumer<Dbms> consumer) {
-        return withDbms(id, (app, t) -> consumer.accept(t));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,11 +69,7 @@ public interface ApplicationBuilder<
      * @return this instance
      */
     default <I extends HasDbmsId> BUILDER withDbms(I identifier, BiConsumer<Injector, Dbms> consumer) {
-        return with(
-            Dbms.class,
-            identifier.getDbmsId(),
-            consumer
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,7 +83,7 @@ public interface ApplicationBuilder<
      * @return this instance
      */
     default <I extends HasDbmsId & HasSchemaId> BUILDER withSchema(I id, Consumer<Schema> consumer) {
-        return withSchema(id, (app, t) -> consumer.accept(t));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,11 +97,7 @@ public interface ApplicationBuilder<
      * @return this instance
      */
     default <I extends HasDbmsId & HasSchemaId> BUILDER withSchema(I identifier, BiConsumer<Injector, Schema> consumer) {
-        return with(
-            Schema.class,
-            identifier.getDbmsId() + "." + identifier.getSchemaId(),
-            consumer
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,7 +111,7 @@ public interface ApplicationBuilder<
      * @return this instance
      */
     default <I extends HasDbmsId & HasSchemaId & HasTableId> BUILDER withTable(I id, Consumer<Table> consumer) {
-        return withTable(id, (app, t) -> consumer.accept(t));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,11 +125,7 @@ public interface ApplicationBuilder<
      * @return this instance
      */
     default <I extends HasDbmsId & HasSchemaId & HasTableId> BUILDER withTable(I identifier, BiConsumer<Injector, Table> consumer) {
-        return with(
-            Table.class,
-            identifier.getDbmsId() + "." + identifier.getSchemaId() + "." + identifier.getTableId(),
-            consumer
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,7 +139,7 @@ public interface ApplicationBuilder<
      * @return this instance
      */
     default <I extends HasDbmsId & HasSchemaId & HasTableId & HasColumnId> BUILDER withColumn(I id, Consumer<Column> consumer) {
-        return withColumn(id, (app, t) -> consumer.accept(t));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,11 +153,7 @@ public interface ApplicationBuilder<
      * @return this instance
      */
     default <I extends HasDbmsId & HasSchemaId & HasTableId & HasColumnId> BUILDER withColumn(I id, BiConsumer<Injector, Column> consumer) {
-        return with(
-            Column.class,
-            id.getDbmsId() + "." + id.getSchemaId() + "." + id.getTableId() + "." + id.getColumnId(),
-            consumer
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,7 +168,7 @@ public interface ApplicationBuilder<
      * @return this instance
      */
     default <C extends Document & HasEnabled> BUILDER with(Class<C> type, String name, Consumer<C> consumer) {
-        return with(type, name, (app, t) -> consumer.accept(t));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -275,7 +257,7 @@ public interface ApplicationBuilder<
      * @return this instance
      */
     default <I extends HasDbmsId> BUILDER withPassword(I id, char[] password) {
-        return withPassword(id.getDbmsId(), password);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -316,7 +298,7 @@ public interface ApplicationBuilder<
      * @return this instance
      */
     default <I extends HasDbmsId> BUILDER withPassword(I id, String password) {
-        return withPassword(id.getDbmsId(), password);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -353,7 +335,7 @@ public interface ApplicationBuilder<
      * @return this instance
      */
     default <I extends HasDbmsId> BUILDER withUsername(I id, String username) {
-        return withUsername(id.getDbmsId(), username);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -390,7 +372,7 @@ public interface ApplicationBuilder<
      * @return this instance
      */
     default <I extends HasDbmsId> BUILDER withIpAddress(I id, String ipAddress) {
-        return withIpAddress(id.getDbmsId(), ipAddress);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -427,7 +409,7 @@ public interface ApplicationBuilder<
      * @return this instance
      */
     default <I extends HasDbmsId> BUILDER withPort(I id, int port) {
-        return withPort(id.getDbmsId(), port);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -498,7 +480,7 @@ public interface ApplicationBuilder<
      * @return this instance
      */
     default <I extends HasDbmsId> BUILDER withConnectionUrl(I id, String connectionUrl) {
-        return withConnectionUrl(id.getDbmsId(), connectionUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -512,14 +494,12 @@ public interface ApplicationBuilder<
      * Sets that the initial validation of the configuration shall be skipped
      * upon build(). Useful for testing.
      *
-     *
      * @return this instance
      */
     BUILDER withSkipValidateRuntimeConfig();
 
     /**
      * Sets that the logo printout shall be skipped upon build().
-     *
      *
      * @return this instance
      */
@@ -543,7 +523,7 @@ public interface ApplicationBuilder<
      * <p>
      * Note: If a component class is specifying the same {@link InjectKey } as
      * an existing class previously added to this ApplicationBuilder, then the
-     * last class will be associated with that {@link InjectKey }. Thus, the 
+     * last class will be associated with that {@link InjectKey }. Thus, the
      * order of calls to {@link #withComponent(java.lang.Class) } and
      * {@link #withBundle(java.lang.Class) } is significant.
      *
@@ -579,17 +559,16 @@ public interface ApplicationBuilder<
      * Methods annotated with {@link ExecuteBefore} will also be executed as
      * part of the application configuration phase.
      * <p>
-     * Note: If a class in the {@link InjectBundle } is specifying the same 
+     * Note: If a class in the {@link InjectBundle } is specifying the same
      * {@link InjectKey } as an existing class previously added to this
-     * ApplicationBuilder, then the last class will be associated with that 
-     * {@link InjectKey }. Thus, the order of calls to this method is 
+     * ApplicationBuilder, then the last class will be associated with that
+     * {@link InjectKey }. Thus, the order of calls to this method is
      * significant.
      *
      * @param bundleClass to use when adding injectables
      * @return this instance
      */
     BUILDER withBundle(Class<? extends InjectBundle> bundleClass);
-
 
     /**
      * Adds an InjectorProxy to the Builder.
@@ -615,22 +594,22 @@ public interface ApplicationBuilder<
     BUILDER withLogging(HasLoggerName namer);
 
     /**
-     * Allows {@link java.util.stream.Stream#iterator() } and 
-     * {@link java.util.stream.Stream#spliterator() } terminating operations to
-     * be called on Speedment streams.
-     * <p>
-     * Note: if enabled, make sure to close the Stream or else database
-     * connections will be consumed.
-     * <p>
-     * {@code
-     *   try (Stream<User> userStream = users.stream()) {
-     *      Iterator<User> userIterator = userStream();
-     *      // Do something with the Iterator
-     *   }
-     *   // The stream is auto-closed and the connection (if any) is returned.
-     *}
-     * 
-     * @return this instance
+     *  Allows {@link java.util.stream.Stream#iterator() } and
+     *  {@link java.util.stream.Stream#spliterator() } terminating operations to
+     *  be called on Speedment streams.
+     *  <p>
+     *  Note: if enabled, make sure to close the Stream or else database
+     *  connections will be consumed.
+     *  <p>
+     *  {@code
+     *    try (Stream<User> userStream = users.stream()) {
+     *       Iterator<User> userIterator = userStream();
+     *       // Do something with the Iterator
+     *    }
+     *    // The stream is auto-closed and the connection (if any) is returned.
+     * }
+     *
+     *  @return this instance
      */
     BUILDER withAllowStreamIteratorAndSpliterator();
 
@@ -714,9 +693,7 @@ public interface ApplicationBuilder<
 
         @Override
         public String getLoggerName() {
-            return loggerName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

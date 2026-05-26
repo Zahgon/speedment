@@ -28,7 +28,6 @@ import java.util.stream.Stream;
  *
  * @author pemi
  * @see Tuple
- *
  */
 public interface TupleOfNullables extends BasicTuple<Optional<Object>> {
 
@@ -39,20 +38,15 @@ public interface TupleOfNullables extends BasicTuple<Optional<Object>> {
      * @return a {@link Stream} of all values for this Tuple
      */
     default Stream<Optional<Object>> stream() {
-        return IntStream.range(0, degree())
-            .mapToObj(this::get);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <T> Stream<T> streamOf(Class<T> clazz) {
-        return stream()
-            .filter(Optional::isPresent)
-            .map(Optional::get)
-            .filter(clazz::isInstance)
-            .map(clazz::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-     /**
+    /**
      * Returns a getter method for the specified ordinal element.
      *
      * @param index    the position of the element to return
@@ -61,19 +55,6 @@ public interface TupleOfNullables extends BasicTuple<Optional<Object>> {
      * @return         the created getter
      */
     static <TUPLE extends TupleOfNullables, R> TupleGetter<TUPLE, R> getter(int index) {
-        return new TupleGetter<TUPLE, R>() {
-            @Override
-            public int index() {
-                return index;
-            }
-
-            @Override
-            @SuppressWarnings("unchecked")
-            public R apply(TUPLE tuple) {
-                return (R) tuple.get(index);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    
 }

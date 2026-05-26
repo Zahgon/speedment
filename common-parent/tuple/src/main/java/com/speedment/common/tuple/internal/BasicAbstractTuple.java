@@ -17,11 +17,9 @@
 package com.speedment.common.tuple.internal;
 
 import com.speedment.common.tuple.BasicTuple;
-
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.stream.Stream;
-
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.joining;
 
@@ -36,6 +34,7 @@ import static java.util.stream.Collectors.joining;
 public abstract class BasicAbstractTuple<T extends BasicTuple<R>, R> implements BasicTuple<R> {
 
     protected final Object[] values;
+
     @SuppressWarnings("rawtypes")
     protected final Class<? extends T> baseClass;
 
@@ -48,14 +47,10 @@ public abstract class BasicAbstractTuple<T extends BasicTuple<R>, R> implements 
                 requireNonNull(v, () -> getClass().getName() + " cannot hold null values.");
             }
         }
-
         // Defensive copying
         this.values = Arrays.copyOf(values, values.length);
-
         if (values.length != degree()) {
-            throw new IllegalArgumentException(
-                "A Tuple of degree " + degree() + " must contain exactly "
-                + degree() + " elements. Element length was " + values.length);
+            throw new IllegalArgumentException("A Tuple of degree " + degree() + " must contain exactly " + degree() + " elements. Element length was " + values.length);
         }
     }
 
@@ -67,57 +62,26 @@ public abstract class BasicAbstractTuple<T extends BasicTuple<R>, R> implements 
     protected abstract boolean isNullable();
 
     protected int assertIndexBounds(int index) {
-        if (index < 0 || index >= degree()) {
-            throw new IndexOutOfBoundsException("index " + index + " is illegal. The degree of this Tuple is " + degree() + ".");
-        }
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (!baseClass.isInstance(obj)) {
-            return false;
-        }
-        if (obj instanceof BasicAbstractTuple) {
-            @SuppressWarnings("unchecked")
-            final BasicAbstractTuple<?, ?> tuple = (BasicAbstractTuple<?, ?>) obj;
-            // Faster
-            return Arrays.equals(this.values, tuple.values);
-        }
-        // Must be a BasicTuple since baseClass is a BasicTuple
-        @SuppressWarnings("unchecked")
-        final BasicTuple<?> tuple = (BasicTuple<?>) obj;
-        final int capacity = tuple.degree();
-        for (int i = 0; i < capacity; i++) {
-            if (!Objects.equals(get(i), tuple.get(i))) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getClass().getSimpleName() + " "
-            + Stream.of(values)
-                .map(Objects::toString)
-                .collect(joining(", ", "{", "}"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <C> Stream<C> streamOf(Class<C> clazz) {
-        requireNonNull(clazz);
-        return Stream.of(values)
-            .filter(clazz::isInstance)
-            .map(clazz::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

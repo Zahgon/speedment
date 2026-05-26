@@ -19,11 +19,9 @@ package com.speedment.runtime.core.provider;
 import com.speedment.runtime.config.Dbms;
 import com.speedment.runtime.core.component.PasswordComponent;
 import com.speedment.runtime.core.internal.component.PasswordComponentImpl;
-
 import java.util.Optional;
 
 /**
- *
  * @author Per Minborg
  * @since 3.2.0
  */
@@ -37,21 +35,21 @@ public final class DelegatePasswordComponent implements PasswordComponent {
 
     @Override
     public void put(String dbmsName, char[] password) {
-        inner.put(dbmsName, password);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void put(Dbms dbms, char[] password) {
-        inner.put(dbms, password);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<char[]> get(String dbmsName) {
-        return inner.get(dbmsName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<char[]> get(Dbms dbms) {
-        return inner.get(dbms);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

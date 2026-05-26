@@ -18,7 +18,6 @@ package com.speedment.tool.actions.internal.resources;
 
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-
 import java.io.InputStream;
 
 /**
@@ -30,8 +29,7 @@ import java.io.InputStream;
  */
 public enum ProjectTreeIcon {
 
-    BOOK      ("/com/speedment/tool/actions/icons/book.png"),
-    BOOK_OPEN ("/com/speedment/tool/actions/icons/bookOpen.png");
+    BOOK("/com/speedment/tool/actions/icons/book.png"), BOOK_OPEN("/com/speedment/tool/actions/icons/bookOpen.png");
 
     private final String filename;
 
@@ -40,11 +38,11 @@ public enum ProjectTreeIcon {
     }
 
     public ImageView view() {
-        return new ImageView(image());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Image image() {
-        return new Image(inputStream());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private InputStream inputStream() {

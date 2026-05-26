@@ -24,12 +24,10 @@ import com.speedment.runtime.compute.internal.expression.OrElseGetUtil;
 import com.speedment.runtime.compute.internal.expression.OrElseThrowUtil;
 import com.speedment.runtime.compute.internal.expression.OrElseUtil;
 import com.speedment.runtime.compute.trait.*;
-
 import java.util.function.Function;
 import java.util.function.LongToDoubleFunction;
 import java.util.function.LongUnaryOperator;
 import java.util.function.ToLongFunction;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -45,19 +43,7 @@ import static java.util.Objects.requireNonNull;
  * @since 3.1.0
  */
 @FunctionalInterface
-public interface ToLongNullable<T>
-extends Expression<T>,
-        ToNullable<T, Long, ToLong<T>>,
-        ToLongFunction<T>,
-        HasAbs<ToLongNullable<T>>,
-        HasSign<ToByteNullable<T>>,
-        HasSqrt<ToDoubleNullable<T>>,
-        HasNegate<ToLongNullable<T>>,
-        HasMapToDoubleIfPresent<T, LongToDoubleFunction>,
-        HasMapIfPresent<T, LongUnaryOperator, ToLongNullable<T>>,
-        HasHash<T>,
-        HasCompare<T>,
-        HasCompose<T> {
+public interface ToLongNullable<T> extends Expression<T>, ToNullable<T, Long, ToLong<T>>, ToLongFunction<T>, HasAbs<ToLongNullable<T>>, HasSign<ToByteNullable<T>>, HasSqrt<ToDoubleNullable<T>>, HasNegate<ToLongNullable<T>>, HasMapToDoubleIfPresent<T, LongToDoubleFunction>, HasMapIfPresent<T, LongUnaryOperator, ToLongNullable<T>>, HasHash<T>, HasCompare<T>, HasCompose<T> {
 
     /**
      * Returns a typed {@code ToLongNullable<T>} using the provided
@@ -74,169 +60,76 @@ extends Expression<T>,
     // Note that Function<T, Long> is not the same as ToLongFunction<T>
     // since the former returns Long and the later long
     static <T> ToLongNullable<T> of(Function<T, Long> lambda) {
-        requireNonNull(lambda);
-        if (lambda instanceof ToLongNullable) {
-            return (ToLongNullable<T>) lambda;
-        } else {
-            return lambda::apply;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ExpressionType expressionType() {
-        return ExpressionType.LONG_NULLABLE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default long applyAsLong(T object) {
-        return apply(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToLong<T> orThrow() {
-        return OrElseThrowUtil.longOrElseThrow(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToLong<T> orElseGet(ToLong<T> getter) {
-        return OrElseGetUtil.longOrElseGet(this, getter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToLong<T> orElse(Long value) {
-        return OrElseUtil.longOrElse(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToLongNullable<T> abs() {
-        return Expressions.absOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToLongNullable<T> negate() {
-        return Expressions.negateOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToByteNullable<T> sign() {
-        return Expressions.signOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDoubleNullable<T> sqrt() {
-        return Expressions.sqrtOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDoubleNullable<T> mapToDoubleIfPresent(LongToDoubleFunction mapper) {
-        final ToLongNullable<T> delegate = this;
-        return new ToDoubleNullable<T>() {
-            @Override
-            public Double apply(T object) {
-                return delegate.isNull(object) ? null
-                    : mapper.applyAsDouble(delegate.applyAsLong(object));
-            }
-
-            @Override
-            public double applyAsDouble(T object) {
-                return mapper.applyAsDouble(delegate.applyAsLong(object));
-            }
-
-            @Override
-            public ToDouble<T> orElseGet(ToDouble<T> getter) {
-                return object -> delegate.isNull(object)
-                    ? getter.applyAsDouble(object)
-                    : mapper.applyAsDouble(delegate.applyAsLong(object));
-            }
-
-            @Override
-            public ToDouble<T> orElse(Double value) {
-                return object -> delegate.isNull(object)
-                    ? value
-                    : mapper.applyAsDouble(delegate.applyAsLong(object));
-            }
-
-            @Override
-            public boolean isNull(T object) {
-                return delegate.isNull(object);
-            }
-
-            @Override
-            public boolean isNotNull(T object) {
-                return delegate.isNotNull(object);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToLongNullable<T> mapIfPresent(LongUnaryOperator mapper) {
-        final ToLongNullable<T> delegate = this;
-        return new ToLongNullable<T>() {
-            @Override
-            public Long apply(T object) {
-                return delegate.isNull(object) ? null
-                    : mapper.applyAsLong(delegate.applyAsLong(object));
-            }
-
-            @Override
-            public long applyAsLong(T object) {
-                return mapper.applyAsLong(delegate.applyAsLong(object));
-            }
-
-            @Override
-            public ToLong<T> orElseGet(ToLong<T> getter) {
-                return object -> delegate.isNull(object)
-                    ? getter.applyAsLong(object)
-                    : mapper.applyAsLong(delegate.applyAsLong(object));
-            }
-
-            @Override
-            public ToLong<T> orElse(Long value) {
-                return object -> delegate.isNull(object)
-                    ? value
-                    : mapper.applyAsLong(delegate.applyAsLong(object));
-            }
-
-            @Override
-            public boolean isNull(T object) {
-                return delegate.isNull(object);
-            }
-
-            @Override
-            public boolean isNotNull(T object) {
-                return delegate.isNotNull(object);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default long hash(T object) {
-        if (isNull(object)) {
-            return 0;
-        } else {
-            final long l = applyAsLong(object);
-            return (int) (l ^ (l >>> 32));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int compare(T first, T second) {
-        if (isNull(first)) {
-            return isNull(second) ? 0 : 1;
-        } else if (isNull(second)) {
-            return -1;
-        } else {
-            return Long.compare(
-                applyAsLong(first),
-                applyAsLong(second)
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <V> ToLongNullable<V> compose(Function<? super V, ? extends T> before) {
-        @SuppressWarnings("unchecked")
-        final Function<V, T> casted = (Function<V, T>) before;
-        return ComposedUtil.composeToLongNullable(casted, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

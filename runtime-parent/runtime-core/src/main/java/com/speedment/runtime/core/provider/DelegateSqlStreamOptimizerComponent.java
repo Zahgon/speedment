@@ -21,11 +21,9 @@ import com.speedment.runtime.core.component.sql.SqlStreamOptimizerComponent;
 import com.speedment.runtime.core.db.DbmsType;
 import com.speedment.runtime.core.internal.component.sql.SqlStreamOptimizerComponentImpl;
 import com.speedment.runtime.core.stream.Pipeline;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  */
 public final class DelegateSqlStreamOptimizerComponent implements SqlStreamOptimizerComponent {
@@ -38,16 +36,16 @@ public final class DelegateSqlStreamOptimizerComponent implements SqlStreamOptim
 
     @Override
     public <ENTITY> SqlStreamOptimizer<ENTITY> get(Pipeline initialPipeline, DbmsType dbmsType) {
-        return inner.get(initialPipeline, dbmsType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void install(SqlStreamOptimizer<ENTITY> sqlStreamOptimizer) {
-        inner.install(sqlStreamOptimizer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<SqlStreamOptimizer<?>> stream() {
-        return inner.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

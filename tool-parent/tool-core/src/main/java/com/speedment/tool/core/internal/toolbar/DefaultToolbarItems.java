@@ -24,7 +24,6 @@ import com.speedment.tool.core.brand.Brand;
 import com.speedment.tool.core.component.UserInterfaceComponent;
 import com.speedment.tool.core.resource.FontAwesome;
 import com.speedment.tool.core.toolbar.ToolbarComponent;
-
 import static com.speedment.common.injector.State.INITIALIZED;
 
 /**
@@ -35,26 +34,7 @@ import static com.speedment.common.injector.State.INITIALIZED;
 public final class DefaultToolbarItems {
 
     @ExecuteBefore(INITIALIZED)
-    public void install(
-            @WithState(INITIALIZED) ToolbarComponent toolbar,
-            @WithState(INITIALIZED) UserInterfaceComponent ui,
-            @WithState(INITIALIZED) Brand brand,
-            @WithState(INITIALIZED) EventComponent events
-    ) {
-
-        toolbar.install("reload", new SimpleToolbarItemImpl(
-            "Reload", FontAwesome.REFRESH, ev -> ui.reload(),
-            "Reload the metadata from the database and merge any changes " +
-            "with the existing configuration."
-        ));
-
-        toolbar.install("generate", new SimpleToolbarItemImpl(
-            "Generate", FontAwesome.PLAY_CIRCLE, ev -> ui.generate(),
-            "Generate code using the current configuration. Automatically " +
-                "save the configuration before generation."
-        ));
-
-        toolbar.install("brand", new BrandToolbarItem(brand));
-        toolbar.install("progress", new GenerationProgressToolbarItem(events));
+    public void install(@WithState(INITIALIZED) ToolbarComponent toolbar, @WithState(INITIALIZED) UserInterfaceComponent ui, @WithState(INITIALIZED) Brand brand, @WithState(INITIALIZED) EventComponent events) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

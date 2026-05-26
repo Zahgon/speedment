@@ -25,32 +25,30 @@ import com.speedment.runtime.field.trait.HasFloatValue;
 /**
  * A predicate that evaluates if a value is {@code >=} a specified {@code
  * float}.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
-public final class FloatGreaterOrEqualPredicate<ENTITY, D> 
-extends AbstractFieldPredicate<ENTITY, HasFloatValue<ENTITY, D>> 
-implements Tuple1<Float> {
-    
+public final class FloatGreaterOrEqualPredicate<ENTITY, D> extends AbstractFieldPredicate<ENTITY, HasFloatValue<ENTITY, D>> implements Tuple1<Float> {
+
     private final float value;
-    
+
     public FloatGreaterOrEqualPredicate(HasFloatValue<ENTITY, D> field, float value) {
         super(PredicateType.GREATER_OR_EQUAL, field, entity -> field.getAsFloat(entity) >= value);
         this.value = value;
     }
-    
+
     @Override
     public Float get0() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public FloatLessThanPredicate<ENTITY, D> negate() {
-        return new FloatLessThanPredicate<>(getField(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

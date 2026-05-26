@@ -21,40 +21,33 @@ import com.speedment.runtime.typemapper.TypeMapper;
 import java.lang.reflect.Type;
 
 /**
- *
  * @author Roberts Vartins
  * @since 2.3.5
  */
-public final class PrimitiveIntegerZeroOneToBooleanMapper
-    implements TypeMapper<Integer, Boolean> {
+public final class PrimitiveIntegerZeroOneToBooleanMapper implements TypeMapper<Integer, Boolean> {
 
     @Override
     public String getLabel() {
-        return "Integer (0|1) to boolean (primitive)";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getJavaType(Column column) {
-        return boolean.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Boolean toJavaType(Column column, Class<?> entityType, Integer value) {
-        return value == null ? null : value != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer toDatabaseType(Boolean value) {
-        if (value == null) {
-            return null;
-        } else {
-            return value ? 1 : 0;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Ordering getOrdering() {
-        return Ordering.RETAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

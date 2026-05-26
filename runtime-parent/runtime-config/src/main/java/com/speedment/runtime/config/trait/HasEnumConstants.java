@@ -17,7 +17,6 @@
 package com.speedment.runtime.config.trait;
 
 import com.speedment.runtime.config.Document;
-
 import java.util.Optional;
 
 /**
@@ -37,7 +36,6 @@ public interface HasEnumConstants extends Document {
      * @return  list of constant values separated by commas or empty
      */
     default Optional<String> getEnumConstants() {
-        return getAsString(HasEnumConstantsUtil.ENUM_CONSTANTS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

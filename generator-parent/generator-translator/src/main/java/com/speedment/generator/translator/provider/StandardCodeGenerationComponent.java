@@ -37,7 +37,6 @@ import com.speedment.runtime.config.Schema;
 import com.speedment.runtime.config.Table;
 import com.speedment.runtime.config.trait.HasMainInterface;
 import com.speedment.runtime.config.trait.HasName;
-
 import java.util.stream.Stream;
 
 public final class StandardCodeGenerationComponent implements CodeGenerationComponent {
@@ -50,91 +49,91 @@ public final class StandardCodeGenerationComponent implements CodeGenerationComp
 
     @ExecuteBefore(State.INITIALIZED)
     public void setInjector(Injector injector) {
-        inner.setInjector(injector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CodeGenerationComponent newClass(GenerateClass<Project> creator) {
-        return inner.newClass(creator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CodeGenerationComponent newEnum(GenerateEnum<Project> creator) {
-        return inner.newEnum(creator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CodeGenerationComponent newInterface(GenerateInterface<Project> creator) {
-        return inner.newInterface(creator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TranslatorAppender<Table> forEveryTable() {
-        return inner.forEveryTable();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TranslatorAppender<Schema> forEverySchema() {
-        return inner.forEverySchema();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TranslatorAppender<Dbms> forEveryDbms() {
-        return inner.forEveryDbms();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> DecoratorBuilder<T> decorate(TranslatorKey<DOC, T> key) {
-        return inner.decorate(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void put(Class<DOC> docType, Class<T> modelType, String key, TranslatorConstructor<DOC, T> constructor) {
-        inner.put(docType, modelType, key, constructor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void add(Class<DOC> docType, Class<T> modelType, String key, TranslatorDecorator<DOC, T> decorator) {
-        inner.add(docType, modelType, key, decorator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void remove(Class<DOC> docType, String key) {
-        inner.remove(docType, key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <DOC extends HasName & HasMainInterface> Stream<? extends Translator<DOC, ?>> translators(DOC document) {
-        return inner.translators(document);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<String> translatorKeys() {
-        return inner.translatorKeys();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> Translator<DOC, T> findTranslator(DOC document, Class<T> modelType, String key) {
-        return inner.findTranslator(document, modelType, key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void put(Class<DOC> docType, TranslatorKey<DOC, T> tKey, TranslatorConstructor<DOC, T> constructor) {
-        inner.put(docType, tKey, constructor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void add(Class<DOC> docType, TranslatorKey<DOC, T> tKey, TranslatorDecorator<DOC, T> decorator) {
-        inner.add(docType, tKey, decorator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void remove(Class<DOC> docType, TranslatorKey<DOC, T> tKey) {
-        inner.remove(docType, tKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> Translator<DOC, T> findTranslator(DOC document, TranslatorKey<DOC, T> key) {
-        return inner.findTranslator(document, key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

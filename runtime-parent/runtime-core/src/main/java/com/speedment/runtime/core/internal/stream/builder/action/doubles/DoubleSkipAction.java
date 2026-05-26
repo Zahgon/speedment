@@ -18,13 +18,10 @@ package com.speedment.runtime.core.internal.stream.builder.action.doubles;
 
 import com.speedment.runtime.core.internal.stream.builder.action.trait.HasSkip;
 import com.speedment.runtime.core.stream.action.Action;
-
 import java.util.stream.DoubleStream;
-
 import static com.speedment.runtime.core.internal.stream.builder.action.StandardBasicAction.SKIP;
 
 /**
- *
  * @author pemi
  */
 public final class DoubleSkipAction extends Action<DoubleStream, DoubleStream> implements HasSkip {
@@ -38,7 +35,6 @@ public final class DoubleSkipAction extends Action<DoubleStream, DoubleStream> i
 
     @Override
     public long getSkip() {
-        return skip;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

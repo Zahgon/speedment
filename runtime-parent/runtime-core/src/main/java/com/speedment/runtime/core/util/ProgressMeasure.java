@@ -17,12 +17,11 @@
 package com.speedment.runtime.core.util;
 
 import com.speedment.runtime.core.internal.util.ProgressMeasureImpl;
-
 import java.util.function.Consumer;
 
 /**
  * Measures the progress of a task.
- * 
+ *
  * @author  Per Minborg
  * @since   2.3.0
  */
@@ -47,14 +46,14 @@ public interface ProgressMeasure {
      * @return  the progress ratio
      */
     double getProgress();
-    
+
     /**
      * Returns {@code true} if this task is done.
-     * 
+     *
      * @return  {@code true} if done, else {@code false}
      */
     default boolean isDone() {
-        return getProgress() >= ProgressMeasureUtil.DONE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,12 +74,12 @@ public interface ProgressMeasure {
      * Adds a listener that will be called each time a value changes.
      *
      * @param listener  to add
-     * @return          an instance of a {@link ProgressMeasure} that has the 
+     * @return          an instance of a {@link ProgressMeasure} that has the
      *                  provided listener
      */
     ProgressMeasure addListener(Consumer<ProgressMeasure> listener);
 
     static ProgressMeasure create() {
-        return new ProgressMeasureImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,20 +16,17 @@
  */
 package com.speedment.runtime.config.mutator.trait;
 
-
 import com.speedment.runtime.config.mutator.DocumentMutator;
 import com.speedment.runtime.config.trait.HasOrdinalPosition;
 import com.speedment.runtime.config.trait.HasOrdinalPositionUtil;
 
 /**
- *
  * @author       Per Minborg
  * @param <DOC>  document type
  */
-
 public interface HasOrdinalPositionMutator<DOC extends HasOrdinalPosition> extends DocumentMutator<DOC> {
-    
+
     default void setOrdinalPosition(Integer ordinalPosition) {
-        put(HasOrdinalPositionUtil.ORDINAL_POSITION, ordinalPosition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

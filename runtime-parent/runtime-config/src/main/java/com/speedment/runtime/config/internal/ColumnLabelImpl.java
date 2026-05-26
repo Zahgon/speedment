@@ -20,36 +20,25 @@ import com.speedment.runtime.config.identifier.ColumnIdentifier;
 import com.speedment.runtime.config.identifier.ColumnLabel;
 
 public class ColumnLabelImpl implements ColumnLabel {
+
     private final String label;
 
     public ColumnLabelImpl(ColumnIdentifier<?> identifier) {
-        label = identifier.getDbmsId() + "." +
-            identifier.getSchemaId() + "." +
-            identifier.getTableId() + "." +
-            identifier.getColumnId();
+        label = identifier.getDbmsId() + "." + identifier.getSchemaId() + "." + identifier.getTableId() + "." + identifier.getColumnId();
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        final ColumnLabelImpl that = (ColumnLabelImpl) o;
-        return label.equals(that.label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return label.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ColumnLabelImpl{" +
-            "label='" + label + '\'' +
-            '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

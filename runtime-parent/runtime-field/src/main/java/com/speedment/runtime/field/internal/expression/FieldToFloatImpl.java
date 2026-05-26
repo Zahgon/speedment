@@ -27,24 +27,19 @@ import com.speedment.runtime.field.expression.FieldToFloat;
  * @author Emil Forslund
  * @since  3.1.0
  */
-public final class FieldToFloatImpl<ENTITY, V>
-extends AbstractFieldMapper<ENTITY, V, Float, ToFloat<ENTITY>, ToFloatFunction<V>>
-implements FieldToFloat<ENTITY, V> {
+public final class FieldToFloatImpl<ENTITY, V> extends AbstractFieldMapper<ENTITY, V, Float, ToFloat<ENTITY>, ToFloatFunction<V>> implements FieldToFloat<ENTITY, V> {
 
-    public FieldToFloatImpl(ReferenceField<ENTITY, ?, V> field,
-                            ToFloatFunction<V> mapper) {
+    public FieldToFloatImpl(ReferenceField<ENTITY, ?, V> field, ToFloatFunction<V> mapper) {
         super(field, mapper);
     }
 
     @Override
     public Float apply(ENTITY entity) {
-        final V value = field.get(entity);
-        if (value == null) return null;
-        else return mapper.applyAsFloat(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public float applyAsFloat(ENTITY object) {
-        return mapper.applyAsFloat(field.get(object));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

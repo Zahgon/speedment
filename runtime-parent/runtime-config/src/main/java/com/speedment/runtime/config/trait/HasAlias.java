@@ -17,17 +17,15 @@
 package com.speedment.runtime.config.trait;
 
 import com.speedment.runtime.config.Document;
-
 import java.util.Map;
 import java.util.Optional;
-
 import static com.speedment.runtime.config.util.TraitUtil.viewOf;
 
 /**
- * Trait for {@link Document} implementations that implement the 
+ * Trait for {@link Document} implementations that implement the
  * {@link #getAlias()} method. If a {@code Document} implements this trait, it
  * is also expected to implement the {@link HasName} trait.
- * 
+ *
  * @author  Emil Forslund
  * @since   2.3.0
  */
@@ -36,41 +34,41 @@ public interface HasAlias extends Document, HasName {
     /**
      * Returns the alias of the specified document. The alias is an optional
      * string value located under the {@link HasAliasUtil#ALIAS} key.
-     * 
+     *
      * @return  the alias or an empty {@code Optional} if none was specified
      */
     default Optional<String> getAlias() {
-        return getAsString(HasAliasUtil.ALIAS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Returns the java name of this {@link Document}. If an alias is specified 
-     * by {@link #getAlias()}, it will be returned, but if no alias exist the 
+     * Returns the java name of this {@link Document}. If an alias is specified
+     * by {@link #getAlias()}, it will be returned, but if no alias exist the
      * database name returned by {@link #getName()} will be used.
-     * 
+     *
      * @return  the java name
      */
     default String getJavaName() {
-        return getAlias().orElse(getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Returns a wrapper of the specified document that implements the 
+     * Returns a wrapper of the specified document that implements the
      * {@link HasAlias} trait. If the specified document already implements the
      * trait, it is returned unwrapped.
-     * 
+     *
      * @param document  the document to wrap
      * @return          the wrapper
      */
     static HasAlias of(Document document) {
-        return viewOf(document, HasAlias.class, HasAliasView::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
 
 /**
  * A wrapper class that makes sure that a given {@link Document} implements the
  * {@link HasAlias} trait.
- * 
+ *
  * @author  Emil Forslund
  * @since   2.3
  */
@@ -78,7 +76,7 @@ class HasAliasView extends AbstractTraitView implements HasAlias {
 
     /**
      * Constructs a new alias view of with the specified parent and data.
-     * 
+     *
      * @param parent         the parent of the wrapped document
      * @param data           the data of the wrapped document
      * @param mainInterface  the main interface of the wrapped document

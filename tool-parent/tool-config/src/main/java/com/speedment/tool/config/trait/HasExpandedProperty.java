@@ -16,27 +16,24 @@
  */
 package com.speedment.tool.config.trait;
 
-
 import com.speedment.tool.config.DocumentProperty;
 import javafx.beans.property.BooleanProperty;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-
 public interface HasExpandedProperty extends DocumentProperty {
 
     default BooleanProperty expandedProperty() {
-        return booleanPropertyOf(ConstantUtil.EXPANDED, this::isExpandedByDefault);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     default boolean isExpanded() {
-        return expandedProperty().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     default boolean isExpandedByDefault() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

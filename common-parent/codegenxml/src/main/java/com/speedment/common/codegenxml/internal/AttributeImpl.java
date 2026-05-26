@@ -17,19 +17,18 @@
 package com.speedment.common.codegenxml.internal;
 
 import com.speedment.common.codegenxml.Attribute;
-
 import java.util.Optional;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
 public final class AttributeImpl implements Attribute {
 
     private String name;
+
     private String value;
+
     private boolean escape;
 
     public AttributeImpl(String name) {
@@ -39,34 +38,31 @@ public final class AttributeImpl implements Attribute {
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getValue() {
-        return Optional.ofNullable(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Attribute setName(String name) {
-        this.name = requireNonNull(name);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Attribute setValue(String value) {
-        this.value = value;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Attribute setEscape(boolean escape) {
-        this.escape = escape;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEscape() {
-        return escape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,12 +17,10 @@
 package com.speedment.runtime.core.db;
 
 import static com.speedment.runtime.core.db.SqlPredicateFragment.of;
-
 import com.speedment.runtime.config.Dbms;
 import com.speedment.runtime.config.Schema;
 import com.speedment.runtime.core.db.metadata.TypeInfoMetaData;
 import com.speedment.runtime.core.internal.db.DbmsTypeDefaultImpl;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -50,7 +48,6 @@ public interface DbmsTypeDefault {
          * {@link Dbms#getIpAddress() host} and a {@link Dbms#getPort()}.
          */
         HOST_AND_PORT,
-
         /**
          * Speedment connects to the database by reading a file from a
          * {@link Dbms#getLocalPath() local path}.
@@ -73,7 +70,7 @@ public interface DbmsTypeDefault {
      * @return  the default schema name
      */
     default Optional<String> getDefaultSchemaName() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,7 +84,7 @@ public interface DbmsTypeDefault {
      * @return  {@code true} if schema names are meaningful, else {@code false}
      */
     default boolean hasSchemaNames() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,7 +98,7 @@ public interface DbmsTypeDefault {
      * @return  {@code true} if dbms names are meaningful, else {@code false}
      */
     default boolean hasDatabaseNames() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,7 +111,7 @@ public interface DbmsTypeDefault {
      *          {@code false}
      */
     default boolean hasDatabaseUsers() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,17 +123,17 @@ public interface DbmsTypeDefault {
      * @return {@code true} if server name is required, otherwise {@code false}
      */
     default boolean hasServerNames() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    // Implementation specifics
 
+    // Implementation specifics
     /**
      * Returns the connection type used in this {@code DbmsType}.
      *
      * @return  the connection type
      */
     default ConnectionType getConnectionType() {
-        return ConnectionType.HOST_AND_PORT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,7 +178,7 @@ public interface DbmsTypeDefault {
      * @return the default server name
      */
     default Optional<String> getDefaultServerName() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,10 +195,11 @@ public interface DbmsTypeDefault {
      * @return the COLLATE fragment needed to make ORDER BY statements sort correctly, using default collation
      */
     default SqlPredicateFragment getCollateFragment() {
-        return of("");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     enum SkipLimitSupport {
+
         STANDARD, ONLY_AFTER_SORTED, NONE
     }
 
@@ -232,6 +230,7 @@ public interface DbmsTypeDefault {
      * The sub-select alias mode.
      */
     enum SubSelectAlias {
+
         /**
          * select count(*) from (select id from user) AS A
          */
@@ -253,6 +252,7 @@ public interface DbmsTypeDefault {
      * The sort by null order insertion. E.g. how is null first/last handled
      */
     enum SortByNullOrderInsertion {
+
         /*
         * ORDER BY col IS NULL, col DESC
          */
@@ -265,7 +265,6 @@ public interface DbmsTypeDefault {
         * ORDER BY col DESC NULLS FIRST
          */
         POST
-
     }
 
     /**
@@ -276,7 +275,6 @@ public interface DbmsTypeDefault {
     SortByNullOrderInsertion getSortByNullOrderInsertion();
 
     static DbmsTypeDefault create() {
-        return new DbmsTypeDefaultImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -21,14 +21,12 @@ import com.speedment.common.injector.State;
 import com.speedment.common.injector.dependency.Dependency;
 import com.speedment.common.injector.execution.Execution;
 import com.speedment.common.injector.internal.util.ReflectionUtil;
-
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Stream;
-
 import static com.speedment.common.injector.MissingArgumentStrategy.SKIP_INVOCATION;
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.joining;
@@ -44,15 +42,10 @@ import static java.util.stream.Collectors.joining;
 public final class ReflectionExecutionImpl<T> extends AbstractExecution<T> {
 
     private final InjectorProxy injectorProxy;
+
     private final Method method;
 
-    public ReflectionExecutionImpl(
-        final Class<T> component,
-        final State state,
-        final Set<Dependency> dependencies,
-        final Method method,
-        final InjectorProxy injectorProxy
-    ) {
+    public ReflectionExecutionImpl(final Class<T> component, final State state, final Set<Dependency> dependencies, final Method method, final InjectorProxy injectorProxy) {
         super(component, state, dependencies, ReflectionUtil.missingArgumentStrategy(method));
         this.method = requireNonNull(method);
         this.injectorProxy = requireNonNull(injectorProxy);
@@ -60,46 +53,20 @@ public final class ReflectionExecutionImpl<T> extends AbstractExecution<T> {
 
     @Override
     public String getName() {
-        return method.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Method getMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean invoke(T component, ClassMapper classMapper)
-        throws IllegalAccessException,
-        InvocationTargetException {
-
-        if (method.getParameterCount() > 0
-            && getMissingArgumentStrategy() == SKIP_INVOCATION
-            && Stream.of(method.getParameters())
-            .map(Parameter::getType)
-            .map(classMapper::applyOrNull)
-            .anyMatch(Objects::isNull)) {
-            // Do not invoke if all arguments are optional
-            // and the arguments are all null
-
-            return false;
-        }
-
-        final Object[] args = Stream.of(method.getParameters())
-            .map(Parameter::getType)
-            .map(classMapper::apply)
-            .toArray();
-
-        injectorProxy.invoke(method, component, args);
-
-        return true;
+    public boolean invoke(T component, ClassMapper classMapper) throws IllegalAccessException, InvocationTargetException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getType().getSimpleName() + "#"
-            + method.getName() + "("
-            + Stream.of(method.getParameters())
-            .map(p -> p.getType().getSimpleName().substring(0, 1))
-            .collect(joining(", ")) + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

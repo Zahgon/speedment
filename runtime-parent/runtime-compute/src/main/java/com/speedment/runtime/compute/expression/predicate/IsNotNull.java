@@ -20,18 +20,16 @@ package com.speedment.runtime.compute.expression.predicate;
  * @author Emil Forslund
  * @since  3.1.2
  */
-public interface IsNotNull<T, R>
-extends NullPredicate<T, R> {
+public interface IsNotNull<T, R> extends NullPredicate<T, R> {
 
     @Override
     default NullPredicateType nullPredicateType() {
-        return NullPredicateType.IS_NOT_NULL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default boolean test(T in) {
-        final R result = expression().apply(in);
-        return result != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override

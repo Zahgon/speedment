@@ -29,36 +29,16 @@ import java.util.List;
 import java.util.function.BiFunction;
 
 /**
- *
  * @author Per Minborg
  */
-public final class SqlHasCreateJoin2
-    extends AbstractSqlHasCreateJoin
-    implements HasCreateJoin2 {
+public final class SqlHasCreateJoin2 extends AbstractSqlHasCreateJoin implements HasCreateJoin2 {
 
-    public SqlHasCreateJoin2(
-        final DbmsHandlerComponent dbmsHandlerComponent,
-        final Project project,
-        final SqlAdapterMapper sqlAdapterMapper,
-        final boolean allowStreamIteratorAndSpliterator
-    ) {
+    public SqlHasCreateJoin2(final DbmsHandlerComponent dbmsHandlerComponent, final Project project, final SqlAdapterMapper sqlAdapterMapper, final boolean allowStreamIteratorAndSpliterator) {
         super(dbmsHandlerComponent, project, sqlAdapterMapper, allowStreamIteratorAndSpliterator);
     }
 
     @Override
-    public <T0, T1, T> Join<T> createJoin(
-        final List<Stage<?>> stages,
-        final BiFunction<T0, T1, T> constructor,
-        final TableIdentifier<T0> t0,
-        final TableIdentifier<T1> t1
-    ) {
-        final SqlFunction<ResultSet, T0> rsMapper0 = rsMapper(stages, 0, t0);
-        final SqlFunction<ResultSet, T1> rsMapper1 = rsMapper(stages, 1, t1);
-        final SqlFunction<ResultSet, T> rsMapper = rs -> constructor.apply(
-            rsMapper0.apply(rs),
-            rsMapper1.apply(rs)
-        );
-        return newJoin(stages, rsMapper);
+    public <T0, T1, T> Join<T> createJoin(final List<Stage<?>> stages, final BiFunction<T0, T1, T> constructor, final TableIdentifier<T0> t0, final TableIdentifier<T1> t1) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

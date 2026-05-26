@@ -26,17 +26,17 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /**
- *
  * @author  Per Minborg
  * @since   2.1.0
  */
-
 public enum Pluralis {
 
     INSTANCE;
 
     private final List<Rule> rules;
+
     private final Set<String> uncountables;
+
     private final Map<String, String> irregulars;
 
     Pluralis() {
@@ -44,25 +44,12 @@ public enum Pluralis {
         uncountables = new HashSet<>();
         irregulars = new HashMap<>();
         init();
-        Collections.reverse(rules); // Search the general rules last
+        // Search the general rules last
+        Collections.reverse(rules);
     }
 
     public String pluralizeJavaIdentifier(String javaIdentifier, JavaLanguageNamer javaLanguageNamer) {
-        requireNonNull(javaIdentifier);
-        int lastCapitalCharacter = -1;
-        for (int i = 0; i < javaIdentifier.length(); i++) {
-            if (Character.isUpperCase(javaIdentifier.charAt(i))) {
-                lastCapitalCharacter = i;
-            }
-        }
-        if (lastCapitalCharacter == -1) {
-            return pluralize(javaIdentifier);
-        } else {
-            final String firstPartOfWord = javaIdentifier.substring(0, lastCapitalCharacter);
-            final String lastPartOfWord = javaIdentifier.substring(lastCapitalCharacter);
-            final String pluralOflastPartOfWord = pluralize(lastPartOfWord);
-            return firstPartOfWord + javaLanguageNamer.javaTypeName(pluralOflastPartOfWord);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,25 +59,7 @@ public enum Pluralis {
      * @return a plural version in normalized form of the given word
      */
     public String pluralize(String word) {
-        requireNonNull(word);
-        final String normalized = normalize(word);
-        if (normalized.length() == 0) {
-            return normalized;
-        }
-        if (isUncountable(normalized)) {
-            return normalized;
-        }
-        if (isIrregular(word)) {
-            return irregulars.get(normalized);
-        }
-
-        for (Rule rule : rules) {
-            final Optional<String> result = rule.apply(normalized);
-            if (result.isPresent()) {
-                return result.get();
-            }
-        }
-        return normalized;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,20 +70,7 @@ public enum Pluralis {
      * @return a textual representation of an ordinal
      */
     public String ordinalize(final int number) {
-        final int remainder = Math.abs(number % 100);
-        final String numberStr = Integer.toString(number);
-        if (remainder < 10) {
-            if (remainder == 1) {
-                return numberStr + "st";
-            }
-            if (remainder == 2) {
-                return numberStr + "nd";
-            }
-            if (remainder == 3) {
-                return numberStr + "rd";
-            }
-        }
-        return numberStr + "th";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,30 +80,23 @@ public enum Pluralis {
      * @return if the provided word is considered as an uncountable
      */
     public boolean isUncountable(String word) {
-        requireNonNull(word);
-        return uncountables.contains(normalize(word));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIrregular(String word) {
-        requireNonNull(word);
-        return irregulars.containsKey(normalize(word));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addRule(String rule, String replacement) {
-        requireNonNull(rule);
-        requireNonNull(replacement);
-        rules.add(new Rule(rule, replacement));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addIrregular(String singular, String plural) {
-        requireNonNull(singular);
-        requireNonNull(plural);
-        irregulars.put(normalize(singular), normalize(plural));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUncountable(String... words) {
-        requireNonNullElements(words);
-        Stream.of(words).map(normalizeMapper()).forEach(uncountables::add);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String normalize(String input) {
@@ -156,7 +105,7 @@ public enum Pluralis {
     }
 
     public Function<String, String> normalizeMapper() {
-        return s -> Optional.ofNullable(s).orElse("").trim().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void init() {
@@ -180,25 +129,25 @@ public enum Pluralis {
         addRule("([m|l])ice$", "$1ice");
         addRule("^(ox)$", "$1en");
         addRule("(quiz)$", "$1zes");
-
         addIrregular("woman", "women");
         addIrregular("man", "men");
         addIrregular("child", "children");
         addIrregular("sex", "sexes");
         addIrregular("person", "people");
-
         addUncountable("furniture", "equipment", "information", "rice", "money", "species", "series", "fish", "sheep", "data");
     }
 
     private static final class Rule implements Function<String, Optional<String>> {
 
         private final String expression;
+
         private final Pattern expressionPattern;
+
         private final String replacement;
 
         private Rule(final String expression, final String replacement) {
             this.expression = requireNonNull(expression);
-            this.replacement =requireNonNull(replacement);
+            this.replacement = requireNonNull(replacement);
             this.expressionPattern = Pattern.compile(expression, Pattern.CASE_INSENSITIVE);
         }
 
@@ -213,40 +162,22 @@ public enum Pluralis {
          */
         @Override
         public Optional<String> apply(String input) {
-            final Matcher matcher = expressionPattern.matcher(input);
-            if (!matcher.find()) {
-                return Optional.empty();
-            }
-            return Optional.ofNullable(matcher.replaceAll(replacement));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            int hash = 3;
-            hash = 41 * hash + Objects.hashCode(expression);
-            hash = 41 * hash + Objects.hashCode(replacement);
-            return hash;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object obj) {
-            if (obj == null) {
-                return false;
-            }
-            if (getClass() != obj.getClass()) {
-                return false;
-            }
-            final Rule other = (Rule) obj;
-            if (!Objects.equals(this.expression, other.expression)) {
-                return false;
-            }
-            return Objects.equals(this.replacement, other.replacement);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return expression + " -> " + replacement;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

@@ -18,10 +18,8 @@ package com.speedment.common.codegen.internal.model;
 
 import com.speedment.common.codegen.model.LicenseTerm;
 import com.speedment.common.codegen.model.trait.HasLicenseTerm;
-
 import java.util.Objects;
 import java.util.Optional;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -29,13 +27,14 @@ import static java.util.Objects.requireNonNull;
  * This class should not be instantiated directly. Instead you should call the
  * {@link LicenseTerm#of()} method to get an instance. In that way, you can later
  * change the implementing class without modifying the using code.
- * 
+ *
  * @author Per Minborg
  * @see    LicenseTerm
  */
 public final class LicenseTermImpl implements LicenseTerm {
 
     private HasLicenseTerm<?> parent;
+
     private String text;
 
     /**
@@ -58,7 +57,7 @@ public final class LicenseTermImpl implements LicenseTerm {
      * @param text  the text
      */
     public LicenseTermImpl(final String text) {
-        this.text    = requireNonNull(text);
+        this.text = requireNonNull(text);
     }
 
     /**
@@ -67,61 +66,41 @@ public final class LicenseTermImpl implements LicenseTerm {
      * @param prototype the prototype
      */
     protected LicenseTermImpl(final LicenseTerm prototype) {
-        text    = requireNonNull(prototype).getText();
+        text = requireNonNull(prototype).getText();
     }
 
     @Override
     public LicenseTerm setParent(HasLicenseTerm<?> parent) {
-        this.parent = parent;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<HasLicenseTerm<?>> getParent() {
-        return Optional.ofNullable(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LicenseTerm setText(String text) {
-        this.text = text;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LicenseTermImpl copy() {
-        return new LicenseTermImpl(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 29 * hash + HashUtil.identityHashForParent(this);
-        hash = 29 * hash + Objects.hashCode(this.text);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final LicenseTermImpl other = (LicenseTermImpl) obj;
-        if (!Objects.equals(this.parent, other.parent)) {
-            return false;
-        }
-        return Objects.equals(this.text, other.text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

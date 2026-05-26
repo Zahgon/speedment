@@ -20,7 +20,6 @@ import com.speedment.runtime.config.trait.HasEnumConstants;
 import com.speedment.runtime.config.trait.HasEnumConstantsUtil;
 import com.speedment.tool.config.DocumentProperty;
 import javafx.beans.property.StringProperty;
-
 import java.util.Optional;
 
 /**
@@ -30,8 +29,7 @@ import java.util.Optional;
  * @author Emil Forslund
  * @since  3.0.10
  */
-public interface HasEnumConstantsProperty
-extends DocumentProperty, HasEnumConstants {
+public interface HasEnumConstantsProperty extends DocumentProperty, HasEnumConstants {
 
     /**
      * Observable property for the {@link #getEnumConstants()}-fields. The value
@@ -40,13 +38,11 @@ extends DocumentProperty, HasEnumConstants {
      * @return  the observable property for enum constants
      */
     default StringProperty enumConstantsProperty() {
-        return stringPropertyOf(HasEnumConstantsUtil.ENUM_CONSTANTS,
-            () -> HasEnumConstants.super.getEnumConstants().orElse(null)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Optional<String> getEnumConstants() {
-        return Optional.ofNullable(enumConstantsProperty().get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

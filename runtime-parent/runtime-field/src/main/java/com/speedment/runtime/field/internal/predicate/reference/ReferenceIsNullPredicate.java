@@ -18,20 +18,17 @@ package com.speedment.runtime.field.internal.predicate.reference;
 
 import com.speedment.runtime.field.internal.predicate.AbstractFieldPredicate;
 import com.speedment.runtime.field.trait.HasReferenceValue;
-
 import static com.speedment.runtime.field.predicate.PredicateType.IS_NULL;
 
 /**
- *
  * @param <ENTITY>  the entity type
  * @param <D>       the database type
  * @param <V>       the value type
- * 
+ *
  * @author  Per Minborg
  * @since   2.2.0
  */
-public final class ReferenceIsNullPredicate<ENTITY, D, V>
-extends AbstractFieldPredicate<ENTITY, HasReferenceValue<ENTITY, D, V>> {
+public final class ReferenceIsNullPredicate<ENTITY, D, V> extends AbstractFieldPredicate<ENTITY, HasReferenceValue<ENTITY, D, V>> {
 
     public ReferenceIsNullPredicate(HasReferenceValue<ENTITY, D, V> field) {
         super(IS_NULL, field, entity -> entity == null || field.get(entity) == null);
@@ -39,6 +36,6 @@ extends AbstractFieldPredicate<ENTITY, HasReferenceValue<ENTITY, D, V>> {
 
     @Override
     public ReferenceIsNotNullPredicate<ENTITY, D, V> negate() {
-        return new ReferenceIsNotNullPredicate<>(getField());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

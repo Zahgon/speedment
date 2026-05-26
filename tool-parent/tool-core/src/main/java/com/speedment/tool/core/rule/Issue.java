@@ -16,61 +16,62 @@
  */
 package com.speedment.tool.core.rule;
 
-
-
 /**
  * Represents an issue that has been encountered during validation of the installed
- * {@link Rule}. 
+ * {@link Rule}.
  *
  * @author Simon Jonasson
  * @since 3.0.0
  */
 public interface Issue {
+
     /**
      * A measure of severity of the Issue
      */
-    enum Level{ 
+    enum Level {
+
         /**
          * Indicates something the user should be aware of, but will not prevent
          * code generation
          */
         WARNING("Warning"),
-        
         /**
          * Indicates a problem in the current configuration that the user has
          * to fix before code generation can be performed
          */
         ERROR("Error");
-    
+
         private final String value;
 
-        Level(String value){
+        Level(String value) {
             this.value = value;
         }
-        
+
         @Override
-        public String toString(){ return "["+value+"]"; }
+        public String toString() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
 
     /**
      * The title of the issue. Consider this the Issue summary
-     * 
+     *
      * @return  the title
      */
     String getTitle();
-    
+
     /**
-     * The description of the issue. This should contain instructions for 
+     * The description of the issue. This should contain instructions for
      * the user on how to fix the issue at hand.
-     * 
+     *
      * @return  the description
      */
     String getDescription();
-    
+
     /**
      * The severity of this issue. A {@link Level#WARNING} does not hinder code
      * generation, whereas a {@link Level#ERROR} will hinder code generation.
-     * 
+     *
      * @return  the level
      */
     Level getLevel();

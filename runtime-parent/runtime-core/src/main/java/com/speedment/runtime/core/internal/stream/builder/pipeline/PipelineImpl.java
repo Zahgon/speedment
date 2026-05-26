@@ -28,16 +28,17 @@ import java.util.function.Supplier;
 import java.util.stream.*;
 
 /**
- *
  * @author pemi
  * @param <E> The type element that the last PipelineImpl holds
- *
  */
 public final class PipelineImpl<E> implements Pipeline, ReferencePipeline<E>, IntPipeline, LongPipeline, DoublePipeline {
 
     private final LinkedList<Action<?, ?>> list;
+
     private Supplier<BaseStream<?, ?>> initialSupplier;
+
     private boolean parallel;
+
     private boolean ordered;
 
     public PipelineImpl(Supplier<BaseStream<?, ?>> initialSupplier) {
@@ -49,36 +50,36 @@ public final class PipelineImpl<E> implements Pipeline, ReferencePipeline<E>, In
 
     @SuppressWarnings("rawtypes")
     public Class<? extends BaseStream> getLastStreamClass() {
-        return getLast().resultStreamClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public <S extends BaseStream<E, S>> BaseStream<E, S> getAsBaseStream() {
-        return (BaseStream<E, S>) getStream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public Stream<E> getAsReferenceStream() {
-        return (Stream<E>) getStream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public IntStream getAsIntStream() {
-        return (IntStream) getStream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public LongStream getAsLongStream() {
-        return (LongStream) getStream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public DoubleStream getAsDoubleStream() {
-        return (DoubleStream) getStream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private BaseStream<E, ?> getStream() {
@@ -86,7 +87,6 @@ public final class PipelineImpl<E> implements Pipeline, ReferencePipeline<E>, In
         for (Action<?, ?> action : this) {
             result = cast(result, action);
         }
-        
         // Convey pipeline parallelism and ordering
         // setting to the destination stream.
         if (parallel) {
@@ -97,7 +97,6 @@ public final class PipelineImpl<E> implements Pipeline, ReferencePipeline<E>, In
         if (!ordered) {
             result.unordered();
         }
-        
         @SuppressWarnings("unchecked")
         final BaseStream<E, ?> castedResult = (BaseStream<E, ?>) result;
         return castedResult;
@@ -114,121 +113,116 @@ public final class PipelineImpl<E> implements Pipeline, ReferencePipeline<E>, In
     // Delegators
     @Override
     public Action<?, ?> getFirst() {
-        return list.getFirst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Action<?, ?> getLast() {
-        return list.getLast();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Action<?, ?> removeFirst() {
-        return list.removeFirst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Action<?, ?> removeLast() {
-        return list.removeLast();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public boolean removeIf(Predicate<? super Action<?, ?>> filter) {
-        return list.removeIf(filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addFirst(Action<?, ?> e) {
-        requireNonNull(e);
-        list.addFirst(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addLast(Action<?, ?> e) {
-        requireNonNull(e);
-        list.addLast(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return list.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean add(Action<?, ?> e) {
-        requireNonNull(e);
-        return list.add(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clear() {
-        list.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Action<?, ?> get(int index) {
-        return list.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void add(int index, Action<?, ?> element) {
-        requireNonNull(element);
-        list.add(index, element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Action<?, ?> remove(int index) {
-        return list.remove(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<Action<?, ?>> iterator() {
-        return list.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return list.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return list.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Action<?, ?>> stream() {
-        return list.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Supplier<BaseStream<?, ?>> getInitialSupplier() {
-        return initialSupplier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setInitialSupplier(Supplier<BaseStream<?, ?>> initialSupplier) {
-        this.initialSupplier = Objects.requireNonNull(initialSupplier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isParallel() {
-        return parallel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setParallel(boolean parallel) {
-        this.parallel = parallel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOrdered() {
-        return ordered;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setOrdered(boolean ordered) {
-        this.ordered = ordered;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

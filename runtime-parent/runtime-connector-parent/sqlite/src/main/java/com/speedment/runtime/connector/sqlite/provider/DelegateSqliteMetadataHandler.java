@@ -26,7 +26,6 @@ import com.speedment.runtime.connector.sqlite.internal.SqliteMetadataHandlerImpl
 import com.speedment.runtime.core.component.ProjectComponent;
 import com.speedment.runtime.core.component.connectionpool.ConnectionPoolComponent;
 import com.speedment.runtime.core.util.ProgressMeasure;
-
 import java.sql.SQLException;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Predicate;
@@ -35,25 +34,22 @@ public final class DelegateSqliteMetadataHandler implements SqliteMetadataHandle
 
     private final SqliteMetadataHandlerImpl inner;
 
-    public DelegateSqliteMetadataHandler(
-        final ConnectionPoolComponent connectionPool,
-        final ProjectComponent projects
-    ) {
+    public DelegateSqliteMetadataHandler(final ConnectionPoolComponent connectionPool, final ProjectComponent projects) {
         this.inner = new SqliteMetadataHandlerImpl(connectionPool, projects);
     }
 
     @ExecuteBefore(State.RESOLVED)
     public void initSqlTypeMappingHelper(Injector injector) {
-        inner.initSqlTypeMappingHelper(injector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDbmsInfoString(Dbms dbms) throws SQLException {
-        return inner.getDbmsInfoString(dbms);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<Project> readSchemaMetadata(Dbms dbms, ProgressMeasure progress, Predicate<String> filterCriteria) {
-        return inner.readSchemaMetadata(dbms, progress, filterCriteria);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

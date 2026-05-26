@@ -30,31 +30,11 @@ import java.util.regex.Pattern;
  */
 public final class SemanticVersionComparator implements Comparator<String> {
 
-    private static final Pattern NUMERIC =
-        Pattern.compile("^[0-9]+$");
+    private static final Pattern NUMERIC = Pattern.compile("^[0-9]+$");
 
     @Override
     public int compare(String first, String second) {
-        if (first == null || second == null) {
-            return first == null ? 1 : -1;
-        } else {
-            final String[] firstWords  = first.split("(\\.|-)");
-            final String[] secondWords = second.split("(\\.|-)");
-            for (int i = 0; i < Math.min(firstWords.length, secondWords.length); i++) {
-                final OptionalInt j = compareWords(firstWords[i], secondWords[i]);
-                if (j.isPresent()) return j.getAsInt();
-            }
-
-            // If first has more words, it is considered greater
-            // (1.0 > 1.0-SNAPSHOT)
-            if (firstWords.length < secondWords.length) {
-                return 1;
-            } else if (firstWords.length > secondWords.length) {
-                return -1;
-            } else {
-                return 0;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private OptionalInt compareWords(String firstWord, String secondWord) {
@@ -62,28 +42,24 @@ public final class SemanticVersionComparator implements Comparator<String> {
         if (firstWord.equals(secondWord)) {
             return OptionalInt.empty();
         }
-
         // Snapshots are considered < than everything.
         if ("SNAPSHOT".equals(firstWord)) {
             return OptionalInt.of(-1);
         } else if ("SNAPSHOT".equals(secondWord)) {
             return OptionalInt.of(1);
         }
-
         // Releases are considered > than everything.
         if ("RELEASE".equals(firstWord)) {
             return OptionalInt.of(1);
         } else if ("RELEASE".equals(secondWord)) {
             return OptionalInt.of(-1);
         }
-
         // Since neither is a release, an early access is > than everything else.
         if ("EA".equals(firstWord)) {
             return OptionalInt.of(1);
         } else if ("EA".equals(secondWord)) {
             return OptionalInt.of(-1);
         }
-
         final OptionalInt c = compareNonNumericChars(firstWord, secondWord);
         return c.isPresent() ? c : OptionalInt.empty();
     }
@@ -93,22 +69,27 @@ public final class SemanticVersionComparator implements Comparator<String> {
         // should begin by comparing those.
         final Matcher fn = NUMERIC.matcher(firstWord);
         final Matcher sn = NUMERIC.matcher(secondWord);
-
         if (fn.find()) {
-            if (sn.find()) { // Both are numeric
+            if (sn.find()) {
+                // Both are numeric
                 final int f = Integer.parseInt(fn.group());
                 final int s = Integer.parseInt(sn.group());
                 final int c = Integer.compare(f, s);
-                if (c != 0) return OptionalInt.of(c);
-            } else { // secondWord is not numeric. We are not equal.
+                if (c != 0)
+                    return OptionalInt.of(c);
+            } else {
+                // secondWord is not numeric. We are not equal.
                 return OptionalInt.of(firstWord.compareTo(secondWord));
             }
         } else {
-            if (sn.find()) { // secondWord is numeric but firstWord isn't
+            if (sn.find()) {
+                // secondWord is numeric but firstWord isn't
                 return OptionalInt.of(firstWord.compareTo(secondWord));
-            } else { // Neither is numeric
+            } else {
+                // Neither is numeric
                 final int c = firstWord.compareTo(secondWord);
-                if (c != 0) return OptionalInt.of(c);
+                if (c != 0)
+                    return OptionalInt.of(c);
             }
         }
         return OptionalInt.empty();

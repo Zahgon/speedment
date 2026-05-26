@@ -24,12 +24,9 @@ import com.speedment.generator.translator.AbstractJavaClassTranslator;
 import com.speedment.runtime.application.AbstractApplicationBuilder;
 import com.speedment.runtime.application.AbstractSpeedment;
 import com.speedment.runtime.config.Project;
-
-
 import java.lang.reflect.Type;
 
 /**
- *
  * @author Emil Forslund
  * @since  3.0.0
  */
@@ -41,35 +38,25 @@ public final class GeneratedApplicationImplTranslator extends AbstractJavaClassT
 
     @Override
     protected String getClassOrInterfaceName() {
-        return "Generated" + getSupport().typeName(getSupport().projectOrThrow()) + "ApplicationImpl";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isInGeneratedPackage() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Class makeCodeGenModel(File file) {
-        return newBuilder(file, getClassOrInterfaceName())
-            .forEveryProject((clazz, project) ->
-                clazz.public_()
-                    .setSupertype(AbstractSpeedment.class)
-                    .add(generatedType())
-            ).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     protected String getJavadocRepresentText() {
-        return "The generated {@link " + AbstractApplicationBuilder.class.getName() + 
-            "} implementation class for the {@link " + Project.class.getName() + 
-            "} named " + getSupport().projectOrThrow().getId() + ".";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private Type generatedType() {
-        return SimpleType.create(
-            getSupport().basePackageName() + ".generated.Generated" + 
-            getSupport().typeName(getSupport().projectOrThrow()) + "Application"
-        );
+        return SimpleType.create(getSupport().basePackageName() + ".generated.Generated" + getSupport().typeName(getSupport().projectOrThrow()) + "Application");
     }
 }

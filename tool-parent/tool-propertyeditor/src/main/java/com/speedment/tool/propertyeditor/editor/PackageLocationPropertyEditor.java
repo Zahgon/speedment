@@ -20,15 +20,12 @@ import com.speedment.tool.config.ProjectProperty;
 import com.speedment.tool.propertyeditor.PropertyEditor;
 import com.speedment.tool.propertyeditor.item.DefaultTextFieldItem;
 import javafx.beans.property.SimpleStringProperty;
-
 import java.util.stream.Stream;
-
 import static com.speedment.runtime.config.ProjectUtil.DEFAULT_PACKAGE_LOCATION;
 
 /**
- *
  * @param <T>  the document type
- * 
+ *
  * @author  Simon Jonasson
  * @since   3.0.0
  */
@@ -36,14 +33,6 @@ public class PackageLocationPropertyEditor<T extends ProjectProperty> implements
 
     @Override
     public Stream<Item> fieldsFor(T document) {
-        return Stream.of(
-            new DefaultTextFieldItem(
-                "Package Location",
-                new SimpleStringProperty(DEFAULT_PACKAGE_LOCATION),
-                document.packageLocationProperty(),
-                "The folder to store all generated files in. This should be a relative name from the working directory."
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

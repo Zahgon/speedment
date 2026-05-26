@@ -21,7 +21,6 @@ import com.speedment.runtime.config.identifier.trait.HasSchemaId;
 import com.speedment.runtime.config.identifier.trait.HasTableId;
 import com.speedment.runtime.config.internal.identifier.TableIdentifierImpl;
 import com.speedment.runtime.config.util.DocumentDbUtil;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -45,8 +44,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @since  3.0.1
  * @see DocumentDbUtil
  */
-public interface TableIdentifier<ENTITY>
-extends HasDbmsId, HasSchemaId, HasTableId {
+public interface TableIdentifier<ENTITY> extends HasDbmsId, HasSchemaId, HasTableId {
 
     /**
      * Returns a {@link SchemaIdentifier} that represents the schema that this
@@ -55,7 +53,7 @@ extends HasDbmsId, HasSchemaId, HasTableId {
      * @return  the schema identifier
      */
     default SchemaIdentifier<ENTITY> asSchemaIdentifier() {
-        return SchemaIdentifier.of(getDbmsId(), getSchemaId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,28 +64,18 @@ extends HasDbmsId, HasSchemaId, HasTableId {
      * @return          the column identifier
      */
     default ColumnIdentifier<ENTITY> asColumnIdentifier(String columnId) {
-        return ColumnIdentifier.of(
-            getDbmsId(),
-            getSchemaId(),
-            getTableId(),
-            columnId
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     class Hidden {
-        private Hidden() {}
 
-        private static final Map<TableIdentifier<?>, TableIdentifier<?>>
-            INTERNED = new ConcurrentHashMap<>();
+        private Hidden() {
+        }
+
+        private static final Map<TableIdentifier<?>, TableIdentifier<?>> INTERNED = new ConcurrentHashMap<>();
     }
 
-    static <ENTITY> TableIdentifier<ENTITY>
-    of(String dbmsId, String schemaId, String tableId) {
-        final TableIdentifier<ENTITY> newId = new TableIdentifierImpl<>(dbmsId, schemaId, tableId);
-        Hidden.INTERNED.putIfAbsent(newId, newId);
-
-        @SuppressWarnings("unchecked")
-        final TableIdentifier<ENTITY> result = (TableIdentifier<ENTITY>) Hidden.INTERNED.get(newId);
-        return result;
+    static <ENTITY> TableIdentifier<ENTITY> of(String dbmsId, String schemaId, String tableId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

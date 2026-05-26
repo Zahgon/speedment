@@ -18,7 +18,6 @@ package com.speedment.runtime.typemapper.time;
 
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.lang.reflect.Type;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
@@ -36,31 +35,30 @@ import java.time.LocalDateTime;
  *
  * @author Simon Jonasson
  */
-public class TimestampToLocalDateTimeMapper implements TypeMapper<Timestamp, LocalDateTime>{
+public class TimestampToLocalDateTimeMapper implements TypeMapper<Timestamp, LocalDateTime> {
 
     @Override
     public String getLabel() {
-        return "Timestamp to LocalDateTime";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getJavaType(Column column) {
-        return LocalDateTime.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LocalDateTime toJavaType(Column column, Class<?> entityType, Timestamp value) {
-        return value == null ? null : value.toLocalDateTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Timestamp toDatabaseType(LocalDateTime value) {
-        return value == null ? null : Timestamp.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Ordering getOrdering() {
-        return Ordering.RETAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

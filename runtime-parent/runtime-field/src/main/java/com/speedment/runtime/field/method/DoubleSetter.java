@@ -30,31 +30,28 @@ import static java.util.Objects.requireNonNull;
  *         void setXXX(double value);
  *     }
  * }
- * 
+ *
  * @param <ENTITY> the entity
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
 @FunctionalInterface
 public interface DoubleSetter<ENTITY> extends Setter<ENTITY> {
-    
+
     /**
      * Sets the member represented by this setter in the specified instance to
      * the specified value, returning a reference to the same instance as
      * result.
-     * 
+     *
      * @param instance the instance to set it in
      * @param value    the new value
      */
     void setAsDouble(ENTITY instance, double value);
-    
+
     @Override
     default void set(ENTITY instance, Object value) {
-        requireNonNull(value, "Attempting to set primitive double field to null.");
-        @SuppressWarnings("unchecked")
-        final Double casted = (Double) value;
-        setAsDouble(instance, casted);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

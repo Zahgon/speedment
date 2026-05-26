@@ -19,13 +19,11 @@ package com.speedment.runtime.core.internal.db;
 import com.speedment.common.injector.Injector;
 import com.speedment.common.injector.annotation.ExecuteBefore;
 import com.speedment.runtime.core.db.DriverComponent;
-
 import java.lang.reflect.InvocationTargetException;
 import java.sql.Driver;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
-
 import static com.speedment.common.injector.State.STARTED;
 import static java.util.Objects.requireNonNull;
 
@@ -41,6 +39,7 @@ public final class DriverComponentImpl implements DriverComponent {
     // And yes, we should not put Optionals in Maps but
     // here it was so convenient.  :-)
     private final Map<String, Optional<Driver>> cache;
+
     private Injector injector;
 
     public DriverComponentImpl() {
@@ -49,23 +48,19 @@ public final class DriverComponentImpl implements DriverComponent {
 
     @ExecuteBefore(STARTED)
     public void setInjector(Injector injector) {
-        this.injector = injector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Driver> driver(String driverName) {
-        return cache.computeIfAbsent(driverName, this::driverHelper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<Driver> driverHelper(String driverName) {
         requireNonNull(driverName);
         Driver driver = null;
         try {
-            final Class<?> driverClass = Class.forName(
-                driverName,
-                true,
-                injector.classLoader()
-            );
+            final Class<?> driverClass = Class.forName(driverName, true, injector.classLoader());
             if (Driver.class.isAssignableFrom(driverClass)) {
                 driver = (Driver) driverClass.getDeclaredConstructor().newInstance();
             }
@@ -78,13 +73,10 @@ public final class DriverComponentImpl implements DriverComponent {
                 if (Driver.class.isAssignableFrom(driverClass)) {
                     driver = (Driver) driverClass.getDeclaredConstructor().newInstance();
                 }
-            } catch (final ClassNotFoundException | IllegalAccessException
-                | InstantiationException | NoSuchMethodException
-                | InvocationTargetException ex2) {
+            } catch (final ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | InvocationTargetException ex2) {
                 // Do nothing.
             }
-        } catch (IllegalAccessException | InstantiationException
-            | NoSuchMethodException | InvocationTargetException ex3) {
+        } catch (IllegalAccessException | InstantiationException | NoSuchMethodException | InvocationTargetException ex3) {
             // Do nothing.
         }
         return Optional.ofNullable(driver);

@@ -21,23 +21,15 @@ import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegenxml.Attribute;
 import com.speedment.common.codegenxml.internal.view.trait.HasNameView;
 import com.speedment.common.codegenxml.internal.view.trait.HasValueView;
-
 import java.util.Optional;
 
 /**
- *
  * @author Per Minborg
  */
-public class AttributeView implements Transform<Attribute, String>, 
-        HasNameView<Attribute>, HasValueView<Attribute> {
+public class AttributeView implements Transform<Attribute, String>, HasNameView<Attribute>, HasValueView<Attribute> {
 
     @Override
     public Optional<String> transform(Generator gen, Attribute model) {
-        return Optional.of(transformName(model) +
-            (model.isEscape()
-                ? transformValue(model)
-                : model.getValue()
-            ).map(s -> "=\"" + s + "\"").orElse("")
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

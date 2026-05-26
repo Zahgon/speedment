@@ -30,31 +30,28 @@ import static java.util.Objects.requireNonNull;
  *         void setXXX(float value);
  *     }
  * }
- * 
+ *
  * @param <ENTITY> the entity
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
 @FunctionalInterface
 public interface FloatSetter<ENTITY> extends Setter<ENTITY> {
-    
+
     /**
      * Sets the member represented by this setter in the specified instance to
      * the specified value, returning a reference to the same instance as
      * result.
-     * 
+     *
      * @param instance the instance to set it in
      * @param value    the new value
      */
     void setAsFloat(ENTITY instance, float value);
-    
+
     @Override
     default void set(ENTITY instance, Object value) {
-        requireNonNull(value, "Attempting to set primitive float field to null.");
-        @SuppressWarnings("unchecked")
-        final Float casted = (Float) value;
-        setAsFloat(instance, casted);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

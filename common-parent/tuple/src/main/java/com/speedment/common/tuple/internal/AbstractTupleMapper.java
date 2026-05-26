@@ -17,37 +17,34 @@
 package com.speedment.common.tuple.internal;
 
 import com.speedment.common.tuple.TupleMapper;
-
 import java.util.function.Function;
-
 import static java.util.Objects.requireNonNull;
 
 public abstract class AbstractTupleMapper<T, R> implements TupleMapper<T, R> {
 
     private final Function<T, ?>[] mappers;
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     protected AbstractTupleMapper(int degree) {
         this.mappers = new Function[degree];
     }
 
     @Override
     public final int degree() {
-        return mappers.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Function<T, ?> get(int index) {
-        return mappers[index];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     protected final <C> Function<T, C> getAndCast(int index) {
-        return (Function<T, C>) mappers[index];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected final void set(int index, Function<T, ?> mapper) {
-        mappers[index] = requireNonNull(mapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

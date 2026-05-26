@@ -21,11 +21,9 @@ import com.speedment.common.injector.annotation.WithState;
 import com.speedment.runtime.connector.mariadb.MariaDbComponent;
 import com.speedment.runtime.connector.mariadb.MariaDbDbmsType;
 import com.speedment.runtime.core.component.DbmsHandlerComponent;
-
 import static com.speedment.common.injector.State.INITIALIZED;
 
 /**
- *
  * @author Per Minborg
  * @author Emil Forslund
  * @since 1.0.0
@@ -33,11 +31,7 @@ import static com.speedment.common.injector.State.INITIALIZED;
 public final class StandardMariaDbComponent implements MariaDbComponent {
 
     @ExecuteBefore(INITIALIZED)
-    public void onInitialize(
-        final @WithState(INITIALIZED) DbmsHandlerComponent dbmsHandlerComponent,
-        final @WithState(INITIALIZED) MariaDbDbmsType mariaDbDbmsType
-    ) {
-        dbmsHandlerComponent.install(mariaDbDbmsType);
+    public void onInitialize(@WithState(INITIALIZED) final DbmsHandlerComponent dbmsHandlerComponent, @WithState(INITIALIZED) final MariaDbDbmsType mariaDbDbmsType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

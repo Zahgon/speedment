@@ -22,117 +22,97 @@ import com.speedment.runtime.compute.ToByte;
 import com.speedment.runtime.compute.ToByteNullable;
 import com.speedment.runtime.compute.ToDoubleNullable;
 import com.speedment.runtime.compute.expression.NullableExpression;
-
 import java.util.Objects;
 import java.util.function.Predicate;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * @author Emil Forslund
  * @since  3.1.0
  */
-public final class ToByteNullableImpl<T>
-implements NullableExpression<T, ToByte<T>>, ToByteNullable<T> {
+public final class ToByteNullableImpl<T> implements NullableExpression<T, ToByte<T>>, ToByteNullable<T> {
 
     private final ToByte<T> original;
+
     private final Predicate<T> isNull;
 
     public ToByteNullableImpl(ToByte<T> original, Predicate<T> isNull) {
         this.original = requireNonNull(original);
-        this.isNull   = requireNonNull(isNull);
+        this.isNull = requireNonNull(isNull);
     }
 
     @Override
     public ToByte<T> inner() {
-        return original;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Predicate<T> isNullPredicate() {
-        return isNull;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Byte apply(T t) {
-        return isNull.test(t) ? null : original.applyAsByte(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte applyAsByte(T t) {
-        return original.applyAsByte(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ToByte<T> orThrow() {
-        return original;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ToByte<T> orElseGet(ToByte<T> getter) {
-        return t -> isNull.test(t)
-            ? getter.applyAsByte(t)
-            : original.applyAsByte(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ToByte<T> orElse(Byte value) {
-        return t -> isNull.test(t) ? value : original.applyAsByte(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ToDoubleNullable<T> mapToDoubleIfPresent(ByteToDoubleFunction mapper) {
-        return t -> isNull.test(t) ? null
-            : mapper.applyAsDouble(original.applyAsByte(t));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ToByteNullable<T> mapIfPresent(ByteUnaryOperator mapper) {
-        return t -> isNull.test(t) ? null
-            : mapper.applyAsByte(original.applyAsByte(t));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long hash(T object) {
-        return isNull.test(object)
-            ? (0xff + 1) // Will never occur naturally
-            : original.applyAsByte(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compare(T first, T second) {
-        final boolean f = isNull(first);
-        final boolean s = isNull(second);
-        if (f && s) return 0;
-        else if (f) return 1;
-        else if (s) return -1;
-        else return Byte.compare(
-            original.applyAsByte(first),
-            original.applyAsByte(second)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNull(T object) {
-        return isNull.test(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNotNull(T object) {
-        return !isNull.test(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        else if (!(o instanceof NullableExpression)) return false;
-        final NullableExpression<?, ?> that = (NullableExpression<?, ?>) o;
-        return Objects.equals(original, that.inner()) &&
-            Objects.equals(isNull, that.isNullPredicate());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(original, isNull);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -27,11 +27,9 @@ import com.speedment.runtime.core.component.connectionpool.ConnectionDecorator;
 import com.speedment.runtime.core.component.connectionpool.ConnectionPoolComponent;
 import com.speedment.runtime.core.component.connectionpool.PoolableConnection;
 import com.speedment.runtime.core.internal.component.ConnectionPoolComponentImpl;
-
 import java.sql.Connection;
 
 /**
- *
  * @author Per Minborg
  * @since 3.2.0
  */
@@ -40,64 +38,57 @@ public final class DelegateConnectionPoolComponent implements ConnectionPoolComp
     private final ConnectionPoolComponentImpl inner;
 
     @Inject
-    public DelegateConnectionPoolComponent(
-        final ConnectionDecorator connectionDecorator,
-        final DbmsHandlerComponent dbmsHandlerComponent,
-        final PasswordComponent passwordComponent,
-        final @Config(name = "connectionpool.maxAge", value = "30000") long maxAge,
-        final @Config(name = "connectionpool.maxRetainSize", value = "32") int maxRetainSize
-    ) {
+    public DelegateConnectionPoolComponent(final ConnectionDecorator connectionDecorator, final DbmsHandlerComponent dbmsHandlerComponent, final PasswordComponent passwordComponent, @Config(name = "connectionpool.maxAge", value = "30000") final long maxAge, @Config(name = "connectionpool.maxRetainSize", value = "32") final int maxRetainSize) {
         inner = new ConnectionPoolComponentImpl(connectionDecorator, dbmsHandlerComponent, passwordComponent, maxAge, maxRetainSize);
     }
 
     @ExecuteBefore(State.STOPPED)
     public void closeOpenConnections() {
-        inner.closeOpenConnections();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public PoolableConnection getConnection(Dbms dbms) {
-        return inner.getConnection(dbms);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public PoolableConnection getConnection(String uri, String user, char[] password) {
-        return inner.getConnection(uri, user, password);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Connection newConnection(Dbms dbms) {
-        return inner.newConnection(dbms);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Connection newConnection(String uri, String username, char[] password) {
-        return inner.newConnection(uri, username, password);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void returnConnection(PoolableConnection connection) {
-        inner.returnConnection(connection);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int poolSize() {
-        return inner.poolSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int leaseSize() {
-        return inner.leaseSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getMaxAge() {
-        return inner.getMaxAge();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxRetainSize() {
-        return inner.getMaxRetainSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

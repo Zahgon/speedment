@@ -24,13 +24,11 @@ import com.speedment.runtime.core.db.JavaTypeMap;
 import com.speedment.runtime.core.db.metadata.ColumnMetaData;
 import com.speedment.runtime.core.db.metadata.TypeInfoMetaData;
 import com.speedment.runtime.core.exception.SpeedmentException;
-
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
-
 import static com.speedment.runtime.core.util.CaseInsensitiveMaps.newCaseInsensitiveMap;
 import static com.speedment.runtime.core.util.DatabaseUtil.dbmsTypeOf;
 import static java.util.Objects.requireNonNull;
@@ -45,44 +43,25 @@ import static java.util.concurrent.CompletableFuture.supplyAsync;
 public final class SqlTypeMappingHelperImpl implements SqlTypeMappingHelper {
 
     private final ConnectionPoolComponent connectionPool;
+
     private final DbmsHandlerComponent dbmsHandler;
+
     private final JavaTypeMap javaTypeMap;
 
-    SqlTypeMappingHelperImpl(
-        final ConnectionPoolComponent connectionPool,
-        final DbmsHandlerComponent dbmsHandler,
-        final JavaTypeMap javaTypeMap
-    ) {
+    SqlTypeMappingHelperImpl(final ConnectionPoolComponent connectionPool, final DbmsHandlerComponent dbmsHandler, final JavaTypeMap javaTypeMap) {
         this.connectionPool = requireNonNull(connectionPool);
-        this.dbmsHandler    = requireNonNull(dbmsHandler);
-        this.javaTypeMap    = requireNonNull(javaTypeMap);
+        this.dbmsHandler = requireNonNull(dbmsHandler);
+        this.javaTypeMap = requireNonNull(javaTypeMap);
     }
 
     @Override
     public CompletableFuture<Map<String, Class<?>>> loadFor(Dbms dbms) {
-        final DbmsType dbmsType = dbmsTypeOf(dbmsHandler, dbms);
-        final Set<TypeInfoMetaData> preSet = dbmsType.getDataTypes();
-
-        return supplyAsync(() -> {
-            final Map<String, Class<?>> sqlTypeMapping;
-
-            try {
-                sqlTypeMapping = !preSet.isEmpty()
-                    ? readTypeMapFromSet(preSet)
-                    : readTypeMapFromDB(dbms);
-            } catch (final SQLException ex) {
-                throw new SpeedmentException(
-                    "Error loading type map from database.", ex
-                );
-            }
-
-            return sqlTypeMapping;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Class<?>> findFor(Map<String, Class<?>> loaded, ColumnMetaData metaData) {
-        return Optional.ofNullable(javaTypeMap.findJdbcType(loaded, metaData));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Map<String, Class<?>> readTypeMapFromSet(Set<TypeInfoMetaData> typeInfos) {
@@ -91,7 +70,6 @@ public final class SqlTypeMappingHelperImpl implements SqlTypeMappingHelper {
 
     private Map<String, Class<?>> readTypeMapFromDB(Dbms dbms) throws SQLException {
         requireNonNull(dbms);
-
         final List<TypeInfoMetaData> typeInfoMetaDataList = new ArrayList<>();
         try (final Connection connection = connectionPool.getConnection(dbms)) {
             try (final ResultSet rs = connection.getMetaData().getTypeInfo()) {
@@ -106,12 +84,10 @@ public final class SqlTypeMappingHelperImpl implements SqlTypeMappingHelper {
 
     private Map<String, Class<?>> typeMapFromTypeInfo(List<TypeInfoMetaData> typeInfoMetaDataList) {
         requireNonNull(typeInfoMetaDataList);
-
         final Map<String, Class<?>> result = newCaseInsensitiveMap();
         // First, put the java.sql.Types mapping for all types
         typeInfoMetaDataList.forEach(ti -> {
             final Optional<String> javaSqlTypeName = ti.javaSqlTypeName();
-
             javaSqlTypeName.ifPresent(tn -> {
                 final Class<?> mappedClass = javaTypeMap.get(tn);
                 if (mappedClass != null) {
@@ -119,7 +95,6 @@ public final class SqlTypeMappingHelperImpl implements SqlTypeMappingHelper {
                 }
             });
         });
-
         // Then, put the typeInfo sqlName (That may be more specific) for all types
         typeInfoMetaDataList.forEach(ti -> {
             final String key = ti.getSqlTypeName();

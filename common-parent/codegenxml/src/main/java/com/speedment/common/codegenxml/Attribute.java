@@ -22,17 +22,15 @@ import com.speedment.common.codegenxml.trait.HasName;
 import com.speedment.common.codegenxml.trait.HasValue;
 
 /**
- *
  * @author Per Minborg
  */
 public interface Attribute extends HasName<Attribute>, HasValue<Attribute>, HasIsEscape<Attribute> {
 
     static Attribute of(String name) {
-        return new AttributeImpl(name);
-    }
-    
-    static Attribute ofUnescaped(String name) {
-        return new AttributeImpl(name).setEscape(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
+    static Attribute ofUnescaped(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -18,7 +18,6 @@ package com.speedment.tool.propertyeditor.internal.component;
 
 import static com.speedment.common.injector.State.INITIALIZED;
 import static java.util.Objects.requireNonNull;
-
 import com.speedment.common.injector.Injector;
 import com.speedment.common.injector.annotation.ExecuteBefore;
 import com.speedment.common.mapstream.MapStream;
@@ -69,7 +68,6 @@ import com.speedment.tool.propertyeditor.editor.PortNumberEditor;
 import com.speedment.tool.propertyeditor.editor.TypeMapperPropertyEditor;
 import com.speedment.tool.propertyeditor.editor.UniquePropertyEditor;
 import com.speedment.tool.propertyeditor.editor.UsernamePropertyEditor;
-
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -77,78 +75,43 @@ import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Simon Jonasson
  * @since  3.0.0
  */
 public final class PropertyEditorComponentImpl implements PropertyEditorComponent {
-    
-    private final Map<Class<?>, Map<String, Supplier<PropertyEditor<?>>>> factoryMap; // Ordered based on insert
+
+    // Ordered based on insert
+    private final Map<Class<?>, Map<String, Supplier<PropertyEditor<?>>>> factoryMap;
+
     private Injector injector;
-    
-    public PropertyEditorComponentImpl (){
+
+    public PropertyEditorComponentImpl() {
         this.factoryMap = Collections.synchronizedMap(new LinkedHashMap<>());
     }
 
     @ExecuteBefore(INITIALIZED)
     public void setInjector(Injector injector) {
-        this.injector = requireNonNull(injector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @ExecuteBefore(INITIALIZED)
     public void installEditors() {
-        install(HasEnabledProperty.class,    HasEnableUtil.ENABLED,    EnabledPropertyEditor::new);
-        install(HasNameProperty.class,       HasNameUtil.NAME,          NamePropertyEditor::new);
-        install(HasAliasProperty.class,      HasAliasUtil.ALIAS,        AliasPropertyEditor::new);
-        install(HasNullableProperty.class,   HasNullableUtil.NULLABLE,  NullablePropertyEditor::new);
-        install(HasOrderTypeProperty.class,  HasOrderTypeUtil.ORDER_TYPE, OrderTypePropertyEditor::new);
-        install(ColumnProperty.class,        ColumnUtil.AUTO_INCREMENT, AutoIncrementPropertyEditor::new);
-        install(HasTypeMapperProperty.class, HasTypeMapperUtil.TYPE_MAPPER, TypeMapperPropertyEditor::new);
-        install(DbmsProperty.class,          DbmsUtil.TYPE_NAME,        DbmsTypePropertyEditor::new);
-        install(DbmsProperty.class,          DbmsUtil.IP_ADDRESS,       IpAdressPropertyEditor::new);
-        install(DbmsProperty.class,          DbmsUtil.PORT,             PortNumberEditor::new);
-        install(DbmsProperty.class,          DbmsUtil.USERNAME,         UsernamePropertyEditor::new);
-        install(DbmsProperty.class,          DbmsUtil.CONNECTION_URL,   ConnectionUrlPropertyEditor::new);
-        install(IndexProperty.class,         IndexUtil.UNIQUE,          UniquePropertyEditor::new);
-        install(ProjectProperty.class,       ProjectUtil.COMPANY_NAME,           CompanyNamePropertyEditor::new);
-        install(ProjectProperty.class,       ProjectUtil.PACKAGE_LOCATION,       PackageLocationPropertyEditor::new);
-        install(HasPackageNameProperty.class,   HasPackageNameUtil.PACKAGE_NAME,          PackageNameEditor::new);
-        install(ForeignKeyColumnProperty.class, ForeignKeyColumnUtil.FOREIGN_COLUMN_NAME, ForeignKeyColumnEditor::new);
-        install(TableProperty.class, TableUtil.IMPLEMENTS, ImplementsEditor::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <DOC extends DocumentProperty> Stream<PropertyEditor.Item> getUiVisibleProperties(DOC document) {
-        return MapStream.of(factoryMap)                                         // MapStream<Class, Map<String, Supplier<PropertyEditor>>>
-            .filterKey(clazz -> clazz.isAssignableFrom(document.getClass()))    // MapStream<Class, Map<String, Supplier<PropertyEditor>>>
-            .flatMapValue(m -> MapStream.of(m))                                 // MapStream<Class, Map.Entry<String, Supplier<PropertyEditor>>>
-            .mapKey((clazz, entry) -> entry.getKey())                           // MapStream<String, Map.Entry<String, Supplier<PropertyEditor>>>
-            .mapValue(Map.Entry::getValue)                                      // MapStream<String, Supplier<PropertyEditor>>
-            .distinctKeys((a, b) -> b)                                          // If keys collide, keep newest
-            .values()                                                           // Stream<Supplier<PropertyEditor>>
-            .map(Supplier::get)                                                 // Stream<PropertyEditor>  (pre inject)
-            .map(injector::inject)                                              // Stream<PropertyEditor>  (post inject)
-            .map(factory -> {                                                   // Stream<PropertyEditor<DOC>>
-                @SuppressWarnings("unchecked")
-                final PropertyEditor<DOC> casted =
-                    (PropertyEditor<DOC>) factory;
-                return casted;
-            })
-            .flatMap(factory -> factory.fieldsFor(document));                   // Stream<PropertyEditor.Item>
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <DOC extends DocumentProperty> void install(Class<DOC> documentType, String propertyKey, Supplier<PropertyEditor<DOC>> factory) {
-        acquire(documentType).put(propertyKey, factory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    private <DOC extends DocumentProperty> Map<String, Supplier<PropertyEditor<DOC>>> acquire(Class<DOC> documentType){
+
+    private <DOC extends DocumentProperty> Map<String, Supplier<PropertyEditor<DOC>>> acquire(Class<DOC> documentType) {
         @SuppressWarnings("unchecked")
-        final Map<String, Supplier<PropertyEditor<DOC>>> result = (Map<String, Supplier<PropertyEditor<DOC>>>) (Object)
-            factoryMap.computeIfAbsent(
-                documentType, 
-                d -> Collections.synchronizedMap( new LinkedHashMap<>() )
-            );
+        final Map<String, Supplier<PropertyEditor<DOC>>> result = (Map<String, Supplier<PropertyEditor<DOC>>>) (Object) factoryMap.computeIfAbsent(documentType, d -> Collections.synchronizedMap(new LinkedHashMap<>()));
         return result;
     }
 }

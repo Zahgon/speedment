@@ -27,80 +27,70 @@ import java.util.function.Supplier;
 import java.util.stream.Collector;
 
 /**
- *
  * @param <T>  the entity type to be collected
  * @param <A>  the intermediate accumulation type of the downstream collector
  * @param <R>  the collected result
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.2
  */
-public final class FieldCollectorImpl<T, A, R>
-implements FieldCollector<T, A, R>  {
+public final class FieldCollectorImpl<T, A, R> implements FieldCollector<T, A, R> {
 
     private final Field<T> field;
+
     private final Supplier<A> supplier;
+
     private final BiConsumer<A, T> accumulator;
+
     private final BinaryOperator<A> combiner;
+
     private final Function<A, R> finisher;
+
     private final Set<Collector.Characteristics> characteristics;
 
-    public FieldCollectorImpl(
-                Field<T> field,
-                Supplier<A> supplier,
-                BiConsumer<A, T> accumulator,
-                BinaryOperator<A> combiner,
-                Function<A, R> finisher,
-                Set<Collector.Characteristics> characteristics) {
-        
-        this.field           = requireNonNull(field);
-        this.supplier        = requireNonNull(supplier);
-        this.accumulator     = requireNonNull(accumulator);
-        this.combiner        = requireNonNull(combiner);
-        this.finisher        = requireNonNull(finisher);
+    public FieldCollectorImpl(Field<T> field, Supplier<A> supplier, BiConsumer<A, T> accumulator, BinaryOperator<A> combiner, Function<A, R> finisher, Set<Collector.Characteristics> characteristics) {
+        this.field = requireNonNull(field);
+        this.supplier = requireNonNull(supplier);
+        this.accumulator = requireNonNull(accumulator);
+        this.combiner = requireNonNull(combiner);
+        this.finisher = requireNonNull(finisher);
         this.characteristics = requireNonNull(characteristics);
     }
 
-    public FieldCollectorImpl(
-            Field<T> field,
-            Supplier<A> supplier,
-            BiConsumer<A, T> accumulator,
-            BinaryOperator<A> combiner,
-            Set<Collector.Characteristics> characteristics) {
-        
+    public FieldCollectorImpl(Field<T> field, Supplier<A> supplier, BiConsumer<A, T> accumulator, BinaryOperator<A> combiner, Set<Collector.Characteristics> characteristics) {
         this(field, supplier, accumulator, combiner, castingIdentity(), characteristics);
     }
-    
+
     @Override
     public Field<T> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BiConsumer<A, T> accumulator() {
-        return accumulator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Supplier<A> supplier() {
-        return supplier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BinaryOperator<A> combiner() {
-        return combiner;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Function<A, R> finisher() {
-        return finisher;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Collector.Characteristics> characteristics() {
-        return characteristics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @SuppressWarnings("unchecked")
     private static <I, R> Function<I, R> castingIdentity() {
         return i -> (R) i;

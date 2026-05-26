@@ -18,34 +18,17 @@ package com.speedment.common.logger.internal.formatter;
 
 import com.speedment.common.logger.Level;
 import com.speedment.common.logger.LoggerFormatter;
-
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author pemi
  */
 public final class PlainFormatter implements LoggerFormatter {
 
     @Override
     public String apply(Level level, String name, String message) {
-        requireNonNull(level);
-        requireNonNull(name);
-
-        return new StringBuilder()
-            .append(Instant.now().truncatedTo(ChronoUnit.MILLIS).toString())
-            .append(" ")
-            .append(level.toText())
-            .append(" [")
-            .append(Thread.currentThread().getName())
-            .append("] (")
-            .append(name)
-            .append(") - ")
-            .append(message)
-            .toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

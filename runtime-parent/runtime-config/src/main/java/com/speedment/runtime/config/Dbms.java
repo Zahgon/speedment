@@ -22,7 +22,6 @@ import com.speedment.runtime.config.mutator.DbmsMutator;
 import com.speedment.runtime.config.mutator.DocumentMutator;
 import com.speedment.runtime.config.trait.*;
 import com.speedment.runtime.config.util.DocumentUtil;
-
 import java.nio.file.Paths;
 import java.util.Map;
 import java.util.Optional;
@@ -31,39 +30,25 @@ import java.util.stream.Stream;
 
 /**
  * A typed {@link Document} that represents a dbms instance in the database. A
- * {@code Dbms} is located inside a {@link Project} and can have multiple 
+ * {@code Dbms} is located inside a {@link Project} and can have multiple
  * {@link Schema Schemas} as children.
- * 
+ *
  * @author  Emil Forslund
  * @since   2.0.0
  */
-public interface Dbms extends 
-        Document,
-        HasParent<Project>,
-        HasEnabled,
-        HasDeepCopy,
-        HasId,        
-        HasName,
-        HasChildren,
-        HasAlias,
-        HasMainInterface,
-        HasMutator<DbmsMutator<? extends Dbms>> {
+public interface Dbms extends Document, HasParent<Project>, HasEnabled, HasDeepCopy, HasId, HasName, HasChildren, HasAlias, HasMainInterface, HasMutator<DbmsMutator<? extends Dbms>> {
 
     /**
      * Returns the type name of the {@code DbmsType} of this {@code Dbms}. This
-     * will be the fully qualified class name of the {@code DbmsType} 
+     * will be the fully qualified class name of the {@code DbmsType}
      * implementing class.
-     * 
+     *
      * @return  the type name
      */
     default String getTypeName() {
-        return getAsString(DbmsUtil.TYPE_NAME).orElseThrow(() -> new SpeedmentConfigException(
-            "Every " + Dbms.class.getSimpleName() + 
-            " document is required to have the '" + 
-            DbmsUtil.TYPE_NAME + "' attribute."
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the address of the database host if it is specified. The address
      * could be an ip-address or a hostname. If no address is specified,
@@ -72,9 +57,9 @@ public interface Dbms extends
      * @return the address of the host or {@code empty}
      */
     default Optional<String> getIpAddress() {
-        return getAsString(DbmsUtil.IP_ADDRESS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the port number of the database on the database host. If no port
      * is specified, {@code empty} is returned.
@@ -82,7 +67,7 @@ public interface Dbms extends
      * @return the port of the database or {@code empty}
      */
     default OptionalInt getPort() {
-        return getAsInt(DbmsUtil.PORT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,20 +78,20 @@ public interface Dbms extends
      * @return the local path to the data file
      */
     default Optional<String> getLocalPath() {
-        return getAsString(DbmsUtil.LOCAL_PATH);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the explicit connection URL to use for this {@code Dbms} if the
      * user has specified one, or an empty {@code Optional} if one should be
      * generated automatically by the {@code DbmsType}.
-     * 
+     *
      * @return  the explicit connection URL to use for this {@code Dbms}
      */
     default Optional<String> getConnectionUrl() {
-        return getAsString(DbmsUtil.CONNECTION_URL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the database username to use when connecting to the dbms. If no
      * username is specified, {@code empty} is returned.
@@ -114,7 +99,7 @@ public interface Dbms extends
      * @return the database username or {@code empty}
      */
     default Optional<String> getUsername() {
-        return getAsString(DbmsUtil.USERNAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,29 +112,29 @@ public interface Dbms extends
      * @return the server name or {@code empty}
      */
     default Optional<String> getServerName() {
-        return getAsString(DbmsUtil.SERVER_NAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Creates a stream of schemas located in this document.
-     * 
+     *
      * @return  schemas
      */
     Stream<Schema> schemas();
 
     @Override
     default Class<Dbms> mainInterface() {
-        return Dbms.class;
-    }  
-    
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     @Override
     default DbmsMutator<? extends Dbms> mutator() {
-        return DocumentMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Dbms deepCopy() {
-        return DocumentUtil.deepCopy(this, DbmsImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,6 +148,6 @@ public interface Dbms extends
      * @throws NullPointerException if the provided {@code data} is {@code null}
      */
     static Dbms create(Project parent, Map<String, Object> data) {
-        return new DbmsImpl(parent, data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

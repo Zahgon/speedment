@@ -26,37 +26,37 @@ import static java.util.Objects.requireNonNull;
  * field {@link #getField()} of any instance passed to it.
  * <p>
  * This particular implementation is for values of type {@code double}.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
 public final class SetToDoubleImpl<ENTITY, D> implements SetToDouble<ENTITY, D> {
-    
+
     private final HasDoubleValue<ENTITY, D> field;
+
     private final double newValue;
-    
+
     public SetToDoubleImpl(HasDoubleValue<ENTITY, D> field, double newValue) {
-        this.field    = requireNonNull(field);
+        this.field = requireNonNull(field);
         this.newValue = requireNonNull(newValue);
     }
-    
+
     @Override
     public HasDoubleValue<ENTITY, D> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public double getValue() {
-        return newValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public ENTITY apply(ENTITY entity) {
-        field.setter().setAsDouble(entity, newValue);
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -22,7 +22,6 @@ import static java.util.stream.Collectors.toSet;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Emil Forslund
  * @since  1.2.0
  */
@@ -30,10 +29,9 @@ public final class SetUtil {
 
     @SuppressWarnings("unchecked")
     public static <T> Set<T> unmodifiableSet(T... types) {
-        return Collections.unmodifiableSet(
-            Stream.of(types).collect(toSet())
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    private SetUtil() {}
+
+    private SetUtil() {
+    }
 }

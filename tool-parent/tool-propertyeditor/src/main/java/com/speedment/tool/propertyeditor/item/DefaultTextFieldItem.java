@@ -21,7 +21,6 @@ import javafx.beans.value.ObservableStringValue;
 import javafx.scene.Node;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextInputControl;
-
 import java.util.function.UnaryOperator;
 
 /**
@@ -32,43 +31,43 @@ import java.util.function.UnaryOperator;
  * @author Simon Jonasson
  * @since 3.0.0
  */
-public class DefaultTextFieldItem  extends AbstractTextItem {
+public class DefaultTextFieldItem extends AbstractTextItem {
 
     /**
-     * Creates a new DefaultTextFieldItem. 
+     * Creates a new DefaultTextFieldItem.
      * <p>
-     * While the CheckBox is checked, the TextField will be disabled, 
+     * While the CheckBox is checked, the TextField will be disabled,
      * and the property will always have the default value. <br>
-     * While the CheckBox is un-checked, the TextField will be enabled, 
+     * While the CheckBox is un-checked, the TextField will be enabled,
      * and the property will always have the TextField's current value.
      * <p>
      * Upon construction, the editor decides whether to check the default box
      * by comparing the property value to the default value. If they match, or
      * the property value is {@code null}, the CheckBox will be checked.
-     * 
+     *
      * @param label         the label text
-     * @param defaultValue  the default value 
+     * @param defaultValue  the default value
      * @param value         the property to be edited
      * @param tooltip       the tooltip
      */
     public DefaultTextFieldItem(String label, ObservableStringValue defaultValue, StringProperty value, String tooltip) {
         this(label, defaultValue, value, tooltip, NO_DECORATOR);
     }
-    
+
     /**
-     * Creates a new DefaultTextFieldItem. 
+     * Creates a new DefaultTextFieldItem.
      * <p>
-     * While the CheckBox is checked, the TextField will be disabled, 
+     * While the CheckBox is checked, the TextField will be disabled,
      * and the property will always have the default value. <br>
-     * While the CheckBox is un-checked, the TextField will be enabled, 
+     * While the CheckBox is un-checked, the TextField will be enabled,
      * and the property will always have the TextField's current value.
      * <p>
      * Upon construction, the editor decides whether to check the default box
      * by comparing the property value to the default value. If they match, or
      * the property value is {@code null}, the CheckBox will be checked.
-     * 
+     *
      * @param label         the label text
-     * @param defaultValue  the default value 
+     * @param defaultValue  the default value
      * @param value         the property to be edited
      * @param tooltip       the tooltip
      * @param decorator     the editor decorator
@@ -79,7 +78,6 @@ public class DefaultTextFieldItem  extends AbstractTextItem {
 
     @Override
     protected TextInputControl getInputControl() {
-        return new TextField();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

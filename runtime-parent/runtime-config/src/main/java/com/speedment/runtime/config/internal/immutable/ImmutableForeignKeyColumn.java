@@ -20,103 +20,93 @@ import com.speedment.runtime.config.ForeignKey;
 import com.speedment.runtime.config.ForeignKeyColumn;
 import com.speedment.runtime.config.ForeignKeyColumnUtil;
 import com.speedment.runtime.config.internal.ForeignKeyColumnImpl;
-
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
-
 import static com.speedment.common.invariant.NullUtil.requireKeys;
 import static com.speedment.runtime.config.util.DocumentUtil.toStringHelper;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class ImmutableForeignKeyColumn extends ImmutableDocument implements ForeignKeyColumn {
 
     private final String id;
+
     private final String name;
+
     private final int ordinalPosition;
+
     private final String foreignColumnName;
+
     private final String foreignTableName;
-    
+
     private final AtomicReference<ImmutableColumn> foreignColumn;
+
     private final AtomicReference<ImmutableTable> foreignTable;
+
     private final AtomicReference<ImmutableColumn> column;
-  
+
     ImmutableForeignKeyColumn(ImmutableForeignKey parent, Map<String, Object> fkc) {
         super(parent, requireKeys(fkc, ForeignKeyColumnUtil.FOREIGN_COLUMN_NAME, ForeignKeyColumnUtil.FOREIGN_TABLE_NAME));
-        
         final ForeignKeyColumn prototype = new ForeignKeyColumnImpl(parent, fkc);
-    
-        this.id                = prototype.getId();
-        this.name              = prototype.getName();
-        this.ordinalPosition   = prototype.getOrdinalPosition();
-        this.foreignTableName  = prototype.getForeignTableName();
+        this.id = prototype.getId();
+        this.name = prototype.getName();
+        this.ordinalPosition = prototype.getOrdinalPosition();
+        this.foreignTableName = prototype.getForeignTableName();
         this.foreignColumnName = prototype.getForeignColumnName();
-        
-        this.foreignTable      = new AtomicReference<>();
-        this.foreignColumn     = new AtomicReference<>();
-        this.column            = new AtomicReference<>();
+        this.foreignTable = new AtomicReference<>();
+        this.foreignColumn = new AtomicReference<>();
+        this.column = new AtomicReference<>();
     }
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getOrdinalPosition() {
-        return ordinalPosition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getForeignColumnName() {
-        return foreignColumnName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getForeignTableName() {
-        return foreignTableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ImmutableColumn> findForeignColumn() {
-        if (foreignColumn.get() == null) {
-            foreignColumn.set(ForeignKeyColumn.super.findForeignColumn().map(ImmutableColumn.class::cast).orElse(null));
-        }
-        return Optional.ofNullable(foreignColumn.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ImmutableTable> findForeignTable() {
-        if (foreignTable.get() == null) {
-            foreignTable.set(ForeignKeyColumn.super.findForeignTable().map(ImmutableTable.class::cast).orElse(null));
-        }
-        return Optional.ofNullable(foreignTable.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ImmutableColumn> findColumn() {
-        if (column.get() == null) {
-            column.set(ForeignKeyColumn.super.findColumn()
-                .map(ImmutableColumn.class::cast).orElse(null));
-        }
-        return Optional.ofNullable(column.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Optional<ForeignKey> getParent() {
-        return super.getParent().map(ForeignKey.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public String toString() {
-        return toStringHelper(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

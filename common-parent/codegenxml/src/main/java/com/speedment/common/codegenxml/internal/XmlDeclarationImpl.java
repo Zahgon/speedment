@@ -18,14 +18,11 @@ package com.speedment.common.codegenxml.internal;
 
 import com.speedment.common.codegenxml.Attribute;
 import com.speedment.common.codegenxml.XmlDeclaration;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import static java.util.stream.Collectors.joining;
 
 /**
- *
  * @author Per Minborg
  */
 public class XmlDeclarationImpl implements XmlDeclaration {
@@ -38,14 +35,11 @@ public class XmlDeclarationImpl implements XmlDeclaration {
 
     @Override
     public List<Attribute> attributes() {
-        return attributes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "<?xml " + attributes().stream()
-            .map(a -> ".")
-            .collect(joining("", " ", "")) + 
-            "?>";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

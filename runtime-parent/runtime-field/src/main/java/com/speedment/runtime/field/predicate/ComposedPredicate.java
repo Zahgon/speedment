@@ -27,14 +27,12 @@ import com.speedment.runtime.field.internal.predicate.ComposedPredicateImpl;
  * @author Emil Forslund
  * @since  3.1.2
  */
-public interface ComposedPredicate<ENTITY, A>
-extends SpeedmentPredicate<ENTITY>,
-        ComposedExpression<ENTITY, A> {
+public interface ComposedPredicate<ENTITY, A> extends SpeedmentPredicate<ENTITY>, ComposedExpression<ENTITY, A> {
 
     SpeedmentPredicate<A> secondStep();
 
     @Override
     default SpeedmentPredicate<ENTITY> negate() {
-        return new ComposedPredicateImpl<>(firstStep(), secondStep().negate());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

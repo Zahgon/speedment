@@ -19,25 +19,20 @@ package com.speedment.common.codegen.internal.java.view.value;
 import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.value.NullValue;
-
 import java.util.Optional;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * Transforms from an {@link NullValue} to java code.
- * 
+ *
  * @author Emil Forslund
  */
 public final class NullValueView implements Transform<NullValue, String> {
-    
-	private static final String NULL = "null";
 
-	@Override
-	public Optional<String> transform(Generator gen, NullValue model) {
-        requireNonNull(gen);
-        requireNonNull(model);
-        
-		return Optional.of(NULL);
-	}
+    private static final String NULL = "null";
+
+    @Override
+    public Optional<String> transform(Generator gen, NullValue model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

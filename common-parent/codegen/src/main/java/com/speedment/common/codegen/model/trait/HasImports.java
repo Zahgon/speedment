@@ -17,7 +17,6 @@
 package com.speedment.common.codegen.model.trait;
 
 import com.speedment.common.codegen.model.Import;
-
 import java.lang.reflect.Type;
 import java.util.List;
 
@@ -30,17 +29,16 @@ import java.util.List;
  * @since  2.0
  */
 public interface HasImports<T extends HasImports<T>> {
-    
+
     /**
      * Adds the specified {@link Import} to this model.
-     * 
+     *
      * @param dep  the new child
      * @return     a reference to this
      */
     @SuppressWarnings("unchecked")
     default T add(final Import dep) {
-        getImports().add(dep.setParent(this));
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,7 +51,7 @@ public interface HasImports<T extends HasImports<T>> {
      * @since 2.5
      */
     default T imports(final Import dep) {
-        return add(dep);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +64,7 @@ public interface HasImports<T extends HasImports<T>> {
      * @since 2.5
      */
     default T imports(final Type type) {
-        return add(Import.of(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,14 +78,14 @@ public interface HasImports<T extends HasImports<T>> {
      * @since 2.5
      */
     default T imports(final Type type, String method) {
-        return add(Import.of(type).static_().setStaticMember(method));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns a list of all imports in this model.
      * <p>
      * The list returned must be mutable for changes!
-     * 
+     *
      * @return  the imports
      */
     List<Import> getImports();

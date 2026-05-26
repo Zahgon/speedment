@@ -18,7 +18,6 @@ package com.speedment.runtime.core.component.transaction;
 
 import com.speedment.common.injector.InjectBundle;
 import com.speedment.runtime.core.provider.DelegateTransactionComponent;
-
 import java.util.stream.Stream;
 
 /**
@@ -31,6 +30,6 @@ public final class TransactionBundle implements InjectBundle {
 
     @Override
     public Stream<Class<?>> injectables() {
-        return Stream.of(DelegateTransactionComponent.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

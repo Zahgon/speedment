@@ -34,6 +34,7 @@ import java.util.function.LongSupplier;
 public final class LongCache<K> {
 
     private final AtomicBoolean free;
+
     private final LinkedHashMap<K, Long> cache;
 
     /**
@@ -42,12 +43,14 @@ public final class LongCache<K> {
      * @param maxSize  the maximum size
      */
     public LongCache(int maxSize) {
-        free  = new AtomicBoolean(true);
+        free = new AtomicBoolean(true);
         cache = new LinkedHashMap<K, Long>(maxSize, 0.75f, true) {
+
             private static final long serialVersionUID = 1L;
+
             @Override
             protected boolean removeEldestEntry(Map.Entry<K, Long> eldest) {
-                return size() > maxSize;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
     }
@@ -64,19 +67,11 @@ public final class LongCache<K> {
      * @return         the cached or computed value
      */
     public long getOrCompute(K key, LongSupplier compute) {
-        if (free.compareAndSet(true, false)) {
-            try {
-                return cache.computeIfAbsent(key, k -> compute.getAsLong());
-            } finally {
-                free.set(true);
-            }
-        } else {
-            return compute.getAsLong();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "LongCache{cache=" + cache + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

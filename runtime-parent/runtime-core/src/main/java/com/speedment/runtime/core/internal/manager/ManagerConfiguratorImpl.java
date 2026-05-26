@@ -20,7 +20,6 @@ import com.speedment.runtime.core.component.StreamSupplierComponent;
 import com.speedment.runtime.core.manager.Manager;
 import com.speedment.runtime.core.manager.ManagerConfigurator;
 import com.speedment.runtime.core.stream.parallel.ParallelStrategy;
-
 import static com.speedment.runtime.core.stream.parallel.ParallelStrategy.computeIntensityDefault;
 import static java.util.Objects.requireNonNull;
 
@@ -33,35 +32,27 @@ import static java.util.Objects.requireNonNull;
  * @author Per Minborg
  * @since  3.0.1
  */
-public final class ManagerConfiguratorImpl<ENTITY>
-implements ManagerConfigurator<ENTITY> {
+public final class ManagerConfiguratorImpl<ENTITY> implements ManagerConfigurator<ENTITY> {
 
     private final StreamSupplierComponent streams;
+
     private final Manager<ENTITY> manager;
 
     private ParallelStrategy strategy;
 
-    public ManagerConfiguratorImpl(StreamSupplierComponent streams,
-                                   Manager<ENTITY> manager) {
-
-        this.streams  = requireNonNull(streams);
-        this.manager  = requireNonNull(manager);
+    public ManagerConfiguratorImpl(StreamSupplierComponent streams, Manager<ENTITY> manager) {
+        this.streams = requireNonNull(streams);
+        this.manager = requireNonNull(manager);
         this.strategy = computeIntensityDefault();
     }
 
     @Override
-    public ManagerConfigurator<ENTITY>
-    withParallelStrategy(ParallelStrategy parallelStrategy) {
-        this.strategy = requireNonNull(parallelStrategy);
-        return this;
+    public ManagerConfigurator<ENTITY> withParallelStrategy(ParallelStrategy parallelStrategy) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Manager<ENTITY> build() {
-        requireNonNull(strategy, getClass().getSimpleName() +
-            ".withParallelStrategy(...) has not been called!"
-        );
-
-        return new ConfiguredManager<>(streams, manager, strategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

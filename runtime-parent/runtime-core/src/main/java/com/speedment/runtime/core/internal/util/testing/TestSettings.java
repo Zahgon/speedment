@@ -17,21 +17,20 @@
 package com.speedment.runtime.core.internal.util.testing;
 
 /**
- *
  * @author Per Minborg
  */
 public final class TestSettings {
 
-    private TestSettings() {}
+    private TestSettings() {
+    }
 
     private static boolean testMode;
 
     public static void setTestMode(boolean testMode) {
-        TestSettings.testMode = testMode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isTestMode() {
-        return testMode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

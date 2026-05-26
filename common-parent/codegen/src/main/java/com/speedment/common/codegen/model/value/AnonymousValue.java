@@ -18,7 +18,6 @@ package com.speedment.common.codegen.model.value;
 
 import com.speedment.common.codegen.model.Value;
 import com.speedment.common.codegen.model.trait.*;
-
 import java.lang.reflect.Type;
 import java.util.List;
 
@@ -29,14 +28,7 @@ import java.util.List;
  * @author Emil Forslund
  * @since  2.4.6
  */
-public interface AnonymousValue
-extends Value<Type>,
-        HasImports<AnonymousValue>,
-        HasValues<AnonymousValue>,
-        HasMethods<AnonymousValue>,
-        HasFields<AnonymousValue>,
-        HasInitializers<AnonymousValue>,
-        HasClasses<AnonymousValue> {
+public interface AnonymousValue extends Value<Type>, HasImports<AnonymousValue>, HasValues<AnonymousValue>, HasMethods<AnonymousValue>, HasFields<AnonymousValue>, HasInitializers<AnonymousValue>, HasClasses<AnonymousValue> {
 
     @Override
     AnonymousValue setValue(Type value);
@@ -59,7 +51,6 @@ extends Value<Type>,
      * @return               a reference to this
      */
     default AnonymousValue add(Type typeParameter) {
-        getTypeParameters().add(typeParameter);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

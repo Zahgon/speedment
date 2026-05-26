@@ -26,7 +26,6 @@ import com.speedment.runtime.compute.trait.HasCompare;
 import com.speedment.runtime.compute.trait.HasCompose;
 import com.speedment.runtime.compute.trait.HasHash;
 import com.speedment.runtime.compute.trait.ToNullable;
-
 import java.util.function.Function;
 
 /**
@@ -41,12 +40,7 @@ import java.util.function.Function;
  * @since 3.1.0
  */
 @FunctionalInterface
-public interface ToStringNullable<T>
-extends Expression<T>,
-        ToNullable<T, String, ToString<T>>,
-        HasHash<T>,
-        HasCompare<T>,
-        HasCompose<T> {
+public interface ToStringNullable<T> extends Expression<T>, ToNullable<T, String, ToString<T>>, HasHash<T>, HasCompare<T>, HasCompose<T> {
 
     /**
      * Returns a typed {@code ToStringNullable<T>} using the provided
@@ -61,56 +55,44 @@ extends Expression<T>,
      * {@code null}
      */
     static <T> ToStringNullable<T> of(Function<T, String> lambda) {
-        if (lambda instanceof ToStringNullable) {
-            return (ToStringNullable<T>) lambda;
-        } else {
-            return lambda::apply;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     String apply(T object);
 
     @Override
     default ExpressionType expressionType() {
-        return ExpressionType.STRING_NULLABLE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToString<T> orThrow() {
-        return OrElseThrowUtil.stringOrElseThrow(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToString<T> orElseGet(ToString<T> getter) {
-        return OrElseGetUtil.stringOrElseGet(this, getter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToString<T> orElse(String value) {
-        return OrElseUtil.stringOrElse(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default long hash(T object) {
-        return isNull(object) ? 0 : apply(object).hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int compare(T first, T second) {
-        if (isNull(first)) {
-            return isNull(second) ? 0 : 1;
-        } else if (isNull(second)) {
-            return -1;
-        } else {
-            return apply(first).compareTo(apply(second));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <V> ToStringNullable<V> compose(Function<? super V, ? extends T> before) {
-        @SuppressWarnings("unchecked")
-        final Function<V, T> casted = (Function<V, T>) before;
-        return ComposedUtil.composeToStringNullable(casted, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

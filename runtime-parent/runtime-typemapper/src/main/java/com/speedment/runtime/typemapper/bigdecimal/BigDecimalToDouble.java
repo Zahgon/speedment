@@ -16,43 +16,38 @@
  */
 package com.speedment.runtime.typemapper.bigdecimal;
 
-
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.lang.reflect.Type;
 import java.math.BigDecimal;
 
 /**
- *
  * @author Per Minborg
  */
-
 public final class BigDecimalToDouble implements TypeMapper<BigDecimal, Double> {
 
     @Override
     public String getLabel() {
-        return "BigDecimal to Double";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Type getJavaType(Column column) {
-        return Double.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Double toJavaType(Column column, Class<?> entityType, BigDecimal value) {
-        return value == null ? null : value.doubleValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigDecimal toDatabaseType(Double value) {
-        return value == null ? null : BigDecimal.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Ordering getOrdering() {
-        return Ordering.RETAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

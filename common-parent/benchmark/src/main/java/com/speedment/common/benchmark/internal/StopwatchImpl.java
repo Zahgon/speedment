@@ -18,16 +18,15 @@ package com.speedment.common.benchmark.internal;
 
 import com.speedment.common.benchmark.Stopwatch;
 import java.util.concurrent.TimeUnit;
-
 import static java.util.concurrent.TimeUnit.*;
 
 /**
- *
  * @author pemi
  */
 public final class StopwatchImpl implements Stopwatch {
 
     private long start;
+
     private long stop;
 
     public StopwatchImpl() {
@@ -36,76 +35,47 @@ public final class StopwatchImpl implements Stopwatch {
 
     @Override
     public long elapsed(TimeUnit timeUnit) {
-        return timeUnit.convert(elapsedNanos(), NANOSECONDS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long elapsedMillis() {
-        return elapsedNanos() / 1_000_000L;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long elapsedNanos() {
-        final long now = System.nanoTime();
-        final long elapsedNano;
-
-        if (isStopped()) {
-            elapsedNano = stop - start;
-        } else {
-            if (isStarted()) {
-                elapsedNano = now - start;
-            } else {
-                elapsedNano = 0;
-            }
-        }
-        return elapsedNano;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isStarted() {
-        return start > 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isStopped() {
-        return stop > 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stopwatch start() {
-        if (isStarted()) {
-            throw new IllegalStateException(Stopwatch.class.getName() + " already started.");
-        }
-        start = System.nanoTime();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stopwatch stop() {
-        long now = System.nanoTime();
-        if (isStopped()) {
-            throw new IllegalStateException(Stopwatch.class.getName() + " already stopped.");
-        }
-        if (!isStarted()) {
-            throw new IllegalStateException(Stopwatch.class.getName() + " not started.");
-        }
-        stop = now;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stopwatch reset() {
-        start = -1;
-        stop = -1;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        final long nanos = elapsedNanos();
-        final TimeUnit unit = timeUnitFor(nanos);
-        final double value = (double) nanos / NANOSECONDS.convert(1, unit);
-        return String.format("%,.2f %s", value, unitShortText(unit));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static TimeUnit timeUnitFor(long nanos) {
@@ -122,7 +92,7 @@ public final class StopwatchImpl implements Stopwatch {
     }
 
     private static String unitShortText(TimeUnit unit) {
-        switch (unit) {
+        switch(unit) {
             case SECONDS:
                 return "s";
             case MILLISECONDS:

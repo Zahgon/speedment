@@ -21,7 +21,6 @@ import com.speedment.runtime.config.trait.HasId;
 import com.speedment.runtime.config.trait.HasMainInterface;
 import com.speedment.runtime.config.trait.HasName;
 import com.speedment.runtime.config.trait.HasParent;
-
 import java.util.StringJoiner;
 
 /**
@@ -32,16 +31,10 @@ import java.util.StringJoiner;
  */
 public final class LoggingUtil {
 
-    public static <P extends HasId & HasName,
-        D extends Document & HasId & HasName & HasMainInterface & HasParent<P>>
-    String describe(D doc) {
-
-        return new StringJoiner(" ")
-            .add(doc.mainInterface().getSimpleName())
-            .add(doc.getId()).add("in")
-            .add(doc.getParentOrThrow().getId())
-            .toString();
+    public static <P extends HasId & HasName, D extends Document & HasId & HasName & HasMainInterface & HasParent<P>> String describe(D doc) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private LoggingUtil() {}
+    private LoggingUtil() {
+    }
 }

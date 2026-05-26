@@ -19,11 +19,9 @@ package com.speedment.runtime.core.provider;
 import com.speedment.runtime.core.component.ManagerComponent;
 import com.speedment.runtime.core.internal.component.ManagerComponentImpl;
 import com.speedment.runtime.core.manager.Manager;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  * @since 3.2.0
  */
@@ -37,16 +35,16 @@ public final class DelegateManagerComponent implements ManagerComponent {
 
     @Override
     public <E> void put(Manager<E> manager) {
-        inner.put(manager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <E> Manager<E> managerOf(Class<E> entityClass) {
-        return inner.managerOf(entityClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Manager<?>> stream() {
-        return inner.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -25,104 +25,82 @@ import com.speedment.tool.config.mutator.ForeignKeyColumnPropertyMutator;
 import com.speedment.tool.config.trait.*;
 import javafx.beans.binding.ObjectBinding;
 import javafx.beans.property.StringProperty;
-
 import java.util.List;
 import java.util.Optional;
-
 import static com.speedment.tool.config.internal.util.ImmutableListUtil.concat;
 import static javafx.beans.binding.Bindings.createObjectBinding;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-public final class ForeignKeyColumnProperty extends AbstractChildDocumentProperty<ForeignKey, ForeignKeyColumnProperty> 
-implements ForeignKeyColumn,
-           HasExpandedProperty,
-           HasIdProperty,
-           HasNameProperty,
-           HasOrdinalPositionProperty,
-           HasColumnProperty,
-           HasNameProtectedProperty {
-	
+public final class ForeignKeyColumnProperty extends AbstractChildDocumentProperty<ForeignKey, ForeignKeyColumnProperty> implements ForeignKeyColumn, HasExpandedProperty, HasIdProperty, HasNameProperty, HasOrdinalPositionProperty, HasColumnProperty, HasNameProtectedProperty {
+
     public final StringProperty foreignDatabaseNameProperty() {
-    	return stringPropertyOf(ForeignKeyColumnUtil.FOREIGN_DATABASE_NAME, ForeignKeyColumn.super::getForeignDatabaseName);
-    }
-    
-    @Override
-    public String getForeignDatabaseName() {
-    	return foreignDatabaseNameProperty().get();
-    }
-    
-    public final StringProperty foreignSchemaNameProperty() {
-    	return stringPropertyOf(ForeignKeyColumnUtil.FOREIGN_SCHEMA_NAME, ForeignKeyColumn.super::getForeignSchemaName);
-    }
-    
-    @Override
-    public String getForeignSchemaName() {
-    	return foreignSchemaNameProperty().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
+    @Override
+    public String getForeignDatabaseName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public final StringProperty foreignSchemaNameProperty() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String getForeignSchemaName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     public ForeignKeyColumnProperty(ForeignKey parent) {
         super(parent);
     }
 
     public final StringProperty foreignTableNameProperty() {
-        return stringPropertyOf(ForeignKeyColumnUtil.FOREIGN_TABLE_NAME, ForeignKeyColumn.super::getForeignTableName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getForeignTableName() {
-        return foreignTableNameProperty().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final StringProperty foreignColumnNameProperty() {
-        return stringPropertyOf(ForeignKeyColumnUtil.FOREIGN_COLUMN_NAME, ForeignKeyColumn.super::getForeignColumnName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getForeignColumnName() {
-        return foreignColumnNameProperty().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final ObjectBinding<TableProperty> foreignTableProperty() {
-        return createObjectBinding(
-            () -> ForeignKeyColumn.super.findForeignTable()
-                .map(TableProperty.class::cast)
-                .orElse(null), 
-            foreignTableNameProperty()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<TableProperty> findForeignTable() {
-        return Optional.ofNullable(foreignTableProperty().get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final ObjectBinding<ColumnProperty> foreignColumnProperty() {
-        return createObjectBinding(
-            () -> ForeignKeyColumn.super.findForeignColumn()
-                .map(ColumnProperty.class::cast)
-                .orElse(null), 
-            foreignTableNameProperty(),
-            foreignColumnNameProperty()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ColumnProperty> findForeignColumn() {
-        return Optional.ofNullable(foreignColumnProperty().get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public ForeignKeyColumnPropertyMutator mutator() {
-        return DocumentPropertyMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     protected List<String> keyPathEndingWith(String key) {
-        return concat(DocumentPropertyComponentUtil.FOREIGN_KEY_COLUMNS, key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

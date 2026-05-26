@@ -28,14 +28,11 @@ import org.apache.maven.plugins.annotations.ResolutionScope;
  * @author Mark Schrijver
  * @since 3.0.13
  */
-@Mojo(name = "init",
-        defaultPhase = LifecyclePhase.INITIALIZE,
-        requiresDependencyResolution = ResolutionScope.COMPILE_PLUS_RUNTIME
-)
+@Mojo(name = "init", defaultPhase = LifecyclePhase.INITIALIZE, requiresDependencyResolution = ResolutionScope.COMPILE_PLUS_RUNTIME)
 public class InitMojo extends AbstractInitMojo {
 
     @Override
     protected String launchMessage() {
-        return "Starting speedment:init";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

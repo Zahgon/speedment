@@ -17,28 +17,29 @@
 package com.speedment.common.codegen.constant;
 
 import com.speedment.common.codegen.model.Value;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * Contains common default values used when generating java code.
- * 
+ *
  * @author Emil Forslund
  */
 public final class DefaultValue {
-    
-    private DefaultValue() {}
-    
-    public static final Value<?> NULL         = Value.ofNull();
+
+    private DefaultValue() {
+    }
+
+    public static final Value<?> NULL = Value.ofNull();
+
     public static final Value<?> EMPTY_STRING = string("");
-    
+
     /**
      * Creates a 'string' value with the specified content.
-     * 
+     *
      * @param text  the inner text
      * @return      a value representing that string
      */
     public static Value<String> string(String text) {
-		return Value.ofText(requireNonNull(text));
-	}
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

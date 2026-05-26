@@ -17,7 +17,6 @@
 package com.speedment.runtime.config.internal.identifier;
 
 import com.speedment.runtime.config.identifier.ColumnIdentifier;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -32,72 +31,55 @@ import static java.util.Objects.requireNonNull;
  * @author Emil Forslund
  * @since  3.0.15
  */
-public final class ColumnIdentifierImpl<ENTITY>
-implements ColumnIdentifier<ENTITY> {
+public final class ColumnIdentifierImpl<ENTITY> implements ColumnIdentifier<ENTITY> {
 
     private final String dbmsName;
+
     private final String schemaName;
+
     private final String tableName;
+
     private final String columnName;
 
-    public ColumnIdentifierImpl(
-            final String dbmsName,
-            final String schemaName,
-            final String tableName,
-            final String columnName) {
-        this.dbmsName   = requireNonNull(dbmsName);
+    public ColumnIdentifierImpl(final String dbmsName, final String schemaName, final String tableName, final String columnName) {
+        this.dbmsName = requireNonNull(dbmsName);
         this.schemaName = requireNonNull(schemaName);
-        this.tableName  = requireNonNull(tableName);
+        this.tableName = requireNonNull(tableName);
         this.columnName = requireNonNull(columnName);
     }
 
     @Override
     public String getDbmsId() {
-        return dbmsName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSchemaId() {
-        return schemaName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTableId() {
-        return tableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getColumnId() {
-        return columnName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof ColumnIdentifier)) return false;
-
-        final ColumnIdentifier<?> that = (ColumnIdentifier<?>) o;
-        return getDbmsId().equals(that.getDbmsId())
-            && getSchemaId().equals(that.getSchemaId())
-            && getTableId().equals(that.getTableId())
-            && getColumnId().equals(that.getColumnId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = getDbmsId().hashCode();
-        result = 31 * result + getSchemaId().hashCode();
-        result = 31 * result + getTableId().hashCode();
-        result = 31 * result + getColumnId().hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ColumnIdentifier{" +
-            dbmsName + '.' +
-            schemaName + '.' +
-            tableName + '.' +
-            columnName + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

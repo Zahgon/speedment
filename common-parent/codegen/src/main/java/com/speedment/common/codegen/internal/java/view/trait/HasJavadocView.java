@@ -22,27 +22,24 @@ import com.speedment.common.codegen.model.trait.HasJavadoc;
 import com.speedment.common.codegen.util.Formatting;
 
 /**
- * A trait with the functionality to render models with the trait 
+ * A trait with the functionality to render models with the trait
  * {@link HasJavadoc}.
- * 
+ *
  * @author     Emil Forslund
  * @param <M>  The model type
  * @see        Transform
  */
-public interface HasJavadocView<M extends HasJavadoc<M>> extends 
-    Transform<M, String> {
-    
+public interface HasJavadocView<M extends HasJavadoc<M>> extends Transform<M, String> {
+
     /**
      * Render the javadoc-part of the model with an extra new-line appended
      * afterwards. If no javadoc exists, an empty string is returned.
-     * 
+     *
      * @param gen    the generator
      * @param model  the model
      * @return       the generated code
      */
     default String renderJavadoc(Generator gen, M model) {
-        return gen.on(model.getJavadoc())
-            .map(doc -> doc + Formatting.nl())
-            .orElse("");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

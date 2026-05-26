@@ -30,278 +30,234 @@ import com.speedment.runtime.field.predicate.FieldPredicate;
 import com.speedment.runtime.field.predicate.Inclusion;
 import com.speedment.runtime.field.predicate.SpeedmentPredicate;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.util.Collection;
-
 import static com.speedment.runtime.field.internal.util.CollectionUtil.collectionToSet;
 import static java.util.Objects.requireNonNull;
 
 /**
  * @param <ENTITY> the entity type
  * @param <D>      the database type
- * 
+ *
  * @author  Per Minborg
  * @author  Emil Forslund
  * @since   2.2.0
  */
-public final class StringFieldImpl<ENTITY, D>
-implements StringField<ENTITY, D>,
-           FieldComparator<ENTITY> {
+public final class StringFieldImpl<ENTITY, D> implements StringField<ENTITY, D>, FieldComparator<ENTITY> {
 
     private final ColumnIdentifier<ENTITY> identifier;
+
     private final ReferenceGetter<ENTITY, String> getter;
+
     private final ReferenceSetter<ENTITY, String> setter;
+
     private final TypeMapper<D, String> typeMapper;
+
     private final boolean unique;
+
     private final String tableAlias;
 
-    public StringFieldImpl(
-        final ColumnIdentifier<ENTITY> identifier,
-        final ReferenceGetter<ENTITY, String> getter,
-        final ReferenceSetter<ENTITY, String> setter,
-        final TypeMapper<D, String> typeMapper,
-        final boolean unique
-    ) {
+    public StringFieldImpl(final ColumnIdentifier<ENTITY> identifier, final ReferenceGetter<ENTITY, String> getter, final ReferenceSetter<ENTITY, String> setter, final TypeMapper<D, String> typeMapper, final boolean unique) {
         this.identifier = requireNonNull(identifier);
-        this.getter     = requireNonNull(getter);
-        this.setter     = requireNonNull(setter);
+        this.getter = requireNonNull(getter);
+        this.setter = requireNonNull(setter);
         this.typeMapper = requireNonNull(typeMapper);
-        this.unique     = unique;
+        this.unique = unique;
         this.tableAlias = identifier.getTableId();
     }
 
-    public StringFieldImpl(
-        final ColumnIdentifier<ENTITY> identifier,
-        final ReferenceGetter<ENTITY, String> getter,
-        final ReferenceSetter<ENTITY, String> setter,
-        final TypeMapper<D, String> typeMapper,
-        final boolean unique,
-        final String tableAlias
-    ) {
+    public StringFieldImpl(final ColumnIdentifier<ENTITY> identifier, final ReferenceGetter<ENTITY, String> getter, final ReferenceSetter<ENTITY, String> setter, final TypeMapper<D, String> typeMapper, final boolean unique, final String tableAlias) {
         this.identifier = requireNonNull(identifier);
-        this.getter     = requireNonNull(getter);
-        this.setter     = requireNonNull(setter);
+        this.getter = requireNonNull(getter);
+        this.setter = requireNonNull(setter);
         this.typeMapper = requireNonNull(typeMapper);
-        this.unique     = unique;
+        this.unique = unique;
         this.tableAlias = requireNonNull(tableAlias);
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                                Getters                                 //
     ////////////////////////////////////////////////////////////////////////////
-
     @Override
     public ColumnIdentifier<ENTITY> identifier() {
-        return identifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReferenceSetter<ENTITY, String> setter() {
-        return setter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReferenceGetter<ENTITY, String> getter() {
-        return getter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TypeMapper<D, String> typeMapper() {
-        return typeMapper;
-    }
-    
-    @Override
-    public boolean isUnique() {
-        return unique;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
+    @Override
+    public boolean isUnique() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public String tableAlias() {
-        return tableAlias;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StringField<ENTITY, D> tableAlias(String tableAlias) {
-        return new StringFieldImpl<>(identifier, getter, setter, typeMapper, unique, tableAlias);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                              Comparators                               //
     ////////////////////////////////////////////////////////////////////////////
-    
     @Override
     public FieldComparator<ENTITY> comparator() {
-        return new ReferenceFieldComparatorImpl<>(this, NullOrder.LAST);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldComparator<ENTITY> comparatorNullFieldsFirst() {
-        return new ReferenceFieldComparatorImpl<>(this, NullOrder.FIRST);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Field<ENTITY> getField() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NullOrder getNullOrder() {
-        return NullOrder.LAST;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReversed() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldComparator<ENTITY> reversed() {
-        return comparator().reversed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compare(ENTITY first, ENTITY second) {
-        final String f = get(first);
-        final String s = get(second);
-        if (f == null && s == null) return 0;
-        else if (f == null) return 1;
-        else if (s == null) return -1;
-        else return f.compareTo(s);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                               Operators                                //
     ////////////////////////////////////////////////////////////////////////////
-
     @Override
     public StringIsNullPredicate<ENTITY, D> isNull() {
-        return new StringIsNullPredicate<>(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StringIsNotNullPredicate<ENTITY, D> isNotNull() {
-        return new StringIsNotNullPredicate<>(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldPredicate<ENTITY> equal(String value) {
-        requireNonNull(value);
-        return new ReferenceEqualPredicate<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> greaterThan(String value) {
-        requireNonNull(value);
-        return new ReferenceGreaterThanPredicate<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> greaterOrEqual(String value) {
-        requireNonNull(value);
-        return new ReferenceGreaterOrEqualPredicate<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> between(String start, String end, Inclusion inclusion) {
-        requireNonNull(start);
-        requireNonNull(end);
-        requireNonNull(inclusion);
-        return new ReferenceBetweenPredicate<>(this, start, end, inclusion);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> in(Collection<String> values) {
-        requireNonNull(values);
-        return new ReferenceInPredicate<>(this, collectionToSet(values));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public SpeedmentPredicate<ENTITY> notEqual(String value) {
-        requireNonNull(value);
-        return new ReferenceNotEqualPredicate<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> lessThan(String value) {
-        requireNonNull(value);
-        return new ReferenceLessThanPredicate<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> lessOrEqual(String value) {
-        requireNonNull(value);
-        return new ReferenceLessOrEqualPredicate<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> notBetween(String start, String end, Inclusion inclusion) {
-        requireNonNull(start);
-        requireNonNull(end);
-        requireNonNull(inclusion);
-        return new ReferenceNotBetweenPredicate<>(this, start, end, inclusion);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> notIn(Collection<String> values) {
-        requireNonNull(values);
-        return new ReferenceNotInPredicate<>(this, collectionToSet(values));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> equalIgnoreCase(String value) {
-        requireNonNull(value);
-        return new StringEqualIgnoreCasePredicate<>(this, value.toLowerCase());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> startsWith(String value) {
-        requireNonNull(value);
-        return new StringStartsWithPredicate<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> endsWith(String value) {
-        requireNonNull(value);
-        return new StringEndsWithPredicate<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> contains(String value) {
-        requireNonNull(value);
-        return new StringContainsPredicate<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> isEmpty() {
-        return new StringIsEmptyPredicate<>(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> startsWithIgnoreCase(String value) {
-        requireNonNull(value);
-        return new StringStartsWithIgnoreCasePredicate<>(this, value.toLowerCase());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> endsWithIgnoreCase(String value) {
-        requireNonNull(value);
-        return new StringEndsWithIgnoreCasePredicate<>(this, value.toLowerCase());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> containsIgnoreCase(String value) {
-        requireNonNull(value);
-        return new StringContainsIgnoreCasePredicate<>(this, value.toLowerCase());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                               Operators                                //
     ////////////////////////////////////////////////////////////////////////////
-
-
     @Override
     public String toString() {
-        return StringFieldImpl.class.getSimpleName() + "{" + identifier.getColumnId() + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

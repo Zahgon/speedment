@@ -16,21 +16,18 @@
  */
 package com.speedment.runtime.config.mutator.trait;
 
-
 import com.speedment.runtime.config.mutator.DocumentMutator;
 import com.speedment.runtime.config.trait.HasId;
 import com.speedment.runtime.config.trait.HasIdUtil;
 
 /**
- *
  * @author       Per Minborg
  * @param <DOC>  document type
  * @since 3.0.5
  */
-
 public interface HasIdMutator<DOC extends HasId> extends DocumentMutator<DOC> {
-    
+
     default void setId(String name) {
-        put(HasIdUtil.ID, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

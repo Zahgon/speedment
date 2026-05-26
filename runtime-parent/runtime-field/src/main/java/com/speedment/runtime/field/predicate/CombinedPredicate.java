@@ -17,7 +17,6 @@
 package com.speedment.runtime.field.predicate;
 
 import com.speedment.runtime.field.internal.predicate.AbstractCombinedPredicate;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Predicate;
@@ -38,6 +37,7 @@ public interface CombinedPredicate<ENTITY> extends SpeedmentPredicate<ENTITY> {
      * This enum list all the different types of combinations
      */
     enum Type {
+
         AND, OR
     }
 
@@ -69,7 +69,7 @@ public interface CombinedPredicate<ENTITY> extends SpeedmentPredicate<ENTITY> {
 
     @Override
     CombinedPredicate<ENTITY> or(Predicate<? super ENTITY> other);
-    
+
     @Override
     CombinedPredicate<ENTITY> negate();
 
@@ -84,11 +84,7 @@ public interface CombinedPredicate<ENTITY> extends SpeedmentPredicate<ENTITY> {
      * the given predicates
      */
     static <ENTITY> CombinedPredicate<ENTITY> and(Predicate<ENTITY> first, Predicate<? super ENTITY> second) {
-        @SuppressWarnings("unchecked")
-        final Predicate<ENTITY> secondCasted = (Predicate<ENTITY>) second;
-        return new AbstractCombinedPredicate.AndCombinedBasePredicateImpl<>(
-            Arrays.asList(first, secondCasted)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,7 +97,7 @@ public interface CombinedPredicate<ENTITY> extends SpeedmentPredicate<ENTITY> {
      * the given predicates
      */
     static <ENTITY> CombinedPredicate<ENTITY> and(List<Predicate<? super ENTITY>> predicates) {
-        return new AbstractCombinedPredicate.AndCombinedBasePredicateImpl<>(predicates);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,11 +111,7 @@ public interface CombinedPredicate<ENTITY> extends SpeedmentPredicate<ENTITY> {
      * given predicates
      */
     static <ENTITY> CombinedPredicate<ENTITY> or(Predicate<ENTITY> first, Predicate<? super ENTITY> second) {
-        @SuppressWarnings("unchecked")
-        final Predicate<ENTITY> secondCasted = (Predicate<ENTITY>) second;
-        return new AbstractCombinedPredicate.OrCombinedBasePredicateImpl<>(
-            Arrays.asList(first, secondCasted)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,6 +124,6 @@ public interface CombinedPredicate<ENTITY> extends SpeedmentPredicate<ENTITY> {
      * the given predicates
      */
     static <ENTITY> CombinedPredicate<ENTITY> or(List<Predicate<? super ENTITY>> predicates) {
-        return new AbstractCombinedPredicate.OrCombinedBasePredicateImpl<>(predicates);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,7 +17,6 @@
 package com.speedment.common.injector;
 
 import java.util.stream.Stream;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -41,7 +40,7 @@ public interface InjectBundle {
      * @return an InjectBundle that is empty.
      */
     static InjectBundle empty() {
-        return Stream::empty;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,8 +49,7 @@ public interface InjectBundle {
      * @return a new InjectBundle that contains the given classes.
      */
     static InjectBundle of(Class<?>... classes) {
-        requireNonNull(classes);
-        return () -> Stream.of(classes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,8 +61,7 @@ public interface InjectBundle {
      * @throws NullPointerException if the provided {@code next} is {@code null}
      */
     default InjectBundle withBundle(InjectBundle next) {
-        requireNonNull(next);
-        return () -> Stream.concat(injectables(), next.injectables());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +73,6 @@ public interface InjectBundle {
      * @throws NullPointerException if the provided {@code nextClass} is {@code null}
      */
     default InjectBundle withComponent(Class<?> nextClass) {
-        requireNonNull(nextClass);
-        return withBundle(of(nextClass));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

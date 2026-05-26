@@ -19,14 +19,12 @@ package com.speedment.runtime.config.trait;
 import com.speedment.runtime.config.Document;
 import com.speedment.runtime.config.exception.SpeedmentConfigException;
 import com.speedment.runtime.config.util.ClassUtil;
-
 import java.util.Optional;
-
 import static com.speedment.runtime.config.util.DocumentUtil.newNoSuchElementExceptionFor;
 
 /**
  * Trait for documents that have a {@code TypeMapper} specified.
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.2
  */
@@ -39,34 +37,24 @@ public interface HasTypeMapper extends Document {
      * @return the mapper class
      */
     default Optional<String> getTypeMapper() {
-        return getAsString(HasTypeMapperUtil.TYPE_MAPPER);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the name of the class that represents the database type.
      *
      * @return the database type class
      */
     default String getDatabaseType() {
-        return getAsString(HasTypeMapperUtil.DATABASE_TYPE)
-            .orElseThrow(newNoSuchElementExceptionFor(this, HasTypeMapperUtil.DATABASE_TYPE));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the class that represents the database type.
      *
      * @return the database type
      */
     default Class<?> findDatabaseType() {
-        final String name = getDatabaseType();
-
-        try {
-            return ClassUtil.classFromString(name);
-        } catch (final ClassNotFoundException ex) {
-            throw new SpeedmentConfigException(
-                "Could not find database type: '" + name + "'.", 
-                ex
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

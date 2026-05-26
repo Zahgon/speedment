@@ -22,22 +22,19 @@ import com.speedment.plugins.enums.internal.EnumGeneratorUtil;
 import com.speedment.plugins.enums.internal.GeneratedEnumType;
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Type;
 import java.util.NoSuchElementException;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
-
 import static com.speedment.plugins.enums.internal.GeneratedEntityDecorator.FROM_DATABASE_METHOD;
 import static com.speedment.plugins.enums.internal.GeneratedEntityDecorator.TO_DATABASE_METHOD;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @param <T>  the enum type
- * 
+ *
  * @author  Emil Forslund
  * @author  Simon Jonasson
  * @since   3.0.0
@@ -46,127 +43,47 @@ public final class StringToEnumTypeMapper<T extends Enum<T>> implements TypeMapp
 
     private final AtomicReference<Class<?>> cachedEnum;
 
-    @Inject public Injector injector;
-    
+    @Inject
+    public Injector injector;
+
     public StringToEnumTypeMapper() {
         cachedEnum = new AtomicReference<>();
     }
 
     @Override
     public String getLabel() {
-        return "String to Enum";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getJavaType(Column column) {
-        requireNonNull(injector, 
-            StringToEnumTypeMapper.class.getSimpleName() + 
-            ".getJavaType(Column) is not available if instantiated without injector."
-        );
-        
-        return new GeneratedEnumType(
-            EnumGeneratorUtil.enumNameOf(column, injector), 
-            EnumGeneratorUtil.enumConstantsOf(column)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Category getJavaTypeCategory(Column column) {
-        return Category.ENUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T toJavaType(Column column, Class<?> entityType, String value) {
-        if (value == null) {
-            return null;
-        } else {
-            if (cachedEnum.get() == null) {
-                synchronized (cachedEnum) {
-                    if (cachedEnum.get() == null) {
-                        cachedEnum.set(enumClass(column, entityType));
-                    }
-                }
-            }
-            final Class<?> enumClass = cachedEnum.get();
-
-            final Method fromDatabase;
-            try {
-                fromDatabase = enumClass.getMethod(FROM_DATABASE_METHOD, String.class);
-            } catch (final NoSuchMethodException ex) {
-                // This cannot happen because we ensure that this method actually do exist above.
-                throw new IllegalArgumentException("Could not find generated '" + FROM_DATABASE_METHOD + "'-method in enum class '" + enumClass.getName() + "'.", ex);
-            }
-
-            try {
-                @SuppressWarnings("unchecked")
-                final T result = (T) fromDatabase.invoke(null, value);
-                return result;
-            } catch (final IllegalAccessException 
-                         | IllegalArgumentException 
-                         | InvocationTargetException ex) {
-                throw new IllegalArgumentException(
-                    "Error executing '" + FROM_DATABASE_METHOD + 
-                    "' in generated enum class '" + enumClass.getName() + "'.",
-                    ex
-                );
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Class<?> enumClass(Column column, Class<?> entityType) {
-        return EnumGeneratorUtil.classesIn(entityType)
-
-            // Include only enum subclasses
-            .filter(Enum.class::isAssignableFrom)
-
-            // Include only enums with the correct name
-            .filter(c -> c.getSimpleName().equalsIgnoreCase(
-                column.getJavaName().replace("_", "")
-            ))
-
-            // Include only enums with a method called fromDatabase()
-            // that takes the right parameters
-            .filter(c -> Stream.of(c.getMethods())
-                .filter(m -> m.getName().equals(FROM_DATABASE_METHOD))
-                .anyMatch(m -> {
-                    final Class<?>[] params = m.getParameterTypes();
-                    return params.length == 1
-                        && params[0] == column.findDatabaseType();
-                })
-            )
-
-            // Return it as the enumClass or throw an exception.
-            .findAny()
-                .orElseThrow(() -> new NoSuchElementException("No enum class with a '" + FROM_DATABASE_METHOD +
-                        "' method found for " + column.getId() + " entityType " + entityType));
-
+        return EnumGeneratorUtil.classesIn(entityType).// Include only enum subclasses
+        filter(Enum.class::isAssignableFrom).// Include only enums with the correct name
+        filter(c -> c.getSimpleName().equalsIgnoreCase(column.getJavaName().replace("_", ""))).// Include only enums with a method called fromDatabase()
+        // that takes the right parameters
+        filter(c -> Stream.of(c.getMethods()).filter(m -> m.getName().equals(FROM_DATABASE_METHOD)).anyMatch(m -> {
+            final Class<?>[] params = m.getParameterTypes();
+            return params.length == 1 && params[0] == column.findDatabaseType();
+        })).// Return it as the enumClass or throw an exception.
+        findAny().orElseThrow(() -> new NoSuchElementException("No enum class with a '" + FROM_DATABASE_METHOD + "' method found for " + column.getId() + " entityType " + entityType));
     }
 
     @Override
     public String toDatabaseType(T constant) {
-        if (constant == null) {
-            return null;
-        } else {
-            final Class<?> enumClass = constant.getClass();
-
-            final Method toDatabase;
-            try {
-                toDatabase = enumClass.getMethod(TO_DATABASE_METHOD);
-            } catch (final NoSuchMethodException ex) {
-                throw new IllegalArgumentException(
-                    "Could not find generated '" + TO_DATABASE_METHOD + 
-                    "'-method in enum class '" + 
-                    constant.getClass().getName() + "'.", ex
-                );
-            }
-
-            try {
-                @SuppressWarnings("unchecked")
-                final String result = (String) toDatabase.invoke(constant);
-                return result;
-            } catch (final IllegalAccessException | IllegalArgumentException | InvocationTargetException ex) {
-                throw new IllegalArgumentException("Error executing '" + TO_DATABASE_METHOD + "' in generated enum class '" + constant.getClass().getName() + "'.", ex);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

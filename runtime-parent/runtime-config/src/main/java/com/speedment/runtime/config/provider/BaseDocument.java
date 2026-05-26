@@ -28,12 +28,13 @@ import java.util.OptionalLong;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Emil Forslund
  */
 public class BaseDocument implements Document {
-    
-    private final Document parent; // Nullable
+
+    // Nullable
+    private final Document parent;
+
     private final Map<String, Object> config;
 
     public BaseDocument(Document parent, Map<String, Object> data) {
@@ -43,61 +44,51 @@ public class BaseDocument implements Document {
 
     @Override
     public Optional<? extends Document> getParent() {
-        return Optional.ofNullable(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> getData() {
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Object> get(String key) {
-        return Optional.ofNullable(config.get(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public OptionalBoolean getAsBoolean(String key) {
-        return OptionalBoolean.ofNullable((Boolean) config.get(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalLong getAsLong(String key) {
-        final Number value = (Number) config.get(key);
-        return value == null 
-            ? OptionalLong.empty() 
-            : OptionalLong.of(value.longValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalDouble getAsDouble(String key) {
-        final Number value = (Number) config.get(key);
-        return value == null 
-            ? OptionalDouble.empty() 
-            : OptionalDouble.of(value.doubleValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalInt getAsInt(String key) {
-        final Number value = (Number) config.get(key);
-        return value == null 
-            ? OptionalInt.empty() 
-            : OptionalInt.of(value.intValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Optional<String> getAsString(String key) {
-        return get(key).map(String.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void put(String key, Object value) {
-        requireNonNull(value);
-        config.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Document> children() {
-        return childrenOf(this, BaseDocument::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

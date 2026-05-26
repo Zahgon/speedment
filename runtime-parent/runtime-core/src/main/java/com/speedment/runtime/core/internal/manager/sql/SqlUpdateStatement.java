@@ -19,7 +19,6 @@ package com.speedment.runtime.core.internal.manager.sql;
 import java.util.List;
 
 /**
- *
  * @author Per Minborg
  */
 public final class SqlUpdateStatement extends AbstractSqlStatement {
@@ -30,7 +29,6 @@ public final class SqlUpdateStatement extends AbstractSqlStatement {
 
     @Override
     public Type getType() {
-        return Type.UPDATE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

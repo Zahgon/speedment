@@ -18,7 +18,7 @@ package com.speedment.common.function;
 
 /**
  * A {@code Predicate} specialized for primitive boolean values.
- * 
+ *
  * @author  Emil Forslund
  * @since   1.0.0
  */
@@ -28,14 +28,14 @@ public interface BooleanPredicate {
     boolean test(boolean b);
 
     default BooleanPredicate and(BooleanPredicate ip) {
-        return b -> test(b) && ip.test(b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default BooleanPredicate negate() {
-        return b -> !test(b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default BooleanPredicate or(BooleanPredicate ip) {
-        return b -> test(b) || ip.test(b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

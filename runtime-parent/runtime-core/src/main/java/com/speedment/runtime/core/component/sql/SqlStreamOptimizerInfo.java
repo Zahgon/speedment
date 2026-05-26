@@ -30,7 +30,6 @@ import java.util.function.Function;
 import java.util.function.ToLongBiFunction;
 
 /**
- *
  * @author Per Minborg
  * @param <ENTITY> the entity type
  */
@@ -87,22 +86,7 @@ public interface SqlStreamOptimizerInfo<ENTITY> {
      */
     Function<Field<ENTITY>, Class<?>> getSqlDatabaseTypeFunction();
 
-    static <ENTITY> SqlStreamOptimizerInfo<ENTITY> of(
-        final DbmsType dbmsType,
-        final String sqlSelect,
-        final String sqlSelectCount,
-        final ToLongBiFunction<String, List<Object>> counter,
-        final Function<Field<ENTITY>, String> sqlColumnNamer,
-        final Function<Field<ENTITY>, Class<?>> sqlDatabaseTypeFunction
-    ) {
-        return new SqlStreamOptimizerInfoImpl<>(
-            dbmsType,
-            sqlSelect,
-            sqlSelectCount,
-            counter,
-            sqlColumnNamer,
-            sqlDatabaseTypeFunction
-        );
+    static <ENTITY> SqlStreamOptimizerInfo<ENTITY> of(final DbmsType dbmsType, final String sqlSelect, final String sqlSelectCount, final ToLongBiFunction<String, List<Object>> counter, final Function<Field<ENTITY>, String> sqlColumnNamer, final Function<Field<ENTITY>, Class<?>> sqlDatabaseTypeFunction) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

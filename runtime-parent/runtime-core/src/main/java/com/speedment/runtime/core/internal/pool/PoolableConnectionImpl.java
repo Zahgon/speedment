@@ -20,90 +20,93 @@ import com.speedment.common.logger.Logger;
 import com.speedment.common.logger.LoggerManager;
 import com.speedment.runtime.core.ApplicationBuilder;
 import com.speedment.runtime.core.component.connectionpool.PoolableConnection;
-
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.concurrent.atomic.AtomicLong;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author pemi
  */
 public final class PoolableConnectionImpl extends PoolableConnectionDelegator implements PoolableConnection {
 
-    protected static final Logger LOGGER_CONNECTION = LoggerManager.getLogger(
-        ApplicationBuilder.LogType.CONNECTION.getLoggerName()
-    );
+    protected static final Logger LOGGER_CONNECTION = LoggerManager.getLogger(ApplicationBuilder.LogType.CONNECTION.getLoggerName());
 
     private static final AtomicLong ID_GENERATOR = new AtomicLong();
+
     private final long id;
+
     private final String username;
+
     private final char[] password;
+
     private final String uri;
+
     private final long created;
+
     private final long expires;
+
     private Runnable onClose;
 
     public PoolableConnectionImpl(String uri, String username, char[] password, Connection connection, long expires) {
         super(connection);
         this.id = ID_GENERATOR.getAndIncrement();
         this.uri = requireNonNull(uri);
-        this.username = username; // Nullable
-        this.password = password; //nullable
+        // Nullable
+        this.username = username;
+        //nullable
+        this.password = password;
         this.created = System.currentTimeMillis();
         this.expires = expires;
     }
 
     @Override
     public long getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws SQLException {
-        onClose();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void rawClose() throws SQLException {
-        LOGGER_CONNECTION.debug("Closed external connection: %s", connection);
-        connection.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setOnClose(Runnable onClose) {
-        this.onClose = onClose;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onClose() {
-        onClose.run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUri() {
-        return uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getCreated() {
-        return created;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUser() {
-        return username;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public char[] getPassword() {
-        return password;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getExpires() {
-        return expires;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

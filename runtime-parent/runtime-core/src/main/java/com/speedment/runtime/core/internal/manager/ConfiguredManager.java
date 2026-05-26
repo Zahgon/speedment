@@ -17,7 +17,6 @@
 package com.speedment.runtime.core.internal.manager;
 
 import static java.util.Objects.requireNonNull;
-
 import com.speedment.runtime.config.identifier.TableIdentifier;
 import com.speedment.runtime.core.component.StreamSupplierComponent;
 import com.speedment.runtime.core.manager.HasLabelSet;
@@ -27,7 +26,6 @@ import com.speedment.runtime.core.manager.Remover;
 import com.speedment.runtime.core.manager.Updater;
 import com.speedment.runtime.core.stream.parallel.ParallelStrategy;
 import com.speedment.runtime.field.Field;
-
 import java.util.stream.Stream;
 
 /**
@@ -42,81 +40,74 @@ import java.util.stream.Stream;
 public final class ConfiguredManager<ENTITY> implements Manager<ENTITY> {
 
     private final StreamSupplierComponent streamSupplierComponent;
+
     private final Manager<ENTITY> manager;
+
     private final ParallelStrategy parallelStrategy;
 
-    ConfiguredManager(StreamSupplierComponent streamSupplierComponent,
-                      Manager<ENTITY> manager,
-                      ParallelStrategy parallelStrategy) {
-
+    ConfiguredManager(StreamSupplierComponent streamSupplierComponent, Manager<ENTITY> manager, ParallelStrategy parallelStrategy) {
         this.streamSupplierComponent = requireNonNull(streamSupplierComponent);
-        this.manager                 = requireNonNull(manager);
-        this.parallelStrategy        = requireNonNull(parallelStrategy);
+        this.manager = requireNonNull(manager);
+        this.parallelStrategy = requireNonNull(parallelStrategy);
     }
 
     @Override
     public TableIdentifier<ENTITY> getTableIdentifier() {
-        return manager.getTableIdentifier();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<ENTITY> getEntityClass() {
-        return manager.getEntityClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Field<ENTITY>> fields() {
-        return manager.fields();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Field<ENTITY>> primaryKeyFields() {
-        return manager.primaryKeyFields();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<ENTITY> stream() {
-        return streamSupplierComponent.stream(
-            getTableIdentifier(),
-            parallelStrategy
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ENTITY create() {
-        return manager.create();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Persister<ENTITY> persister() {
-        return manager.persister();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Persister<ENTITY> persister(HasLabelSet<ENTITY> fields) {
-        return manager.persister(fields);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Updater<ENTITY> updater() {
-        return manager.updater();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Updater<ENTITY> updater(HasLabelSet<ENTITY> fields) {
-        return manager.updater(fields);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Remover<ENTITY> remover() {
-        return manager.remover();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ConfiguredManager{" +
-            "manager=" + manager +
-            ", parallelStrategy=" + parallelStrategy +
-            '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

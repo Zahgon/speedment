@@ -28,7 +28,6 @@ import com.speedment.common.injector.exception.CyclicReferenceException;
 import com.speedment.common.injector.execution.Execution;
 import com.speedment.common.injector.internal.InjectorImpl;
 import com.speedment.common.injector.internal.execution.ReflectionExecutionImpl;
-
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.util.HashSet;
@@ -38,7 +37,6 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.stream.Stream;
-
 import static com.speedment.common.injector.internal.util.ReflectionUtil.traverseMethods;
 import static java.lang.String.format;
 import static java.util.Objects.requireNonNull;
@@ -46,13 +44,14 @@ import static java.util.stream.Collectors.joining;
 
 /**
  * The default implementation of the {@link DependencyGraph} interface.
- * 
+ *
  * @author Emil Forslund
  * @since  1.0.0
  */
 public final class DependencyGraphImpl implements DependencyGraph {
-    
+
     private final Map<Class<?>, DependencyNode> nodes;
+
     private final Function<Class<?>, InjectorProxy> proxyFunction;
 
     public DependencyGraphImpl(Function<Class<?>, InjectorProxy> proxyFunction) {
@@ -63,76 +62,40 @@ public final class DependencyGraphImpl implements DependencyGraph {
 
     @Override
     public DependencyNode get(Class<?> clazz) {
-        return getIfPresent(clazz).orElseThrow(() -> new IllegalArgumentException(
-            format("There is no implementation of '%s' in the injection dependency graph.", clazz)
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DependencyNode getOrCreate(Class<?> clazz) {
-        return getIfPresent(clazz)
-            .orElseGet(() -> nodes.computeIfAbsent(clazz, DependencyNodeImpl::new));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<DependencyNode> getIfPresent(Class<?> clazz) {
-        for (final Map.Entry<Class<?>, DependencyNode>impl : nodes.entrySet()) {
-            if (clazz.isAssignableFrom(impl.getKey())) {
-                return Optional.of(impl.getValue());
-            }
-        }
-
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DependencyGraph inject() {
-        nodes.forEach((clazz, node) -> {
-            // Go through all the methods with the '@Execute'-annotation in the 
-            // class and add them to the executors set.
-            traverseMethods(clazz)
-                .filter(m -> m.isAnnotationPresent(Execute.class))
-                .forEach(m -> node.getExecutions().add(createExecution(m, State.STARTED)));
-
-            // Go through all the methods with the '@ExecuteBefore'-annotation 
-            // in the class  and add them to the executors set.
-            traverseMethods(clazz)
-                .filter(m -> m.isAnnotationPresent(ExecuteBefore.class))
-                .forEach(m -> {
-                    final ExecuteBefore execute =
-                        m.getAnnotation(ExecuteBefore.class);
-                    
-                    node.getExecutions()
-                        .add(createExecution(m, execute.value()));
-                });
-        });
-        
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<DependencyNode> nodes() {
-        return nodes.values().stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     static String methodName(Method m) {
-        return m.getDeclaringClass().getName() + "#" + 
-            m.getName() + "(" + 
-            Stream.of(m.getParameterTypes())
-                .map(Class::getSimpleName)
-                .collect(joining(", ")) + 
-            ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private Execution<?> createExecution(Method m, State executeBefore) {
         final Set<Dependency> dependencies = new HashSet<>();
         try {
             for (int i = 0; i < m.getParameterCount(); i++) {
-                final Parameter p   = m.getParameters()[i];
-                final WithState ws  = p.getAnnotation(WithState.class);
-
+                final Parameter p = m.getParameters()[i];
+                final WithState ws = p.getAnnotation(WithState.class);
                 // TODO: Maybe create a dependency even if WithState is missing,
-
                 if (ws != null) {
                     addDependency(m, dependencies, p.getType(), ws.value());
                 }
@@ -140,29 +103,16 @@ public final class DependencyGraphImpl implements DependencyGraph {
         } catch (final CyclicReferenceException ex) {
             throw new IllegalStateException("Could not execute method " + methodName(m) + " since one of its dependencies had not been injected.", ex);
         }
-
-        return new ReflectionExecutionImpl<>(
-            m.getDeclaringClass(),
-            executeBefore,
-            dependencies,
-            m,
-            proxyFunction.apply(m.getDeclaringClass())
-        );
+        return new ReflectionExecutionImpl<>(m.getDeclaringClass(), executeBefore, dependencies, m, proxyFunction.apply(m.getDeclaringClass()));
     }
 
     private void addDependency(Method m, Set<Dependency> dependencies, Class<?> type, State state) {
         try {
-            dependencies.add(
-                new DependencyImpl(
-                    getOrCreate(type),
-                    state
-                )
-            );
+            dependencies.add(new DependencyImpl(getOrCreate(type), state));
         } catch (final CyclicReferenceException ex) {
             throw new CyclicReferenceException(m.getDeclaringClass(), ex);
         } catch (final IllegalArgumentException iae) {
             throw new IllegalStateException("Unable to resolve " + m.toString() + " (" + type.toString() + ") at state " + state.toString(), iae);
         }
     }
-
 }

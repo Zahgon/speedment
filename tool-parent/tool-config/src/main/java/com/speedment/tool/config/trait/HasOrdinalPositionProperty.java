@@ -16,26 +16,23 @@
  */
 package com.speedment.tool.config.trait;
 
-
 import com.speedment.runtime.config.trait.HasOrdinalPosition;
 import com.speedment.runtime.config.trait.HasOrdinalPositionUtil;
 import com.speedment.tool.config.DocumentProperty;
 import javafx.beans.property.IntegerProperty;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-
 public interface HasOrdinalPositionProperty extends DocumentProperty, HasOrdinalPosition {
-    
+
     default IntegerProperty ordinalPositionProperty() {
-        return integerPropertyOf(HasOrdinalPositionUtil.ORDINAL_POSITION, HasOrdinalPosition.super::getOrdinalPosition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int getOrdinalPosition() {
-        return ordinalPositionProperty().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

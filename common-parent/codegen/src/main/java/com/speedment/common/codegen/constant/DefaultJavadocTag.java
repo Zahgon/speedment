@@ -18,40 +18,37 @@ package com.speedment.common.codegen.constant;
 
 import com.speedment.common.codegen.model.Import;
 import com.speedment.common.codegen.model.JavadocTag;
-
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Emil Forslund
  */
 public enum DefaultJavadocTag implements JavadocTag {
-    
-    PARAM      ("param"),
-    AUTHOR     ("author"),
-    DEPRECATED ("deprecated"),
-    RETURN     ("return"),
-    SEE        ("see"),
-    THROWS     ("throws"),
-    SINCE      ("since"),
-    VERSION    ("version");
-    
+
+    PARAM("param"),
+    AUTHOR("author"),
+    DEPRECATED("deprecated"),
+    RETURN("return"),
+    SEE("see"),
+    THROWS("throws"),
+    SINCE("since"),
+    VERSION("version");
+
     private final String name;
-    
+
     /**
      * Constructs the JavadocTag based on the name.
-     * 
+     *
      * @param name  the name
      */
     DefaultJavadocTag(String name) {
         this.name = requireNonNull(name);
     }
-    
+
     /**
      * {@inheritDoc}
      * <p>
@@ -60,7 +57,7 @@ public enum DefaultJavadocTag implements JavadocTag {
      */
     @Override
     public JavadocTag setName(String name) {
-        return copy().setName(requireNonNull(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,7 +68,7 @@ public enum DefaultJavadocTag implements JavadocTag {
      */
     @Override
     public JavadocTag setValue(String value) {
-        return copy().setValue(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,9 +79,9 @@ public enum DefaultJavadocTag implements JavadocTag {
      */
     @Override
     public JavadocTag setText(String text) {
-        return copy().setText(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * {@inheritDoc}
      * <p>
@@ -93,33 +90,31 @@ public enum DefaultJavadocTag implements JavadocTag {
      */
     @Override
     public JavadocTag call(Consumer<JavadocTag> procedure) {
-        final JavadocTag copy = copy();
-        requireNonNull(procedure).accept(copy);
-        return copy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getValue() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getText() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Import> getImports() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JavadocTag copy() {
-        return JavadocTag.of(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

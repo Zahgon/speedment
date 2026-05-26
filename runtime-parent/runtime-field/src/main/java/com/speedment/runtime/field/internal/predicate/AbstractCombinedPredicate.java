@@ -17,12 +17,10 @@
 package com.speedment.runtime.field.internal.predicate;
 
 import com.speedment.runtime.field.predicate.CombinedPredicate;
-
 import java.util.Iterator;
 import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
-
 import static com.speedment.runtime.field.internal.util.CollectionUtil.copyAndAdd;
 import static java.util.Collections.unmodifiableList;
 import static java.util.Objects.requireNonNull;
@@ -38,38 +36,34 @@ import static java.util.stream.Collectors.toList;
  * @author Emil Forslund
  * @since  2.2.0
  */
-public abstract class AbstractCombinedPredicate<ENTITY>
-extends AbstractPredicate<ENTITY>
-implements CombinedPredicate<ENTITY> {
+public abstract class AbstractCombinedPredicate<ENTITY> extends AbstractPredicate<ENTITY> implements CombinedPredicate<ENTITY> {
 
     private final List<Predicate<? super ENTITY>> predicates;
+
     private final Type type;
 
-    private AbstractCombinedPredicate(
-            final Type type,
-            final List<Predicate<? super ENTITY>> predicates) {
-
-        this.type       = requireNonNull(type);
+    private AbstractCombinedPredicate(final Type type, final List<Predicate<? super ENTITY>> predicates) {
+        this.type = requireNonNull(type);
         this.predicates = requireNonNull(predicates);
     }
 
     protected List<Predicate<? super ENTITY>> getPredicates() {
-        return unmodifiableList(predicates);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Predicate<? super ENTITY>> stream() {
-        return predicates.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return predicates.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -83,44 +77,31 @@ implements CombinedPredicate<ENTITY> {
      *
      * @param <ENTITY>  the entity type
      */
-    public static final class AndCombinedBasePredicateImpl<ENTITY>
-    extends AbstractCombinedPredicate<ENTITY> {
+    public static final class AndCombinedBasePredicateImpl<ENTITY> extends AbstractCombinedPredicate<ENTITY> {
 
-        public AndCombinedBasePredicateImpl(
-                List<Predicate<? super ENTITY>> predicates) {
-
+        public AndCombinedBasePredicateImpl(List<Predicate<? super ENTITY>> predicates) {
             super(Type.AND, predicates);
         }
 
         @Override
         public boolean applyAsBoolean(ENTITY entity) {
-            requireNonNull(entity);
-            return stream().allMatch(p -> p.test(entity));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public CombinedPredicate<ENTITY> and(Predicate<? super ENTITY> other) {
-            requireNonNull(other);
-            return new AndCombinedBasePredicateImpl<>(
-                copyAndAdd(getPredicates(), other)
-            );
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public CombinedPredicate<ENTITY> or(Predicate<? super ENTITY> other) {
-            requireNonNull(other);
-            return CombinedPredicate.or(this, other);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @SuppressWarnings("unchecked")
         public CombinedPredicate<ENTITY> negate() {
-            return new OrCombinedBasePredicateImpl<>(
-                getPredicates().stream()
-                    .map(p -> (Predicate<ENTITY>) p)
-                    .map(Predicate::negate)
-                    .collect(toList())
-            );
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -129,72 +110,46 @@ implements CombinedPredicate<ENTITY> {
      *
      * @param <ENTITY>  the entity type
      */
-    public static final class OrCombinedBasePredicateImpl<ENTITY>
-    extends AbstractCombinedPredicate<ENTITY> {
+    public static final class OrCombinedBasePredicateImpl<ENTITY> extends AbstractCombinedPredicate<ENTITY> {
 
-        public OrCombinedBasePredicateImpl(
-                List<Predicate<? super ENTITY>> predicates) {
-
+        public OrCombinedBasePredicateImpl(List<Predicate<? super ENTITY>> predicates) {
             super(Type.OR, predicates);
         }
 
         @Override
         public boolean applyAsBoolean(ENTITY entity) {
-            requireNonNull(entity);
-            return stream().anyMatch(p -> p.test(entity));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public CombinedPredicate<ENTITY> and(Predicate<? super ENTITY> other) {
-            requireNonNull(other);
-            return CombinedPredicate.and(this, other);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public CombinedPredicate<ENTITY> or(Predicate<? super ENTITY> other) {
-            requireNonNull(other);
-            return new OrCombinedBasePredicateImpl<>(
-                copyAndAdd(getPredicates(), other)
-            );
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @SuppressWarnings("unchecked")
         public AndCombinedBasePredicateImpl<ENTITY> negate() {
-            return new AndCombinedBasePredicateImpl<>(
-                getPredicates().stream()
-                    .map(p -> (Predicate<ENTITY>) p)
-                    .map(Predicate::negate)
-                    .collect(toList())
-            );
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof CombinedPredicate)) return false;
-
-        final CombinedPredicate<?> that = (CombinedPredicate<?>) o;
-        final Iterator<Predicate<? super ENTITY>> it = predicates.iterator();
-        return getType() == that.getType()
-            && that.stream().allMatch(it.next()::equals);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = getPredicates().hashCode();
-        result = 31 * result + getType().hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "CombinedPredicate {type="
-            + type.name()
-            + ", predicates="
-            + predicates
-            + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

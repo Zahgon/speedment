@@ -25,35 +25,38 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-
 import java.net.URL;
 import java.util.ResourceBundle;
-
 import static com.speedment.tool.core.internal.util.CloseUtil.newCloseHandler;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class AboutController implements Initializable {
-    
-    public @Inject InfoComponent infoComponent;
-    public @Inject Brand brand;
-    
-    private @FXML ImageView titleImage;
-    private @FXML Button close;
-    private @FXML Label version;
-    private @FXML Label license;
-    private @FXML Label external;
-    
+
+    @Inject
+    public InfoComponent infoComponent;
+
+    @Inject
+    public Brand brand;
+
+    @FXML
+    private ImageView titleImage;
+
+    @FXML
+    private Button close;
+
+    @FXML
+    private Label version;
+
+    @FXML
+    private Label license;
+
+    @FXML
+    private Label external;
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-
-        brand.logoLarge().map(Image::new).ifPresent(titleImage::setImage);
-        license.setText(license.getText().replace("{title}", infoComponent.getTitle()));
-        version.setText(infoComponent.getImplementationVersion());
-        external.setText(infoComponent.getLicenseName());
-        
-        close.setOnAction(newCloseHandler());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

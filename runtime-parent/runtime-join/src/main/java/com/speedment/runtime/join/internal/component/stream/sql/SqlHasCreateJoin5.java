@@ -29,45 +29,16 @@ import java.sql.ResultSet;
 import java.util.List;
 
 /**
- *
  * @author Per Minborg
  */
-public final class SqlHasCreateJoin5
-    extends AbstractSqlHasCreateJoin
-    implements HasCreateJoin5 {
+public final class SqlHasCreateJoin5 extends AbstractSqlHasCreateJoin implements HasCreateJoin5 {
 
-    public SqlHasCreateJoin5(
-        final DbmsHandlerComponent dbmsHandlerComponent,
-        final Project project,
-        final SqlAdapterMapper sqlAdapterMapper,
-        final boolean allowStreamIteratorAndSpliterator
-    ) {
+    public SqlHasCreateJoin5(final DbmsHandlerComponent dbmsHandlerComponent, final Project project, final SqlAdapterMapper sqlAdapterMapper, final boolean allowStreamIteratorAndSpliterator) {
         super(dbmsHandlerComponent, project, sqlAdapterMapper, allowStreamIteratorAndSpliterator);
     }
 
     @Override
-    public <T0, T1, T2, T3, T4, T> Join<T> createJoin(
-        final List<Stage<?>> stages,
-        final Function5<T0, T1, T2, T3, T4, T> constructor,
-        final TableIdentifier<T0> t0,
-        final TableIdentifier<T1> t1,
-        final TableIdentifier<T2> t2,
-        final TableIdentifier<T3> t3,
-        final TableIdentifier<T4> t4
-    ) {
-        final SqlFunction<ResultSet, T0> rsMapper0 = rsMapper(stages, 0, t0);
-        final SqlFunction<ResultSet, T1> rsMapper1 = rsMapper(stages, 1, t1);
-        final SqlFunction<ResultSet, T2> rsMapper2 = rsMapper(stages, 2, t2);
-        final SqlFunction<ResultSet, T3> rsMapper3 = rsMapper(stages, 3, t3);
-        final SqlFunction<ResultSet, T4> rsMapper4 = rsMapper(stages, 4, t4);
-        final SqlFunction<ResultSet, T> rsMapper = rs -> constructor.apply(
-            rsMapper0.apply(rs),
-            rsMapper1.apply(rs),
-            rsMapper2.apply(rs),
-            rsMapper3.apply(rs),
-            rsMapper4.apply(rs)
-        );
-        return newJoin(stages, rsMapper);
+    public <T0, T1, T2, T3, T4, T> Join<T> createJoin(final List<Stage<?>> stages, final Function5<T0, T1, T2, T3, T4, T> constructor, final TableIdentifier<T0> t0, final TableIdentifier<T1> t1, final TableIdentifier<T2> t2, final TableIdentifier<T3> t3, final TableIdentifier<T4> t4) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

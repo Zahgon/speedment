@@ -27,24 +27,19 @@ import com.speedment.runtime.field.expression.FieldToByte;
  * @author Emil Forslund
  * @since  3.1.0
  */
-public final class FieldToByteImpl<ENTITY, V>
-extends AbstractFieldMapper<ENTITY, V, Byte, ToByte<ENTITY>, ToByteFunction<V>>
-implements FieldToByte<ENTITY, V> {
+public final class FieldToByteImpl<ENTITY, V> extends AbstractFieldMapper<ENTITY, V, Byte, ToByte<ENTITY>, ToByteFunction<V>> implements FieldToByte<ENTITY, V> {
 
-    public FieldToByteImpl(ReferenceField<ENTITY, ?, V> field,
-                           ToByteFunction<V> mapper) {
+    public FieldToByteImpl(ReferenceField<ENTITY, ?, V> field, ToByteFunction<V> mapper) {
         super(field, mapper);
     }
 
     @Override
     public Byte apply(ENTITY entity) {
-        final V value = field.get(entity);
-        if (value == null) return null;
-        else return mapper.applyAsByte(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte applyAsByte(ENTITY object) {
-        return mapper.applyAsByte(field.get(object));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

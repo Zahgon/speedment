@@ -21,34 +21,34 @@ import com.speedment.common.codegen.model.Method;
 
 /**
  * The default implementation of the wrapper for the {@link Method} interface.
- * 
+ *
  * @author Emil Forslund
  */
 public final class InterfaceImpl extends ClassOrInterfaceImpl<Interface> implements Interface {
-    
+
     /**
      * Initializes this interface using a name.
      * <p>
-     * <b>Warning!</b> This class should not be instantiated directly but using 
+     * <b>Warning!</b> This class should not be instantiated directly but using
      * the {@link Interface#of(java.lang.String)} method!
-     * 
+     *
      * @param name  the name
      */
     public InterfaceImpl(String name) {
-		super (name);
-    }
-	
-    /**
-     * Copy constructor
-     * 
-     * @param prototype  the prototype
-     */
-	protected InterfaceImpl(Interface prototype) {
-		super (prototype);
+        super(name);
     }
 
-	@Override
-	public InterfaceImpl copy() {
-		return new InterfaceImpl(this);
-	}
+    /**
+     * Copy constructor
+     *
+     * @param prototype  the prototype
+     */
+    protected InterfaceImpl(Interface prototype) {
+        super(prototype);
+    }
+
+    @Override
+    public InterfaceImpl copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

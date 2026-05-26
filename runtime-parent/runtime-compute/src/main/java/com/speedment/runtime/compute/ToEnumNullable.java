@@ -30,7 +30,6 @@ import com.speedment.runtime.compute.trait.HasHash;
 import com.speedment.runtime.compute.trait.HasMapIfPresent;
 import com.speedment.runtime.compute.trait.HasMapToDoubleIfPresent;
 import com.speedment.runtime.compute.trait.ToNullable;
-
 import java.util.function.Function;
 import java.util.function.ToDoubleFunction;
 import java.util.function.UnaryOperator;
@@ -49,14 +48,7 @@ import java.util.function.UnaryOperator;
  * @author Emil Forslund
  * @since 3.1.0
  */
-public interface ToEnumNullable<T, E extends Enum<E>>
-extends Expression<T>,
-        ToNullable<T, E, ToEnum<T, E>>,
-        HasMapToDoubleIfPresent<T, ToDoubleFunction<E>>,
-        HasMapIfPresent<T, UnaryOperator<E>, ToEnumNullable<T, E>>,
-        HasHash<T>,
-        HasCompare<T>,
-        HasCompose<T> {
+public interface ToEnumNullable<T, E extends Enum<E>> extends Expression<T>, ToNullable<T, E, ToEnum<T, E>>, HasMapToDoubleIfPresent<T, ToDoubleFunction<E>>, HasMapIfPresent<T, UnaryOperator<E>, ToEnumNullable<T, E>>, HasHash<T>, HasCompare<T>, HasCompose<T> {
 
     /**
      * Returns a typed {@code ToEnumNullable<T>} using the provided
@@ -72,9 +64,8 @@ extends Expression<T>,
      * @throws NullPointerException if the provided {@code lambda} is
      * {@code null}
      */
-    static <T, E extends Enum<E>> ToEnumNullable<T, E>
-    of(Class<E> enumClass, Function<T, E> lambda) {
-        return new ToEnumNullableImpl<>(enumClass, lambda);
+    static <T, E extends Enum<E>> ToEnumNullable<T, E> of(Class<E> enumClass, Function<T, E> lambda) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +77,7 @@ extends Expression<T>,
 
     @Override
     default ExpressionType expressionType() {
-        return ExpressionType.ENUM_NULLABLE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,9 +91,7 @@ extends Expression<T>,
      * @return  the ordinal expression
      */
     default ToIntNullable<T> asOrdinal() {
-        return t -> isNotNull(t)
-            ? apply(t).ordinal()
-            : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,137 +104,46 @@ extends Expression<T>,
      * @return  the name expression
      */
     default ToStringNullable<T> asName() {
-        return t -> isNotNull(t)
-            ? apply(t).name()
-            : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToEnum<T, E> orThrow() {
-        return OrElseThrowUtil.enumOrElseThrow(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToEnum<T, E> orElseGet(ToEnum<T, E> getter) {
-        return OrElseGetUtil.enumOrElseGet(this, getter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToEnum<T, E> orElse(E value) {
-        return OrElseUtil.enumOrElse(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDoubleNullable<T> mapToDoubleIfPresent(ToDoubleFunction<E> mapper) {
-        final ToEnumNullable<T, E> delegate = this;
-        return new ToDoubleNullable<T>() {
-            @Override
-            public Double apply(T object) {
-                return delegate.isNull(object) ? null
-                    : mapper.applyAsDouble(delegate.apply(object));
-            }
-
-            @Override
-            public double applyAsDouble(T object) {
-                return mapper.applyAsDouble(delegate.apply(object));
-            }
-
-            @Override
-            public ToDouble<T> orElseGet(ToDouble<T> getter) {
-                return object -> delegate.isNull(object)
-                    ? getter.applyAsDouble(object)
-                    : mapper.applyAsDouble(delegate.apply(object));
-            }
-
-            @Override
-            public ToDouble<T> orElse(Double value) {
-                return object -> delegate.isNull(object)
-                    ? value
-                    : mapper.applyAsDouble(delegate.apply(object));
-            }
-
-            @Override
-            public boolean isNull(T object) {
-                return delegate.isNull(object);
-            }
-
-            @Override
-            public boolean isNotNull(T object) {
-                return delegate.isNotNull(object);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToEnumNullable<T, E> mapIfPresent(UnaryOperator<E> mapper) {
-        final ToEnumNullable<T, E> delegate = this;
-
-        return new ToEnumNullable<T, E>() {
-
-            @Override
-            public Class<E> enumClass() {
-                return delegate.enumClass();
-            }
-
-            @Override
-            public E apply(T object) {
-                return delegate.isNull(object) ? null
-                    : mapper.apply(delegate.apply(object));
-            }
-
-            @Override
-            public ToEnum<T, E> orElseGet(ToEnum<T, E> getter) {
-                return new ToEnumImpl<>(
-                    delegate.enumClass(),
-                    object -> delegate.isNull(object)
-                    ? getter.apply(object)
-                    : mapper.apply(delegate.apply(object))
-                );
-            }
-
-            @Override
-            public ToEnum<T, E> orElse(E value) {
-                return new ToEnumImpl<>(
-                    delegate.enumClass(),
-                    object -> delegate.isNull(object)
-                    ? value
-                    : mapper.apply(delegate.apply(object))
-                );
-            }
-
-            @Override
-            public boolean isNull(T object) {
-                return delegate.isNull(object);
-            }
-
-            @Override
-            public boolean isNotNull(T object) {
-                return delegate.isNotNull(object);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default long hash(T object) {
-        final E e = apply(object);
-        return e == null ? -1 : e.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int compare(T first, T second) {
-        final E a = apply(first);
-        final E b = apply(second);
-        if (a == null) {
-            return (b == null) ? -1 : 0;
-        } else {
-            return a.compareTo(b);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <V> ToEnumNullable<V, E> compose(Function<? super V, ? extends T> before) {
-        @SuppressWarnings("unchecked")
-        final Function<V, T> casted = (Function<V, T>) before;
-        return ComposedUtil.composeToEnumNullable(casted, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

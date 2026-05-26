@@ -24,7 +24,6 @@ import com.speedment.runtime.field.trait.HasComparableOperators;
 import com.speedment.runtime.field.trait.HasFinder;
 import com.speedment.runtime.field.trait.HasNullableFinder;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.util.function.Function;
 
 /**
@@ -42,9 +41,7 @@ import java.util.function.Function;
  * @see  EnumField
  * @see  HasFinder
  */
-public interface EnumForeignKeyField<ENTITY, D, E extends Enum<E>, FK>
-extends EnumField<ENTITY, D, E>,
-        HasNullableFinder<ENTITY, FK> {
+public interface EnumForeignKeyField<ENTITY, D, E extends Enum<E>, FK> extends EnumField<ENTITY, D, E>, HasNullableFinder<ENTITY, FK> {
 
     @Override
     EnumForeignKeyField<ENTITY, D, E, FK> tableAlias(String tableAlias);
@@ -90,20 +87,7 @@ extends EnumField<ENTITY, D, E>,
      *
      * @return            the created field
      */
-    static <ENTITY, D, E extends Enum<E>, FK>
-    EnumForeignKeyField<ENTITY, D, E, FK> create(
-            ColumnIdentifier<ENTITY> identifier,
-            ReferenceGetter<ENTITY, E> getter,
-            ReferenceSetter<ENTITY, E> setter,
-            TypeMapper<D, E> typeMapper,
-            HasComparableOperators<FK, E> referenced,
-            Function<E, String> enumToString,
-            Function<String, E> stringToEnum,
-            Class<E> enumClass) {
-
-        return new EnumForeignKeyFieldImpl<>(
-            identifier, getter, setter, typeMapper, referenced,
-            enumToString, stringToEnum, enumClass
-        );
+    static <ENTITY, D, E extends Enum<E>, FK> EnumForeignKeyField<ENTITY, D, E, FK> create(ColumnIdentifier<ENTITY> identifier, ReferenceGetter<ENTITY, E> getter, ReferenceSetter<ENTITY, E> setter, TypeMapper<D, E> typeMapper, HasComparableOperators<FK, E> referenced, Function<E, String> enumToString, Function<String, E> stringToEnum, Class<E> enumClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

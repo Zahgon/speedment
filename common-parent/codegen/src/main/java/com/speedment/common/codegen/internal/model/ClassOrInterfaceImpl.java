@@ -22,212 +22,164 @@ import com.speedment.common.codegen.model.modifier.Modifier;
 import com.speedment.common.codegen.model.trait.HasClasses;
 import java.lang.reflect.Type;
 import java.util.*;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * This is the abstract base implementation used by the classes {@link ClassImpl},
  * {@link EnumImpl} and {@link InterfaceImpl} to share functionality.
- * 
+ *
  * @author Emil Forslund
  * @param <T> The extending type
  */
-public abstract class ClassOrInterfaceImpl<T extends ClassOrInterface<T>> 
-implements ClassOrInterface<T> {
+public abstract class ClassOrInterfaceImpl<T extends ClassOrInterface<T>> implements ClassOrInterface<T> {
 
-	private HasClasses<?> parent;
-	private String name;
-	private Javadoc javadoc;
-	private final List<Import> imports;
-	private final List<AnnotationUsage> annotations;
-	private final List<Generic> generics;
-	private final List<Type> interfaces;
-	private final List<Field> fields;
-	private final List<Method> methods;
+    private HasClasses<?> parent;
+
+    private String name;
+
+    private Javadoc javadoc;
+
+    private final List<Import> imports;
+
+    private final List<AnnotationUsage> annotations;
+
+    private final List<Generic> generics;
+
+    private final List<Type> interfaces;
+
+    private final List<Field> fields;
+
+    private final List<Method> methods;
+
     private final List<Initializer> initalizers;
-	private final List<ClassOrInterface<?>> classes;
-	private final Set<Modifier> modifiers;
-    
+
+    private final List<ClassOrInterface<?>> classes;
+
+    private final Set<Modifier> modifiers;
+
     /**
      * Initializes this model.
-     * 
+     *
      * @param name  the name
      */
     ClassOrInterfaceImpl(String name) {
-		this.name		 = requireNonNull(name);
-		this.javadoc	 = null;
-		this.imports     = new ArrayList<>();
-		this.annotations = new ArrayList<>();
-		this.generics	 = new ArrayList<>();
-		this.interfaces	 = new ArrayList<>();
-		this.fields		 = new ArrayList<>();
-		this.methods	 = new ArrayList<>();
+        this.name = requireNonNull(name);
+        this.javadoc = null;
+        this.imports = new ArrayList<>();
+        this.annotations = new ArrayList<>();
+        this.generics = new ArrayList<>();
+        this.interfaces = new ArrayList<>();
+        this.fields = new ArrayList<>();
+        this.methods = new ArrayList<>();
         this.initalizers = new ArrayList<>();
-		this.classes	 = new ArrayList<>();
-		this.modifiers	 = EnumSet.noneOf(Modifier.class);
-	}
-	
+        this.classes = new ArrayList<>();
+        this.modifiers = EnumSet.noneOf(Modifier.class);
+    }
+
     /**
      * Copy constructor.
-     * 
+     *
      * @param prototype  the prototype
      */
     ClassOrInterfaceImpl(ClassOrInterface<T> prototype) {
-		name		= requireNonNull(prototype).getName();
-		javadoc		= prototype.getJavadoc().map(Copier::copy).orElse(null);
-		imports     = Copier.copy(prototype.getImports());
-		annotations	= Copier.copy(prototype.getAnnotations());
-		generics	= Copier.copy(prototype.getGenerics());
-		interfaces	= new ArrayList<>(prototype.getInterfaces());
-		fields		= Copier.copy(prototype.getFields());
-		methods		= Copier.copy(prototype.getMethods());
+        name = requireNonNull(prototype).getName();
+        javadoc = prototype.getJavadoc().map(Copier::copy).orElse(null);
+        imports = Copier.copy(prototype.getImports());
+        annotations = Copier.copy(prototype.getAnnotations());
+        generics = Copier.copy(prototype.getGenerics());
+        interfaces = new ArrayList<>(prototype.getInterfaces());
+        fields = Copier.copy(prototype.getFields());
+        methods = Copier.copy(prototype.getMethods());
         initalizers = Copier.copy(prototype.getInitializers());
-		classes		= Copier.copy(prototype.getClasses(), ClassOrInterface::copy);
-		modifiers	= Copier.copy(prototype.getModifiers(), Modifier::copy, EnumSet.noneOf(Modifier.class));
-	}
+        classes = Copier.copy(prototype.getClasses(), ClassOrInterface::copy);
+        modifiers = Copier.copy(prototype.getModifiers(), Modifier::copy, EnumSet.noneOf(Modifier.class));
+    }
 
     @Override
     @SuppressWarnings("unchecked")
     public T setParent(HasClasses<?> parent) {
-        this.parent = parent;
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<HasClasses<?>> getParent() {
-        return Optional.ofNullable(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-	public T setName(String name) {
-		this.name = requireNonNull(name);
-		return (T) this;
-	}
+    public T setName(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String getName() {
-		return name;
-	}
+    @Override
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
+    @Override
     @SuppressWarnings("unchecked")
-	public T set(Javadoc doc) {
-		javadoc = doc.setParent(this);
-		return (T) this;
-	}
+    public T set(Javadoc doc) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Javadoc> getJavadoc() {
-		return Optional.ofNullable(javadoc);
-	}
+    @Override
+    public Optional<Javadoc> getJavadoc() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public List<Import> getImports() {
-        return imports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-	public List<Method> getMethods() {
-		return methods;
-	}
+    public List<Method> getMethods() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<Field> getFields() {
-		return fields;
-	}
+    @Override
+    public List<Field> getFields() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<Type> getInterfaces() {
-		return interfaces;
-	}
+    @Override
+    public List<Type> getInterfaces() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Set<Modifier> getModifiers() {
-		return modifiers;
-	}
+    @Override
+    public Set<Modifier> getModifiers() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<Generic> getGenerics() {
-		return generics;
-	}
+    @Override
+    public List<Generic> getGenerics() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<AnnotationUsage> getAnnotations() {
-		return annotations;
-	}
+    @Override
+    public List<AnnotationUsage> getAnnotations() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<ClassOrInterface<?>> getClasses() {
-		return classes;
-	}
+    @Override
+    public List<ClassOrInterface<?>> getClasses() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public List<Initializer> getInitializers() {
-        return initalizers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 37 * hash + HashUtil.identityHashForParent(this); // Avoid stack overflow
-        hash = 37 * hash + Objects.hashCode(this.name);
-        hash = 37 * hash + Objects.hashCode(this.javadoc);
-        hash = 37 * hash + Objects.hashCode(this.imports);
-        hash = 37 * hash + Objects.hashCode(this.annotations);
-        hash = 37 * hash + Objects.hashCode(this.generics);
-        hash = 37 * hash + Objects.hashCode(this.interfaces);
-        hash = 37 * hash + Objects.hashCode(this.fields);
-        hash = 37 * hash + Objects.hashCode(this.methods);
-        hash = 37 * hash + Objects.hashCode(this.initalizers);
-        hash = 37 * hash + Objects.hashCode(this.classes);
-        hash = 37 * hash + Objects.hashCode(this.modifiers);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final ClassOrInterfaceImpl<?> other = (ClassOrInterfaceImpl<?>) obj;
-        if (!Objects.equals(this.name, other.name)) {
-            return false;
-        }
-        if (!Objects.equals(this.javadoc, other.javadoc)) {
-            return false;
-        }
-        if (!Objects.equals(this.imports, other.imports)) {
-            return false;
-        }
-        if (!Objects.equals(this.annotations, other.annotations)) {
-            return false;
-        }
-        if (!Objects.equals(this.generics, other.generics)) {
-            return false;
-        }
-        if (!Objects.equals(this.interfaces, other.interfaces)) {
-            return false;
-        }
-        if (!Objects.equals(this.fields, other.fields)) {
-            return false;
-        }
-        if (!Objects.equals(this.methods, other.methods)) {
-            return false;
-        }
-        if (!Objects.equals(this.initalizers, other.initalizers)) {
-            return false;
-        }
-        if (!Objects.equals(this.classes, other.classes)) {
-            return false;
-        }
-        return Objects.equals(this.modifiers, other.modifiers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

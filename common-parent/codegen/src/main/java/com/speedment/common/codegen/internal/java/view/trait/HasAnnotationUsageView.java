@@ -20,43 +20,36 @@ import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.trait.HasAnnotationUsage;
 import com.speedment.common.codegen.util.Formatting;
-
 import static com.speedment.common.codegen.util.CollectorUtil.joinIfNotEmpty;
 
 /**
- * A trait with the functionality to render models with the trait 
+ * A trait with the functionality to render models with the trait
  * {@link HasAnnotationUsage}.
- * 
+ *
  * @author     Emil Forslund
  * @param <M>  The model type
  * @see        Transform
  */
-public interface HasAnnotationUsageView<M extends HasAnnotationUsage<M>> extends 
-    Transform<M, String> {
-    
+public interface HasAnnotationUsageView<M extends HasAnnotationUsage<M>> extends Transform<M, String> {
+
     /**
      * The string separating different annotations.
-     * 
+     *
      * @return  the annotation separator
      */
     default String annotationSeparator() {
-        return Formatting.nl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Renders all annotations in the specified model separated by new-line
      * characters.
-     * 
+     *
      * @param gen    the generator
      * @param model  the model with the annotations
      * @return       the generated code
      */
     default String renderAnnotations(Generator gen, M model) {
-        return gen.onEach(model.getAnnotations())
-            .collect(joinIfNotEmpty(
-                annotationSeparator(), 
-                "", 
-                annotationSeparator()
-            ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

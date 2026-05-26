@@ -30,42 +30,30 @@ import java.util.List;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
 abstract class AbstractSqlHasCreateJoin {
 
     private final DbmsHandlerComponent dbmsHandlerComponent;
+
     private final Project project;
+
     private final SqlAdapterMapper sqlAdapterMapper;
+
     private final boolean allowStreamIteratorAndSpliterator;
 
-    AbstractSqlHasCreateJoin(
-        final DbmsHandlerComponent dbmsHandlerComponent,
-        final Project project,
-        final SqlAdapterMapper sqlAdapterMapper,
-        final boolean allowStreamIteratorAndSpliterator
-    ) {
+    AbstractSqlHasCreateJoin(final DbmsHandlerComponent dbmsHandlerComponent, final Project project, final SqlAdapterMapper sqlAdapterMapper, final boolean allowStreamIteratorAndSpliterator) {
         this.dbmsHandlerComponent = requireNonNull(dbmsHandlerComponent);
         this.project = requireNonNull(project);
         this.sqlAdapterMapper = requireNonNull(sqlAdapterMapper);
         this.allowStreamIteratorAndSpliterator = allowStreamIteratorAndSpliterator;
     }
 
-    <T> SqlFunction<ResultSet, T> rsMapper(
-        final List<Stage<?>> stages,
-        final int stageIndex,
-        final TableIdentifier<T> identifier
-    ) {
-        return resultSetMapper(project, identifier, stages, stageIndex, sqlAdapterMapper);
+    <T> SqlFunction<ResultSet, T> rsMapper(final List<Stage<?>> stages, final int stageIndex, final TableIdentifier<T> identifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     <T> Join<T> newJoin(final List<Stage<?>> stages, final SqlFunction<ResultSet, T> rsMapper) {
-        requireNonNull(stages);
-        requireNonNull(rsMapper);
-        return new JoinImpl<>(
-            () -> JoinSqlUtil.stream(dbmsHandlerComponent, project, stages, rsMapper, allowStreamIteratorAndSpliterator)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

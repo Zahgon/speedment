@@ -18,12 +18,12 @@ package com.speedment.runtime.core.util;
 
 import com.speedment.runtime.core.internal.util.InternalMergeUtil;
 import com.speedment.runtime.core.manager.Manager;
-
 import java.util.Set;
 
 public final class MergeUtil {
 
-    private MergeUtil() {}
+    private MergeUtil() {
+    }
 
     /**
      * Merges the provided {@code entities} with the underlying database.
@@ -38,7 +38,6 @@ public final class MergeUtil {
      *         does not have exactly one primary key
      */
     public static <T> Set<T> merge(Manager<T> manager, Set<T> entities) {
-        return InternalMergeUtil.merge(manager, entities);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

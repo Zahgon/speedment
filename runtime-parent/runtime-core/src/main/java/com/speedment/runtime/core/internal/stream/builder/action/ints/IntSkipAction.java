@@ -18,13 +18,10 @@ package com.speedment.runtime.core.internal.stream.builder.action.ints;
 
 import com.speedment.runtime.core.internal.stream.builder.action.trait.HasSkip;
 import com.speedment.runtime.core.stream.action.Action;
-
 import java.util.stream.IntStream;
-
 import static com.speedment.runtime.core.internal.stream.builder.action.StandardBasicAction.SKIP;
 
 /**
- *
  * @author pemi
  */
 public final class IntSkipAction extends Action<IntStream, IntStream> implements HasSkip {
@@ -38,7 +35,6 @@ public final class IntSkipAction extends Action<IntStream, IntStream> implements
 
     @Override
     public long getSkip() {
-        return skip;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

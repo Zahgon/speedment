@@ -16,7 +16,6 @@
  */
 package com.speedment.tool.config.mutator;
 
-
 import com.speedment.runtime.config.mutator.TableMutator;
 import com.speedment.tool.config.*;
 import com.speedment.tool.config.mutator.trait.HasAliasPropertyMutator;
@@ -24,15 +23,10 @@ import com.speedment.tool.config.mutator.trait.HasEnabledPropertyMutator;
 import com.speedment.tool.config.mutator.trait.HasNamePropertyMutator;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-
-public final class TablePropertyMutator extends TableMutator<TableProperty> implements 
-        HasEnabledPropertyMutator<TableProperty>, 
-        HasNamePropertyMutator<TableProperty>, 
-        HasAliasPropertyMutator<TableProperty> {
+public final class TablePropertyMutator extends TableMutator<TableProperty> implements HasEnabledPropertyMutator<TableProperty>, HasNamePropertyMutator<TableProperty>, HasAliasPropertyMutator<TableProperty> {
 
     TablePropertyMutator(TableProperty table) {
         super(table);
@@ -40,29 +34,21 @@ public final class TablePropertyMutator extends TableMutator<TableProperty> impl
 
     @Override
     public ColumnProperty addNewColumn() {
-        final ColumnProperty child = new ColumnProperty(document());
-        document().columnsProperty().add(child);
-        return child;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public IndexProperty addNewIndex() {
-        final IndexProperty child = new IndexProperty(document());
-        document().indexesProperty().add(child);
-        return child;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public ForeignKeyProperty addNewForeignKey() {
-        final ForeignKeyProperty child = new ForeignKeyProperty(document());
-        document().foreignKeysProperty().add(child);
-        return child;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public PrimaryKeyColumnProperty addNewPrimaryKeyColumn() {
-        final PrimaryKeyColumnProperty child = new PrimaryKeyColumnProperty(document());
-        document().primaryKeyColumnsProperty().add(child);
-        return child;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

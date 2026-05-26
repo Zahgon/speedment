@@ -23,7 +23,7 @@ import java.lang.reflect.Type;
 /**
  * Maps between {@code Double} and {@code float} values by simply casting to
  * lower precision.
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.2
  */
@@ -31,27 +31,26 @@ public final class PrimitiveDoubleToFloatMapper implements TypeMapper<Double, Fl
 
     @Override
     public String getLabel() {
-        return "Double to float (primitive)";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getJavaType(Column column) {
-        return float.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Float toJavaType(Column column, Class<?> entityType, Double value) {
-        return value == null ? null : (float) (double) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Double toDatabaseType(Float value) {
-        return value == null ? null : (double) (float) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Ordering getOrdering() {
-        return Ordering.RETAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

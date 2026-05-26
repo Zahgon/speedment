@@ -46,6 +46,6 @@ public interface ToolbarItem<T extends Node> {
      * @return  the side to appear on
      */
     default ToolbarSide getSide() {
-        return ToolbarSide.LEFT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

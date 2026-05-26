@@ -31,7 +31,6 @@ import com.speedment.runtime.core.manager.sql.HasGeneratedKeys;
 import com.speedment.runtime.core.manager.sql.SqlStatement;
 import com.speedment.runtime.core.stream.parallel.ParallelStrategy;
 import com.speedment.runtime.field.Field;
-
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -40,7 +39,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 import java.util.function.LongConsumer;
 import java.util.stream.Stream;
-
 import static com.speedment.common.invariant.NullUtil.requireNonNulls;
 import static com.speedment.runtime.core.internal.db.SqlQueryLoggerUtil.logOperation;
 import static java.util.Objects.requireNonNull;
@@ -49,162 +47,110 @@ import static java.util.Optional.ofNullable;
 final class DbmsOperationHandlerImpl implements DbmsOperationHandler {
 
     private static final int INITIAL_RETRY_COUNT = 5;
+
     private static final Logger LOGGER = LoggerManager.getLogger(DbmsOperationHandlerImpl.class);
+
     private static final Logger LOGGER_PERSIST = LoggerManager.getLogger(ApplicationBuilder.LogType.PERSIST.getLoggerName());
+
     private static final Logger LOGGER_UPDATE = LoggerManager.getLogger(ApplicationBuilder.LogType.UPDATE.getLoggerName());
+
     private static final Logger LOGGER_REMOVE = LoggerManager.getLogger(ApplicationBuilder.LogType.REMOVE.getLoggerName());
+
     private static final Logger LOGGER_SQL_RETRY = LoggerManager.getLogger(ApplicationBuilder.LogType.SQL_RETRY.getLoggerName());
 
     private final ConnectionPoolComponent connectionPoolComponent;
+
     private final TransactionComponent transactionComponent;
+
     private final SqlBiConsumer<PreparedStatement, LongConsumer> generatedKeysHandler;
+
     private final SqlConsumer<PreparedStatement> preparedStatementConfigurator;
+
     private final SqlConsumer<ResultSet> resultSetConfigurator;
+
     private SqlTriConsumer<Dbms, Connection, HasGeneratedKeys> insertHandler;
+
     private final AtomicBoolean closed;
 
-    DbmsOperationHandlerImpl(
-        final ConnectionPoolComponent connectionPoolComponent,
-        final TransactionComponent transactionComponent,
-        final SqlBiConsumer<PreparedStatement, LongConsumer> generatedKeysHandler,
-        final SqlConsumer<PreparedStatement> preparedStatementConfigurator,
-        final SqlConsumer<ResultSet> resultSetConfigurator,
-        final SqlTriConsumer<Dbms, Connection, HasGeneratedKeys> insertHandler
-    ) {
+    DbmsOperationHandlerImpl(final ConnectionPoolComponent connectionPoolComponent, final TransactionComponent transactionComponent, final SqlBiConsumer<PreparedStatement, LongConsumer> generatedKeysHandler, final SqlConsumer<PreparedStatement> preparedStatementConfigurator, final SqlConsumer<ResultSet> resultSetConfigurator, final SqlTriConsumer<Dbms, Connection, HasGeneratedKeys> insertHandler) {
         this.connectionPoolComponent = requireNonNull(connectionPoolComponent);
         this.transactionComponent = requireNonNull(transactionComponent);
         this.generatedKeysHandler = ofNullable(generatedKeysHandler).orElse(this::defaultGeneratedKeys);
-        this.preparedStatementConfigurator = ofNullable(preparedStatementConfigurator).orElse(ps -> {});
-        this.resultSetConfigurator = ofNullable(resultSetConfigurator).orElse(rs -> {});
+        this.preparedStatementConfigurator = ofNullable(preparedStatementConfigurator).orElse(ps -> {
+        });
+        this.resultSetConfigurator = ofNullable(resultSetConfigurator).orElse(rs -> {
+        });
         this.insertHandler = ofNullable(insertHandler).orElse(this::defaultInsertHandler);
         closed = new AtomicBoolean();
     }
 
     public void close() {
-        closed.set(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Stream<T> executeQuery(Dbms dbms, String sql, List<?> values, SqlFunction<ResultSet, T> rsMapper) {
-        requireNonNulls(sql, values, rsMapper);
-        assertNotClosed();
-
-        final ConnectionInfo connectionInfo = new ConnectionInfo(dbms, connectionPoolComponent, transactionComponent);
-        try (
-            final PreparedStatement ps = connectionInfo.connection().prepareStatement(sql, java.sql.ResultSet.TYPE_FORWARD_ONLY, java.sql.ResultSet.CONCUR_READ_ONLY)) {
-            configureSelect(ps);
-            connectionInfo.ifNotInTransaction(c -> c.setAutoCommit(false));
-            try {
-                int i = 1;
-                for (final Object o : values) {
-                    ps.setObject(i++, o);
-                }
-                try (final ResultSet rs = ps.executeQuery()) {
-                    configureSelect(rs);
-
-                    // Todo: Make a transparent stream with closeHandler added.
-                    final Stream.Builder<T> streamBuilder = Stream.builder();
-                    while (rs.next()) {
-                        streamBuilder.add(rsMapper.apply(rs));
-                    }
-                    return streamBuilder.build();
-                }
-            } finally {
-                connectionInfo.ifNotInTransaction(Connection::commit);
-            }
-        } catch (final SQLException sqle) {
-            LOGGER.error(sqle, "Error querying " + sql);
-            throw new SpeedmentException(sqle);
-        } finally {
-            closeQuietly(connectionInfo::close);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <T> AsynchronousQueryResult<T> executeQueryAsync(
-        final Dbms dbms,
-        final String sql,
-        final List<?> values,
-        final SqlFunction<ResultSet, T> rsMapper,
-        final ParallelStrategy parallelStrategy
-    ) {
-        assertNotClosed();
-        return new AsynchronousQueryResultImpl<>(
-            sql,
-            values,
-            rsMapper,
-            () -> new ConnectionInfo(dbms, connectionPoolComponent, transactionComponent),
-            parallelStrategy,
-            this::configureSelect,
-            this::configureSelect
-        );
+    public <T> AsynchronousQueryResult<T> executeQueryAsync(final Dbms dbms, final String sql, final List<?> values, final SqlFunction<ResultSet, T> rsMapper, final ParallelStrategy parallelStrategy) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void executeInsert(Dbms dbms, String sql, List<?> values, Collection<Field<ENTITY>> generatedKeyFields, Consumer<List<Long>> generatedKeyConsumer) throws SQLException {
-        logOperation(LOGGER_PERSIST, sql, values);
-        final SqlInsertStatement sqlUpdateStatement = new SqlInsertStatement(sql, values, new ArrayList<>(generatedKeyFields), generatedKeyConsumer);
-        execute(dbms, sqlUpdateStatement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void executeUpdate(Dbms dbms, String sql, List<?> values) throws SQLException {
-        logOperation(LOGGER_UPDATE, sql, values);
-        final SqlUpdateStatement sqlUpdateStatement = new SqlUpdateStatement(sql, values);
-        execute(dbms, sqlUpdateStatement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void executeDelete(Dbms dbms, String sql, List<?> values) throws SQLException {
-        logOperation(LOGGER_REMOVE, sql, values);
-        final SqlDeleteStatement sqlDeleteStatement = new SqlDeleteStatement(sql, values);
-        execute(dbms, sqlDeleteStatement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Clob createClob(Dbms dbms) throws SQLException {
-        return applyOnConnection(dbms, Connection::createClob);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Blob createBlob(Dbms dbms) throws SQLException {
-        return applyOnConnection(dbms, Connection::createBlob);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NClob createNClob(Dbms dbms) throws SQLException {
-        return applyOnConnection(dbms, Connection::createNClob);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SQLXML createSQLXML(Dbms dbms) throws SQLException {
-        return applyOnConnection(dbms, Connection::createSQLXML);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Array createArray(Dbms dbms, String typeName, Object[] elements) throws SQLException {
-        assertNotClosed();
-        try (final Connection connection = connectionPoolComponent.getConnection(dbms)) {
-            return connection.createArrayOf(typeName, elements);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Struct createStruct(Dbms dbms, String typeName, Object[] attributes) throws SQLException {
-        assertNotClosed();
-        try (final Connection connection = connectionPoolComponent.getConnection(dbms)) {
-            return connection.createStruct(typeName, attributes);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configureSelect(ResultSet resultSet) throws SQLException {
-        resultSetConfigurator.accept(resultSet);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configureSelect(PreparedStatement statement) throws SQLException {
-        preparedStatementConfigurator.accept(statement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void execute(Dbms dbms, SqlStatement sqlStatement) throws SQLException {
@@ -216,15 +162,10 @@ final class DbmsOperationHandlerImpl implements DbmsOperationHandler {
         }
     }
 
-    private void executeNotInTransaction(
-        final Dbms dbms,
-        final Connection conn,
-        final SqlStatement sqlStatement
-    ) throws SQLException {
+    private void executeNotInTransaction(final Dbms dbms, final Connection conn, final SqlStatement sqlStatement) throws SQLException {
         requireNonNull(dbms);
         requireNonNull(conn);
         requireNonNull(sqlStatement);
-
         assertNotClosed();
         int retryCount = INITIAL_RETRY_COUNT;
         boolean complete = false;
@@ -241,19 +182,17 @@ final class DbmsOperationHandlerImpl implements DbmsOperationHandler {
                     LOGGER_SQL_RETRY.error("SQL: " + sqlStatement);
                     LOGGER_SQL_RETRY.error(sqlEx, sqlEx.getMessage());
                 }
-
                 final String sqlState = sqlEx.getSQLState();
-
                 if ("08S01".equals(sqlState) || "40001".equals(sqlState)) {
                     retryCount--;
                 } else {
-                    throw sqlEx; // Finally will be executed...
+                    // Finally will be executed...
+                    throw sqlEx;
                 }
             } finally {
                 cleanup(conn, complete);
             }
         } while (!complete && (retryCount > 0));
-
         if (complete) {
             postSuccessfulTransaction(sqlStatement);
         }
@@ -275,15 +214,10 @@ final class DbmsOperationHandlerImpl implements DbmsOperationHandler {
         }
     }
 
-    private void executeInTransaction(
-        final Dbms dbms,
-        final Connection conn,
-        final SqlStatement sqlStatement
-    ) throws SQLException {
+    private void executeInTransaction(final Dbms dbms, final Connection conn, final SqlStatement sqlStatement) throws SQLException {
         requireNonNull(dbms);
         requireNonNull(conn);
         requireNonNull(sqlStatement);
-
         assertNotClosed();
         executeSqlStatement(sqlStatement, dbms, conn);
         postSuccessfulTransaction(sqlStatement);
@@ -309,14 +243,14 @@ final class DbmsOperationHandlerImpl implements DbmsOperationHandler {
 
     private void postSuccessfulTransaction(SqlStatement sqlStatement) {
         if (sqlStatement instanceof SqlInsertStatement) {
-            final SqlInsertStatement sqlInsertStatement = (SqlInsertStatement)sqlStatement;
+            final SqlInsertStatement sqlInsertStatement = (SqlInsertStatement) sqlStatement;
             sqlInsertStatement.notifyGeneratedKeyListener();
         }
     }
 
     private void executeSqlStatement(SqlStatement sqlStatement, Dbms dbms, Connection conn) throws SQLException {
         assertNotClosed();
-        switch (sqlStatement.getType()) {
+        switch(sqlStatement.getType()) {
             case INSERT:
                 insert((SqlInsertStatement) sqlStatement, dbms, conn);
                 break;
@@ -341,7 +275,7 @@ final class DbmsOperationHandlerImpl implements DbmsOperationHandler {
 
     private void insert(SqlInsertStatement sqlStatement, Dbms dbms, Connection conn) throws SQLException {
         final SqlInsertStatement s = sqlStatement;
-        insertHandler.accept(dbms,conn,s);
+        insertHandler.accept(dbms, conn, s);
     }
 
     private <T> T applyOnConnection(Dbms dbms, SqlFunction<Connection, T> mapper) throws SQLException {
@@ -353,18 +287,16 @@ final class DbmsOperationHandlerImpl implements DbmsOperationHandler {
 
     private void assertNotClosed() {
         if (closed.get()) {
-            throw new IllegalStateException(
-                "The " + DbmsOperationHandler.class.getSimpleName() + " " +
-                    getClass().getSimpleName() + " has been closed."
-            );
+            throw new IllegalStateException("The " + DbmsOperationHandler.class.getSimpleName() + " " + getClass().getSimpleName() + " has been closed.");
         }
     }
 
     private interface ThrowingClosable {
+
         void close() throws Exception;
     }
 
-     private void closeQuietly(ThrowingClosable closeable) {
+    private void closeQuietly(ThrowingClosable closeable) {
         try {
             closeable.close();
         } catch (Exception e) {
@@ -391,9 +323,7 @@ final class DbmsOperationHandlerImpl implements DbmsOperationHandler {
                 ps.setObject(i++, o);
             }
             ps.executeUpdate();
-
             handleGeneratedKeys(ps, sqlStatement::addGeneratedKey);
         }
     }
-
 }

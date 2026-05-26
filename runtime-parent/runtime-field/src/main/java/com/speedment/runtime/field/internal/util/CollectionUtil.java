@@ -21,7 +21,6 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
 import static java.util.Collections.*;
 
 /**
@@ -43,15 +42,7 @@ public final class CollectionUtil {
      * @return            a set with the same elements as the collection
      */
     public static <T> Set<T> collectionToSet(Collection<T> collection) {
-        if (collection instanceof Set) {
-            return (Set<T>) collection;
-        } else {
-            switch (collection.size()) {
-                case 0  : return emptySet();
-                case 1  : return singleton(collection.iterator().next());
-                default : return new HashSet<>(collection);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,14 +57,7 @@ public final class CollectionUtil {
     @SuppressWarnings("varargs")
     @SafeVarargs
     public static <T> List<T> copyAndAdd(List<T> original, T... element) {
-        switch (original.size() + element.length) {
-            case 0 : return emptyList();
-            case 1 : return singletonList(
-                original.isEmpty() ? element[0] : original.get(0)
-            );
-            default :
-                return asUnmodifiableList(original, element);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <T> List<T> asUnmodifiableList(List<T> original, T[] element) {
@@ -85,5 +69,6 @@ public final class CollectionUtil {
     /**
      * Should not be instantiated.
      */
-    private CollectionUtil() {}
+    private CollectionUtil() {
+    }
 }

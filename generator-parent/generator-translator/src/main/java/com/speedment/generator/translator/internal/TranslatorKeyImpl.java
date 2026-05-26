@@ -19,38 +19,36 @@ package com.speedment.generator.translator.internal;
 import com.speedment.common.codegen.model.ClassOrInterface;
 import com.speedment.generator.translator.TranslatorKey;
 import com.speedment.runtime.config.trait.HasMainInterface;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author      Per Minborg
  * @param <DOC> document type
  * @param <T>   codegen main model
  */
-public final class TranslatorKeyImpl<DOC extends HasMainInterface, T extends ClassOrInterface<T>> 
-        implements TranslatorKey<DOC, T> {
+public final class TranslatorKeyImpl<DOC extends HasMainInterface, T extends ClassOrInterface<T>> implements TranslatorKey<DOC, T> {
 
     private final String key;
+
     private final Class<T> translatedType;
 
     public TranslatorKeyImpl(String key, Class<T> translatedType) {
-        this.key            = requireNonNull(key);
+        this.key = requireNonNull(key);
         this.translatedType = requireNonNull(translatedType);
     }
 
     @Override
     public String getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<T> getTranslatedType() {
-        return translatedType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

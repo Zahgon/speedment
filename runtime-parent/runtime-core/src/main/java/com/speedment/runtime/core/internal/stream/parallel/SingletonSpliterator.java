@@ -19,17 +19,17 @@ package com.speedment.runtime.core.internal.stream.parallel;
 import java.util.Comparator;
 import java.util.Spliterator;
 import java.util.function.Consumer;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author pemi
  */
 final class SingletonSpliterator<T> implements Spliterator<T> {
 
     private final Object item;
+
     private final int characteristics;
+
     private boolean consumed;
 
     /**
@@ -48,47 +48,32 @@ final class SingletonSpliterator<T> implements Spliterator<T> {
 
     @Override
     public Spliterator<T> trySplit() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public void forEachRemaining(Consumer<? super T> action) {
-        requireNonNull(action);
-        if (!consumed) {
-            action.accept((T) item);
-            consumed = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean tryAdvance(Consumer<? super T> action) {
-        requireNonNull(action);
-        if (!consumed) {
-            @SuppressWarnings("unchecked")
-            final T e = (T) item;
-            action.accept(e);
-            consumed = true;
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        return consumed ? 0 : 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        return characteristics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Comparator<? super T> getComparator() {
-        if (hasCharacteristics(Spliterator.SORTED)) {
-            return null;
-        }
-        throw new IllegalStateException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

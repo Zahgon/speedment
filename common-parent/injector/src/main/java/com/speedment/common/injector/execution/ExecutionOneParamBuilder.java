@@ -24,33 +24,31 @@ import static com.speedment.common.injector.State.STOPPED;
 import java.util.function.BiConsumer;
 
 /**
- *
  * @param <T>   the component to withExecute on
  * @param <P0>  the first parameter type
- * 
+ *
  * @author Emil Forslund
  * @since  1.2.0
  */
 public interface ExecutionOneParamBuilder<T, P0> extends ExecutionBuilder<T> {
-    
+
     default <P1> ExecutionTwoParamBuilder<T, P0, P1> withStateInitialized(Class<P1> component) {
-        return withState(INITIALIZED, component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     default <P1> ExecutionTwoParamBuilder<T, P0, P1> withStateResolved(Class<P1> component) {
-        return withState(RESOLVED, component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     default <P1> ExecutionTwoParamBuilder<T, P0, P1> withStateStarted(Class<P1> component) {
-        return withState(STARTED, component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     default <P1> ExecutionTwoParamBuilder<T, P0, P1> withStateStopped(Class<P1> component) {
-        return withState(STOPPED, component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     <P1> ExecutionTwoParamBuilder<T, P0, P1> withState(State state, Class<P1> component);
-    
+
     ExecutionBuilder<T> withExecute(BiConsumer<T, P0> executeAction);
-    
 }

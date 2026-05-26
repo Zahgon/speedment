@@ -32,7 +32,6 @@ import com.speedment.runtime.compute.trait.HasCompose;
 import com.speedment.runtime.compute.trait.HasHash;
 import com.speedment.runtime.compute.trait.HasMap;
 import com.speedment.runtime.compute.trait.HasMapToDouble;
-
 import java.util.function.Function;
 import java.util.function.Predicate;
 
@@ -50,17 +49,7 @@ import java.util.function.Predicate;
  * @since 3.1.0
  */
 @FunctionalInterface
-public interface ToBoolean<T>
-extends Expression<T>,
-        ToBooleanFunction<T>,
-        HasAsDouble<T>,
-        HasAsInt<T>,
-        HasAsLong<T>,
-        HasMap<T, BooleanUnaryOperator, ToBoolean<T>>,
-        HasMapToDouble<T, BooleanToDoubleFunction>,
-        HasHash<T>,
-        HasCompare<T>,
-        HasCompose<T> {
+public interface ToBoolean<T> extends Expression<T>, ToBooleanFunction<T>, HasAsDouble<T>, HasAsInt<T>, HasAsLong<T>, HasMap<T, BooleanUnaryOperator, ToBoolean<T>>, HasMapToDouble<T, BooleanToDoubleFunction>, HasHash<T>, HasCompare<T>, HasCompose<T> {
 
     /**
      * Returns a typed {@code ToBoolean<T>} using the provided {@code lambda}.
@@ -73,11 +62,7 @@ extends Expression<T>,
      * {@code null}
      */
     static <T> ToBoolean<T> of(Predicate<T> lambda) {
-        if (lambda instanceof ToBoolean) {
-            return (ToBoolean<T>) lambda;
-        } else {
-            return lambda::test;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -85,44 +70,42 @@ extends Expression<T>,
 
     @Override
     default ExpressionType expressionType() {
-        return ExpressionType.BOOLEAN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDouble<T> asDouble() {
-        return CastUtil.castBooleanToDouble(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToInt<T> asInt() {
-        return CastUtil.castBooleanToInt(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToLong<T> asLong() {
-        return CastUtil.castBooleanToLong(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDouble<T> mapToDouble(BooleanToDoubleFunction operator) {
-        return MapperUtil.mapBooleanToDouble(this, operator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToBoolean<T> map(BooleanUnaryOperator operator) {
-        return MapperUtil.mapBoolean(this, operator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default long hash(T object) {
-        return applyAsBoolean(object) ? 1 : 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int compare(T first, T second) {
-        final boolean f = applyAsBoolean(first);
-        final boolean s = applyAsBoolean(second);
-        return Boolean.compare(f, s);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,9 +124,7 @@ extends Expression<T>,
      */
     @Override
     default <V> ToBoolean<V> compose(Function<? super V, ? extends T> before) {
-        @SuppressWarnings("unchecked")
-        final Function<V, T> casted = (Function<V, T>) before;
-        return ComposedUtil.composeToBoolean(casted, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,8 +140,6 @@ extends Expression<T>,
      * @since 3.1.2
      */
     default <V> ToBooleanNullable<V> composeNullable(Function<? super V, ? extends T> before) {
-        @SuppressWarnings("unchecked")
-        final Function<V, T> casted = (Function<V, T>) before;
-        return ComposedUtil.composeToBooleanAsNullable(casted, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

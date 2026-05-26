@@ -21,34 +21,22 @@ import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.util.Formatting;
 import com.speedment.common.codegenxml.Document;
 import com.speedment.common.codegenxml.internal.view.trait.HasElementsView;
-
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import static com.speedment.common.codegen.util.CollectorUtil.joinIfNotEmpty;
 
 /**
- *
  * @author Per Minborg
  */
-public final class DocumentView implements Transform<Document, String>,
-    HasElementsView<Document> {
+public final class DocumentView implements Transform<Document, String>, HasElementsView<Document> {
 
     @Override
     public boolean useIndent() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> transform(Generator gen, Document model) {
-        return Optional.of(
-            Stream.of(
-                gen.onEach(model.preamble()).map(s -> useIndent() ? Formatting.indent(s) : s).collect(joinIfNotEmpty(Formatting.nl(), "", "")),
-                model.getXmlDeclaration().flatMap(gen::on).orElse(""),
-                model.getDocType().flatMap(gen::on).orElse(""),
-                transformElements(gen, model)
-            ).filter(s -> !s.isEmpty())
-            .collect(joinIfNotEmpty(Formatting.nl(), "", ""))
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

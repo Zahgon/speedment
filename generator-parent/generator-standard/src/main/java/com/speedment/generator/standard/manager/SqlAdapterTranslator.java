@@ -23,7 +23,6 @@ import com.speedment.generator.translator.AbstractEntityAndManagerTranslator;
 import com.speedment.runtime.config.Table;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class SqlAdapterTranslator extends AbstractEntityAndManagerTranslator<Class> {
@@ -34,23 +33,16 @@ public final class SqlAdapterTranslator extends AbstractEntityAndManagerTranslat
 
     @Override
     protected Class makeCodeGenModel(File file) {
-        return newBuilder(file, getClassOrInterfaceName())
-            .forEveryProject((intf, project) ->
-                intf.public_()
-                    .setSupertype(getSupport().generatedSqlAdapterType())
-            )
-            .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     protected String getJavadocRepresentText() {
-        return "The SqlAdapter for every {@link " + 
-            getSupport().entityType().getTypeName() + "} entity.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getClassOrInterfaceName() {
-        return getSupport().sqlAdapterName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

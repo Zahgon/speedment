@@ -20,22 +20,20 @@ import com.speedment.runtime.config.Dbms;
 import com.speedment.runtime.config.DbmsUtil;
 import com.speedment.runtime.config.Project;
 import com.speedment.runtime.config.Schema;
-
 import java.util.Map;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class DbmsImpl extends AbstractChildDocument<Project> implements Dbms {
-    
+
     public DbmsImpl(Project parent, Map<String, Object> data) {
         super(parent, data);
     }
 
     @Override
     public Stream<Schema> schemas() {
-        return children(DbmsUtil.SCHEMAS, SchemaImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

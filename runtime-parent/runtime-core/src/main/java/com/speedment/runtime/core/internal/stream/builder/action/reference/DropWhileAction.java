@@ -25,7 +25,6 @@ import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 /**
- *
  * @author pemi
  * @param <T> the type of the stream elements
  */
@@ -40,7 +39,6 @@ public final class DropWhileAction<T> extends Action<Stream<T>, Stream<T>> imple
 
     @Override
     public Predicate<? super T> getPredicate() {
-        return predicate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

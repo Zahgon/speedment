@@ -19,28 +19,27 @@ package com.speedment.runtime.field.method;
 import java.util.function.Function;
 
 /**
- *
  * @param  <ENTITY>  the entity type
- * 
+ *
  * @author  Emil Forslund
  * @since   3.0.0
  */
 public interface Getter<ENTITY> {
-    
+
     /**
      * A generic (untyped) get method.
-     * 
+     *
      * @param entity  the entity to get from
      * @return        the value
      */
     Object apply(ENTITY entity);
-    
+
     /**
      * Returns this object, typed as a {@code Function} method.
-     * 
+     *
      * @return  this object as a function
      */
     default Function<ENTITY, ? extends Object> asFunction() {
-        return this::apply;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

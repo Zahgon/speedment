@@ -20,7 +20,6 @@ import com.speedment.runtime.core.component.InfoComponent;
 import com.speedment.runtime.core.internal.component.InfoComponentImpl;
 
 /**
- *
  * @author Per Minborg
  * @since 3.2.0
  */
@@ -34,56 +33,56 @@ public final class DelegateInfoComponent implements InfoComponent {
 
     @Override
     public String getVendor() {
-        return inner.getVendor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTitle() {
-        return inner.getTitle();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSubtitle() {
-        return inner.getSubtitle();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getRepository() {
-        return inner.getRepository();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getImplementationVersion() {
-        return inner.getImplementationVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSpecificationVersion() {
-        return inner.getSpecificationVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSpecificationNickname() {
-        return inner.getSpecificationNickname();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isProductionMode() {
-        return inner.isProductionMode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getLicenseName() {
-        return inner.getLicenseName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getEditionAndVersionString() {
-        return inner.getEditionAndVersionString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getBanner() {
-        return inner.getBanner();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

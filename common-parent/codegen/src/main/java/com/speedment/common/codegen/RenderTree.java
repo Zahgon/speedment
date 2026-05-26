@@ -20,19 +20,20 @@ import com.speedment.common.codegen.internal.DefaultRenderTree;
 import java.util.List;
 
 /**
- *
  * @author Emil Forslund
  */
 public interface RenderTree {
 
     List<Meta<?, ?>> branches();
-    
+
     static Builder builder() {
-        return new DefaultRenderTree.RenderTreeBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     interface Builder {
+
         Builder withBranch(Meta<?, ?> meta);
+
         RenderTree build();
     }
 }

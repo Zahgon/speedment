@@ -54,6 +54,6 @@ public interface GeneratorFunction<DOC extends HasName & HasMainInterface, T ext
      * @return  {@code true} if results should be put in the generated package
      */
     default boolean inGeneratedPackage() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

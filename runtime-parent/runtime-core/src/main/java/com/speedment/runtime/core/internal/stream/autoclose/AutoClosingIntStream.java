@@ -18,234 +18,216 @@ package com.speedment.runtime.core.internal.stream.autoclose;
 
 import com.speedment.runtime.core.stream.java9.Java9IntStreamAdditions;
 import com.speedment.runtime.core.stream.java9.Java9StreamUtil;
-
 import java.util.*;
 import java.util.function.*;
 import java.util.stream.*;
 
 /**
- *
  * @author pemi
  */
-final class AutoClosingIntStream
-    extends AbstractAutoClosingStream<Integer, IntStream>
-    implements IntStream, Java9IntStreamAdditions {
+final class AutoClosingIntStream extends AbstractAutoClosingStream<Integer, IntStream> implements IntStream, Java9IntStreamAdditions {
 
-    AutoClosingIntStream(
-        final IntStream stream,
-        final boolean allowStreamIteratorAndSpliterator
-    ) {
+    AutoClosingIntStream(final IntStream stream, final boolean allowStreamIteratorAndSpliterator) {
         super(stream, allowStreamIteratorAndSpliterator);
     }
 
     @Override
     public IntStream filter(IntPredicate predicate) {
-        return wrap(stream().filter(predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream map(IntUnaryOperator mapper) {
-        return wrap(stream().map(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> Stream<U> mapToObj(IntFunction<? extends U> mapper) {
-        return wrap(stream().mapToObj(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream mapToLong(IntToLongFunction mapper) {
-        return wrap(stream().mapToLong(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DoubleStream mapToDouble(IntToDoubleFunction mapper) {
-        return wrap(stream().mapToDouble(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream flatMap(IntFunction<? extends IntStream> mapper) {
-        return wrap(stream().flatMap(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream distinct() {
-        return wrap(stream().distinct());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream sorted() {
-        return wrap(stream().sorted());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream peek(IntConsumer action) {
-        return wrap(stream().peek(action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream limit(long maxSize) {
-        return wrap(stream().limit(maxSize));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream skip(long n) {
-        return wrap(stream().skip(n));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream takeWhile​(IntPredicate predicate) {
-        return wrap(Java9StreamUtil.takeWhile(stream(), predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream dropWhile​(IntPredicate predicate) {
-        return wrap(Java9StreamUtil.dropWhile(stream(), predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forEach(IntConsumer action) {
-        finallyClose(() -> stream().forEach(action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forEachOrdered(IntConsumer action) {
-        finallyClose(() -> stream().forEachOrdered(action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int[] toArray() {
-        try {
-            return stream().toArray();
-        } finally {
-            stream().close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int reduce(int identity, IntBinaryOperator op) {
-        return finallyClose(() -> stream().reduce(identity, op));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalInt reduce(IntBinaryOperator op) {
-        return finallyClose(() -> stream().reduce(op));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <R> R collect(Supplier<R> supplier, ObjIntConsumer<R> accumulator, BiConsumer<R, R> combiner) {
-        return finallyClose(() -> stream().collect(supplier, accumulator, combiner));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int sum() {
-        return finallyClose(stream()::sum);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalInt min() {
-        return finallyClose(stream()::min);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalInt max() {
-        return finallyClose(stream()::max);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long count() {
-        return finallyClose(stream()::count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalDouble average() {
-        return finallyClose(stream()::average);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntSummaryStatistics summaryStatistics() {
-        return finallyClose(stream()::summaryStatistics);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean anyMatch(IntPredicate predicate) {
-        return finallyClose(() -> stream().anyMatch(predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean allMatch(IntPredicate predicate) {
-        return finallyClose(() -> stream().allMatch(predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean noneMatch(IntPredicate predicate) {
-        return finallyClose(() -> stream().noneMatch(predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalInt findFirst() {
-        return finallyClose(stream()::findFirst);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalInt findAny() {
-        return finallyClose(stream()::findAny);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream asLongStream() {
-        return wrap(stream().asLongStream());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DoubleStream asDoubleStream() {
-        return wrap(stream().asDoubleStream());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Integer> boxed() {
-        return wrap(stream().boxed());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream sequential() {
-        return wrap(stream().sequential());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream parallel() {
-        return wrap(stream().parallel());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public PrimitiveIterator.OfInt iterator() {
-        if (isAllowStreamIteratorAndSpliterator()) {
-            return stream().iterator();
-        }
-        throw newUnsupportedException("iterator");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Spliterator.OfInt spliterator() {
-        if (isAllowStreamIteratorAndSpliterator()) {
-            return stream().spliterator();
-        }
-        throw newUnsupportedException("spliterator");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isParallel() {
-        return stream().isParallel();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream unordered() {
-        return wrap(stream().unordered());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream onClose(Runnable closeHandler) {
-        return wrap(stream().onClose(closeHandler));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

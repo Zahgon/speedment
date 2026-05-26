@@ -28,19 +28,15 @@ import java.util.stream.Stream;
  */
 public final class PermutationUtil {
 
-    private PermutationUtil() {}
+    private PermutationUtil() {
+    }
 
     public static long factorial(final int n) {
-        if (n > 20 || n < 0) {
-            throw new IllegalArgumentException(n + " is out of range");
-        }
-        return LongStream.rangeClosed(2, n).reduce(1, (a, b) -> a * b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> List<T> permutation(final long no, final List<T> items) {
-        return permutationHelper(no,
-            new LinkedList<>(Objects.requireNonNull(items)),
-            new ArrayList<>());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <T> List<T> permutationHelper(final long no, final LinkedList<T> in, final List<T> out) {
@@ -53,14 +49,13 @@ public final class PermutationUtil {
     }
 
     @SafeVarargs
-    @SuppressWarnings("varargs") // Creating a List from an array is safe
+    // Creating a List from an array is safe
+    @SuppressWarnings("varargs")
     public static <T> Stream<Stream<T>> of(final T... items) {
-        return of(Arrays.asList(items));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> Stream<Stream<T>> of(final List<T> items) {
-        return LongStream.range(0, factorial(items.size()))
-            .mapToObj(no -> permutation(no, items).stream());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

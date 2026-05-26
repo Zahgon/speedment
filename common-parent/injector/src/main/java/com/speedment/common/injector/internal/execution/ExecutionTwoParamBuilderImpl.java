@@ -26,36 +26,32 @@ import com.speedment.common.injector.execution.ExecutionBuilder;
 import com.speedment.common.injector.execution.ExecutionThreeParamBuilder;
 import com.speedment.common.injector.execution.ExecutionTwoParamBuilder;
 import com.speedment.common.injector.internal.dependency.DependencyImpl;
-
 import static com.speedment.common.injector.internal.util.SetUtil.unmodifiableSet;
 import static java.util.Objects.requireNonNull;
 
 /**
  * Second step of an {@link ExecutionBuilder}-chain.
- * 
+ *
  * @param <T>   the component to withExecute on
  * @param <P0>  the first parameter type
  * @param <P1>  the second parameter type
- * 
+ *
  * @author Emil Forslund
  * @since  1.2.0
  */
-public final class ExecutionTwoParamBuilderImpl<T, P0, P1> 
-extends AbstractExecutionBuilder<T>
-implements ExecutionTwoParamBuilder<T, P0, P1> {
-    
+public final class ExecutionTwoParamBuilderImpl<T, P0, P1> extends AbstractExecutionBuilder<T> implements ExecutionTwoParamBuilder<T, P0, P1> {
+
     private final Class<P0> param0;
+
     private final Class<P1> param1;
+
     private final State state0;
+
     private final State state1;
 
     private TriConsumer<T, P0, P1> executeAction;
-    
-    public ExecutionTwoParamBuilderImpl(
-            Class<T> component, State state,
-            Class<P0> param0, State state0,
-            Class<P1> param1, State state1) {
-        
+
+    public ExecutionTwoParamBuilderImpl(Class<T> component, State state, Class<P0> param0, State state0, Class<P1> param1, State state1) {
         super(component, state);
         this.param0 = requireNonNull(param0);
         this.state0 = requireNonNull(state0);
@@ -64,47 +60,17 @@ implements ExecutionTwoParamBuilder<T, P0, P1> {
     }
 
     @Override
-    public <P2> ExecutionThreeParamBuilder<T, P0, P1, P2> withState(
-            State state2, Class<P2> param2) {
-        
-        return new ExecutionThreeParamBuilderImpl<>(
-            getComponent(), getState(), 
-            param0, state0,
-            param1, state1,
-            param2, state2
-        );
+    public <P2> ExecutionThreeParamBuilder<T, P0, P1, P2> withState(State state2, Class<P2> param2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ExecutionBuilder<T> withExecute(TriConsumer<T, P0, P1> executeAction) {
-        this.executeAction = requireNonNull(executeAction);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Execution<T> build(DependencyGraph graph) {
-        
-        requireNonNull(executeAction, "No execution has been specified.");
-        
-        final DependencyNode node0 = graph.get(param0);
-        final Dependency dep0 = new DependencyImpl(node0, state0);
-        
-        final DependencyNode node1 = graph.get(param1);
-        final Dependency dep1 = new DependencyImpl(node1, state1);
-        
-        return new AbstractExecution<T>(
-                getComponent(),
-                getState(),
-                unmodifiableSet(dep0, dep1),
-                MissingArgumentStrategy.THROW_EXCEPTION) {
-                    
-            @Override
-            public boolean invoke(T component, ClassMapper classMapper) {
-                final P0 arg0 = classMapper.apply(param0);
-                final P1 arg1 = classMapper.apply(param1);
-                executeAction.accept(component, arg0, arg1);
-                return true;
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

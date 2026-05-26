@@ -21,31 +21,19 @@ import com.speedment.runtime.config.mutator.DocumentMutator;
 import com.speedment.runtime.config.mutator.TableMutator;
 import com.speedment.runtime.config.trait.*;
 import com.speedment.runtime.config.util.DocumentUtil;
-
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
 
 /**
  * A typed {@link Document} that represents a table instance in the database. A
- * {@code Table} is located inside a {@link Schema} and can have multiple 
+ * {@code Table} is located inside a {@link Schema} and can have multiple
  * {@link Column Columns} as children.
- * 
+ *
  * @author  Emil Forslund
  * @since   2.0.0
  */
-public interface Table extends
-        Document,
-        HasParent<Schema>,
-        HasDeepCopy,
-        HasEnabled,
-        HasId,        
-        HasName,
-        HasChildren,
-        HasAlias,
-        HasPackageName,
-        HasMainInterface,
-        HasMutator<TableMutator<? extends Table>> {
+public interface Table extends Document, HasParent<Schema>, HasDeepCopy, HasEnabled, HasId, HasName, HasChildren, HasAlias, HasPackageName, HasMainInterface, HasMutator<TableMutator<? extends Table>> {
 
     /**
      * Returns {@code true} if this {@code Table} represents a VIEW in the
@@ -58,33 +46,33 @@ public interface Table extends
      * @since   3.0.11
      */
     default boolean isView() {
-        return getAsBoolean(TableUtil.IS_VIEW).orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a stream of columns located in this document.
-     * 
+     *
      * @return  columns
      */
     Stream<Column> columns();
-    
+
     /**
      * Creates a stream of indexes located in this document.
-     * 
+     *
      * @return  indexes
      */
     Stream<Index> indexes();
-    
+
     /**
      * Creates a stream of foreign keys located in this document.
-     * 
+     *
      * @return  foreign keys
      */
     Stream<ForeignKey> foreignKeys();
-    
+
     /**
      * Creates a stream of primary key columns located in this document.
-     * 
+     *
      * @return  primary key columns
      */
     Stream<PrimaryKeyColumn> primaryKeyColumns();
@@ -97,7 +85,7 @@ public interface Table extends
      * @return    the child found or an empty {@code Optional}
      */
     default Optional<? extends Column> findColumn(String id) {
-        return columns().filter(child -> child.getId().equals(id)).findAny();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +96,7 @@ public interface Table extends
      * @return    the child found or an empty {@code Optional}
      */
     default Optional<? extends Index> findIndex(String id) {
-        return indexes().filter(child -> child.getId().equals(id)).findAny();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,7 +107,7 @@ public interface Table extends
      * @return    the child found or an empty {@code Optional}
      */
     default Optional<? extends ForeignKey> findForeignKey(String id) {
-        return foreignKeys().filter(child -> child.getId().equals(id)).findAny();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,22 +118,22 @@ public interface Table extends
      * @return    the child found or an empty {@code Optional}
      */
     default Optional<? extends PrimaryKeyColumn> findPrimaryKeyColumn(String id) {
-        return primaryKeyColumns().filter(child -> child.getId().equals(id)).findAny();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Class<Table> mainInterface() {
-        return Table.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default TableMutator<? extends Table> mutator() {
-        return DocumentMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Table deepCopy() {
-        return DocumentUtil.deepCopy(this, TableImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,6 +147,6 @@ public interface Table extends
      * @throws NullPointerException if the provided {@code data} is {@code null}
      */
     static Table create(Schema parent, Map<String, Object> data) {
-        return new TableImpl(parent, data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

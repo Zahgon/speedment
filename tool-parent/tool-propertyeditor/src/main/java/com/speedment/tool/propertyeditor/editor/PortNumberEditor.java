@@ -24,35 +24,25 @@ import com.speedment.tool.propertyeditor.PropertyEditor;
 import com.speedment.tool.propertyeditor.item.DefaultSpinnerItem;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.IntegerBinding;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @param <T>  the document type
- * 
+ *
  * @author  Simon Jonasson
  * @since   3.0.0
  */
 public class PortNumberEditor<T extends DbmsProperty> implements PropertyEditor<T> {
 
-    public @Inject DbmsHandlerComponent dbmsHandler;
-    
+    @Inject
+    public DbmsHandlerComponent dbmsHandler;
+
     @Override
-    public Stream<Item> fieldsFor(T document) {                    
-        return Stream.of(new DefaultSpinnerItem(
-            "Port", 
-            defaultPortProperty(document, dbmsHandler), 
-            document.portProperty(), 
-            "The port of the database on the database host.", 
-            0, 65535
-        ));
+    public Stream<Item> fieldsFor(T document) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private IntegerBinding defaultPortProperty(T document, DbmsHandlerComponent dbmsHandlerComponent) {
-        return Bindings.createIntegerBinding(() -> 
-            DatabaseUtil.findDbmsType(dbmsHandlerComponent, document).getDefaultPort(),
-            document.typeNameProperty()
-        );
-    }    
+        return Bindings.createIntegerBinding(() -> DatabaseUtil.findDbmsType(dbmsHandlerComponent, document).getDefaultPort(), document.typeNameProperty());
+    }
 }

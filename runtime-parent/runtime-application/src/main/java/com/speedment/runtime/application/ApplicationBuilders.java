@@ -41,11 +41,8 @@ public final class ApplicationBuilders {
      * @return a new empty ApplicationBuilder
      */
     @SuppressWarnings("unchecked")
-    public static <BUILDER extends ApplicationBuilder<Speedment, BUILDER>> BUILDER
-        empty() {
-        return (BUILDER) new DefaultApplicationBuilder(
-            EmptyApplicationMetadata.class
-        );
+    public static <BUILDER extends ApplicationBuilder<Speedment, BUILDER>> BUILDER empty() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,12 +53,8 @@ public final class ApplicationBuilders {
      * @return a new empty ApplicationBuilder
      */
     @SuppressWarnings("unchecked")
-    public static <BUILDER extends ApplicationBuilder<Speedment, BUILDER>> BUILDER
-        empty(ClassLoader classLoader) {
-        return (BUILDER) new DefaultApplicationBuilder(
-            classLoader,
-            EmptyApplicationMetadata.class
-        );
+    public static <BUILDER extends ApplicationBuilder<Speedment, BUILDER>> BUILDER empty(ClassLoader classLoader) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,11 +65,8 @@ public final class ApplicationBuilders {
      * @return a new standard ApplicationBuilder
      */
     @SuppressWarnings("unchecked")
-    public static <BUILDER extends ApplicationBuilder<Speedment, BUILDER>> BUILDER
-        standard() {
-        return (BUILDER) new DefaultApplicationBuilder(
-            DefaultApplicationMetadata.class
-        );
+    public static <BUILDER extends ApplicationBuilder<Speedment, BUILDER>> BUILDER standard() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,12 +78,8 @@ public final class ApplicationBuilders {
      * @return a new standard ApplicationBuilder
      */
     @SuppressWarnings("unchecked")
-    public static <BUILDER extends ApplicationBuilder<Speedment, BUILDER>> BUILDER
-        standard(ClassLoader classLoader) {
-        return (BUILDER) new DefaultApplicationBuilder(
-            classLoader,
-            DefaultApplicationMetadata.class
-        );
+    public static <BUILDER extends ApplicationBuilder<Speedment, BUILDER>> BUILDER standard(ClassLoader classLoader) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,11 +93,7 @@ public final class ApplicationBuilders {
      * ApplicationMetadata class
      */
     @SuppressWarnings("unchecked")
-    public static <BUILDER extends ApplicationBuilder<Speedment, BUILDER>> BUILDER
-        create(Class<? extends ApplicationMetadata> applicationMetadataclass) {
-        return (BUILDER) new DefaultApplicationBuilder(
-            applicationMetadataclass
-        );
+    public static <BUILDER extends ApplicationBuilder<Speedment, BUILDER>> BUILDER create(Class<? extends ApplicationMetadata> applicationMetadataclass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -22,11 +22,9 @@ import com.speedment.generator.core.provider.StandardEventComponent;
 import com.speedment.generator.core.provider.StandardPathComponent;
 import com.speedment.generator.standard.StandardTranslatorBundle;
 import com.speedment.generator.translator.TranslatorBundle;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  * @since  3.0.0
  */
@@ -34,12 +32,6 @@ public class GeneratorBundle implements InjectBundle {
 
     @Override
     public Stream<Class<?>> injectables() {
-        return InjectBundle.of(
-                StandardEventComponent.class,
-                StandardTranslatorManager.class,
-                StandardPathComponent.class
-            ).withBundle(new TranslatorBundle())
-            .withBundle(new StandardTranslatorBundle())
-            .injectables();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

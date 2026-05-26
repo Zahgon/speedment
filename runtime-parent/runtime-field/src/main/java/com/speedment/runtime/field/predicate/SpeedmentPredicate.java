@@ -18,7 +18,6 @@ package com.speedment.runtime.field.predicate;
 
 import com.speedment.runtime.compute.ToBoolean;
 import com.speedment.runtime.field.internal.predicate.ComposedPredicateImpl;
-
 import java.util.function.Function;
 import java.util.function.Predicate;
 
@@ -33,23 +32,22 @@ import java.util.function.Predicate;
 public interface SpeedmentPredicate<ENTITY> extends ToBoolean<ENTITY> {
 
     @Override
-    default <T> ComposedPredicate<T, ENTITY>
-    compose(Function<? super T, ? extends ENTITY> before) {
-        return new ComposedPredicateImpl<>(before, this);
+    default <T> ComposedPredicate<T, ENTITY> compose(Function<? super T, ? extends ENTITY> before) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default SpeedmentPredicate<ENTITY> negate() {
-        return t -> !test(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default SpeedmentPredicate<ENTITY> and(Predicate<? super ENTITY> other) {
-        return CombinedPredicate.and(this, other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default SpeedmentPredicate<ENTITY> or(Predicate<? super ENTITY> other) {
-        return CombinedPredicate.or(this, other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

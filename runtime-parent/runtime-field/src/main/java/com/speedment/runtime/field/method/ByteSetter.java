@@ -30,31 +30,28 @@ import static java.util.Objects.requireNonNull;
  *         void setXXX(byte value);
  *     }
  * }
- * 
+ *
  * @param <ENTITY> the entity
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
 @FunctionalInterface
 public interface ByteSetter<ENTITY> extends Setter<ENTITY> {
-    
+
     /**
      * Sets the member represented by this setter in the specified instance to
      * the specified value, returning a reference to the same instance as
      * result.
-     * 
+     *
      * @param instance the instance to set it in
      * @param value    the new value
      */
     void setAsByte(ENTITY instance, byte value);
-    
+
     @Override
     default void set(ENTITY instance, Object value) {
-        requireNonNull(value, "Attempting to set primitive byte field to null.");
-        @SuppressWarnings("unchecked")
-        final Byte casted = (Byte) value;
-        setAsByte(instance, casted);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

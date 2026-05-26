@@ -23,80 +23,68 @@ import com.speedment.tool.config.mutator.TablePropertyMutator;
 import com.speedment.tool.config.trait.*;
 import javafx.beans.property.StringProperty;
 import javafx.collections.ObservableList;
-
 import java.util.List;
 import java.util.stream.Stream;
-
 import static com.speedment.tool.config.internal.util.ImmutableListUtil.concat;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-public final class TableProperty
-extends AbstractChildDocumentProperty<Schema, TableProperty>
-implements Table,
-    HasEnabledProperty,
-    HasExpandedProperty,
-    HasIdProperty,
-    HasNameProperty,
-    HasAliasProperty,
-    HasPackageNameProperty,
-    HasNameProtectedProperty {
+public final class TableProperty extends AbstractChildDocumentProperty<Schema, TableProperty> implements Table, HasEnabledProperty, HasExpandedProperty, HasIdProperty, HasNameProperty, HasAliasProperty, HasPackageNameProperty, HasNameProtectedProperty {
 
     public TableProperty(Schema parent) {
         super(parent);
     }
 
     public ObservableList<ColumnProperty> columnsProperty() {
-        return observableListOf(TableUtil.COLUMNS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObservableList<IndexProperty> indexesProperty() {
-        return observableListOf(TableUtil.INDEXES);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObservableList<ForeignKeyProperty> foreignKeysProperty() {
-        return observableListOf(TableUtil.FOREIGN_KEYS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObservableList<PrimaryKeyColumnProperty> primaryKeyColumnsProperty() {
-        return observableListOf(TableUtil.PRIMARY_KEY_COLUMNS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StringProperty nameProperty() {
-        return HasPackageNameProperty.super.nameProperty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Column> columns() {
-        return columnsProperty().stream().map(Column.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Index> indexes() {
-        return indexesProperty().stream().map(Index.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<ForeignKey> foreignKeys() {
-        return foreignKeysProperty().stream().map(ForeignKey.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<PrimaryKeyColumn> primaryKeyColumns() {
-        return primaryKeyColumnsProperty().stream().map(PrimaryKeyColumn.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TablePropertyMutator mutator() {
-        return DocumentPropertyMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected List<String> keyPathEndingWith(String key) {
-        return concat(DocumentPropertyComponentUtil.TABLES, key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

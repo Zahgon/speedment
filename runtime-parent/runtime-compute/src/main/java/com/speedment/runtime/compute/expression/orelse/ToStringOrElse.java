@@ -29,8 +29,7 @@ import com.speedment.runtime.compute.expression.NonNullableExpression;
  * @author Emil Forslund
  * @since  3.1.0
  */
-public interface ToStringOrElse<T>
-extends NonNullableExpression<T, ToStringNullable<T>>, ToString<T> {
+public interface ToStringOrElse<T> extends NonNullableExpression<T, ToStringNullable<T>>, ToString<T> {
 
     /**
      * Returns the default value used when {@link #innerNullable()} would
@@ -42,6 +41,6 @@ extends NonNullableExpression<T, ToStringNullable<T>>, ToString<T> {
 
     @Override
     default NullStrategy nullStrategy() {
-        return NullStrategy.USE_DEFAULT_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

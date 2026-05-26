@@ -19,7 +19,6 @@ package com.speedment.runtime.core.db;
 import com.speedment.runtime.config.Dbms;
 import com.speedment.runtime.core.stream.parallel.ParallelStrategy;
 import com.speedment.runtime.field.Field;
-
 import java.sql.*;
 import java.util.Collection;
 import java.util.Collections;
@@ -51,12 +50,8 @@ public interface DbmsOperationHandler {
      * @param rsMapper the mapper to use when iterating over the ResultSet
      * @return a stream of the mapped objects
      */
-    default <T> Stream<T> executeQuery(
-        Dbms dbms,
-        String sql,
-        SqlFunction<ResultSet, T> rsMapper) {
-
-        return executeQuery(dbms, sql, Collections.emptyList(), rsMapper);
+    default <T> Stream<T> executeQuery(Dbms dbms, String sql, SqlFunction<ResultSet, T> rsMapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,12 +70,7 @@ public interface DbmsOperationHandler {
      * {@link ResultSet}
      * @return a stream of the mapped objects
      */
-    <T> Stream<T> executeQuery(
-        Dbms dbms,
-        String sql,
-        List<?> values,
-        SqlFunction<ResultSet, T> rsMapper
-    );
+    <T> Stream<T> executeQuery(Dbms dbms, String sql, List<?> values, SqlFunction<ResultSet, T> rsMapper);
 
     /**
      * Lazily Executes a SQL query and subsequently maps each row in the
@@ -99,13 +89,7 @@ public interface DbmsOperationHandler {
      * @param parallelStrategy strategy to use if constructing a parallel stream
      * @return a stream of the mapped objects
      */
-    <T> AsynchronousQueryResult<T> executeQueryAsync(
-        Dbms dbms,
-        String sql,
-        List<?> values,
-        SqlFunction<ResultSet, T> rsMapper,
-        ParallelStrategy parallelStrategy
-    );
+    <T> AsynchronousQueryResult<T> executeQueryAsync(Dbms dbms, String sql, List<?> values, SqlFunction<ResultSet, T> rsMapper, ParallelStrategy parallelStrategy);
 
     /**
      * Executes an SQL update command. Generated key(s) following an insert
@@ -121,13 +105,7 @@ public interface DbmsOperationHandler {
      * parameters in the SQL command
      * @throws SQLException if an error occurs
      */
-    <ENTITY> void executeInsert(
-        Dbms dbms,
-        String sql,
-        List<?> values,
-        Collection<Field<ENTITY>> generatedKeyFields,
-        Consumer<List<Long>> generatedKeyConsumer
-    ) throws SQLException;
+    <ENTITY> void executeInsert(Dbms dbms, String sql, List<?> values, Collection<Field<ENTITY>> generatedKeyFields, Consumer<List<Long>> generatedKeyConsumer) throws SQLException;
 
     /**
      * Executes an SQL update command. Generated key(s) following an insert
@@ -304,5 +282,4 @@ public interface DbmsOperationHandler {
      * be invoked.
      */
     void close();
-
 }

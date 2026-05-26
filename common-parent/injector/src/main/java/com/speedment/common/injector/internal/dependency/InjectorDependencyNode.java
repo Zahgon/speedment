@@ -26,50 +26,45 @@ import java.util.List;
 import java.util.Set;
 
 /**
- *
  * @author  Emil Forslund
  * @since   1.0.0
  */
 final class InjectorDependencyNode implements DependencyNode {
 
     private boolean running = true;
-    
+
     @Override
     public Class<?> getRepresentedType() {
-        return Injector.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Dependency> getDependencies() {
-        return Collections.emptySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Execution<?>> getExecutions() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public State getCurrentState() {
-        return running ? State.STARTED : State.STOPPED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setState(State newState) {
-        if (newState == State.STOPPED) {
-            running = false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canBe(State state) {
-        return (state == State.STOPPED && running);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean is(State state) {
-        if (state == State.STOPPED) {
-            return !running;
-        } else return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,14 +17,11 @@
 package com.speedment.common.tuple.internal;
 
 import com.speedment.common.tuple.MutableTuple;
-
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author pemi
  */
 public abstract class AbstractMutableTuple extends BasicAbstractTuple<AbstractMutableTuple, Optional<Object>> implements MutableTuple {
@@ -35,25 +32,21 @@ public abstract class AbstractMutableTuple extends BasicAbstractTuple<AbstractMu
 
     @Override
     protected boolean isNullable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Object> get(int index) {
-        return Optional.ofNullable(values[assertIndexBounds(index)]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Optional<Object>> stream() {
-        return Stream.of(values).map(Optional::ofNullable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <C> Stream<C> streamOf(Class<C> clazz) {
-        requireNonNull(clazz);
-        return Stream.of(values)
-            .filter(clazz::isInstance)
-            .map(clazz::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

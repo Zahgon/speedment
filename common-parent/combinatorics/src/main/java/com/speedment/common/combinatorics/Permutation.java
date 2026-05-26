@@ -17,7 +17,6 @@
 package com.speedment.common.combinatorics;
 
 import com.speedment.common.combinatorics.internal.PermutationUtil;
-
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -29,7 +28,8 @@ import java.util.stream.Stream;
  */
 public final class Permutation {
 
-    private Permutation() {}
+    private Permutation() {
+    }
 
     /**
      * Returns the factorial (n!) for the given {@code n} value.
@@ -38,7 +38,7 @@ public final class Permutation {
      * @return the factorial (n!) for the given {@code n} value
      */
     public static long factorial(final int n) {
-        return PermutationUtil.factorial(n);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,7 +55,7 @@ public final class Permutation {
      *         given {@code items}
      */
     public static <T> List<T> permutation(final long no, final List<T> items) {
-        return PermutationUtil.permutation(no, items);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +72,7 @@ public final class Permutation {
     @SafeVarargs
     @SuppressWarnings("varargs")
     public static <T> Stream<Stream<T>> of(final T... items) {
-        return PermutationUtil.of(items);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,7 +87,6 @@ public final class Permutation {
      * @throws NullPointerException is the provided {@code items} list is {@code null}.
      */
     public static <T> Stream<Stream<T>> of(final List<T> items) {
-        return PermutationUtil.of(items);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

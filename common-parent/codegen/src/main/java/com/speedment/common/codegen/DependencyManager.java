@@ -17,7 +17,6 @@
 package com.speedment.common.codegen;
 
 import com.speedment.common.codegen.internal.DefaultDependencyManager;
-
 import java.util.Optional;
 import java.util.regex.Pattern;
 
@@ -41,17 +40,17 @@ public interface DependencyManager {
     boolean load(String fullname);
 
     /**
-     * Returns <code>true</code> if the specified fullname is either:
+     *  Returns <code>true</code> if the specified fullname is either:
      *
-     * <pre>
-     *		(A) loaded into the dependency list;
-     *		(B) on the ignore list.
-     * </pre>
+     *  <pre>
+     * 		(A) loaded into the dependency list;
+     * 		(B) on the ignore list.
+     *  </pre>
      *
-     * Else it returns <code>false</code>.
+     *  Else it returns <code>false</code>.
      *
-     * @param fullname  the full name of the resource.
-     * @return          {@code true} if it don't have to be loaded.
+     *  @param fullname  the full name of the resource.
+     *  @return          {@code true} if it don't have to be loaded.
      */
     boolean isLoaded(String fullname);
 
@@ -94,7 +93,7 @@ public interface DependencyManager {
      * @return      {@code true} if the operation succeeded, else {@code false}
      */
     boolean unsetCurrentPackage(String pack);
-    
+
     /**
      * Returns the current package if one is set, or else {@code empty}.
      * @return  the package
@@ -107,7 +106,7 @@ public interface DependencyManager {
      * @return a new default DependencyManager
      */
     static DependencyManager create() {
-        return new DefaultDependencyManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,6 +119,6 @@ public interface DependencyManager {
      * is {@code null}.
      */
     static DependencyManager create(Pattern... ignoredPatterns) {
-        return new DefaultDependencyManager(ignoredPatterns);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

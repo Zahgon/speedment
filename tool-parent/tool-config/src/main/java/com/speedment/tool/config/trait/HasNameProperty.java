@@ -21,18 +21,17 @@ import com.speedment.tool.config.DocumentProperty;
 import javafx.beans.property.StringProperty;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
 public interface HasNameProperty extends DocumentProperty {
 
     default StringProperty nameProperty() {
-        return stringPropertyOf(HasNameUtil.NAME, DocumentProperty.super::getName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default String getName() {
-        return nameProperty().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,27 +16,20 @@
  */
 package com.speedment.tool.propertyeditor.editor;
 
-
 import com.speedment.tool.config.trait.HasNullableProperty;
 import com.speedment.tool.propertyeditor.PropertyEditor;
 import com.speedment.tool.propertyeditor.item.NullableItem;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @author Simon Jonasson
  * @param <T>  the document type
  * @since 3.0.0
  */
-public class NullablePropertyEditor<T extends HasNullableProperty> implements PropertyEditor<T>{
+public class NullablePropertyEditor<T extends HasNullableProperty> implements PropertyEditor<T> {
 
     @Override
     public Stream<Item> fieldsFor(T document) {
-        return Stream.of(new NullableItem(
-            document,
-            document.nullableProperty(),
-            document.nullableImplementationProperty()
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

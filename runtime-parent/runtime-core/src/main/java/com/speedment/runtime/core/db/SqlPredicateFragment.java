@@ -17,37 +17,34 @@
 package com.speedment.runtime.core.db;
 
 import com.speedment.runtime.core.internal.manager.sql.SqlPredicateFragmentImpl;
-
 import java.util.Collection;
 import java.util.stream.Stream;
 
 /**
- *
  * @author  Per Minborg
  * @since   2.1.0
  */
 public interface SqlPredicateFragment {
 
-     String getSql();
+    String getSql();
 
-     SqlPredicateFragment setSql(String sql);
+    SqlPredicateFragment setSql(String sql);
 
-     SqlPredicateFragment add(Object o);
+    SqlPredicateFragment add(Object o);
 
-     SqlPredicateFragment addAll(Collection<?> extra);
+    SqlPredicateFragment addAll(Collection<?> extra);
 
-     Stream<Object> objects();
+    Stream<Object> objects();
 
-     static SqlPredicateFragment of(String sql) {
-        return new SqlPredicateFragmentImpl().setSql(sql);
+    static SqlPredicateFragment of(String sql) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-     static SqlPredicateFragment of(String sql, Collection<Object> objects) {
-        return new SqlPredicateFragmentImpl().setSql(sql).addAll(objects);
+    static SqlPredicateFragment of(String sql, Collection<Object> objects) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-     static SqlPredicateFragment of(String sql, Object object) {
-        return new SqlPredicateFragmentImpl().setSql(sql).add(object);
+    static SqlPredicateFragment of(String sql, Object object) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

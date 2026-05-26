@@ -23,7 +23,6 @@ import com.speedment.tool.propertyeditor.item.SimpleCheckBoxItem;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Simon Jonassons
  * @param <T>  the document type
  * @since 3.0.0
@@ -32,12 +31,6 @@ public class AutoIncrementPropertyEditor<T extends ColumnProperty> implements Pr
 
     @Override
     public Stream<Item> fieldsFor(T document) {
-        return Stream.of(new SimpleCheckBoxItem(
-                "Is Auto Incrementing",
-                document.autoIncrementProperty(),
-                "If this column will increment automatically for each new entity.",
-                editor ->
-                    ItemUtil.lockDecorator(editor, document, ItemUtil.DATABASE_RELATION_TOOLTIP))
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,17 +18,17 @@ package com.speedment.common.logger.internal;
 
 import com.speedment.common.logger.Level;
 import com.speedment.common.logger.LoggerEvent;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author pemi
  */
 public final class LoggerEventImpl implements LoggerEvent {
 
     private final Level level;
+
     private final String name;
+
     private final String message;
 
     public LoggerEventImpl(Level level, String name, String message) {
@@ -39,17 +39,16 @@ public final class LoggerEventImpl implements LoggerEvent {
 
     @Override
     public Level getLevel() {
-        return level;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

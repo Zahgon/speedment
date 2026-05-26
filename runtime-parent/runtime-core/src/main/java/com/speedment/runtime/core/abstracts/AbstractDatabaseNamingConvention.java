@@ -27,28 +27,27 @@ import com.speedment.runtime.core.db.DatabaseNamingConvention;
 public abstract class AbstractDatabaseNamingConvention implements DatabaseNamingConvention {
 
     private static final String DEFAULT_DELIMITER = ".";
+
     private static final String DEFAULT_QUOTE = "'";
 
     @Override
     public String fullNameOf(String schemaName, String tableName, String columnName) {
-        return fullNameOf(schemaName, tableName) + DEFAULT_DELIMITER
-                + encloseField(columnName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String fullNameOf(String schemaName, String tableName) {
-        return encloseField(schemaName) + DEFAULT_DELIMITER
-                + encloseField(tableName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String quoteField(String field) {
-        return getFieldQuoteStart() + field + getFieldQuoteEnd();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String encloseField(String field) {
-        return getFieldEncloserStart() + field + getFieldEncloserEnd();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,7 +58,7 @@ public abstract class AbstractDatabaseNamingConvention implements DatabaseNaming
      * @see #getFieldQuoteEnd()
      */
     protected String getFieldQuoteStart() {
-        return DEFAULT_QUOTE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,9 +69,9 @@ public abstract class AbstractDatabaseNamingConvention implements DatabaseNaming
      * @see #getFieldQuoteEnd()
      */
     protected String getFieldQuoteEnd() {
-        return DEFAULT_QUOTE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the non-null field encloser start string. The field encloser
      * start string precedes a database entity name like a table or schema name
@@ -101,7 +100,7 @@ public abstract class AbstractDatabaseNamingConvention implements DatabaseNaming
      * @see #getFieldEncloserStart()
      */
     protected String getFieldEncloserStart(boolean isWithinQuotes) {
-        return escapeIfQuote(getFieldEncloserStart(), isWithinQuotes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,7 +131,7 @@ public abstract class AbstractDatabaseNamingConvention implements DatabaseNaming
      * @see #getFieldEncloserEnd()
      */
     protected String getFieldEncloserEnd(boolean isWithinQuotes) {
-        return escapeIfQuote(getFieldEncloserEnd(), isWithinQuotes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String escapeIfQuote(String item, boolean isWithinQuotes) {

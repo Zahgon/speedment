@@ -17,7 +17,6 @@
 package com.speedment.common.codegen.model.trait;
 
 import com.speedment.common.codegen.model.Generic;
-
 import java.lang.reflect.Type;
 import java.util.List;
 
@@ -30,17 +29,16 @@ import java.util.List;
  * @since  2.0
  */
 public interface HasGenerics<T extends HasGenerics<T>> {
-    
+
     /**
      * Adds the specified {@link Generic} to this model.
-     * 
+     *
      * @param generic  the new child
      * @return         a reference to this
      */
     @SuppressWarnings("unchecked")
     default T add(final Generic generic) {
-        getGenerics().add(generic);
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,7 +51,7 @@ public interface HasGenerics<T extends HasGenerics<T>> {
      * @since 2.5
      */
     default T generic(final Generic generic) {
-        return add(generic);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +64,7 @@ public interface HasGenerics<T extends HasGenerics<T>> {
      * @since 2.5
      */
     default T generic(final String generic) {
-        return add(Generic.of(generic));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,7 +77,7 @@ public interface HasGenerics<T extends HasGenerics<T>> {
      * @since 2.5
      */
     default T generic(final Type generic) {
-        return add(Generic.of(generic));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,15 +92,15 @@ public interface HasGenerics<T extends HasGenerics<T>> {
      * @since 2.5
      */
     default T generic(final String name, final Type type) {
-        return add(Generic.of(name).add(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a list of all the generics in this model.
      * <p>
      * The list returned must be mutable for changes!
-     * 
-     * @return  the generics 
+     *
+     * @return  the generics
      */
     List<Generic> getGenerics();
 }

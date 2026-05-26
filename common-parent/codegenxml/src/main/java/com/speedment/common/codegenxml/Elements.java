@@ -19,114 +19,110 @@ package com.speedment.common.codegenxml;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  */
 public final class Elements {
 
     public static ContentElement[] rows(String... rows) {
-        return Stream.of(rows)
-            .map(ContentElement::of)
-            .toArray(ContentElement[]::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement a() {
-        return TagElement.of("a");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement body() {
-        return TagElement.of("body");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement br() {
-        return TagElement.of("br");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement div() {
-        return TagElement.of("div");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement form() {
-        return TagElement.of("form");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement input() {
-        return TagElement.of("input");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement html() {
-        return TagElement.of("html");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement head() {
-        return TagElement.of("head");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement h1() {
-        return TagElement.of("h1");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement h2() {
-        return TagElement.of("h2");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement h3() {
-        return TagElement.of("h3");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement h4() {
-        return TagElement.of("h4");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement h5() {
-        return TagElement.of("h5");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement img() {
-        return TagElement.of("img");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement meta() {
-        return TagElement.of("meta");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement p() {
-        return TagElement.of("p");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement span() {
-        return TagElement.of("span");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement table() {
-        return TagElement.of("table");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement tbody() {
-        return TagElement.of("tbody");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement td() {
-        return TagElement.of("td");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement tfoot() {
-        return TagElement.of("tfoot");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement title() {
-        return TagElement.of("title");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement th() {
-        return TagElement.of("th");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TagElement tr() {
-        return TagElement.of("tr");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Elements() {
     }
-
 }

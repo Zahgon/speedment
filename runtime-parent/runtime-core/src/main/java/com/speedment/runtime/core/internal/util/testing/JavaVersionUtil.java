@@ -19,70 +19,51 @@ package com.speedment.runtime.core.internal.util.testing;
 import static com.speedment.runtime.core.internal.util.testing.JavaVersionUtil.JavaVersion.*;
 
 /**
- *
  * @author Per Minborg
  */
 public final class JavaVersionUtil {
 
     public enum JavaVersion {
-        UNKNOWN, EIGHT, NINE, TEN, ELEVEN, TWELVE, THIRTEEN, FOURTEEN
+
+        UNKNOWN,
+        EIGHT,
+        NINE,
+        TEN,
+        ELEVEN,
+        TWELVE,
+        THIRTEEN,
+        FOURTEEN
     }
 
     public static boolean is8() {
-        return getJavaVersion() == EIGHT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean is9() {
-        return getJavaVersion() == NINE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean is10() {
-        return getJavaVersion() == TEN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean is11() {
-        return getJavaVersion() == ELEVEN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean is12() {
-        return getJavaVersion() == TWELVE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean is13() {
-        return getJavaVersion() == THIRTEEN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean is14() {
-        return getJavaVersion() == FOURTEEN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JavaVersion getJavaVersion() {
-        final String version = System.getProperty("java.specification.version");
-        if (version == null) {
-            return UNKNOWN;
-        }
-        if (version.startsWith("1.8")) {
-            return EIGHT;
-        }
-        if (version.startsWith("9")) {
-            return NINE;
-        }
-        if (version.startsWith("10")) {
-            return TEN;
-        }
-        if (version.startsWith("11")) {
-            return ELEVEN;
-        }
-        if (version.startsWith("12")) {
-            return TWELVE;
-        }
-        if (version.startsWith("13")) {
-            return THIRTEEN;
-        }
-        if (version.startsWith("14")) {
-            return FOURTEEN;
-        }
-        return UNKNOWN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

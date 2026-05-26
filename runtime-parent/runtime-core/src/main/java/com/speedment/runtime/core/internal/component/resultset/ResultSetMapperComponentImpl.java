@@ -19,57 +19,50 @@ package com.speedment.runtime.core.internal.component.resultset;
 import com.speedment.runtime.core.component.resultset.ResultSetMapperComponent;
 import com.speedment.runtime.core.component.resultset.ResultSetMapping;
 import com.speedment.runtime.core.db.DbmsType;
-
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
-
 import static com.speedment.common.invariant.NullUtil.requireNonNulls;
 import static java.util.Objects.requireNonNull;
 
 public final class ResultSetMapperComponentImpl implements ResultSetMapperComponent {
 
     private final Map<Class<?>, ResultSetMapping<?>> map;
+
     private final Map<DbmsType, Map<Class<?>, ResultSetMapping<?>>> dbmsTypeMap;
 
     public ResultSetMapperComponentImpl() {
-        map         = newConcurrentMap();
+        map = newConcurrentMap();
         dbmsTypeMap = newConcurrentMap();
         StandardJavaTypeMapping.stream().forEach(this::put);
     }
 
     public ResultSetMapping<?> put(ResultSetMapping<?> item) {
-        requireNonNull(item);
-        return map.put(item.getJavaClass(), item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResultSetMapping<?> put(DbmsType dbmsType, ResultSetMapping<?> item) {
-        requireNonNulls(dbmsType, item);
-        return dbmsTypeMap.computeIfAbsent(dbmsType, k -> new ConcurrentHashMap<>()).put(item.getJavaClass(), item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> ResultSetMapping<T> apply(DbmsType dbmsType, Class<T> javaClass) {
-        requireNonNulls(dbmsType, javaClass);
-        return getFromMapOrThrow(dbmsTypeMap.getOrDefault(dbmsType, map), javaClass, () -> dbmsType + ", " + javaClass.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> ResultSetMapping<T> apply(Class<T> javaClass) {
-        requireNonNull(javaClass);
-        return getFromMapOrThrow(map, javaClass, javaClass::getName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     private <T> ResultSetMapping<T> getFromMapOrThrow(Map<Class<?>, ResultSetMapping<?>> map, Class<T> javaClass, Supplier<String> throwMessageSupplier) {
         requireNonNulls(map, javaClass, throwMessageSupplier);
-        return Optional.ofNullable((ResultSetMapping<T>) map.get(javaClass))
-            .orElseThrow(() -> new NullPointerException("The " + ResultSetMapperComponent.class.getSimpleName() + " does not have a mapping for " + throwMessageSupplier.get()));
+        return Optional.ofNullable((ResultSetMapping<T>) map.get(javaClass)).orElseThrow(() -> new NullPointerException("The " + ResultSetMapperComponent.class.getSimpleName() + " does not have a mapping for " + throwMessageSupplier.get()));
     }
 
     private <K, V> Map<K, V> newConcurrentMap() {
         return new ConcurrentHashMap<>();
     }
-
 }

@@ -40,14 +40,12 @@ import com.speedment.runtime.field.predicate.Inclusion;
 import com.speedment.runtime.field.predicate.SpeedmentPredicate;
 import com.speedment.runtime.field.trait.HasComparableOperators;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.util.Collection;
 import java.util.EnumSet;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -56,520 +54,370 @@ import static java.util.Objects.requireNonNull;
  * @author Emil Forslund
  * @since  3.0.10
  */
-public final class EnumForeignKeyFieldImpl
-    <ENTITY, D, E extends Enum<E>, FK>
-implements EnumForeignKeyField<ENTITY, D, E, FK>,
-           FieldComparator<ENTITY> {
+public final class EnumForeignKeyFieldImpl<ENTITY, D, E extends Enum<E>, FK> implements EnumForeignKeyField<ENTITY, D, E, FK>, FieldComparator<ENTITY> {
 
     public static final String UNKNOWN_INCLUSION = "Unknown inclusion";
 
     private final ColumnIdentifier<ENTITY> identifier;
+
     private final ReferenceGetter<ENTITY, E> getter;
+
     private final ReferenceSetter<ENTITY, E> setter;
+
     private final TypeMapper<D, E> typeMapper;
+
     private final HasComparableOperators<FK, E> referenced;
+
     private final Function<E, String> enumToString;
+
     private final Function<String, E> stringToEnum;
+
     private final Class<E> enumClass;
+
     private final EnumSet<E> constants;
+
     private final String tableAlias;
 
-    public EnumForeignKeyFieldImpl(
-        final ColumnIdentifier<ENTITY> identifier,
-        final ReferenceGetter<ENTITY, E> getter,
-        final ReferenceSetter<ENTITY, E> setter,
-        final TypeMapper<D, E> typeMapper,
-        final HasComparableOperators<FK, E> referenced,
-        final Function<E, String> enumToString,
-        final Function<String, E> stringToEnum,
-        final Class<E> enumClass
-    ) {
-        this.identifier   = requireNonNull(identifier);
-        this.getter       = requireNonNull(getter);
-        this.setter       = requireNonNull(setter);
-        this.typeMapper   = requireNonNull(typeMapper);
-        this.referenced   = requireNonNull(referenced);
+    public EnumForeignKeyFieldImpl(final ColumnIdentifier<ENTITY> identifier, final ReferenceGetter<ENTITY, E> getter, final ReferenceSetter<ENTITY, E> setter, final TypeMapper<D, E> typeMapper, final HasComparableOperators<FK, E> referenced, final Function<E, String> enumToString, final Function<String, E> stringToEnum, final Class<E> enumClass) {
+        this.identifier = requireNonNull(identifier);
+        this.getter = requireNonNull(getter);
+        this.setter = requireNonNull(setter);
+        this.typeMapper = requireNonNull(typeMapper);
+        this.referenced = requireNonNull(referenced);
         this.enumToString = requireNonNull(enumToString);
         this.stringToEnum = requireNonNull(stringToEnum);
-        this.enumClass    = requireNonNull(enumClass);
-        this.constants    = EnumSet.allOf(enumClass);
-        this.tableAlias   = identifier.getTableId();
+        this.enumClass = requireNonNull(enumClass);
+        this.constants = EnumSet.allOf(enumClass);
+        this.tableAlias = identifier.getTableId();
     }
 
-    private EnumForeignKeyFieldImpl(
-        final ColumnIdentifier<ENTITY> identifier,
-        final ReferenceGetter<ENTITY, E> getter,
-        final ReferenceSetter<ENTITY, E> setter,
-        final TypeMapper<D, E> typeMapper,
-        final HasComparableOperators<FK, E> referenced,
-        final Function<E, String> enumToString,
-        final Function<String, E> stringToEnum,
-        final Class<E> enumClass,
-        final String tableAlias
-    ) {
-        this.identifier   = requireNonNull(identifier);
-        this.getter       = requireNonNull(getter);
-        this.setter       = requireNonNull(setter);
-        this.typeMapper   = requireNonNull(typeMapper);
-        this.referenced   = requireNonNull(referenced);
+    private EnumForeignKeyFieldImpl(final ColumnIdentifier<ENTITY> identifier, final ReferenceGetter<ENTITY, E> getter, final ReferenceSetter<ENTITY, E> setter, final TypeMapper<D, E> typeMapper, final HasComparableOperators<FK, E> referenced, final Function<E, String> enumToString, final Function<String, E> stringToEnum, final Class<E> enumClass, final String tableAlias) {
+        this.identifier = requireNonNull(identifier);
+        this.getter = requireNonNull(getter);
+        this.setter = requireNonNull(setter);
+        this.typeMapper = requireNonNull(typeMapper);
+        this.referenced = requireNonNull(referenced);
         this.enumToString = requireNonNull(enumToString);
         this.stringToEnum = requireNonNull(stringToEnum);
-        this.enumClass    = requireNonNull(enumClass);
-        this.constants    = EnumSet.allOf(enumClass);
-        this.tableAlias   = requireNonNull(tableAlias);
+        this.enumClass = requireNonNull(enumClass);
+        this.constants = EnumSet.allOf(enumClass);
+        this.tableAlias = requireNonNull(tableAlias);
     }
-
 
     ////////////////////////////////////////////////////////////////////////////
     //                                Getters                                 //
     ////////////////////////////////////////////////////////////////////////////
-
     @Override
     public Class<E> enumClass() {
-        return enumClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EnumSet<E> constants() {
-        return EnumSet.allOf(enumClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ColumnIdentifier<ENTITY> identifier() {
-        return identifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReferenceSetter<ENTITY, E> setter() {
-        return setter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReferenceGetter<ENTITY, E> getter() {
-        return getter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TypeMapper<D, E> typeMapper() {
-        return typeMapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Function<String, E> stringToEnum() {
-        return stringToEnum;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Function<E, String> enumToString() {
-        return enumToString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isUnique() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HasComparableOperators<FK, E> getReferencedField() {
-        return referenced;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public BackwardFinder<FK, ENTITY>
-    backwardFinder(TableIdentifier<ENTITY> identifier,
-                   Supplier<Stream<ENTITY>> streamSupplier) {
-
-        return new BackwardFinderImpl<>(this, identifier, streamSupplier);
+    public BackwardFinder<FK, ENTITY> backwardFinder(TableIdentifier<ENTITY> identifier, Supplier<Stream<ENTITY>> streamSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public FindFrom<ENTITY, FK> finder(TableIdentifier<FK> identifier,
-                                       Supplier<Stream<FK>> streamSupplier) {
-
-        return new FindFromReference<>(
-            this, referenced, identifier, streamSupplier
-        );
+    public FindFrom<ENTITY, FK> finder(TableIdentifier<FK> identifier, Supplier<Stream<FK>> streamSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public FindFromNullable<ENTITY, FK> nullableFinder(
-            TableIdentifier<FK> identifier,
-            Supplier<Stream<FK>> streamSupplier) {
-
-        return new FindFromNullableReference<>(
-            this, referenced, identifier, streamSupplier
-        );
+    public FindFromNullable<ENTITY, FK> nullableFinder(TableIdentifier<FK> identifier, Supplier<Stream<FK>> streamSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String tableAlias() {
-        return tableAlias;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EnumForeignKeyField<ENTITY, D, E, FK> tableAlias(String tableAlias) {
-        return new EnumForeignKeyFieldImpl<>(identifier, getter, setter, typeMapper, referenced, enumToString, stringToEnum, enumClass, tableAlias);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     ////////////////////////////////////////////////////////////////////////////
     //                              Comparators                               //
     ////////////////////////////////////////////////////////////////////////////
-
     @Override
     public FieldComparator<ENTITY> comparator() {
-        return new ReferenceFieldComparatorImpl<>(this, NullOrder.LAST);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldComparator<ENTITY> comparatorNullFieldsFirst() {
-        return new ReferenceFieldComparatorImpl<>(this, NullOrder.FIRST);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Field<ENTITY> getField() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NullOrder getNullOrder() {
-        return NullOrder.LAST;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReversed() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldComparator<ENTITY> reversed() {
-        return comparator().reversed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compare(ENTITY first, ENTITY second) {
-        final E f = get(first);
-        final E s = get(second);
-        if (f == null && s == null) return 0;
-        else if (f == null) return 1;
-        else if (s == null) return -1;
-        else return f.compareTo(s);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                              Predicates                                //
     ////////////////////////////////////////////////////////////////////////////
-
     @Override
     public EnumIsNullPredicate<ENTITY, D, E> isNull() {
-        return new EnumIsNullPredicate<>(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EnumIsNotNullPredicate<ENTITY, D, E> isNotNull() {
-        return new EnumIsNotNullPredicate<>(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> equal(E value) {
-        return toEntityPredicate(e -> e != null && e.compareTo(value) == 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> notEqual(E value) {
-        return toEntityPredicate(e -> e != null && e.compareTo(value) != 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> lessThan(E value) {
-        return toEntityPredicate(e -> e != null && e.compareTo(value) < 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> lessOrEqual(E value) {
-        return toEntityPredicate(e -> e != null && e.compareTo(value) <= 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> greaterThan(E value) {
-        return toEntityPredicate(e -> e != null && e.compareTo(value) > 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> greaterOrEqual(E value) {
-        return toEntityPredicate(e -> e != null && e.compareTo(value) >= 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> between(E start, E end, Inclusion inclusion) {
-        return toEntityPredicate(e -> {
-            switch (inclusion) {
-                case START_EXCLUSIVE_END_EXCLUSIVE:
-                    return e.compareTo(start) >  0 && e.compareTo(end) <  0;
-                case START_EXCLUSIVE_END_INCLUSIVE:
-                    return e.compareTo(start) >  0 && e.compareTo(end) <= 0;
-                case START_INCLUSIVE_END_EXCLUSIVE:
-                    return e.compareTo(start) >= 0 && e.compareTo(end) <  0;
-                case START_INCLUSIVE_END_INCLUSIVE:
-                    return e.compareTo(start) >= 0 && e.compareTo(end) <= 0;
-                default : throw new UnsupportedOperationException(
-                    UNKNOWN_INCLUSION + " '" + inclusion + "'."
-                );
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> notBetween(E start, E end, Inclusion inclusion) {
-        return toEntityPredicate(e -> {
-            switch (inclusion) {
-                case START_EXCLUSIVE_END_EXCLUSIVE:
-                    return e.compareTo(start) <= 0 || e.compareTo(end) >= 0;
-                case START_EXCLUSIVE_END_INCLUSIVE:
-                    return e.compareTo(start) <= 0 || e.compareTo(end) >  0;
-                case START_INCLUSIVE_END_EXCLUSIVE:
-                    return e.compareTo(start) <  0 || e.compareTo(end) >= 0;
-                case START_INCLUSIVE_END_INCLUSIVE:
-                    return e.compareTo(start) <  0 || e.compareTo(end) >  0;
-                default : throw new UnsupportedOperationException(
-                    UNKNOWN_INCLUSION + " '" + inclusion + "'."
-                );
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> in(Collection<E> values) {
-        return toEntityPredicate(values::contains);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> notIn(Collection<E> values) {
-        return toEntityPredicate(e -> !values.contains(e));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                           String Predicates                            //
     ////////////////////////////////////////////////////////////////////////////
-
     @Override
     public SpeedmentPredicate<ENTITY> equal(String value) {
-        return toEntityPredicate(e -> value.equals(enumToString.apply(e)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> notEqual(String value) {
-        return toEntityPredicate(e -> !value.equals(enumToString.apply(e)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> lessThan(String value) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            return str != null && str.compareTo(value) < 0;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> lessOrEqual(String value) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            return str != null && str.compareTo(value) <= 0;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> greaterThan(String value) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            return str != null && str.compareTo(value) > 0;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> greaterOrEqual(String value) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            return str != null && str.compareTo(value) >= 0;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> between(String start, String end, Inclusion inclusion) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            if (str == null) return false;
-
-            switch (inclusion) {
-                case START_EXCLUSIVE_END_EXCLUSIVE:
-                    return str.compareTo(start) >  0 && str.compareTo(end) <  0;
-                case START_EXCLUSIVE_END_INCLUSIVE:
-                    return str.compareTo(start) >  0 && str.compareTo(end) <= 0;
-                case START_INCLUSIVE_END_EXCLUSIVE:
-                    return str.compareTo(start) >= 0 && str.compareTo(end) <  0;
-                case START_INCLUSIVE_END_INCLUSIVE:
-                    return str.compareTo(start) >= 0 && str.compareTo(end) <= 0;
-                default : throw new UnsupportedOperationException(
-                    UNKNOWN_INCLUSION + " '" + inclusion + "'."
-                );
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> notBetween(String start, String end, Inclusion inclusion) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            if (str == null) return false;
-
-            switch (inclusion) {
-                case START_EXCLUSIVE_END_EXCLUSIVE:
-                    return str.compareTo(start) <= 0 || str.compareTo(end) >= 0;
-                case START_EXCLUSIVE_END_INCLUSIVE:
-                    return str.compareTo(start) <= 0 || str.compareTo(end) >  0;
-                case START_INCLUSIVE_END_EXCLUSIVE:
-                    return str.compareTo(start) <  0 || str.compareTo(end) >= 0;
-                case START_INCLUSIVE_END_INCLUSIVE:
-                    return str.compareTo(start) <  0 || str.compareTo(end) >  0;
-                default : throw new UnsupportedOperationException(
-                    UNKNOWN_INCLUSION + " '" + inclusion + "'."
-                );
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> isEmpty() {
-        return toEntityPredicate(e -> "".equals(enumToString.apply(e)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> equalIgnoreCase(String value) {
-        return toEntityPredicate(e -> value.equalsIgnoreCase(enumToString.apply(e)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> startsWith(String value) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            return str != null && str.startsWith(value);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> startsWithIgnoreCase(String value) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            return str != null && str.toLowerCase()
-                .startsWith(value.toLowerCase());
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> endsWith(String value) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            return str != null && str.endsWith(value);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> endsWithIgnoreCase(String value) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            return str != null && str.toLowerCase()
-                .endsWith(value.toLowerCase());
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> contains(String value) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            return str != null && str.contains(value);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> containsIgnoreCase(String value) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            return str != null && str.toLowerCase()
-                .contains(value.toLowerCase());
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> isNotEmpty() {
-        return toEntityPredicate(e -> !"".equals(enumToString.apply(e)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> notEqualIgnoreCase(String value) {
-        return toEntityPredicate(e -> !value.equalsIgnoreCase(enumToString.apply(e)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> notStartsWith(String value) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            return str != null && !str.startsWith(value);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> notEndsWith(String value) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            return str != null && !str.endsWith(value);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> notContains(String value) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            return str != null && !str.contains(value);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> notStartsWithIgnoreCase(String value) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            return str != null && !str.toLowerCase()
-                .startsWith(value.toLowerCase());
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> notEndsWithIgnoreCase(String value) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            return str != null && !str.toLowerCase()
-                .endsWith(value.toLowerCase());
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SpeedmentPredicate<ENTITY> notContainsIgnoreCase(String value) {
-        return toEntityPredicate(e -> {
-            final String str = enumToString.apply(e);
-            return str != null && !str.toLowerCase()
-                .contains(value.toLowerCase());
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                            Internal Methods                            //
     ////////////////////////////////////////////////////////////////////////////
-
     private SpeedmentPredicate<ENTITY> toEntityPredicate(Predicate<E> predicate) {
         final EnumSet<E> valid = evaluate(predicate);
-        switch (valid.size()) {
-            case 0  : return new AlwaysFalsePredicate<>(this);
-            case 1  : return new ReferenceEqualPredicate<>(this, valid.iterator().next());
-            default : return new ReferenceInPredicate<>(this, valid);
+        switch(valid.size()) {
+            case 0:
+                return new AlwaysFalsePredicate<>(this);
+            case 1:
+                return new ReferenceEqualPredicate<>(this, valid.iterator().next());
+            default:
+                return new ReferenceInPredicate<>(this, valid);
         }
     }
 
@@ -578,5 +426,4 @@ implements EnumForeignKeyField<ENTITY, D, E, FK>,
         constants.stream().filter(predicate).forEach(result::add);
         return result;
     }
-
 }

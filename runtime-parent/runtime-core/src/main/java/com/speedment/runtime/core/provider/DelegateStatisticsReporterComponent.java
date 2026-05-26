@@ -23,7 +23,6 @@ import com.speedment.runtime.core.component.StatisticsReporterComponent;
 import com.speedment.runtime.core.internal.component.StatisticsReporterComponentImpl;
 
 /**
- *
  * @author Per Minborg
  * @since 3.2.0
  */
@@ -38,16 +37,16 @@ public final class DelegateStatisticsReporterComponent implements StatisticsRepo
 
     @Override
     public void reportStarted() {
-        inner.reportStarted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void reportStopped() {
-        inner.reportStopped();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void alive() {
-        inner.alive();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

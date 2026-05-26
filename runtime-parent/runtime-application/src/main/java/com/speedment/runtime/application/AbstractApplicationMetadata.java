@@ -22,21 +22,20 @@ import com.speedment.runtime.config.ProjectUtil;
 import com.speedment.runtime.config.trait.HasNameUtil;
 import com.speedment.runtime.config.util.DocumentTranscoder;
 import com.speedment.runtime.core.ApplicationMetadata;
-
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- *
  * @author  Emil Forslund
  * @since   3.0.0
  */
 public abstract class AbstractApplicationMetadata implements ApplicationMetadata {
 
-    protected AbstractApplicationMetadata() {}
-    
+    protected AbstractApplicationMetadata() {
+    }
+
     /**
      * Returns the meta data as a String that shall be used to build up the
      * complete Project meta data. If no metadata exists, returns an
@@ -45,12 +44,10 @@ public abstract class AbstractApplicationMetadata implements ApplicationMetadata
      * @return the meta data or empty if none exists for this session
      */
     protected abstract Optional<String> getMetadata();
-    
+
     @Override
     public Project makeProject() {
-        return getMetadata()
-            .map(json -> DocumentTranscoder.load(json, this::fromJson))
-            .orElseGet(this::createEmptyProject);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Map<String, Object> fromJson(String json) {
@@ -65,5 +62,4 @@ public abstract class AbstractApplicationMetadata implements ApplicationMetadata
         data.put(ProjectUtil.APP_ID, UUID.randomUUID().toString());
         return Project.create(data);
     }
-
 }

@@ -24,18 +24,15 @@ import com.speedment.common.codegen.model.trait.HasParent;
 
 /**
  * A model that represents a block of licenseterm in code.
- * 
+ *
  * @author  Per Minborg
  * @since   3.1.18
  */
-public interface LicenseTerm
-extends HasParent<HasLicenseTerm<?>, LicenseTerm>,
-        HasCopy<LicenseTerm>,
-        HasCall<LicenseTerm> {
-    
+public interface LicenseTerm extends HasParent<HasLicenseTerm<?>, LicenseTerm>, HasCopy<LicenseTerm>, HasCall<LicenseTerm> {
+
     /**
      * Sets the body text shown in the licenseterm.
-     * 
+     *
      * @param text  the text
      * @return      a reference to this model
      */
@@ -43,7 +40,7 @@ extends HasParent<HasLicenseTerm<?>, LicenseTerm>,
 
     /**
      * Returns the body text shown in the licenseterm.
-     * 
+     *
      * @return  the body documentation text
      */
     String getText();
@@ -51,21 +48,21 @@ extends HasParent<HasLicenseTerm<?>, LicenseTerm>,
     /**
      * Creates a new instance implementing this interface by using the default
      * implementation.
-
+     *
      * @return  the new instance
      */
     static LicenseTerm of() {
-        return new LicenseTermImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Creates a new instance implementing this interface by using the default
      * implementation.
-     * 
+     *
      * @param text  the documentation
      * @return      the new instance
      */
     static LicenseTerm of(String text) {
-        return of().setText(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

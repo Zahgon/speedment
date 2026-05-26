@@ -19,18 +19,17 @@ package com.speedment.common.codegen.internal.java.view;
 import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.modifier.Modifier;
-
 import java.util.Optional;
 
 /**
  * Transforms from a {@link Modifier} to java code.
- * 
+ *
  * @author Emil Forslund
  */
 public final class ModifierView implements Transform<Modifier, String> {
 
-	@Override
-	public Optional<String> transform(Generator gen, Modifier model) {
-		return Optional.of(model.getName());
-	}
+    @Override
+    public Optional<String> transform(Generator gen, Modifier model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

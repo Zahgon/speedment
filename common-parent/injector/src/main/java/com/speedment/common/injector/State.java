@@ -54,10 +54,7 @@ public enum State {
      * @throws java.util.NoSuchElementException if there are no previous state
      */
     public State previous() {
-        if (this == CREATED) {
-            throw new NoSuchElementException();
-        }
-        return values()[ordinal() - 1];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,10 +64,7 @@ public enum State {
      * @throws java.util.NoSuchElementException if there are no next state
      */
     public State next() {
-        if (this == STOPPED) {
-            throw new NoSuchElementException();
-        }
-        return values()[ordinal() + 1];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,6 +75,6 @@ public enum State {
      * @return       {@code true} if this is before, otherwise {@code false}
      */
     public boolean isBefore(State state) {
-        return ordinal() < state.ordinal();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

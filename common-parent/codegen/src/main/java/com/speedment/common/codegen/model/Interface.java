@@ -21,7 +21,7 @@ import com.speedment.common.codegen.model.modifier.InterfaceModifier;
 
 /**
  * A model that represents an interface in code.
- * 
+ *
  * @author  Emil Forslund
  * @see     InterfaceField
  * @see     InterfaceMethod
@@ -32,11 +32,11 @@ public interface Interface extends ClassOrInterface<Interface>, InterfaceModifie
     /**
      * Creates a new instance implementing this interface by using the default
      * implementation.
-     * 
+     *
      * @param name  the name
      * @return      the new instance
      */
     static Interface of(String name) {
-        return new InterfaceImpl(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

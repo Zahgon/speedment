@@ -24,15 +24,10 @@ import com.speedment.tool.config.mutator.trait.HasNamePropertyMutator;
 import com.speedment.tool.config.mutator.trait.HasOrdinalPositionPropertyMutator;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-public final class ColumnPropertyMutator extends ColumnMutator<ColumnProperty> implements 
-        HasEnabledPropertyMutator<ColumnProperty>, 
-        HasNamePropertyMutator<ColumnProperty>, 
-        HasAliasPropertyMutator<ColumnProperty>, 
-        HasOrdinalPositionPropertyMutator<ColumnProperty> {
+public final class ColumnPropertyMutator extends ColumnMutator<ColumnProperty> implements HasEnabledPropertyMutator<ColumnProperty>, HasNamePropertyMutator<ColumnProperty>, HasAliasPropertyMutator<ColumnProperty>, HasOrdinalPositionPropertyMutator<ColumnProperty> {
 
     ColumnPropertyMutator(ColumnProperty column) {
         super(column);
@@ -40,16 +35,16 @@ public final class ColumnPropertyMutator extends ColumnMutator<ColumnProperty> i
 
     @Override
     public void setNullable(Boolean nullable) {
-        document().nullableProperty().setValue(nullable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setAutoIncrement(Boolean autoIncrement) {
-        document().autoIncrementProperty().setValue(autoIncrement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setDatabaseType(Class<?> databaseType) {
-        document().databaseTypeProperty().setValue(databaseType.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

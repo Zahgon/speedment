@@ -20,7 +20,6 @@ import com.speedment.generator.core.component.EventComponent;
 import com.speedment.generator.core.event.DefaultEvent;
 import com.speedment.generator.core.event.Event;
 import com.speedment.generator.core.internal.component.EventComponentImpl;
-
 import java.util.function.Consumer;
 
 public final class StandardEventComponent implements EventComponent {
@@ -33,21 +32,21 @@ public final class StandardEventComponent implements EventComponent {
 
     @Override
     public <E extends Event> void on(Class<E> event, Consumer<E> action) {
-        inner.on(event, action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void on(DefaultEvent event, Consumer<DefaultEvent> action) {
-        inner.on(event, action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onAny(Consumer<Event> action) {
-        inner.onAny(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <E extends Event> void notify(E event) {
-        inner.notify(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

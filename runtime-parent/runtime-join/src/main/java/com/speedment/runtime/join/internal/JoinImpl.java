@@ -22,7 +22,6 @@ import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  */
 public class JoinImpl<T> implements Join<T> {
@@ -35,7 +34,6 @@ public class JoinImpl<T> implements Join<T> {
 
     @Override
     public Stream<T> stream() {
-        return streamSupplier.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -29,15 +29,14 @@ import javafx.beans.property.BooleanProperty;
 public interface HasNameProtectedProperty extends HasNameProperty {
 
     default BooleanProperty nameProtectedProperty() {
-        return booleanPropertyOf(ConstantUtil.NAME_PROTECTED, this::isNameProtectedByDefault);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean isNameProtected() {
-        return nameProtectedProperty().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean isNameProtectedByDefault() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

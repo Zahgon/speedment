@@ -24,32 +24,30 @@ import com.speedment.runtime.field.trait.HasCharValue;
 
 /**
  * A predicate that evaluates if a value is {@code <} a specified {@code char}.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
-public final class CharLessThanPredicate<ENTITY, D> 
-extends AbstractFieldPredicate<ENTITY, HasCharValue<ENTITY, D>> 
-implements Tuple1<Character> {
-    
+public final class CharLessThanPredicate<ENTITY, D> extends AbstractFieldPredicate<ENTITY, HasCharValue<ENTITY, D>> implements Tuple1<Character> {
+
     private final char value;
-    
+
     public CharLessThanPredicate(HasCharValue<ENTITY, D> field, char value) {
         super(PredicateType.LESS_THAN, field, entity -> field.getAsChar(entity) < value);
         this.value = value;
     }
-    
+
     @Override
     public Character get0() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public CharGreaterOrEqualPredicate<ENTITY, D> negate() {
-        return new CharGreaterOrEqualPredicate<>(getField(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

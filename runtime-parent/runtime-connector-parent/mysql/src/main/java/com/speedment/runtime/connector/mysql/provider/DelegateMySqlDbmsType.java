@@ -27,7 +27,6 @@ import com.speedment.runtime.core.component.connectionpool.ConnectionPoolCompone
 import com.speedment.runtime.core.component.transaction.TransactionComponent;
 import com.speedment.runtime.core.db.*;
 import com.speedment.runtime.core.db.metadata.TypeInfoMetaData;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -36,158 +35,147 @@ public final class DelegateMySqlDbmsType implements MySqlDbmsType {
 
     private final MySqlDbmsTypeImpl inner;
 
-    public DelegateMySqlDbmsType(
-        final DriverComponent driverComponent,
-        @Config(name = "db.mysql.binaryCollationName", value = "utf8_bin")
-        final String binaryCollationName,
-        @Config(name = "db.mysql.collationName", value = "utf8_general_ci")
-        final String collationName,
-        final ConnectionPoolComponent connectionPoolComponent,
-        final DbmsHandlerComponent dbmsHandlerComponent,
-        final ProjectComponent projectComponent,
-        final TransactionComponent transactionComponent
-    ) {
+    public DelegateMySqlDbmsType(final DriverComponent driverComponent, @Config(name = "db.mysql.binaryCollationName", value = "utf8_bin") final String binaryCollationName, @Config(name = "db.mysql.collationName", value = "utf8_general_ci") final String collationName, final ConnectionPoolComponent connectionPoolComponent, final DbmsHandlerComponent dbmsHandlerComponent, final ProjectComponent projectComponent, final TransactionComponent transactionComponent) {
         inner = new MySqlDbmsTypeImpl(driverComponent, binaryCollationName, collationName, connectionPoolComponent, dbmsHandlerComponent, projectComponent, transactionComponent);
     }
 
     @ExecuteBefore(State.STOPPED)
     public void close() {
-        inner.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return inner.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDriverManagerName() {
-        return inner.getDriverManagerName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getDefaultPort() {
-        return inner.getDefaultPort();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDbmsNameMeaning() {
-        return inner.getDbmsNameMeaning();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDriverName() {
-        return inner.getDriverName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DbmsMetadataHandler getMetadataHandler() {
-        return inner.getMetadataHandler();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DbmsOperationHandler getOperationHandler() {
-        return inner.getOperationHandler();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConnectionUrlGenerator getConnectionUrlGenerator() {
-        return inner.getConnectionUrlGenerator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DatabaseNamingConvention getDatabaseNamingConvention() {
-        return inner.getDatabaseNamingConvention();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldPredicateView getFieldPredicateView() {
-        return inner.getFieldPredicateView();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSupported() {
-        return inner.isSupported();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSchemaTableDelimiter() {
-        return inner.getSchemaTableDelimiter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getDefaultSchemaName() {
-        return inner.getDefaultSchemaName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasSchemaNames() {
-        return inner.hasSchemaNames();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasDatabaseNames() {
-        return inner.hasDatabaseNames();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasDatabaseUsers() {
-        return inner.hasDatabaseUsers();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConnectionType getConnectionType() {
-        return inner.getConnectionType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DbmsColumnHandler getColumnHandler() {
-        return inner.getColumnHandler();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getResultSetTableSchema() {
-        return inner.getResultSetTableSchema();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getInitialQuery() {
-        return inner.getInitialQuery();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getDefaultDbmsName() {
-        return inner.getDefaultDbmsName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<TypeInfoMetaData> getDataTypes() {
-        return inner.getDataTypes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SqlPredicateFragment getCollateFragment() {
-        return inner.getCollateFragment();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SkipLimitSupport getSkipLimitSupport() {
-        return inner.getSkipLimitSupport();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String applySkipLimit(String originalSql, List<Object> params, long skip, long limit) {
-        return inner.applySkipLimit(originalSql, params, skip, limit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SubSelectAlias getSubSelectAlias() {
-        return inner.getSubSelectAlias();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SortByNullOrderInsertion getSortByNullOrderInsertion() {
-        return inner.getSortByNullOrderInsertion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

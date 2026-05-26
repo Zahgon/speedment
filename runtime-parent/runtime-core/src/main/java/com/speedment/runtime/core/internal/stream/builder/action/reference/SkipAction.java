@@ -18,13 +18,10 @@ package com.speedment.runtime.core.internal.stream.builder.action.reference;
 
 import com.speedment.runtime.core.internal.stream.builder.action.trait.HasSkip;
 import com.speedment.runtime.core.stream.action.Action;
-
 import java.util.stream.Stream;
-
 import static com.speedment.runtime.core.internal.stream.builder.action.StandardBasicAction.SKIP;
 
 /**
- *
  * @author pemi
  * @param <T> the type of the stream elements
  */
@@ -39,7 +36,6 @@ public final class SkipAction<T> extends Action<Stream<T>, Stream<T>> implements
 
     @Override
     public long getSkip() {
-        return skip;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -19,24 +19,20 @@ package com.speedment.runtime.core.internal.component.transaction;
 import com.speedment.runtime.core.component.transaction.DataSourceHandler;
 import com.speedment.runtime.core.component.transaction.Transaction;
 import com.speedment.runtime.core.component.transaction.TransactionComponent;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
 public final class TransactionImpl implements Transaction {
 
     private final TransactionComponent txComponent;
+
     private final Object txObject;
+
     private final DataSourceHandler<Object, Object> dataSourceHandler;
 
-    TransactionImpl(
-        final TransactionComponent txComponent,
-        final Object txObject,
-        final DataSourceHandler<Object, Object> dataSourceHandler
-    ) {
+    TransactionImpl(final TransactionComponent txComponent, final Object txObject, final DataSourceHandler<Object, Object> dataSourceHandler) {
         this.txComponent = requireNonNull(txComponent);
         this.txObject = requireNonNull(txObject);
         this.dataSourceHandler = requireNonNull(dataSourceHandler);
@@ -44,22 +40,21 @@ public final class TransactionImpl implements Transaction {
 
     @Override
     public void commit() {
-        dataSourceHandler.committer().accept(txObject);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void rollback() {
-        dataSourceHandler.rollbacker().accept(txObject);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void attachCurrentThread() {
-        txComponent.put(Thread.currentThread(), txObject);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void detachCurrentThread() {
-        txComponent.remove(Thread.currentThread());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

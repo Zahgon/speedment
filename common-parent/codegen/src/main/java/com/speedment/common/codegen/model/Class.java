@@ -27,8 +27,7 @@ import com.speedment.common.codegen.model.trait.HasSupertype;
  * @author Emil Forslund
  * @since  2.0
  */
-public interface Class extends ClassOrInterface<Class>, HasConstructors<Class>,
-    HasSupertype<Class>, ClassModifier<Class> {
+public interface Class extends ClassOrInterface<Class>, HasConstructors<Class>, HasSupertype<Class>, ClassModifier<Class> {
 
     /**
      * Creates a new instance implementing this interface by using the default
@@ -38,6 +37,6 @@ public interface Class extends ClassOrInterface<Class>, HasConstructors<Class>,
      * @return the new instance
      */
     static Class of(String name) {
-        return new ClassImpl(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

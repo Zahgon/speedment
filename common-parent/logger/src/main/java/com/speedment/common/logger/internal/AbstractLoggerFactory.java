@@ -18,7 +18,6 @@ package com.speedment.common.logger.internal;
 
 import com.speedment.common.logger.*;
 import com.speedment.common.logger.internal.formatter.StandardFormatters;
-
 import java.util.Collections;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -27,17 +26,17 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author pemi
  */
 public abstract class AbstractLoggerFactory implements LoggerFactory {
 
     private final Map<String, Logger> loggers;
+
     private final Set<LoggerEventListener> listeners;
+
     private LoggerFormatter formatter;
 
     AbstractLoggerFactory() {
@@ -48,66 +47,42 @@ public abstract class AbstractLoggerFactory implements LoggerFactory {
 
     @Override
     public Logger create(Class<?> binding) {
-        requireNonNull(binding);
-        return acquireLogger(makeNameFrom(binding));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String makeNameFrom(Class<?> binding) {
-        requireNonNull(binding);
-        final String[] tokens = binding.getName().split("\\.");
-        final StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < tokens.length; i++) {
-            if (i == tokens.length - 1) {
-                sb.append(tokens[i]);
-            } else {
-                sb.append(tokens[i].charAt(0)).append('.');
-            }
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Logger create(String binding) {
-        requireNonNull(binding);
-        return acquireLogger(binding);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void setFormatter(LoggerFormatter formatter) {
-        this.formatter = Objects.requireNonNull(formatter);
-        forEachLogger(l -> l.setFormatter(formatter));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized LoggerFormatter getFormatter() {
-        return formatter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Logger acquireLogger(String binding) {
-        requireNonNull(binding);
-        return loggers.computeIfAbsent(binding, b -> {
-            final Logger log = make(b, formatter);
-            listeners.forEach(log::addListener);
-            return log;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract Logger make(String binding, LoggerFormatter formatter);
 
     @Override
     public void addListener(LoggerEventListener listener) {
-        requireNonNull(listener);
-        if (listeners.add(listener)) {
-            forEachLogger(l -> l.addListener(listener));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeListener(LoggerEventListener listener) {
-        requireNonNull(listener);
-        if (listeners.remove(listener)) {
-            forEachLogger(l -> l.removeListener(listener));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void forEachLogger(Consumer<Logger> consumer) {
@@ -117,32 +92,21 @@ public abstract class AbstractLoggerFactory implements LoggerFactory {
 
     @Override
     public Stream<LoggerEventListener> listeners() {
-        return listeners.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Entry<String, Logger>> loggers() {
-        return loggers.entrySet().stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setLevel(String path, Level level) {
-        requireNonNull(path);
-        requireNonNull(level);
-        loggers()
-            .filter(e
-                -> e.getKey().startsWith(path)
-            )
-            .map(Entry::getValue).forEach((Logger l)
-            -> l.setLevel(level)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setLevel(Class<?> binding, Level level) {
-        requireNonNull(binding);
-        requireNonNull(level);
-        setLevel(makeNameFrom(binding), level);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

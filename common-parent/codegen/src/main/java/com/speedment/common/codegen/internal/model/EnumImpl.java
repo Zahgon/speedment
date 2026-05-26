@@ -20,7 +20,6 @@ import com.speedment.common.codegen.internal.util.Copier;
 import com.speedment.common.codegen.model.Constructor;
 import com.speedment.common.codegen.model.Enum;
 import com.speedment.common.codegen.model.EnumConstant;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -28,76 +27,65 @@ import java.util.Objects;
 /**
  * This is the default implementation of the {@link Enum} interface.
  * This class should not be instantiated directly. Instead you should call the
- * {@link Enum#of(java.lang.String)} method to get an instance. In that way, 
+ * {@link Enum#of(java.lang.String)} method to get an instance. In that way,
  * you can later change the implementing class without modifying the using code.
- * 
+ *
  * @author Emil Forslund
  * @see    Enum
  */
 public final class EnumImpl extends ClassOrInterfaceImpl<Enum> implements Enum {
-	
-	private final List<EnumConstant> constants;
-	private final List<Constructor> constructors;
-	
+
+    private final List<EnumConstant> constants;
+
+    private final List<Constructor> constructors;
+
     /**
      * Initializes this enum using a name.
      * <p>
-     * <b>Warning!</b> This class should not be instantiated directly but using 
+     * <b>Warning!</b> This class should not be instantiated directly but using
      * the {@link Enum#of(java.lang.String)} method!
-     * 
+     *
      * @param name  the name
      */
-	public EnumImpl(String name) {
-		super(name);
-		constants    = new ArrayList<>();
-		constructors = new ArrayList<>();
-	}
-	
+    public EnumImpl(String name) {
+        super(name);
+        constants = new ArrayList<>();
+        constructors = new ArrayList<>();
+    }
+
     /**
      * Copy constructor.
-     * 
+     *
      * @param prototype  the prototype
      */
-	protected EnumImpl(Enum prototype) {
-		super (prototype);
-		constants    = Copier.copy(prototype.getConstants());
-		constructors = Copier.copy(prototype.getConstructors());
-	}
+    protected EnumImpl(Enum prototype) {
+        super(prototype);
+        constants = Copier.copy(prototype.getConstants());
+        constructors = Copier.copy(prototype.getConstructors());
+    }
 
     @Override
-	public List<EnumConstant> getConstants() {
-		return constants;
-	}
+    public List<EnumConstant> getConstants() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<Constructor> getConstructors() {
-		return constructors;
-	}
+    @Override
+    public List<Constructor> getConstructors() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public EnumImpl copy() {
-		return new EnumImpl(this);
-	}
+    @Override
+    public EnumImpl copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public int hashCode() {
-        int hash = 5;
-        hash = 13 * hash + super.hashCode();
-        hash = 13 * hash + Objects.hashCode(this.constants);
-        hash = 13 * hash + Objects.hashCode(this.constructors);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (!super.equals(obj)) {
-            return false;
-        }
-        final EnumImpl other = (EnumImpl) obj;
-        if (!Objects.equals(this.constants, other.constants)) {
-            return false;
-        }
-        return Objects.equals(this.constructors, other.constructors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

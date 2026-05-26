@@ -20,12 +20,10 @@ import com.speedment.common.injector.Injector;
 import com.speedment.generator.translator.TranslatorSupport;
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.config.Table;
-
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import static java.util.stream.Collectors.toList;
 
 /**
@@ -37,23 +35,21 @@ import static java.util.stream.Collectors.toList;
  */
 public final class EnumGeneratorUtil {
 
-    private EnumGeneratorUtil() {}
+    private EnumGeneratorUtil() {
+    }
 
     /**
-     * Returns the full name of the enum that will be generated for 
+     * Returns the full name of the enum that will be generated for
      * the specified column.
-     * 
+     *
      * @param column    the column that should be implemented as an enum
      * @param injector  the injector used in the platform
      * @return          full name for the enum
      */
     public static String enumNameOf(Column column, Injector injector) {
-        final TranslatorSupport<Table> support = new TranslatorSupport<>(injector, column.getParentOrThrow());
-        final String shortName = support.namer().javaTypeName(column.getJavaName());
-
-        return support.generatedEntityType().getTypeName() + "." + shortName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a list of all the enum constants in a particular column.
      * The list is created each time this method is called and is therefore
@@ -61,23 +57,12 @@ public final class EnumGeneratorUtil {
      * <p>
      * If no enum constants was specified in the column, an exception is
      * thrown.
-     * 
+     *
      * @param column  the column to retrieve the constants from
      * @return        list of the constants
      */
     public static List<String> enumConstantsOf(Column column) {
-        final Optional<String> ec = column.getEnumConstants();
-        final String[] enumConstants = ec
-                .orElseThrow(() -> new NoSuchElementException(
-                        "Column '" + column.getId() +
-                                "' in table '" + column.getParentOrThrow().getId() +
-                                "' was marked as an enum but no enum constants was specified."
-                ))
-                .split(",");
-
-        return Stream.of(enumConstants)
-        .sorted()
-        .collect(toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,16 +73,6 @@ public final class EnumGeneratorUtil {
      * @return             stream of classes
      */
     public static Stream<Class<?>> classesIn(Class<?> entityClass) {
-        if (entityClass == null) {
-            return Stream.empty();
-        } else {
-            return Stream.concat(Stream.concat(Stream.of(entityClass.getDeclaredClasses()),
-                Stream.of(entityClass.getSuperclass())
-                    .flatMap(EnumGeneratorUtil::classesIn)
-            ), Stream.of(entityClass.getInterfaces())
-                .flatMap(EnumGeneratorUtil::classesIn)
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -23,30 +23,31 @@ import static java.util.Objects.requireNonNull;
 
 /**
  * Default implementation of the {@link GetFloat}-interface.
- * 
+ *
  * @param <ENTITY> the entity type
  * @param <D>      the database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.2
  */
 public final class GetFloatImpl<ENTITY, D> implements GetFloat<ENTITY, D> {
-    
+
     private final HasFloatValue<ENTITY, D> field;
+
     private final FloatGetter<ENTITY> getter;
-    
+
     public GetFloatImpl(HasFloatValue<ENTITY, D> field, FloatGetter<ENTITY> getter) {
-        this.field  = requireNonNull(field);
+        this.field = requireNonNull(field);
         this.getter = requireNonNull(getter);
     }
-    
+
     @Override
     public HasFloatValue<ENTITY, D> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public float applyAsFloat(ENTITY instance) {
-        return getter.applyAsFloat(instance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

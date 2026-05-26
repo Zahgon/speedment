@@ -26,7 +26,6 @@ import com.speedment.common.codegen.model.Enum;
 import com.speedment.common.codegen.model.modifier.Modifier;
 import com.speedment.common.codegen.model.value.*;
 import com.speedment.common.codegen.provider.StandardTransformFactory;
-
 import java.lang.reflect.Type;
 import java.util.Map;
 import java.util.Set;
@@ -35,7 +34,7 @@ import java.util.function.Supplier;
 /**
  * Implementation of the {@link TransformFactory} interface that comes with
  * all the basic concepts of the Java language pre-installed.
- * 
+ *
  * @author Emil Forslund
  * @see    TransformFactory
  */
@@ -49,10 +48,10 @@ public final class JavaTransformFactory implements TransformFactory {
     JavaTransformFactory() {
         this(JavaTransformFactory.class.getSimpleName());
     }
-    
+
     /**
      * Instantiates the JavaTransformFactory with a custom name.
-     * 
+     *
      * @param name  the custom name
      */
     private JavaTransformFactory(String name) {
@@ -89,21 +88,21 @@ public final class JavaTransformFactory implements TransformFactory {
 
     @Override
     public String getName() {
-        return inner.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A, T extends Transform<A, String>> TransformFactory install(java.lang.Class<A> from, Supplier<T> transformer) {
-        return inner.install(from, transformer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A, B, T extends Transform<A, B>> TransformFactory install(java.lang.Class<A> from, java.lang.Class<B> to, Supplier<T> transformer) {
-        return inner.install(from, to, transformer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A, T extends Transform<A, ?>> Set<Map.Entry<java.lang.Class<?>, T>> allFrom(java.lang.Class<A> from) {
-        return inner.allFrom(from);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,7 +18,6 @@ package com.speedment.runtime.typemapper.time;
 
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.lang.reflect.Type;
 import java.sql.Time;
 import java.time.LocalTime;
@@ -40,26 +39,26 @@ public class TimeToLocalTimeMapper implements TypeMapper<Time, LocalTime> {
 
     @Override
     public String getLabel() {
-        return "Time to LocalTime";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getJavaType(Column column) {
-        return LocalTime.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LocalTime toJavaType(Column column, Class<?> entityType, Time value) {
-        return value.toLocalTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Time toDatabaseType(LocalTime value) {
-        return Time.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Ordering getOrdering() {
-        return Ordering.RETAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

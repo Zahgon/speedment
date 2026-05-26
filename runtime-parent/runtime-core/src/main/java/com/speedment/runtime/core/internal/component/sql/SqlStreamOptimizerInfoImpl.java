@@ -25,26 +25,23 @@ import java.util.function.Function;
 import java.util.function.ToLongBiFunction;
 
 /**
- *
  * @author Per Minborg
  */
 public final class SqlStreamOptimizerInfoImpl<ENTITY> implements SqlStreamOptimizerInfo<ENTITY> {
 
     private final DbmsType dbmsType;
+
     private final String sqlSelect;
+
     private final String sqlSelectCount;
+
     private final ToLongBiFunction<String, List<Object>> counter;
+
     private final Function<Field<ENTITY>, String> sqlColumnNamer;
+
     private final Function<Field<ENTITY>, Class<?>> sqlDatabaseTypeFunction;
 
-    public SqlStreamOptimizerInfoImpl(
-        final DbmsType dbmsType,
-        final String sqlSelect,
-        final String sqlSelectCount,
-        final ToLongBiFunction<String, List<Object>> counter,
-        final Function<Field<ENTITY>, String> sqlColumnNamer,
-        final Function<Field<ENTITY>, Class<?>> sqlDatabaseTypeFunction
-    ) {
+    public SqlStreamOptimizerInfoImpl(final DbmsType dbmsType, final String sqlSelect, final String sqlSelectCount, final ToLongBiFunction<String, List<Object>> counter, final Function<Field<ENTITY>, String> sqlColumnNamer, final Function<Field<ENTITY>, Class<?>> sqlDatabaseTypeFunction) {
         this.dbmsType = requireNonNull(dbmsType);
         this.sqlSelect = requireNonNull(sqlSelect);
         this.sqlSelectCount = requireNonNull(sqlSelectCount);
@@ -55,32 +52,31 @@ public final class SqlStreamOptimizerInfoImpl<ENTITY> implements SqlStreamOptimi
 
     @Override
     public DbmsType getDbmsType() {
-        return dbmsType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSqlSelect() {
-        return sqlSelect;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSqlSelectCount() {
-        return sqlSelectCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ToLongBiFunction<String, List<Object>> getCounter() {
-        return counter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Function<Field<ENTITY>, String> getSqlColumnNamer() {
-        return sqlColumnNamer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Function<Field<ENTITY>, Class<?>> getSqlDatabaseTypeFunction() {
-        return sqlDatabaseTypeFunction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

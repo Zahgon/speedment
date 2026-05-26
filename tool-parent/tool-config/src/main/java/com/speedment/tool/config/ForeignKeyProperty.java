@@ -25,50 +25,41 @@ import com.speedment.tool.config.mutator.DocumentPropertyMutator;
 import com.speedment.tool.config.mutator.ForeignKeyPropertyMutator;
 import com.speedment.tool.config.trait.*;
 import javafx.collections.ObservableList;
-
 import java.util.List;
 import java.util.stream.Stream;
-
 import static com.speedment.tool.config.internal.util.ImmutableListUtil.concat;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-public final class ForeignKeyProperty extends AbstractChildDocumentProperty<Table, ForeignKeyProperty> 
-implements ForeignKey,
-           HasEnabledProperty,
-           HasExpandedProperty,
-           HasIdProperty,
-           HasNameProperty,
-           HasNameProtectedProperty {
+public final class ForeignKeyProperty extends AbstractChildDocumentProperty<Table, ForeignKeyProperty> implements ForeignKey, HasEnabledProperty, HasExpandedProperty, HasIdProperty, HasNameProperty, HasNameProtectedProperty {
 
     public ForeignKeyProperty(Table parent) {
         super(parent);
     }
-    
+
     public ObservableList<ForeignKeyColumnProperty> foreignKeyColumnsProperty() {
-        return observableListOf(ForeignKeyUtil.FOREIGN_KEY_COLUMNS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Stream<ForeignKeyColumn> foreignKeyColumns() {
-        return foreignKeyColumnsProperty().stream().map(ForeignKeyColumn.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isExpandedByDefault() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public ForeignKeyPropertyMutator mutator() {
-        return DocumentPropertyMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     protected List<String> keyPathEndingWith(String key) {
-        return concat(DocumentPropertyComponentUtil.FOREIGN_KEYS, key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

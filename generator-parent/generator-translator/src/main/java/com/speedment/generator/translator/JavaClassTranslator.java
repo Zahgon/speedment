@@ -21,7 +21,6 @@ import com.speedment.common.codegen.model.File;
 import com.speedment.runtime.config.trait.HasMainInterface;
 import com.speedment.runtime.config.trait.HasName;
 import com.speedment.runtime.core.exception.SpeedmentException;
-
 import java.util.function.Supplier;
 
 /**
@@ -34,16 +33,11 @@ import java.util.function.Supplier;
  * @param <T>    the codegen model type
  * @since        2.0.0
  */
-
-public interface JavaClassTranslator<DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> 
-    extends Translator<DOC, T> {
+public interface JavaClassTranslator<DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> extends Translator<DOC, T> {
 
     TranslatorSupport<DOC> getSupport();
-    
+
     static Supplier<SpeedmentException> foundNoProjectException() {
-        return () -> new SpeedmentException(
-            "Could not find any project node in document"
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

@@ -25,29 +25,14 @@ import com.speedment.tool.config.mutator.DocumentPropertyMutator;
 import com.speedment.tool.config.trait.*;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.StringProperty;
-
 import java.util.List;
-
 import static com.speedment.tool.config.internal.util.ImmutableListUtil.concat;
 
 /**
- *
  * @author  Emil Forslund
- * @since   2.3.0 
+ * @since   2.3.0
  */
-public final class ColumnProperty 
-extends AbstractChildDocumentProperty<Table, ColumnProperty> 
-implements Column,
-           HasEnabledProperty,
-           HasExpandedProperty,
-           HasIdProperty,
-           HasNameProperty,
-           HasAliasProperty,
-           HasNullableProperty,
-           HasTypeMapperProperty,
-           HasOrdinalPositionProperty,
-           HasEnumConstantsProperty,
-           HasNameProtectedProperty {
+public final class ColumnProperty extends AbstractChildDocumentProperty<Table, ColumnProperty> implements Column, HasEnabledProperty, HasExpandedProperty, HasIdProperty, HasNameProperty, HasAliasProperty, HasNullableProperty, HasTypeMapperProperty, HasOrdinalPositionProperty, HasEnumConstantsProperty, HasNameProtectedProperty {
 
     public ColumnProperty(Table parent) {
         super(parent);
@@ -55,30 +40,30 @@ implements Column,
 
     @Override
     public StringProperty nameProperty() {
-        return HasNameProtectedProperty.super.nameProperty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BooleanProperty autoIncrementProperty() {
-        return booleanPropertyOf(ColumnUtil.AUTO_INCREMENT, Column.super::isAutoIncrement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAutoIncrement() {
-        return autoIncrementProperty().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ColumnPropertyMutator mutator() {
-        return DocumentPropertyMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected List<String> keyPathEndingWith(String key) {
-        return concat(DocumentPropertyComponentUtil.COLUMNS, key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Column getMappedColumn() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,11 +21,9 @@ import com.speedment.common.injector.annotation.WithState;
 import com.speedment.runtime.connector.postgres.PostgresComponent;
 import com.speedment.runtime.connector.postgres.PostgresDbmsType;
 import com.speedment.runtime.core.component.DbmsHandlerComponent;
-
 import static com.speedment.common.injector.State.INITIALIZED;
 
 /**
- *
  * @author Per Minborg
  * @author Emil Forslund
  * @since 1.0.0
@@ -33,11 +31,7 @@ import static com.speedment.common.injector.State.INITIALIZED;
 public final class StandardPostgresComponent implements PostgresComponent {
 
     @ExecuteBefore(INITIALIZED)
-    public void onInitialize(
-        final @WithState(INITIALIZED) DbmsHandlerComponent dbmsHandlerComponent,
-        final @WithState(INITIALIZED) PostgresDbmsType postgresDbmsType
-    ) {
-        dbmsHandlerComponent.install(postgresDbmsType);
+    public void onInitialize(@WithState(INITIALIZED) final DbmsHandlerComponent dbmsHandlerComponent, @WithState(INITIALIZED) final PostgresDbmsType postgresDbmsType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

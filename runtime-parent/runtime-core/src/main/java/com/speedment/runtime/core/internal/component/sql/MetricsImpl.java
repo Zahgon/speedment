@@ -17,11 +17,9 @@
 package com.speedment.runtime.core.internal.component.sql;
 
 import com.speedment.runtime.core.component.sql.Metrics;
-
 import static com.speedment.common.invariant.IntRangeUtil.requireNonNegative;
 
 /**
- *
  * @author Per Minborg
  */
 public final class MetricsImpl implements Metrics {
@@ -29,18 +27,16 @@ public final class MetricsImpl implements Metrics {
     public static final Metrics EMPTY_INSTANCE = new MetricsImpl(0, 0, 0, 0, 0);
 
     private final int pipelineReductions;
+
     private final int sqlWhileCount;
+
     private final int sqlOrderCount;
+
     private final int sqlSkipCount;
+
     private final int sqlLimitCount;
 
-    public MetricsImpl(
-        final int pipelineReductions,
-        final int sqlWhileCount,
-        final int sqlOrderCount,
-        final int sqlSkipCount,
-        final int sqlLimitCount
-    ) {
+    public MetricsImpl(final int pipelineReductions, final int sqlWhileCount, final int sqlOrderCount, final int sqlSkipCount, final int sqlLimitCount) {
         this.pipelineReductions = requireNonNegative(pipelineReductions);
         this.sqlWhileCount = requireNonNegative(sqlWhileCount);
         this.sqlOrderCount = requireNonNegative(sqlOrderCount);
@@ -50,65 +46,41 @@ public final class MetricsImpl implements Metrics {
 
     @Override
     public int getPipelineReductions() {
-        return pipelineReductions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getSqlWhileCount() {
-        return sqlWhileCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getSqlOrderCount() {
-        return sqlOrderCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getSqlSkipCount() {
-        return sqlSkipCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getSqlLimitCount() {
-        return sqlLimitCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return String.format("Metrics {pipelineReductions = %d, sqlWhileCount = %d, sqlOrderCount = %d, sqlSkipCount = %d, sqlLimitCount = %d}",
-            getPipelineReductions(),
-            getSqlWhileCount(),
-            getSqlOrderCount(),
-            getSqlSkipCount(),
-            getSqlLimitCount()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Metrics)) {
-            return false;
-        }
-        final Metrics that = (Metrics) obj;
-        return this.getPipelineReductions() == that.getPipelineReductions()
-            && this.getSqlWhileCount() == that.getSqlWhileCount()
-            && this.getSqlOrderCount() == that.getSqlOrderCount()
-            && this.getSqlSkipCount() == that.getSqlSkipCount()
-            && this.getSqlLimitCount() == that.getSqlLimitCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 33;
-        hash += 33 * getPipelineReductions();
-        hash += 33 * getSqlWhileCount();
-        hash += 33 * getSqlOrderCount();
-        hash += 33 * getSqlSkipCount();
-        hash += 33 * getSqlLimitCount();
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

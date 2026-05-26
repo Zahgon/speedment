@@ -19,7 +19,6 @@ package com.speedment.runtime.core.component.sql;
 import com.speedment.runtime.core.internal.component.sql.MetricsImpl;
 
 /**
- *
  */
 public interface Metrics {
 
@@ -64,12 +63,11 @@ public interface Metrics {
      * Returns the sum of {@link #getSqlWhileCount() }, {@link #getSqlOrderCount() }
      * , {@link #getSqlSkipCount() } and {@link #getSqlLimitCount() }.
      *
-     *
      * @return the sum of {@link #getSqlWhileCount() }, {@link #getSqlOrderCount() }
      * , {@link #getSqlSkipCount() } and {@link #getSqlLimitCount() }
      */
     default int getSqlCount() {
-        return getSqlWhileCount() + getSqlOrderCount() + getSqlSkipCount() + getSqlLimitCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,17 +80,8 @@ public interface Metrics {
      * @param sqlLimitCount the number of limit statements (0 or 1)
      * @return a new Metrics
      */
-    static Metrics of(
-        final int pipelineReductions,
-        final int sqlWhileCount,
-        final int sqlOrderCount,
-        final int sqlSkipCount,
-        final int sqlLimitCount
-    ) {
-        if (pipelineReductions == 0 && sqlWhileCount == 0 && sqlOrderCount == 0 && sqlSkipCount == 0 && sqlLimitCount == 0) {
-            return empty();
-        }
-        return new MetricsImpl(pipelineReductions, sqlWhileCount, sqlOrderCount, sqlSkipCount, sqlLimitCount);
+    static Metrics of(final int pipelineReductions, final int sqlWhileCount, final int sqlOrderCount, final int sqlSkipCount, final int sqlLimitCount) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +91,6 @@ public interface Metrics {
      * @return Returns an empty metrics
      */
     static Metrics empty() {
-        return MetricsImpl.EMPTY_INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

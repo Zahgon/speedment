@@ -26,7 +26,6 @@ import com.speedment.runtime.compute.trait.HasCompare;
 import com.speedment.runtime.compute.trait.HasCompose;
 import com.speedment.runtime.compute.trait.HasHash;
 import com.speedment.runtime.compute.trait.ToNullable;
-
 import java.math.BigDecimal;
 import java.util.function.Function;
 
@@ -43,12 +42,7 @@ import java.util.function.Function;
  * @since  3.1.0
  */
 @FunctionalInterface
-public interface ToBigDecimalNullable<T>
-extends Expression<T>,
-        ToNullable<T, BigDecimal, ToBigDecimal<T>>,
-        HasHash<T>,
-        HasCompare<T>,
-        HasCompose<T> {
+public interface ToBigDecimalNullable<T> extends Expression<T>, ToNullable<T, BigDecimal, ToBigDecimal<T>>, HasHash<T>, HasCompare<T>, HasCompose<T> {
 
     /**
      * Returns a typed {@code ToBigDecimalNullable<T>} using the provided
@@ -63,56 +57,44 @@ extends Expression<T>,
      * {@code null}
      */
     static <T> ToBigDecimalNullable<T> of(Function<T, BigDecimal> lambda) {
-        if (lambda instanceof ToBigDecimalNullable) {
-            return (ToBigDecimalNullable<T>) lambda;
-        } else {
-            return lambda::apply;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     BigDecimal apply(T object);
 
     @Override
     default ExpressionType expressionType() {
-        return ExpressionType.BIG_DECIMAL_NULLABLE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToBigDecimal<T> orThrow() {
-        return OrElseThrowUtil.bigDecimalOrElseThrow(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToBigDecimal<T> orElseGet(ToBigDecimal<T> getter) {
-        return OrElseGetUtil.bigDecimalOrElseGet(this, getter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToBigDecimal<T> orElse(BigDecimal value) {
-        return OrElseUtil.bigDecimalOrElse(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default long hash(T object) {
-        return isNull(object) ? 0 : apply(object).hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int compare(T first, T second) {
-        if (isNull(first)) {
-            return isNull(second) ? 0 : 1;
-        } else if (isNull(second)) {
-            return -1;
-        } else {
-            return apply(first).compareTo(apply(second));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <V> ToBigDecimalNullable<V> compose(Function<? super V, ? extends T> before) {
-        @SuppressWarnings("unchecked")
-        final Function<V, T> casted = (Function<V, T>) before;
-        return ComposedUtil.composeToBigDecimalNullable(casted, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@ import com.speedment.tool.actions.menues.ToggleTablesEnabledAction;
 import com.speedment.tool.config.ColumnProperty;
 import com.speedment.tool.config.TableProperty;
 import javafx.scene.control.MenuItem;
-
 import java.util.stream.Stream;
 
 /**
@@ -32,31 +31,14 @@ import java.util.stream.Stream;
  * @author Emil Forslund
  * @since  3.0.17
  */
-public final class ToggleColumnsEnabledActionImpl
-    implements AbstractToolAction, ToggleColumnsEnabledAction {
+public final class ToggleColumnsEnabledActionImpl implements AbstractToolAction, ToggleColumnsEnabledAction {
 
     static final String ENABLE_ALL_COLUMNS = "Enable All Columns";
+
     static final String DISABLE_ALL_COLUMNS = "Disable All Columns";
 
     @Override
     public void installMenuItems(ProjectTreeComponent projectTree) {
-        projectTree.installContextMenu(TableProperty.class, (treeCell, node) -> {
-            final MenuItem enableColumns  = new MenuItem(ENABLE_ALL_COLUMNS);
-            final MenuItem disableColumns = new MenuItem(DISABLE_ALL_COLUMNS);
-
-            enableColumns.setOnAction(ev ->
-                DocumentUtil.traverseOver(node)
-                    .filter(ColumnProperty.class::isInstance)
-                    .forEach(doc -> ((ColumnProperty) doc).enabledProperty().setValue(true))
-            );
-
-            disableColumns.setOnAction(ev ->
-                DocumentUtil.traverseOver(node)
-                    .filter(ColumnProperty.class::isInstance)
-                    .forEach(doc -> ((ColumnProperty) doc).enabledProperty().setValue(false))
-            );
-
-            return Stream.of(enableColumns, disableColumns);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

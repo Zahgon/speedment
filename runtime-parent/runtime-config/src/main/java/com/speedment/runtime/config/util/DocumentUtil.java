@@ -21,7 +21,6 @@ import com.speedment.runtime.config.internal.util.Trees;
 import com.speedment.runtime.config.trait.HasAlias;
 import com.speedment.runtime.config.trait.HasName;
 import com.speedment.runtime.config.trait.HasParent;
-
 import java.util.*;
 import java.util.concurrent.ConcurrentSkipListMap;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -30,7 +29,6 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
-
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
@@ -56,14 +54,7 @@ public final class DocumentUtil {
      */
     @SuppressWarnings("unchecked")
     public static Stream<? extends Document> traverseOver(Document document) {
-        
-        requireNonNull(document);
-        
-        return Trees.traverse(
-            document,
-            Document::children,
-            Trees.TraversalOrder.DEPTH_FIRST_PRE
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,16 +68,8 @@ public final class DocumentUtil {
      * @param clazz     the ancestor type to look for
      * @return          first ancestor found or empty
      */
-    public static <E extends Document> Optional<E> ancestor(
-            final Document document,
-            final Class<E> clazz) {
-        
-        requireNonNull(document);
-        requireNonNull(clazz);
-        return document.ancestors()
-            .filter(clazz::isInstance)
-            .map(clazz::cast)
-            .findFirst();
+    public static <E extends Document> Optional<E> ancestor(final Document document, final Class<E> clazz) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,20 +82,8 @@ public final class DocumentUtil {
      * @return                  stream of children
      */
     @SuppressWarnings("unchecked")
-    public static <E extends Document> Stream<E> childrenOf(
-        final Document document,
-        final BiFunction<Document, Map<String, Object>, E> childConstructor) {
-        
-        requireNonNull(document);
-        requireNonNull(childConstructor);
-        
-        return document.getData().values().stream()
-            .filter(obj -> obj instanceof List<?>)
-            .map(list -> (List<Object>) list)
-            .flatMap(Collection::stream)
-            .filter(obj -> obj instanceof Map<?, ?>)
-            .map(map -> (Map<String, Object>) map)
-            .map(map -> childConstructor.apply(document, map));
+    public static <E extends Document> Stream<E> childrenOf(final Document document, final BiFunction<Document, Map<String, Object>, E> childConstructor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,23 +97,7 @@ public final class DocumentUtil {
      * @return the newly creating raw child map
      */
     public static Map<String, Object> newDocument(Document parent, String key) {
-        requireNonNull(parent);
-        requireNonNull(key);
-
-        final List<Map<String, Object>> children = parent.get(key)
-            .map(DocumentUtil::castToDocumentList)
-            .orElseGet(() -> {
-                final List<Map<String, Object>> list = 
-                    new CopyOnWriteArrayList<>();
-                
-                parent.put(key, list);
-                return list;
-            });
-
-        final Map<String, Object> child = new ConcurrentSkipListMap<>();
-        children.add(child);
-
-        return child;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,16 +124,7 @@ public final class DocumentUtil {
          * @return the name
          */
         public String of(HasAlias document) {
-            switch (this) {
-                case DATABASE_NAME:
-                    return document.getName();
-                case JAVA_NAME:
-                    return document.getJavaName();
-                default:
-                    throw new UnsupportedOperationException(
-                        "Unknown enum constant '" + name() + "'."
-                    );
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -197,9 +143,8 @@ public final class DocumentUtil {
      * @return          the relative name for this Node from the point given by the
      *                  parent Class
      */
-    public static <T extends Document & HasName, D extends Document & HasName>
-        String relativeName(D document, Class<T> from, Name name) {
-        return relativeName(document, from, name, UnaryOperator.identity());
+    public static <T extends Document & HasName, D extends Document & HasName> String relativeName(D document, Class<T> from, Name name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,14 +164,8 @@ public final class DocumentUtil {
      * @return           the relative name for this Node from the point given by the
      *                   parent Class
      */
-    public static <T extends Document & HasName, D extends Document & HasName>
-        String relativeName(
-            D document,
-            Class<T> from,
-            Name name,
-            UnaryOperator<String> nameMapper) {
-
-        return relativeName(document, from, name, ".", nameMapper);
+    public static <T extends Document & HasName, D extends Document & HasName> String relativeName(D document, Class<T> from, Name name, UnaryOperator<String> nameMapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -245,35 +184,11 @@ public final class DocumentUtil {
      * @param name        if java or database name should be used
      * @param separator   to use between the document names
      * @param nameMapper  to apply to all names encountered during traversal
-     * @return            the relative name for this Node from the point 
+     * @return            the relative name for this Node from the point
      *                    given by the parent Class
      */
-    public static <T extends Document & HasName, D extends Document & HasName> 
-    String relativeName(
-            final D document,
-            final Class<T> from,
-            final Name name,
-            final CharSequence separator,
-            final UnaryOperator<String> nameMapper) {
-        
-        requireNonNull(document);
-        requireNonNull(from);
-        requireNonNull(nameMapper);
-        
-        final StringJoiner sj = new StringJoiner(separator).setEmptyValue("");
-        final List<HasAlias> ancestors = document.ancestors()
-            .map(HasAlias::of)
-            .collect(toList());
-
-        boolean add = false;
-        for (final HasAlias parent : ancestors) {
-            if (add || parent.mainInterface().isAssignableFrom(from)) {
-                sj.add(nameMapper.apply(name.of(parent)));
-                add = true;
-            }
-        }
-        sj.add(nameMapper.apply(name.of(HasAlias.of(document))));
-        return sj.toString();
+    public static <T extends Document & HasName, D extends Document & HasName> String relativeName(final D document, final Class<T> from, final Name name, final CharSequence separator, final UnaryOperator<String> nameMapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -285,11 +200,8 @@ public final class DocumentUtil {
      * @param constructor  the document constructor
      * @return             the copy
      */
-    public static <DOC extends Document> DOC deepCopy(
-        DOC document,
-        Function<Map<String, Object>, DOC> constructor) {
-
-        return constructor.apply(deepCopyMap(document.getData()));
+    public static <DOC extends Document> DOC deepCopy(DOC document, Function<Map<String, Object>, DOC> constructor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -302,13 +214,8 @@ public final class DocumentUtil {
      * @param constructor  the document constructor
      * @return             the copy
      */
-    public static <P extends Document, DOC extends Document & HasParent<P>>
-        DOC deepCopy(DOC document, BiFunction<P, Map<String, Object>, DOC> constructor) {
-
-        return constructor.apply(
-            document.getParent().orElse(null),
-            deepCopyMap(document.getData())
-        );
+    public static <P extends Document, DOC extends Document & HasParent<P>> DOC deepCopy(DOC document, BiFunction<P, Map<String, Object>, DOC> constructor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -319,18 +226,8 @@ public final class DocumentUtil {
      * @param key      the key
      * @return         the {@code Exception} supplier
      */
-    public static Supplier<NoSuchElementException> newNoSuchElementExceptionFor(
-        Document document,
-        String key) {
-
-        return () -> new NoSuchElementException(
-            "An attribute with the key '" + key
-            + "' could not be found in " + document
-            + " with name (" + Optional.ofNullable(document)
-            .flatMap(doc -> doc.getAsString("name"))
-            .orElse("null")
-            + ")"
-        );
+    public static Supplier<NoSuchElementException> newNoSuchElementExceptionFor(Document document, String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -340,14 +237,7 @@ public final class DocumentUtil {
      * @return         the string
      */
     public static String toStringHelper(Document document) {
-
-        return document.getClass().getSimpleName()
-            + " {"
-            + document.getData().entrySet().stream()
-            .map(e -> new AbstractMap.SimpleImmutableEntry<>(e.getKey(), VALUE_MAPPER.apply(e.getValue())))
-            .map(e -> "\"" + e.getKey() + "\": " + (e.getValue() == null ? "null" : quoteIfString(e.getValue())))
-            .collect(joining(", "))
-            + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String quoteIfString(Object o) {
@@ -359,41 +249,28 @@ public final class DocumentUtil {
      * <p>
      * Careful! This method does not cause any unchecked warnings, so it might
      * be unsafe to use.
-     * 
+     *
      * @param obj  the object to cast
      * @return     the typed list
      */
     public static List<Map<String, Object>> castToDocumentList(Object obj) {
-        @SuppressWarnings("unchecked")
-        final List<Map<String, Object>> list = (List<Map<String, Object>>) obj;
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <K, V> Map<K, V> deepCopyMap(Map<K, V> original) {
         final Map<K, V> copy = new ConcurrentSkipListMap<>();
-
-        original.entrySet().stream()
-            .map(e -> new AbstractMap.SimpleImmutableEntry<>(e.getKey(), deepCopyObject(e.getValue())))
-            .forEach(e -> copy.put(e.getKey(), e.getValue()));
-
+        original.entrySet().stream().map(e -> new AbstractMap.SimpleImmutableEntry<>(e.getKey(), deepCopyObject(e.getValue()))).forEach(e -> copy.put(e.getKey(), e.getValue()));
         return copy;
     }
 
     private static <V> List<V> deepCopyList(List<V> original) {
         final List<V> copy = new CopyOnWriteArrayList<>();
-
-        original.stream()
-            .map(DocumentUtil::deepCopyObject)
-            .forEachOrdered(copy::add);
-
+        original.stream().map(DocumentUtil::deepCopyObject).forEachOrdered(copy::add);
         return copy;
     }
 
     private static <V> V deepCopyObject(V original) {
-        if (String.class.isAssignableFrom(original.getClass())
-            || Number.class.isAssignableFrom(original.getClass())
-            || Boolean.class.isAssignableFrom(original.getClass())
-            || Enum.class.isAssignableFrom(original.getClass())) {
+        if (String.class.isAssignableFrom(original.getClass()) || Number.class.isAssignableFrom(original.getClass()) || Boolean.class.isAssignableFrom(original.getClass()) || Enum.class.isAssignableFrom(original.getClass())) {
             return original;
         } else if (List.class.isAssignableFrom(original.getClass())) {
             @SuppressWarnings("unchecked")
@@ -404,9 +281,7 @@ public final class DocumentUtil {
             final V result = (V) deepCopyMap((Map<?, ?>) original);
             return result;
         } else {
-            throw new UnsupportedOperationException(
-                "Can't deep copy unknown type '" + original.getClass() + "'."
-            );
+            throw new UnsupportedOperationException("Can't deep copy unknown type '" + original.getClass() + "'.");
         }
     }
 

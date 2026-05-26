@@ -59,7 +59,7 @@ public interface HasBooleanOperators<ENTITY> extends Field<ENTITY> {
      * this Field is <em>true</em>.
      */
     default SpeedmentPredicate<ENTITY> isTrue() {
-        return equal(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +70,6 @@ public interface HasBooleanOperators<ENTITY> extends Field<ENTITY> {
      * this Field is <em>false</em>.
      */
     default SpeedmentPredicate<ENTITY> isFalse() {
-        return equal(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

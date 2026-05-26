@@ -32,11 +32,9 @@ import com.speedment.runtime.compute.trait.HasNegate;
 import com.speedment.runtime.compute.trait.HasSign;
 import com.speedment.runtime.compute.trait.HasSqrt;
 import com.speedment.runtime.compute.trait.ToNullable;
-
 import java.util.function.DoubleUnaryOperator;
 import java.util.function.Function;
 import java.util.function.ToDoubleFunction;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -52,18 +50,7 @@ import static java.util.Objects.requireNonNull;
  * @since  3.1.0
  */
 @FunctionalInterface
-public interface ToDoubleNullable<T>
-extends Expression<T>,
-        ToDoubleFunction<T>,
-        ToNullable<T, Double, ToDouble<T>>,
-        HasAbs<ToDoubleNullable<T>>,
-        HasSign<ToByteNullable<T>>,
-        HasSqrt<ToDoubleNullable<T>>,
-        HasNegate<ToDoubleNullable<T>>,
-        HasMapIfPresent<T, DoubleUnaryOperator, ToDoubleNullable<T>>,
-        HasHash<T>,
-        HasCompare<T>,
-        HasCompose<T> {
+public interface ToDoubleNullable<T> extends Expression<T>, ToDoubleFunction<T>, ToNullable<T, Double, ToDouble<T>>, HasAbs<ToDoubleNullable<T>>, HasSign<ToByteNullable<T>>, HasSqrt<ToDoubleNullable<T>>, HasNegate<ToDoubleNullable<T>>, HasMapIfPresent<T, DoubleUnaryOperator, ToDoubleNullable<T>>, HasHash<T>, HasCompare<T>, HasCompose<T> {
 
     /**
      * Returns a typed {@code ToDoubleNullable<T>} using the provided
@@ -80,129 +67,71 @@ extends Expression<T>,
     // Note that Function<T, Double> is not the same as ToDoubleFunction<T>
     // since the former returns Double and the later double
     static <T> ToDoubleNullable<T> of(Function<T, Double> lambda) {
-        requireNonNull(lambda);
-        if (lambda instanceof ToDoubleNullable) {
-            return (ToDoubleNullable<T>) lambda;
-        } else {
-            return lambda::apply;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     default ExpressionType expressionType() {
-        return ExpressionType.DOUBLE_NULLABLE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default double applyAsDouble(T object) {
-        return apply(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDouble<T> orThrow() {
-        return OrElseThrowUtil.doubleOrElseThrow(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDouble<T> orElseGet(ToDouble<T> getter) {
-        return OrElseGetUtil.doubleOrElseGet(this, getter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDouble<T> orElse(Double value) {
-        return OrElseUtil.doubleOrElse(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDoubleNullable<T> abs() {
-        return Expressions.absOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDoubleNullable<T> negate() {
-        return Expressions.negateOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToByteNullable<T> sign() {
-        return Expressions.signOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDoubleNullable<T> sqrt() {
-        return Expressions.sqrtOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDoubleNullable<T> mapIfPresent(DoubleUnaryOperator operator) {
-        final ToDoubleNullable<T> delegate = this;
-        return new ToDoubleNullable<T>() {
-
-            @Override
-            public Double apply(T t) {
-                return delegate.isNull(t)
-                    ? null
-                    : operator.applyAsDouble(delegate.applyAsDouble(t));
-            }
-
-            @Override
-            public ToDouble<T> orElseGet(ToDouble<T> getter) {
-                return t -> delegate.isNull(t)
-                    ? getter.applyAsDouble(t)
-                    : operator.applyAsDouble(delegate.applyAsDouble(t));
-            }
-
-            @Override
-            public ToDouble<T> orElse(Double value) {
-                return t -> delegate.isNull(t) ? value
-                    : operator.applyAsDouble(delegate.applyAsDouble(t));
-            }
-
-            @Override
-            public boolean isNull(T object) {
-                return delegate.isNull(object);
-            }
-
-            @Override
-            public boolean isNotNull(T object) {
-                return delegate.isNotNull(object);
-            }
-
-            @Override
-            public ToDoubleNullable<T> mapIfPresent(DoubleUnaryOperator nextOperator) {
-                return delegate.mapIfPresent(operator.andThen(nextOperator));
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default long hash(T object) {
-        if (isNull(object)) {
-            return 0;
-        } else {
-            final long l = Double.doubleToLongBits(applyAsDouble(object));
-            return (int) (l ^ (l >>> 32));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int compare(T first, T second) {
-        if (isNull(first)) {
-            return isNull(second) ? 0 : 1;
-        } else if (isNull(second)) {
-            return -1;
-        } else {
-            return Double.compare(
-                applyAsDouble(first),
-                applyAsDouble(second)
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <V> ToDoubleNullable<V> compose(Function<? super V, ? extends T> before) {
-        @SuppressWarnings("unchecked")
-        final Function<V, T> casted = (Function<V, T>) before;
-        return ComposedUtil.composeToDoubleNullable(casted, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

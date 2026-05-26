@@ -23,7 +23,6 @@ import com.speedment.runtime.field.ReferenceField;
 import com.speedment.runtime.field.expression.FieldMapper;
 import com.speedment.runtime.field.predicate.FieldIsNotNullPredicate;
 import com.speedment.runtime.field.predicate.FieldIsNullPredicate;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -32,100 +31,98 @@ import static java.util.Objects.requireNonNull;
  * @author Emil Forslund
  * @since  3.1.0
  */
-abstract class AbstractFieldMapper<ENTITY, V, T, NON_NULLABLE extends Expression<ENTITY>, MAPPER>
-implements FieldMapper<ENTITY, V, T, NON_NULLABLE, MAPPER> {
+abstract class AbstractFieldMapper<ENTITY, V, T, NON_NULLABLE extends Expression<ENTITY>, MAPPER> implements FieldMapper<ENTITY, V, T, NON_NULLABLE, MAPPER> {
 
     final ReferenceField<ENTITY, ?, V> field;
+
     final MAPPER mapper;
 
     AbstractFieldMapper(ReferenceField<ENTITY, ?, V> field, MAPPER mapper) {
-        this.field  = requireNonNull(field);
+        this.field = requireNonNull(field);
         this.mapper = requireNonNull(mapper);
     }
 
     @Override
     public ReferenceField<ENTITY, ?, V> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MAPPER getMapper() {
-        return mapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldIsNullPredicate<ENTITY, T> isNull() {
-        return new MapperIsNull<>(this, field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldIsNotNullPredicate<ENTITY, T> isNotNull() {
-        return new MapperIsNotNull<>(this, field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final class MapperIsNull<ENTITY, V, T>
-    implements FieldIsNullPredicate<ENTITY, T> {
+    private static final class MapperIsNull<ENTITY, V, T> implements FieldIsNullPredicate<ENTITY, T> {
 
         private final ToNullable<ENTITY, T, ?> expression;
+
         private final ReferenceField<ENTITY, ?, V> field;
 
-        MapperIsNull(ToNullable<ENTITY, T, ?> expression,
-                     ReferenceField<ENTITY, ?, V> field) {
+        MapperIsNull(ToNullable<ENTITY, T, ?> expression, ReferenceField<ENTITY, ?, V> field) {
             this.expression = requireNonNull(expression);
-            this.field      = requireNonNull(field);
+            this.field = requireNonNull(field);
         }
 
         @Override
         public boolean test(ENTITY value) {
-            return field.get(value) == null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public FieldIsNotNullPredicate<ENTITY, T> negate() {
-            return new MapperIsNotNull<>(expression, field);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ToNullable<ENTITY, T, ?> expression() {
-            return expression;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Field<ENTITY> getField() {
-            return field;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private static final class MapperIsNotNull<ENTITY, V, T>
-        implements FieldIsNotNullPredicate<ENTITY, T> {
+    private static final class MapperIsNotNull<ENTITY, V, T> implements FieldIsNotNullPredicate<ENTITY, T> {
 
         private final ToNullable<ENTITY, T, ?> expression;
+
         private final ReferenceField<ENTITY, ?, V> field;
 
-        MapperIsNotNull(ToNullable<ENTITY, T, ?> expression,
-                        ReferenceField<ENTITY, ?, V> field) {
+        MapperIsNotNull(ToNullable<ENTITY, T, ?> expression, ReferenceField<ENTITY, ?, V> field) {
             this.expression = requireNonNull(expression);
-            this.field      = requireNonNull(field);
+            this.field = requireNonNull(field);
         }
 
         @Override
         public boolean test(ENTITY value) {
-            return field.get(value) != null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public FieldIsNullPredicate<ENTITY, T> negate() {
-            return new MapperIsNull<>(expression, field);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ToNullable<ENTITY, T, ?> expression() {
-            return expression;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Field<ENTITY> getField() {
-            return field;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

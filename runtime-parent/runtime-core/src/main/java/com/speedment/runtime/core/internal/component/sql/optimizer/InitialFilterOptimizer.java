@@ -25,13 +25,11 @@ import com.speedment.runtime.core.internal.stream.builder.action.reference.Filte
 import com.speedment.runtime.core.internal.stream.builder.streamterminator.StreamTerminatorUtil;
 import com.speedment.runtime.core.stream.Pipeline;
 import com.speedment.runtime.core.stream.action.Action;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
-
 import static com.speedment.runtime.core.internal.stream.builder.streamterminator.StreamTerminatorUtil.isContainingOnlyFieldPredicate;
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.toList;
@@ -50,62 +48,15 @@ public final class InitialFilterOptimizer<ENTITY> implements SqlStreamOptimizer<
     // Todo: Allow CombinedPredicates
     @Override
     public Metrics metrics(Pipeline initialPipeline, DbmsType dbmsType) {
-        requireNonNull(initialPipeline);
-        requireNonNull(dbmsType);
-        final AtomicInteger filterCounter = new AtomicInteger();
-        traverse(initialPipeline, unused -> filterCounter.getAndIncrement());
-        return Metrics.of(filterCounter.get(), filterCounter.get(), 0, 0, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <P extends Pipeline> P optimize(
-        final P initialPipeline,
-        final SqlStreamOptimizerInfo<ENTITY> info,
-        final AsynchronousQueryResult<ENTITY> query
-    ) {
-        requireNonNull(initialPipeline);
-        requireNonNull(info);
-        requireNonNull(query);
-
-        final List<FilterAction<ENTITY>> filters = new ArrayList<>();
-        traverse(initialPipeline, filters::add);
-
-        final List<Object> values = new ArrayList<>();
-        final StringBuilder sql = new StringBuilder();
-
-        sql.append(info.getSqlSelect());
-
-        if (!filters.isEmpty()) {
-            @SuppressWarnings("unchecked")
-            List<Predicate<ENTITY>> predicates = filters.stream()
-                .map(FilterAction::getPredicate)
-                .map(p -> (Predicate<ENTITY>) p)
-                .collect(toList());
-
-            final StreamTerminatorUtil.RenderResult rr = StreamTerminatorUtil.renderSqlWhere(
-                info.getDbmsType(),
-                info.getSqlColumnNamer(),
-                info.getSqlDatabaseTypeFunction(),
-                predicates
-            );
-
-            final String whereFragmentSql = rr.getSql();
-            if (!whereFragmentSql.isEmpty()) {
-                sql.append(" WHERE ").append(whereFragmentSql);
-                values.addAll(rr.getValues());
-            }
-        }
-
-        query.setSql(sql.toString());
-        query.setValues(values);
-
-        initialPipeline.removeIf(filters::contains);
-        return initialPipeline;
+    public <P extends Pipeline> P optimize(final P initialPipeline, final SqlStreamOptimizerInfo<ENTITY> info, final AsynchronousQueryResult<ENTITY> query) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void traverse(Pipeline pipeline,
-        final Consumer<? super FilterAction<ENTITY>> filterConsumer
-    ) {
+    private void traverse(Pipeline pipeline, final Consumer<? super FilterAction<ENTITY>> filterConsumer) {
         for (Action<?, ?> action : pipeline) {
             if (action instanceof FilterAction) {
                 @SuppressWarnings("unchecked")
@@ -119,5 +70,4 @@ public final class InitialFilterOptimizer<ENTITY> implements SqlStreamOptimizer<
             }
         }
     }
-
 }

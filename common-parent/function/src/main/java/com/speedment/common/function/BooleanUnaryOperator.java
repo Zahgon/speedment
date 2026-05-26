@@ -47,7 +47,7 @@ public interface BooleanUnaryOperator {
      * @return        the combined function
      */
     default BooleanUnaryOperator compose(BooleanUnaryOperator before) {
-        return input -> applyAsBoolean(before.applyAsBoolean(input));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,6 +58,6 @@ public interface BooleanUnaryOperator {
      * @return       the combined function
      */
     default BooleanUnaryOperator andThen(BooleanUnaryOperator after) {
-        return input -> after.applyAsBoolean(applyAsBoolean(input));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

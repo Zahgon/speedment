@@ -20,12 +20,10 @@ import com.speedment.runtime.config.Dbms;
 import com.speedment.runtime.config.Schema;
 import com.speedment.runtime.config.SchemaUtil;
 import com.speedment.runtime.config.Table;
-
 import java.util.Map;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class SchemaImpl extends AbstractChildDocument<Dbms> implements Schema {
@@ -36,6 +34,6 @@ public final class SchemaImpl extends AbstractChildDocument<Dbms> implements Sch
 
     @Override
     public Stream<Table> tables() {
-        return children(SchemaUtil.TABLES, TableImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

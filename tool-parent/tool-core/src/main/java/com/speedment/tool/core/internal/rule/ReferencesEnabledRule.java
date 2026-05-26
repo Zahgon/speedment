@@ -27,110 +27,89 @@ import com.speedment.runtime.core.component.ProjectComponent;
 import com.speedment.tool.core.component.IssueComponent;
 import com.speedment.tool.core.rule.Issue;
 import com.speedment.tool.core.rule.Rule;
-
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicBoolean;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Simon Jonasson
  * @since  3.0.0
  */
 public final class ReferencesEnabledRule implements Rule {
 
     private final ProjectComponent projectComponent;
+
     private final IssueComponent issues;
 
-    public ReferencesEnabledRule(
-        final ProjectComponent projectComponent,
-        final IssueComponent issues
-    ) {
+    public ReferencesEnabledRule(final ProjectComponent projectComponent, final IssueComponent issues) {
         this.projectComponent = requireNonNull(projectComponent);
         this.issues = requireNonNull(issues);
     }
 
     @Override
     public CompletableFuture<Boolean> verify() {
-        return CompletableFuture.supplyAsync(this::checkRule);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean checkRule() {
         final AtomicBoolean noIssues = new AtomicBoolean(true);
         final Project project = projectComponent.getProject();
-        
-        DocumentDbUtil.traverseOver(project)
-            .filter(DocumentDbUtil::isAllAncestorsEnabled)
-            .forEach(doc -> check(doc, noIssues));
-        
+        DocumentDbUtil.traverseOver(project).filter(DocumentDbUtil::isAllAncestorsEnabled).forEach(doc -> check(doc, noIssues));
         return noIssues.get();
     }
 
     private void check(Document document, AtomicBoolean noIssues) {
-       if (document instanceof HasColumn) {
+        if (document instanceof HasColumn) {
             final HasColumn source = (HasColumn) document;
             final Optional<? extends Column> target = source.findColumn();
             final String sourceName = nameOf(source);
-            
             if (target.isPresent()) {
                 final Column col = target.get();
                 if (!col.isEnabled()) {
                     noIssues.set(false);
-                    
                     final String targetName = nameOf(target.get());
-                    
                     issues.post(new Issue() {
+
                         @Override
                         public String getTitle() {
-                            return "Reference not enabled: " + col.getId();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public String getDescription() {
-                            return "The referenced element " + col.getId()
-                                + ", is not enabled. Disabled elements will "
-                                + "not be generated. Thus, referencing a disabled element "
-                                + "will result in broken code.\n"
-                                + "This might be a result of the element in question not being enabled, "
-                                + "or that an ancestor of the element is not enabled. \n"
-                                + "To fix this issue, make sure the element " + targetName + " is enabled.";
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public Issue.Level getLevel() {
-                            return Issue.Level.ERROR;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     });
                 }
             } else {
                 issues.post(new Issue() {
+
                     @Override
                     public String getTitle() {
-                        return "Referenced column does not exist";
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     public String getDescription() {
-                        return "'" + sourceName + 
-                            "' references a column that does not exist. Make " + 
-                            "sure the name of it corresponds to the name of " + 
-                            "the referenced column in the database.";
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     public Issue.Level getLevel() {
-                        return Level.ERROR;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 });
             }
         }
     }
-    
+
     private String nameOf(HasName doc) {
-        return DocumentUtil.relativeName(
-            doc, Project.class, DocumentUtil.Name.DATABASE_NAME
-        );
+        return DocumentUtil.relativeName(doc, Project.class, DocumentUtil.Name.DATABASE_NAME);
     }
 }

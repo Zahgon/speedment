@@ -34,7 +34,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  */
 public final class SqlStreamOptimizerComponentImpl implements SqlStreamOptimizerComponent {
@@ -53,19 +52,10 @@ public final class SqlStreamOptimizerComponentImpl implements SqlStreamOptimizer
 
     @Override
     public <ENTITY> SqlStreamOptimizer<ENTITY> get(Pipeline initialPipeline, DbmsType dbmsType) {
-        if (DEBUG.isEqualOrHigherThan(LOGGER_STREAM_OPTIMIZER.getLevel())) {
-            LOGGER_STREAM_OPTIMIZER.debug("Evaluating %s pipeline: %s", initialPipeline.isParallel() ? "parallel" : "sequential", initialPipeline.toString());
-        }
-        final SqlStreamOptimizer<ENTITY> result = getHelper(initialPipeline, dbmsType);
-        if (DEBUG.isEqualOrHigherThan(LOGGER_STREAM_OPTIMIZER.getLevel())) {
-            LOGGER_STREAM_OPTIMIZER.debug("Selected: %s", result.getClass().getSimpleName());
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final Comparator<Metrics> METRICS_COMPARATOR
-        = comparingInt(Metrics::getPipelineReductions)
-            .thenComparing(comparingInt(Metrics::getSqlCount).reversed());
+    private static final Comparator<Metrics> METRICS_COMPARATOR = comparingInt(Metrics::getPipelineReductions).thenComparing(comparingInt(Metrics::getSqlCount).reversed());
 
     private <ENTITY> SqlStreamOptimizer<ENTITY> getHelper(Pipeline initialPipeline, DbmsType dbmsType) {
         @SuppressWarnings("unchecked")
@@ -73,7 +63,6 @@ public final class SqlStreamOptimizerComponentImpl implements SqlStreamOptimizer
         if (initialPipeline.isEmpty()) {
             return result;
         }
-
         Metrics metric = Metrics.empty();
         for (int i = optimizers.size() - 1; i >= 0; i--) {
             @SuppressWarnings("unchecked")
@@ -95,27 +84,24 @@ public final class SqlStreamOptimizerComponentImpl implements SqlStreamOptimizer
 
     @Override
     public <ENTITY> void install(SqlStreamOptimizer<ENTITY> sqlStreamOptimizer) {
-        requireNonNull(sqlStreamOptimizer);
-        optimizers.add(sqlStreamOptimizer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<SqlStreamOptimizer<?>> stream() {
-        return optimizers.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class FallbackStreamOptimizer<ENTITY> implements SqlStreamOptimizer<ENTITY> {
 
         @Override
         public <P extends Pipeline> Metrics metrics(P initialPipeline, DbmsType dbmsType) {
-            return Metrics.empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public <P extends Pipeline> P optimize(P initialPipeline, SqlStreamOptimizerInfo<ENTITY> info, AsynchronousQueryResult<ENTITY> query) {
-            return initialPipeline;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

@@ -16,20 +16,16 @@
  */
 package com.speedment.runtime.typemapper.internal.largeobject;
 
-
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.sql.SQLFeatureNotSupportedException;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
-
 public final class StringClob implements Clob {
 
     private String inner;
@@ -40,83 +36,57 @@ public final class StringClob implements Clob {
 
     @Override
     public long length() throws SQLException {
-        assertNotFreeNotCalled();
-        return inner.length();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSubString(final long ordinalPosition, final int len) throws SQLException {
-        assertNotFreeNotCalled();
-        if (inner.isEmpty()) {
-            return inner;
-        }
-        assertInRange(ordinalPosition);
-        final int effectiveLen;
-        if (len > inner.length() - ordinalPosition + 1) {
-            // Truncate length
-            effectiveLen = (int) (inner.length() - ordinalPosition + 1);
-        } else {
-            effectiveLen = len;
-        }
-        return inner.substring((int) ordinalPosition - 1, effectiveLen);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Reader getCharacterStream() throws SQLException {
-        assertNotFreeNotCalled();
-        return new StringReader(inner);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream getAsciiStream() throws SQLException {
-        assertNotFreeNotCalled();
-        return new ByteArrayInputStream(inner.getBytes(StandardCharsets.US_ASCII));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long position(final String str, final long startOrdinalPosition) throws SQLException {
-        assertNotFreeNotCalled();
-        assertInRange(startOrdinalPosition);
-        final int index = inner.indexOf(str, (int) startOrdinalPosition - 1);
-        return (index == -1) ? (-1) : (index + 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long position(final Clob clob, final long start) throws SQLException {
-        requireNonNull(clob);
-        assertNotFreeNotCalled();
-        return position(clob.getSubString(1, (int) clob.length()), start);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int setString(final long pos, final String str) throws SQLException {
-        assertNotFreeNotCalled();
-        throw newSQLFeatureNotSupportedException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int setString(long pos, String str, int offset, int len) throws SQLException {
-        assertNotFreeNotCalled();
-        throw newSQLFeatureNotSupportedException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OutputStream setAsciiStream(long pos) throws SQLException {
-        assertNotFreeNotCalled();
-        throw newSQLFeatureNotSupportedException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Writer setCharacterStream(long ordinalPosition) throws SQLException {
-        assertNotFreeNotCalled();
-        assertInRange(ordinalPosition);
-        throw newSQLFeatureNotSupportedException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void truncate(long len) throws SQLException {
-        assertNotFreeNotCalled();
-        throw newSQLFeatureNotSupportedException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private SQLFeatureNotSupportedException newSQLFeatureNotSupportedException() {
@@ -125,16 +95,12 @@ public final class StringClob implements Clob {
 
     @Override
     public void free() throws SQLException {
-        inner = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Reader getCharacterStream(long pos, long length) throws SQLException {
-        assertNotFreeNotCalled();
-        if (length > Integer.MAX_VALUE) {
-            throw new SQLException("Length cannot be >" + Integer.MAX_VALUE);
-        }
-        return new StringReader(getSubString(pos, (int) length));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void assertNotFreeNotCalled() throws SQLException {
@@ -148,5 +114,4 @@ public final class StringClob implements Clob {
             throw new SQLException("Starting position cannot be < 1 or >" + inner.length());
         }
     }
-
 }

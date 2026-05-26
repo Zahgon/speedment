@@ -25,7 +25,6 @@ import com.speedment.runtime.compute.trait.HasCompare;
 import com.speedment.runtime.compute.trait.HasCompose;
 import com.speedment.runtime.compute.trait.HasHash;
 import com.speedment.runtime.compute.trait.HasMap;
-
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
@@ -42,13 +41,7 @@ import java.util.function.UnaryOperator;
  * @author Emil Forslund
  * @since  3.1.0
  */
-public interface ToEnum<T, E extends Enum<E>>
-extends Expression<T>,
-        Function<T, E>,
-        HasMap<T, UnaryOperator<E>, ToEnum<T, E>>,
-        HasHash<T>,
-        HasCompare<T>,
-        HasCompose<T> {
+public interface ToEnum<T, E extends Enum<E>> extends Expression<T>, Function<T, E>, HasMap<T, UnaryOperator<E>, ToEnum<T, E>>, HasHash<T>, HasCompare<T>, HasCompose<T> {
 
     /**
      * Returns a typed {@code ToEnum<T>} using the provided
@@ -64,9 +57,8 @@ extends Expression<T>,
      * @throws NullPointerException if the provided {@code lambda} is
      * {@code null}
      */
-    static <T, E extends Enum<E>> ToEnum<T, E>
-    of(Class<E> enumClass, Function<T, E> lambda) {
-        return new ToEnumImpl<>(enumClass, lambda);
+    static <T, E extends Enum<E>> ToEnum<T, E> of(Class<E> enumClass, Function<T, E> lambda) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,7 +70,7 @@ extends Expression<T>,
 
     @Override
     default ExpressionType expressionType() {
-        return ExpressionType.ENUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -92,7 +84,7 @@ extends Expression<T>,
      * @return  the ordinal expression
      */
     default ToInt<T> asOrdinal() {
-        return t -> apply(t).ordinal();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,28 +94,26 @@ extends Expression<T>,
      * @return  the name expression
      */
     default ToString<T> asName() {
-        return t -> apply(t).name();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToEnum<T, E> map(UnaryOperator<E> mapper) {
-        return MapperUtil.mapEnum(this, mapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default long hash(T object) {
-        return apply(object).hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int compare(T first, T second) {
-        return apply(first).compareTo(apply(second));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <V> ToEnumNullable<V, E> compose(Function<? super V, ? extends T> before) {
-        @SuppressWarnings("unchecked")
-        final Function<V, T> casted = (Function<V, T>) before;
-        return ComposedUtil.composeToEnum(casted, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

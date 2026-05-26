@@ -20,17 +20,14 @@ import com.speedment.common.injector.annotation.ExecuteBefore;
 import com.speedment.runtime.core.component.EntityManager;
 import com.speedment.runtime.core.component.ManagerComponent;
 import com.speedment.runtime.core.manager.Manager;
-
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
-
 import static com.speedment.common.injector.State.RESOLVED;
 import static com.speedment.common.invariant.NullUtil.requireNonNulls;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class EntityManagerImpl implements EntityManager {
@@ -43,34 +40,28 @@ public final class EntityManagerImpl implements EntityManager {
 
     @ExecuteBefore(RESOLVED)
     public void installManagers(ManagerComponent managerComponent) {
-        managerComponent.stream()
-            .forEach(m -> managers.put(m.getEntityClass(), m));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void persist(ENTITY entity) {
-        requireNonNull(entity);
-        managerOf(entity).persist(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void update(ENTITY entity) {
-        requireNonNull(entity);
-        managerOf(entity).update(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void remove(ENTITY entity) {
-        requireNonNull(entity);
-        managerOf(entity).remove(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <ENTITY> Manager<ENTITY> managerOf(ENTITY entity) {
         requireNonNull(entity);
-
         @SuppressWarnings("rawtypes")
         final Optional<Manager> manager = lookup(entity.getClass());
-
         if (manager.isPresent()) {
             @SuppressWarnings("unchecked")
             final Manager<ENTITY> result = (Manager<ENTITY>) manager.get();
@@ -82,14 +73,12 @@ public final class EntityManagerImpl implements EntityManager {
     @SuppressWarnings("rawtypes")
     private <ENTITY> Optional<Manager> lookup(Class<ENTITY> entityClass) {
         requireNonNulls(entityClass);
-
         // Base case in recursion
         @SuppressWarnings("unchecked")
-        final Manager<ENTITY> manager = (Manager<ENTITY>)managers.get(entityClass);
+        final Manager<ENTITY> manager = (Manager<ENTITY>) managers.get(entityClass);
         if (manager != null) {
             return Optional.of(manager);
         }
-
         for (final Class<?> parentEntityInterface : entityClass.getInterfaces()) {
             // Recuresively explore...
             final Optional<Manager> parentManager = lookup(parentEntityInterface);
@@ -99,5 +88,4 @@ public final class EntityManagerImpl implements EntityManager {
         }
         return Optional.empty();
     }
-
 }

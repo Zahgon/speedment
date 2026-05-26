@@ -22,7 +22,6 @@ import com.speedment.tool.actions.internal.ProjectTreeComponentImpl;
 import com.speedment.tool.config.DocumentProperty;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.TreeCell;
-
 import java.util.Optional;
 
 /**
@@ -42,11 +41,11 @@ public final class DelegateProjectTreeComponent implements ProjectTreeComponent 
 
     @Override
     public <DOC extends DocumentProperty & HasMainInterface> void installContextMenu(Class<? extends DOC> nodeType, ContextMenuBuilder<DOC> menuBuilder) {
-        inner.installContextMenu(nodeType, menuBuilder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <DOC extends DocumentProperty & HasMainInterface> Optional<ContextMenu> createContextMenu(TreeCell<DocumentProperty> treeCell, DOC doc) {
-        return inner.createContextMenu(treeCell, doc);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

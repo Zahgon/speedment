@@ -24,23 +24,16 @@ import java.util.Comparator;
 import java.util.Optional;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 @FunctionalInterface
 public interface MinTerminator<ENTITY> extends ReferenceTerminator {
 
-    <T> Optional<T> apply(
-        SqlStreamOptimizerInfo<ENTITY> info,
-        SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        ReferencePipeline<T> pipeline,
-        Comparator<? super T> comparator
-    );
+    <T> Optional<T> apply(SqlStreamOptimizerInfo<ENTITY> info, SqlStreamTerminator<ENTITY> sqlStreamTerminator, ReferencePipeline<T> pipeline, Comparator<? super T> comparator);
 
     @SuppressWarnings("unchecked")
     static <ENTITY> MinTerminator<ENTITY> defaultTerminator() {
-        return (MinTerminator<ENTITY>) DEFAULT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

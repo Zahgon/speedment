@@ -26,37 +26,37 @@ import static java.util.Objects.requireNonNull;
  * field {@link #getField()} of any instance passed to it.
  * <p>
  * This particular implementation is for values of type {@code char}.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
 public final class SetToCharImpl<ENTITY, D> implements SetToChar<ENTITY, D> {
-    
+
     private final HasCharValue<ENTITY, D> field;
+
     private final char newValue;
-    
+
     public SetToCharImpl(HasCharValue<ENTITY, D> field, char newValue) {
-        this.field    = requireNonNull(field);
+        this.field = requireNonNull(field);
         this.newValue = requireNonNull(newValue);
     }
-    
+
     @Override
     public HasCharValue<ENTITY, D> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public char getValue() {
-        return newValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public ENTITY apply(ENTITY entity) {
-        field.setter().setAsChar(entity, newValue);
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

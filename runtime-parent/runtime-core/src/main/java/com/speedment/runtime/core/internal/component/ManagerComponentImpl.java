@@ -19,16 +19,14 @@ package com.speedment.runtime.core.internal.component;
 import com.speedment.runtime.core.component.ManagerComponent;
 import com.speedment.runtime.core.exception.SpeedmentException;
 import com.speedment.runtime.core.manager.Manager;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * Default implementation of the {@link ManagerComponent}-interface.
- * 
+ *
  * @author Emil Forslund
  */
 public final class ManagerComponentImpl implements ManagerComponent {
@@ -41,31 +39,17 @@ public final class ManagerComponentImpl implements ManagerComponent {
 
     @Override
     public <ENTITY> void put(Manager<ENTITY> manager) {
-        requireNonNull(manager);
-        managersByEntity.put(manager.getEntityClass(), manager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <E> Manager<E> managerOf(Class<E> entityClass) {
-        
-        requireNonNull(entityClass);
-        
-        @SuppressWarnings("unchecked")
-        final Manager<E> manager = (Manager<E>) 
-            managersByEntity.get(entityClass);
-        
-        if (manager == null) {
-            throw new SpeedmentException(
-                "No manager exists for " + entityClass
-            );
-        }
-        
-        return manager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Manager<?>> stream() {
-        return managersByEntity.values().stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

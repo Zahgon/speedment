@@ -62,10 +62,10 @@ public interface Meta<A, B> {
      * @return the current render stack
      */
     RenderStack getRenderStack();
-    
+
     /**
      * Returns a tree representation of the current rendering process.
-     * 
+     *
      * @return  the rendering tree
      */
     RenderTree getRenderTree();
@@ -80,12 +80,12 @@ public interface Meta<A, B> {
      * @return the builder instance.
      */
     static <A, B> Meta.Builder<A, B> builder(A model, B result) {
-        return new MetaImpl.MetaBuilder<>(model, result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for {@link Meta} objects.
-     * 
+     *
      * @param <A>  the model type
      * @param <B>  the result type
      */
@@ -130,18 +130,18 @@ public interface Meta<A, B> {
          * @return       a reference to this builder
          */
         Builder<A, B> withRenderStack(RenderStack stack);
-        
+
         /**
          * Sets the tree that should represent the current rendering process.
-         * 
+         *
          * @param tree  the render tree
          * @return      a reference to this builder
          */
         Builder<A, B> withRenderTree(RenderTree tree);
-        
+
         /**
          * Builds this instance.
-         * 
+         *
          * @return  the built instance
          */
         Meta<A, B> build();

@@ -21,25 +21,23 @@ import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.trait.HasType;
 
 /**
- * A trait with the functionality to render models with the trait 
+ * A trait with the functionality to render models with the trait
  * {@link HasType}.
- * 
+ *
  * @author     Emil Forslund
  * @param <M>  The model type
  * @see        Transform
  */
 public interface HasTypeView<M extends HasType<M>> extends Transform<M, String> {
-    
+
     /**
      * Render the type of the model appended by an extra space.
-     * 
+     *
      * @param gen    the generator
      * @param model  the model
      * @return       the generated code
      */
     default String renderType(Generator gen, M model) {
-        return gen.on(model.getType())
-            .map(s -> s + " ")
-            .orElse("");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

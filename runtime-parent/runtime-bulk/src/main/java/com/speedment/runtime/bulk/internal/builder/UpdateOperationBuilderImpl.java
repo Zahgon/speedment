@@ -28,14 +28,15 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 /**
- *
  * @author Per Minborg
  * @param <ENTITY> type
  */
 public final class UpdateOperationBuilderImpl<ENTITY> extends AbstractOperationBuilder<ENTITY> implements Builder.Update<ENTITY> {
 
     private final List<Predicate<ENTITY>> filters;
+
     private final List<Function<? super ENTITY, ? extends ENTITY>> mappers;
+
     private final List<Consumer<? super ENTITY>> consumers;
 
     public UpdateOperationBuilderImpl(Manager<ENTITY> manager, BulkOperationBuilder parent) {
@@ -47,25 +48,21 @@ public final class UpdateOperationBuilderImpl<ENTITY> extends AbstractOperationB
 
     @Override
     public Update<ENTITY> where(Predicate<ENTITY> filter) {
-        filters.add(filter);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Update<ENTITY> set(Consumer<? super ENTITY> consumer) {
-        consumers.add(consumer);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Update<ENTITY> compute(Function<? super ENTITY, ? extends ENTITY> mapper) {
-        mappers.add(mapper);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     Operation<ENTITY> buildCurrent() {
-        return new UpdateOperationImpl<>(manager(), filters, mappers, consumers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

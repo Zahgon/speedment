@@ -17,78 +17,76 @@
 package com.speedment.common.codegen.internal;
 
 import com.speedment.common.codegen.RenderStack;
-
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Iterator;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * The default {@link RenderStack} implementation.
- * 
+ *
  * @author Emil Forslund
  */
 public class DefaultRenderStack implements RenderStack {
-    
+
     private final Deque<Object> stack;
-    
+
     /**
      * Constructs the stack.
      */
     public DefaultRenderStack() {
         stack = new ArrayDeque<>();
     }
-    
+
     /**
      * Constructs the stack using an existing stack as a prototype. This creates
      * a shallow copy of that stack.
-     * 
+     *
      * @param prototype  the prototype
      */
     public DefaultRenderStack(DefaultRenderStack prototype) {
         stack = new ArrayDeque<>(requireNonNull(prototype).stack);
     }
-    
+
     /**
      * Put the specified object on the stack.
-     * 
+     *
      * @param obj  the object to push
      */
     public void push(Object obj) {
-        stack.push(requireNonNull(obj));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the latest element from the stack, removes it.
-     * 
+     *
      * @return  the latest added element
      */
     public Object pop() {
-        return stack.pop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Stream<T> fromBottom(Class<T> type) {
-        return all(requireNonNull(type), stack.descendingIterator());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Stream<T> fromTop(Class<T> type) {
-        return all(requireNonNull(type), stack.iterator());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return stack.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Creates a <code>Stream</code> over all the elements of the stack using an
      * <code>Iterator</code>. Only elements of the specified type is included.
-     * 
+     *
      * @param <T>   the type to look for
      * @param type  the type to look for
      * @param i     the iterator
@@ -98,15 +96,13 @@ public class DefaultRenderStack implements RenderStack {
     private static <T> Stream<T> all(Class<T> type, Iterator<Object> i) {
         requireNonNull(type);
         requireNonNull(i);
-        
-        return all(i).filter(o -> type.isAssignableFrom(o.getClass()))
-            .map(o -> (T) o);
+        return all(i).filter(o -> type.isAssignableFrom(o.getClass())).map(o -> (T) o);
     }
-    
+
     /**
      * Creates a <code>Stream</code> over all the elements of the stack using an
      * <code>Iterator</code>.
-     * 
+     *
      * @param i     the iterator
      * @return      a stream of all the models in the stack
      */

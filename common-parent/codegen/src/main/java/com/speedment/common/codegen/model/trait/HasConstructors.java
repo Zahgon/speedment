@@ -17,7 +17,6 @@
 package com.speedment.common.codegen.model.trait;
 
 import com.speedment.common.codegen.model.Constructor;
-
 import java.util.List;
 
 /**
@@ -29,25 +28,24 @@ import java.util.List;
  * @since  2.0
  */
 public interface HasConstructors<T extends HasConstructors<T>> {
-    
+
     /**
      * Adds the specified {@link Constructor} to this model.
-     * 
+     *
      * @param constr  the new child
      * @return        a reference to this
      */
     @SuppressWarnings("unchecked")
     default T add(final Constructor constr) {
-        getConstructors().add(constr.setParent(this));
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a list of all the constructors of this model.
      * <p>
      * The list returned must be mutable for changes!
-     * 
-     * @return  the constructors 
+     *
+     * @return  the constructors
      */
     List<Constructor> getConstructors();
 }

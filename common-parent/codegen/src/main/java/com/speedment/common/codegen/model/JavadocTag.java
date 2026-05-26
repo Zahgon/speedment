@@ -21,7 +21,6 @@ import com.speedment.common.codegen.model.trait.HasCall;
 import com.speedment.common.codegen.model.trait.HasCopy;
 import com.speedment.common.codegen.model.trait.HasImports;
 import com.speedment.common.codegen.model.trait.HasName;
-
 import java.util.Optional;
 
 /**
@@ -32,11 +31,7 @@ import java.util.Optional;
  * @author Emil Forslund
  * @since  2.0
  */
-public interface JavadocTag
-extends HasCopy<JavadocTag>,
-        HasName<JavadocTag>,
-        HasImports<JavadocTag>,
-        HasCall<JavadocTag> {
+public interface JavadocTag extends HasCopy<JavadocTag>, HasName<JavadocTag>, HasImports<JavadocTag>, HasCall<JavadocTag> {
 
     /**
      * Sets the value of this javadoc tag. In the following examples, the value
@@ -96,7 +91,7 @@ extends HasCopy<JavadocTag>,
      * @return the new instance
      */
     static JavadocTag of(String name) {
-        return new JavadocTagImpl(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +103,7 @@ extends HasCopy<JavadocTag>,
      * @return the new instance
      */
     static JavadocTag of(String name, String text) {
-        return of(name).setText(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,6 +116,6 @@ extends HasCopy<JavadocTag>,
      * @return the new instance
      */
     static JavadocTag of(String name, String value, String text) {
-        return of(name).setValue(value).setText(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

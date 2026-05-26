@@ -23,6 +23,7 @@ import java.util.function.IntConsumer;
 public final class SingletonPrimitiveSpliteratorOfInt implements Spliterator.OfInt {
 
     private final int element;
+
     private long estimatedSize = 1;
 
     public SingletonPrimitiveSpliteratorOfInt(int element) {
@@ -31,33 +32,26 @@ public final class SingletonPrimitiveSpliteratorOfInt implements Spliterator.OfI
 
     @Override
     public OfInt trySplit() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean tryAdvance(IntConsumer consumer) {
-        Objects.requireNonNull(consumer);
-        if (estimatedSize > 0) {
-            estimatedSize--;
-            consumer.accept(element);
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forEachRemaining(IntConsumer consumer) {
-        tryAdvance(consumer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        return estimatedSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        return Spliterator.NONNULL | Spliterator.SIZED | Spliterator.SUBSIZED | Spliterator.IMMUTABLE
-                | Spliterator.DISTINCT | Spliterator.ORDERED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

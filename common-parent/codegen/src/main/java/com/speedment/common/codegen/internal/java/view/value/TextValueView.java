@@ -24,22 +24,18 @@ package com.speedment.common.codegen.internal.java.view.value;
 import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.value.TextValue;
-
 import java.util.Optional;
-
 import static com.speedment.common.codegen.internal.util.NullUtil.requireNonNulls;
 
 /**
  * Transforms from an {@link TextValue} to java code.
- * 
+ *
  * @author Emil Forslund
  */
 public final class TextValueView implements Transform<TextValue, String> {
 
-	@Override
-	public Optional<String> transform(Generator gen, TextValue model) {
-        requireNonNulls(gen, model);
-        
-		return Optional.of("\"" + model.getValue() + "\"");
-	}
+    @Override
+    public Optional<String> transform(Generator gen, TextValue model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

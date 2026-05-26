@@ -31,7 +31,6 @@ import com.speedment.runtime.core.component.connectionpool.ConnectionPoolCompone
 import com.speedment.runtime.core.component.transaction.TransactionComponent;
 import com.speedment.runtime.core.db.*;
 import com.speedment.runtime.core.db.metadata.TypeInfoMetaData;
-
 import java.sql.Driver;
 import java.util.Collections;
 import java.util.List;
@@ -39,39 +38,34 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
-
 import static com.speedment.runtime.core.db.SqlPredicateFragment.of;
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.collectingAndThen;
 import static java.util.stream.Collectors.toSet;
 
 /**
- *
  * @author Per Minborg
  * @author Emil Forslund
  */
 public final class MariaDbDbmsTypeImpl implements DbmsType {
 
     private final DbmsTypeDefault support;
+
     private final DriverComponent driverComponent;
+
     private final MySqlDbmsMetadataHandler metadataHandler;
+
     private final MySqlDbmsOperationHandler operationHandler;
+
     private final MySqlSpeedmentPredicateView fieldPredicateView;
+
     private final String binaryCollationName;
+
     private final MariaDbNamingConvention namingConvention;
+
     private final MariaDbConnectionUrlGenerator connectionUrlGenerator;
 
-    public MariaDbDbmsTypeImpl(
-        final DriverComponent driverComponent,
-        @Config(name = "db.mysql.binaryCollationName", value = "utf8_bin")
-        final String binaryCollationName,
-        @Config(name = "db.mysql.collationName", value = "utf8_general_ci")
-        final String collationName,
-        final ConnectionPoolComponent connectionPoolComponent,
-        final DbmsHandlerComponent dbmsHandlerComponent,
-        final ProjectComponent projectComponent,
-        final TransactionComponent transactionComponent
-    ) {
+    public MariaDbDbmsTypeImpl(final DriverComponent driverComponent, @Config(name = "db.mysql.binaryCollationName", value = "utf8_bin") final String binaryCollationName, @Config(name = "db.mysql.collationName", value = "utf8_general_ci") final String collationName, final ConnectionPoolComponent connectionPoolComponent, final DbmsHandlerComponent dbmsHandlerComponent, final ProjectComponent projectComponent, final TransactionComponent transactionComponent) {
         this.driverComponent = requireNonNull(driverComponent);
         this.metadataHandler = new MySqlDbmsMetadataHandler(connectionPoolComponent, dbmsHandlerComponent, projectComponent);
         this.operationHandler = new MySqlDbmsOperationHandler(connectionPoolComponent, transactionComponent);
@@ -84,187 +78,175 @@ public final class MariaDbDbmsTypeImpl implements DbmsType {
 
     @ExecuteBefore(State.STOPPED)
     public void close() {
-        operationHandler.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return "MariaDB";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDriverManagerName() {
-        return "MariaDB JDBC Driver";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getDefaultPort() {
-        return 3306;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDbmsNameMeaning() {
-        return "The name of the MariaDB Database.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasSchemaNames() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDriverName() {
-        return "org.mariadb.jdbc.Driver";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DatabaseNamingConvention getDatabaseNamingConvention() {
-        return namingConvention;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DbmsMetadataHandler getMetadataHandler() {
-        return metadataHandler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DbmsOperationHandler getOperationHandler() {
-        return operationHandler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConnectionUrlGenerator getConnectionUrlGenerator() {
-        return connectionUrlGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldPredicateView getFieldPredicateView() {
-        return fieldPredicateView;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getInitialQuery() {
-        return "select version() as `MariaDB version`";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SqlPredicateFragment getCollateFragment() {
-        return of(" COLLATE " + binaryCollationName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DbmsColumnHandler getColumnHandler() {
-        return new DbmsColumnHandler() {
-            @Override
-            public Predicate<Column> excludedInInsertStatement() {
-                return c -> false; // For MariaDB, even autoincrement fields are added to insert statements
-            }
-
-            @Override
-            public Predicate<Column> excludedInUpdateStatement() {
-                return c -> false;
-            }
-
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSupported() {
-        return isSupported(getDriverName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getDefaultDbmsName() {
-        return support.getDefaultDbmsName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<TypeInfoMetaData> getDataTypes() {
-        return support.getDataTypes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSchemaTableDelimiter() {
-        return support.getSchemaTableDelimiter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getDefaultSchemaName() {
-        return support.getDefaultSchemaName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasDatabaseNames() {
-        return support.hasDatabaseNames();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasDatabaseUsers() {
-        return support.hasDatabaseUsers();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConnectionType getConnectionType() {
-        return support.getConnectionType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getResultSetTableSchema() {
-        return support.getResultSetTableSchema();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SkipLimitSupport getSkipLimitSupport() {
-        return support.getSkipLimitSupport();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String applySkipLimit(String originalSql, List<Object> params, long skip, long limit) {
-        return support.applySkipLimit(originalSql, params, skip, limit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SubSelectAlias getSubSelectAlias() {
-        return support.getSubSelectAlias();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SortByNullOrderInsertion getSortByNullOrderInsertion() {
-        return support.getSortByNullOrderInsertion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class MariaDbNamingConvention extends AbstractDatabaseNamingConvention {
 
         private static final String ENCLOSER = "`";
+
         private static final String QUOTE = "'";
 
-        private static final Set<String> EXCLUDE_SET = Stream.of(
-            "information_schema"
-        ).collect(collectingAndThen(toSet(), Collections::unmodifiableSet));
+        private static final Set<String> EXCLUDE_SET = Stream.of("information_schema").collect(collectingAndThen(toSet(), Collections::unmodifiableSet));
 
         @Override
         public Set<String> getSchemaExcludeSet() {
-            return EXCLUDE_SET;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected String getFieldQuoteStart() {
-            return QUOTE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected String getFieldQuoteEnd() {
-            return QUOTE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected String getFieldEncloserStart() {
-            return ENCLOSER;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected String getFieldEncloserEnd() {
-            return ENCLOSER;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -278,19 +260,7 @@ public final class MariaDbDbmsTypeImpl implements DbmsType {
 
         @Override
         public String from(Dbms dbms) {
-            final StringBuilder result = new StringBuilder()
-                .append("jdbc:mariadb://")
-                .append(dbms.getIpAddress().orElse(""));
-
-            dbms.getPort().ifPresent(p -> result.append(":").append(p));
-
-            result/*.append("/").append(dbms.getName()) */ // MariaDB treats this as default schema name
-                .append("?useUnicode=true&characterEncoding=UTF-8")
-                .append("&useServerPrepStmts=true&useCursorFetch=true")
-                .append("&zeroDateTimeBehavior=convertToNull")
-                .append("&sessionVariables=collation_connection=").append(collationName); // Fix #804
-
-            return result.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -301,5 +271,4 @@ public final class MariaDbDbmsTypeImpl implements DbmsType {
     private Optional<Driver> driver(String driverName) {
         return driverComponent.driver(driverName);
     }
-
 }

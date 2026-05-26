@@ -22,7 +22,6 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**
- *
  * @author Per Minborg
  * @param <D> DataSource type (e.g. Dbms)
  * @param <T> Transaction aware object (e.g. Connection)
@@ -49,15 +48,7 @@ public interface DataSourceHandler<D, T> {
 
     Consumer<? super T> closer();
 
-    static <D, T> DataSourceHandler<D, T> of(
-        final Function<D, T> extractor,
-        final BiFunction<? super T, Isolation, Isolation> isolationConfigurator,
-        final Consumer<? super T> beginner,
-        final Consumer<? super T> committer,
-        final Consumer<? super T> rollbacker,
-        final Consumer<? super T> closer
-    ) {
-        return new DataSourceHandlerImpl<>(extractor, isolationConfigurator, beginner, committer, rollbacker, closer);
+    static <D, T> DataSourceHandler<D, T> of(final Function<D, T> extractor, final BiFunction<? super T, Isolation, Isolation> isolationConfigurator, final Consumer<? super T> beginner, final Consumer<? super T> committer, final Consumer<? super T> rollbacker, final Consumer<? super T> closer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

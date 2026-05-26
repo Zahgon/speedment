@@ -19,52 +19,33 @@ package com.speedment.common.codegen.internal.java.view;
 import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.model.Class;
 import com.speedment.common.codegen.util.Formatting;
-
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.joining;
 
 /**
  * Transforms from a {@link Class} to java code.
- * 
+ *
  * @author Emil Forslund
  */
 public final class ClassView extends ClassOrInterfaceView<Class> {
 
-	@Override
-	protected String renderDeclarationType() {
-		return CLASS_STRING;
-	}
+    @Override
+    protected String renderDeclarationType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String extendsOrImplementsInterfaces() {
-		return IMPLEMENTS_STRING;
-	}
+    @Override
+    public String extendsOrImplementsInterfaces() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected String renderSupertype(Generator gen, Class model) {
-        requireNonNull(gen);
-        requireNonNull(model);
-
-        return model.getSupertype().map(supertype -> {
-			final StringBuilder result = new StringBuilder();
-
-			if (!model.getInterfaces().isEmpty()) {
-				result.append(Formatting.nl());
-			}
-
-			return result.append(EXTENDS_STRING)
-				.append(gen.on(supertype).orElse(""))
-				.append(" ")
-				.toString();
-		}).orElse("");
-	}
+    @Override
+    protected String renderSupertype(Generator gen, Class model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     protected String renderConstructors(Generator gen, Class model) {
-        requireNonNull(gen);
-        requireNonNull(model);
-        
-		return gen.onEach(model.getConstructors())
-            .collect(joining(Formatting.dnl()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

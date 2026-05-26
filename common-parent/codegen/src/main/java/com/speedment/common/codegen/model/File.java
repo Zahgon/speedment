@@ -25,14 +25,7 @@ import com.speedment.common.codegen.model.trait.*;
  * @author Emil Forslund
  * @since  2.0
  */
-public interface File
-extends HasCopy<File>,
-        HasName<File>,
-        HasJavadoc<File>,
-        HasLicenseTerm<File>,
-        HasImports<File>, 
-        HasClasses<File>, 
-        HasCall<File> {
+public interface File extends HasCopy<File>, HasName<File>, HasJavadoc<File>, HasLicenseTerm<File>, HasImports<File>, HasClasses<File>, HasCall<File> {
 
     /**
      * Creates a new instance implementing this interface by using the default
@@ -42,6 +35,6 @@ extends HasCopy<File>,
      * @return the new instance
      */
     static File of(String name) {
-        return new FileImpl(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

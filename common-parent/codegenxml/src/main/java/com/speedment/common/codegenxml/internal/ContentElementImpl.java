@@ -17,16 +17,15 @@
 package com.speedment.common.codegenxml.internal;
 
 import com.speedment.common.codegenxml.ContentElement;
-
 import java.util.Optional;
 
 /**
- *
  * @author Per Minborg
  */
 public final class ContentElementImpl implements ContentElement {
 
     private String value;
+
     private boolean escape;
 
     public ContentElementImpl(String value) {
@@ -36,24 +35,21 @@ public final class ContentElementImpl implements ContentElement {
 
     @Override
     public ContentElement setValue(String value) {
-        this.value = value;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getValue() {
-        return Optional.ofNullable(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEscape() {
-        return escape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ContentElement setEscape(boolean escape) {
-        this.escape = escape;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

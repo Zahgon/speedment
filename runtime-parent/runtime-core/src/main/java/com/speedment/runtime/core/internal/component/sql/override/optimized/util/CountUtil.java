@@ -20,20 +20,17 @@ import static com.speedment.runtime.core.stream.action.Property.SIZE;
 import static com.speedment.runtime.core.stream.action.Verb.PRESERVE;
 import static java.util.Collections.emptyList;
 import static java.util.Objects.requireNonNull;
-
 import com.speedment.runtime.core.component.sql.SqlStreamOptimizerInfo;
 import com.speedment.runtime.core.db.AsynchronousQueryResult;
 import com.speedment.runtime.core.db.DbmsTypeDefault.SubSelectAlias;
 import com.speedment.runtime.core.internal.manager.sql.SqlStreamTerminator;
 import com.speedment.runtime.core.stream.Pipeline;
 import com.speedment.runtime.core.stream.action.Action;
-
 import java.util.List;
 import java.util.function.LongSupplier;
 import java.util.function.Predicate;
 
 /**
- *
  * @author Per Minborg
  */
 public final class CountUtil {
@@ -51,46 +48,11 @@ public final class CountUtil {
      * retaining
      * @return the number of rows
      */
-    public static <ENTITY> long countHelper(
-        final SqlStreamOptimizerInfo<ENTITY> info,
-        final SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        final Pipeline pipeline,
-        final LongSupplier fallbackSupplier
-    ) {
-        requireNonNull(info);
-        requireNonNull(sqlStreamTerminator);
-        requireNonNull(pipeline);
-        requireNonNull(fallbackSupplier);
-
-        // Can we count it directly (with no sub-select query)?
-        if (pipeline.stream().allMatch(PRESERVE_SIZE)) {
-            return info.getCounter().applyAsLong(info.getSqlSelectCount(), emptyList());
-        } else {
-
-            final Pipeline optimizedPipeline = sqlStreamTerminator.optimize(pipeline);
-            // Can we count using a sub-select query?
-            if (optimizedPipeline.stream().allMatch(PRESERVE_SIZE)) {
-                final AsynchronousQueryResult<ENTITY> asynchronousQueryResult = sqlStreamTerminator.getAsynchronousQueryResult();
-                final StringBuilder sql = new StringBuilder()
-                    .append("SELECT COUNT(*) FROM (")
-                    .append(asynchronousQueryResult.getSql())
-                    .append(")");
-
-                if (info.getDbmsType().getSubSelectAlias() == SubSelectAlias.REQUIRED) {
-                    sql.append(" AS A");
-                }
-                @SuppressWarnings("unchecked")
-                final List<Object> values = (List<Object>) asynchronousQueryResult.getValues();
-                return info.getCounter().applyAsLong(sqlStreamTerminator.attachTraceData(sql.toString()), values);
-            } else {
-                // Iterate over all materialized ENTITIES....
-                return fallbackSupplier.getAsLong();
-            }
-        }
+    public static <ENTITY> long countHelper(final SqlStreamOptimizerInfo<ENTITY> info, final SqlStreamTerminator<ENTITY> sqlStreamTerminator, final Pipeline pipeline, final LongSupplier fallbackSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CountUtil() {
         throw new UnsupportedOperationException();
     }
-
 }

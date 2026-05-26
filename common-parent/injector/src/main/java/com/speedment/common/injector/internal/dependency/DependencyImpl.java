@@ -19,31 +19,30 @@ package com.speedment.common.injector.internal.dependency;
 import com.speedment.common.injector.State;
 import com.speedment.common.injector.dependency.Dependency;
 import com.speedment.common.injector.dependency.DependencyNode;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author  Emil Forslund
  * @since   1.0.0
  */
 public final class DependencyImpl implements Dependency {
-    
+
     private final DependencyNode requiredType;
+
     private final State requiredState;
-    
+
     public DependencyImpl(DependencyNode requiredType, State requiredState) {
-        this.requiredType  = requireNonNull(requiredType);
+        this.requiredType = requireNonNull(requiredType);
         this.requiredState = requireNonNull(requiredState);
     }
 
     @Override
     public DependencyNode getNode() {
-        return requiredType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public State getRequiredState() {
-        return requiredState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -35,7 +35,6 @@ import com.speedment.common.codegen.model.value.NullValue;
 import com.speedment.common.codegen.model.value.NumberValue;
 import com.speedment.common.codegen.model.value.ReferenceValue;
 import com.speedment.common.codegen.model.value.TextValue;
-
 import java.lang.reflect.Type;
 import java.util.List;
 import java.util.stream.Stream;
@@ -49,21 +48,21 @@ import java.util.stream.Stream;
  * @since  2.0.0
  */
 public interface Value<V> extends HasCopy<Value<V>> {
-    
+
     /**
      * Sets the inner value of this.
-     * 
+     *
      * @param value  the new value
      * @return       a reference to this model
      */
     Value<V> setValue(V value);
-    
+
     /**
      * Returns the inner value of this model.
-     * 
-     * @return  the inner value 
+     *
+     * @return  the inner value
      */
-	V getValue();
+    V getValue();
 
     /**
      * Returns a new {@link ArrayValue} with no values set.
@@ -71,7 +70,7 @@ public interface Value<V> extends HasCopy<Value<V>> {
      * @return an {@code ArrayValue}
      */
     static ArrayValue ofArray() {
-        return new ArrayValueImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,7 +80,7 @@ public interface Value<V> extends HasCopy<Value<V>> {
      * @return        an {@code ArrayValue}
      */
     static ArrayValue ofArray(List<Value<?>> values) {
-        return new ArrayValueImpl(values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +90,7 @@ public interface Value<V> extends HasCopy<Value<V>> {
      * @return     the boolean value
      */
     static BooleanValue ofBoolean(Boolean val) {
-        return new BooleanValueImpl(val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +101,7 @@ public interface Value<V> extends HasCopy<Value<V>> {
      * @return          the boolean value
      */
     static EnumValue ofEnum(Type type, String constant) {
-        return new EnumValueImpl(type, constant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +110,7 @@ public interface Value<V> extends HasCopy<Value<V>> {
      * @return  a {@code NullValue}
      */
     static NullValue ofNull() {
-        return new NullValueImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,7 +120,7 @@ public interface Value<V> extends HasCopy<Value<V>> {
      * @return     the created number value
      */
     static NumberValue ofNumber(Number num) {
-        return new NumberValueImpl(num);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,7 +131,7 @@ public interface Value<V> extends HasCopy<Value<V>> {
      * @return           the reference value
      */
     static ReferenceValue ofReference(String reference) {
-        return new ReferenceValueImpl(reference);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,7 +141,7 @@ public interface Value<V> extends HasCopy<Value<V>> {
      * @return      the text value
      */
     static TextValue ofText(String text) {
-        return new TextValueImpl(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,8 +152,7 @@ public interface Value<V> extends HasCopy<Value<V>> {
      * @return                 the anonymous value
      */
     static AnonymousValue ofAnonymous(Type implementedType) {
-        return new AnonymousValueImpl()
-            .setValue(implementedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,12 +164,7 @@ public interface Value<V> extends HasCopy<Value<V>> {
      * @return        the created invocation
      */
     static InvocationValue ofInvocation(String method, Value<?>... args) {
-        final InvocationValue result = new InvocationValueImpl()
-            .setValue(method);
-
-        Stream.of(args).forEachOrdered(result::add);
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,16 +177,7 @@ public interface Value<V> extends HasCopy<Value<V>> {
      * @param args    the arguments to pass to it
      * @return        the created invocation
      */
-    static InvocationValue ofInvocation(Type owner,
-                                        String method,
-                                        Value<?>... args) {
-
-        final InvocationValue result = new InvocationValueImpl()
-            .set(owner)
-            .setValue(method);
-
-        Stream.of(args).forEachOrdered(result::add);
-
-        return result;
+    static InvocationValue ofInvocation(Type owner, String method, Value<?>... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,13 +21,10 @@ import com.speedment.common.logger.LoggerManager;
 import com.speedment.runtime.core.ApplicationBuilder;
 import com.speedment.runtime.core.component.transaction.*;
 import com.speedment.runtime.core.exception.TransactionException;
-
 import java.util.function.Function;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
 public final class TransactionHandlerImpl implements TransactionHandler {
@@ -35,15 +32,14 @@ public final class TransactionHandlerImpl implements TransactionHandler {
     private static final Logger TRANSACTION_LOGGER = LoggerManager.getLogger(ApplicationBuilder.LogType.TRANSACTION.getLoggerName());
 
     private final TransactionComponent txComponent;
+
     private final Object dataSource;
+
     private final DataSourceHandler<Object, Object> dataSourceHandler;
+
     private Isolation isolation;
 
-    TransactionHandlerImpl(
-        final TransactionComponent txComponent,
-        final Object dataSource,
-        final DataSourceHandler<Object, Object> dataSourceHandler
-    ) {
+    TransactionHandlerImpl(final TransactionComponent txComponent, final Object dataSource, final DataSourceHandler<Object, Object> dataSourceHandler) {
         this.txComponent = requireNonNull(txComponent);
         this.dataSource = requireNonNull(dataSource);
         this.dataSourceHandler = requireNonNull(dataSourceHandler);
@@ -52,36 +48,16 @@ public final class TransactionHandlerImpl implements TransactionHandler {
 
     @Override
     public void setIsolation(Isolation level) {
-        this.isolation = level;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Isolation getIsolation() {
-        return isolation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public <R> R createAndApply(Function<? super Transaction, ? extends R> mapper) {
-        requireNonNull(mapper);
-        final Thread currentThread = Thread.currentThread();
-        final Object txObject = dataSourceHandler.extractor().apply(dataSource); // e.g. obtains a Connection
-        final Isolation oldIsolation = setAndGetIsolation(txObject, isolation);
-        final Transaction tx = new TransactionImpl(txComponent, txObject, dataSourceHandler);
-        TRANSACTION_LOGGER.debug("Transaction %s created for thread '%s' on tranaction object %s", tx, currentThread.getName(), txObject);
-        txComponent.put(currentThread, txObject);
-        try {
-            dataSourceHandler.beginner().accept(txObject); // e.g. con.setAutocommit(false)
-            return mapper.apply(tx);
-        } catch (Exception e) {
-            // Executed in the finally block : dataSourceHandler.rollbacker().accept(txObject); // Automatically rollback if there is an exception
-            throw new TransactionException("Error while invoking transaction for object :" + txObject, e);
-        } finally {
-            dataSourceHandler.rollbacker().accept(txObject); // Always rollback() implicitly and discard uncommitted data
-            dataSourceHandler.closer().accept(txObject); // e.g. con.setAutocommit(true); con.close();
-            setAndGetIsolation(txObject, oldIsolation);
-            txComponent.remove(currentThread);
-            TRANSACTION_LOGGER.debug("Transaction %s owned by thread '%s' was discarded", tx, currentThread.getName());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Isolation setAndGetIsolation(Object txObject, Isolation isolation) {
@@ -91,5 +67,4 @@ public final class TransactionHandlerImpl implements TransactionHandler {
             return Isolation.DEFAULT;
         }
     }
-
 }

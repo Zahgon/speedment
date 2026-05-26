@@ -23,30 +23,31 @@ import static java.util.Objects.requireNonNull;
 
 /**
  * Default implementation of the {@link GetByte}-interface.
- * 
+ *
  * @param <ENTITY> the entity type
  * @param <D>      the database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.2
  */
 public final class GetByteImpl<ENTITY, D> implements GetByte<ENTITY, D> {
-    
+
     private final HasByteValue<ENTITY, D> field;
+
     private final ByteGetter<ENTITY> getter;
-    
+
     public GetByteImpl(HasByteValue<ENTITY, D> field, ByteGetter<ENTITY> getter) {
-        this.field  = requireNonNull(field);
+        this.field = requireNonNull(field);
         this.getter = requireNonNull(getter);
     }
-    
+
     @Override
     public HasByteValue<ENTITY, D> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public byte applyAsByte(ENTITY instance) {
-        return getter.applyAsByte(instance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

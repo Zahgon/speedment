@@ -25,7 +25,6 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.layout.FlowPane;
-
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -36,56 +35,27 @@ import java.util.ResourceBundle;
  * @since   2.3.0
  */
 public final class NotificationAreaController implements Initializable {
-    
+
     private final LayoutAnimator animator;
-    
-    public @Inject UserInterfaceComponent userInterfaceComponent;
-    private @FXML FlowPane notificationArea;
-    
+
+    @Inject
+    public UserInterfaceComponent userInterfaceComponent;
+
+    @FXML
+    private FlowPane notificationArea;
+
     public NotificationAreaController() {
         this.animator = new LayoutAnimator();
     }
 
     /**
      * Initializes the controller class.
-     * 
+     *
      * @param url  the url
      * @param rb   the resource bundle
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        animator.observe(notificationArea.getChildren());
-        
-        final ObservableList<Notification> notifications = userInterfaceComponent.notifications();
-        
-        notifications.addListener((ListChangeListener.Change<? extends Notification> change) -> {
-            while (change.next()) {
-                if (change.wasAdded()) {
-                    change.getAddedSubList().forEach(n -> {
-                        NotificationController.showNotification(
-                            notificationArea,
-                            n.text(),
-                            n.icon(),
-                            n.palette(),
-                            n.onClose()
-                        );
-                        
-                        notifications.remove(n);
-                    });
-                }
-            }
-        });
-        
-        while (!notifications.isEmpty()) {
-            final Notification n = notifications.get(0);
-            NotificationController.showNotification(
-                notificationArea,
-                n.text(),
-                n.icon(),
-                n.palette(),
-                n.onClose()
-            );
-            notifications.remove(0);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

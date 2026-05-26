@@ -26,17 +26,28 @@ package com.speedment.runtime.compute.expression;
  */
 public enum ExpressionType {
 
-    BYTE, BYTE_NULLABLE(true),
-    SHORT, SHORT_NULLABLE(true),
-    INT, INT_NULLABLE(true),
-    LONG, LONG_NULLABLE(true),
-    FLOAT, FLOAT_NULLABLE(true),
-    DOUBLE, DOUBLE_NULLABLE(true),
-    CHAR, CHAR_NULLABLE(true),
-    BOOLEAN, BOOLEAN_NULLABLE(true),
-    ENUM, ENUM_NULLABLE(true),
-    STRING, STRING_NULLABLE(true),
-    BIG_DECIMAL, BIG_DECIMAL_NULLABLE(true);
+    BYTE,
+    BYTE_NULLABLE(true),
+    SHORT,
+    SHORT_NULLABLE(true),
+    INT,
+    INT_NULLABLE(true),
+    LONG,
+    LONG_NULLABLE(true),
+    FLOAT,
+    FLOAT_NULLABLE(true),
+    DOUBLE,
+    DOUBLE_NULLABLE(true),
+    CHAR,
+    CHAR_NULLABLE(true),
+    BOOLEAN,
+    BOOLEAN_NULLABLE(true),
+    ENUM,
+    ENUM_NULLABLE(true),
+    STRING,
+    STRING_NULLABLE(true),
+    BIG_DECIMAL,
+    BIG_DECIMAL_NULLABLE(true);
 
     private final boolean isNullable;
 
@@ -55,6 +66,6 @@ public enum ExpressionType {
      * @return {@code true} if expression result may be {@code null}
      */
     public boolean isNullable() {
-        return isNullable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,21 +19,15 @@ package com.speedment.runtime.join;
 import com.speedment.common.injector.InjectBundle;
 import com.speedment.runtime.join.provider.DelegateJoinComponent;
 import com.speedment.runtime.join.provider.DelegateSqlJoinStreamSupplierComponent;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  */
 public class JoinBundle implements InjectBundle {
 
     @Override
     public Stream<Class<?>> injectables() {
-        return Stream.of(
-            DelegateJoinComponent.class,
-            DelegateSqlJoinStreamSupplierComponent.class
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

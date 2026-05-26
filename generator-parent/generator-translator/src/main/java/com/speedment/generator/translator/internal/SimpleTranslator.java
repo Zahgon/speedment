@@ -29,11 +29,9 @@ import com.speedment.generator.translator.component.function.GeneratorFunction;
 import com.speedment.runtime.config.Document;
 import com.speedment.runtime.config.trait.HasMainInterface;
 import com.speedment.runtime.config.trait.HasName;
-
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.stream.Stream;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -43,69 +41,55 @@ import static java.util.Objects.requireNonNull;
  * @author Emil Forslund
  * @since  3.1.4
  */
-public final class SimpleTranslator
-    <DOC extends Document & HasName & HasMainInterface,
-        T extends ClassOrInterface<T>>
-implements JavaClassTranslator<DOC, T> {
+public final class SimpleTranslator<DOC extends Document & HasName & HasMainInterface, T extends ClassOrInterface<T>> implements JavaClassTranslator<DOC, T> {
 
     private final Injector injector;
+
     private final GeneratorFunction<DOC, T> creator;
+
     private final DOC document;
+
     private final boolean generated;
 
-    public SimpleTranslator(
-            Injector injector,
-            DOC document,
-            GeneratorFunction<DOC, T> creator,
-            boolean generated) {
-
-        this.creator   = requireNonNull(creator);
-        this.document  = requireNonNull(document);
-        this.injector  = requireNonNull(injector);
+    public SimpleTranslator(Injector injector, DOC document, GeneratorFunction<DOC, T> creator, boolean generated) {
+        this.creator = requireNonNull(creator);
+        this.document = requireNonNull(document);
+        this.injector = requireNonNull(injector);
         this.generated = generated;
     }
 
     @Override
     public File get() {
-        final T generatedClass = creator.generate(document);
-        final File file = File.of(getSupport().baseDirectoryName() + "/"
-            + (isInGeneratedPackage() ? "generated/" : "")
-            + generatedClass.getName() + ".java"
-        );
-
-        file.add(generatedClass);
-        file.call(new AutoImports(getCodeGenerator().getDependencyMgr()));
-        file.call(new AlignTabs<>());
-        return file;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TranslatorSupport<DOC> getSupport() {
-        return new TranslatorSupport<>(injector, document);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DOC getDocument() {
-        return document;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isInGeneratedPackage() {
-        return generated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Generator getCodeGenerator() {
-        return Generator.forJava();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onMake(BiConsumer<File, Builder<T>> action) {
-        // This implementation doesn't use listeners.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<BiConsumer<File, Builder<T>>> listeners() {
-        return Stream.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

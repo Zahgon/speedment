@@ -27,6 +27,6 @@ final class SqliteConnectionUrlGenerator implements ConnectionUrlGenerator {
 
     @Override
     public String from(Dbms dbms) {
-        return "jdbc:sqlite:" + dbms.getLocalPath().orElse(":memory:");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

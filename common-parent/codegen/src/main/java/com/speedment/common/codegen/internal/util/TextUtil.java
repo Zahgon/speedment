@@ -29,16 +29,22 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  */
 public final class TextUtil {
-    private TextUtil() { }
+
+    private TextUtil() {
+    }
 
     private static final Pattern WORDS = Pattern.compile("[\\s]+");
-    private static final Pattern JAVADOC_WORDS = Pattern.compile("[ ]+"); // Text within html tags "pre" are treated as one "word"
+
+    // Text within html tags "pre" are treated as one "word"
+    private static final Pattern JAVADOC_WORDS = Pattern.compile("[ ]+");
+
     private static final String NL = "\n";
+
     private static final int JAVA_DOC_WIDTH = 74;
+
     private static final Set<String> JAVA_DOC_SINGLE_LINE_WORDS = Collections.unmodifiableSet(Stream.of("<p>").collect(Collectors.toSet()));
 
     /**
@@ -49,8 +55,7 @@ public final class TextUtil {
      * @return a Stream of the words in the given text
      */
     public static Stream<String> wordsOf(String text) {
-        requireNonNull(text);
-        return WORDS.splitAsStream(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,8 +67,7 @@ public final class TextUtil {
      * @return a String formatted so it will fit in a box with the given width
      */
     public static String formatTextBox(String text, int width) {
-        requireNonNull(text);
-        return formatTextBox(text, width, WORDS, Collections.emptySet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,36 +82,7 @@ public final class TextUtil {
      * @return a String formatted so it will fit in a box with the given width
      */
     public static String formatTextBox(String text, int width, Pattern splitter, Set<String> singleRowers) {
-        requireNonNulls(text, splitter);
-        requireNonNullElements(singleRowers);
-
-        final StringBuilder sb = new StringBuilder();
-        final AtomicInteger col = new AtomicInteger();
-        
-        splitter.splitAsStream(text)
-            .map(w -> w.replace("\t", Formatting.tab()))
-            .forEachOrdered(w -> {
-                final int wordLen = w.length() - Math.max(w.lastIndexOf('\n'), 0);
-                
-                if (singleRowers.contains(w)) {
-                    sb.append(NL);
-                    sb.append(w);
-                    sb.append(NL);
-                    col.set(0);
-                } else {
-                    if (col.get() + wordLen >= width) {
-                        sb.append(NL);
-                        col.set(0);
-                    } else if (col.get() > 0) {
-                        sb.append(" ");
-                        col.incrementAndGet();
-                    }
-                    sb.append(w);
-                    col.getAndAdd(wordLen);
-                }
-            });
-        
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,113 +94,95 @@ public final class TextUtil {
      * Doc header
      */
     public static String formatJavaDocBox(String text) {
-        requireNonNull(text);
-        return formatTextBox(text, JAVA_DOC_WIDTH, JAVADOC_WORDS, JAVA_DOC_SINGLE_LINE_WORDS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a string of the specified length where the substring is located
      * in the middle, padded with spaces on both sides. If uneven, an extra
-     * space will be added to the right side. If the specified 
+     * space will be added to the right side. If the specified
      * {@code totalWidth} is less than the length of the substring, the
      * substring is returned but with the overflowing characters removed.
-     * 
+     *
      * @param substring   the substring to align
      * @param totalWidth  the width of the returned string
      * @return            the padded string
      */
     public static String alignCenter(String substring, int totalWidth) {
-        return alignCenter(substring, totalWidth, ' ');
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
- 
+
     /**
      * Returns a string of the specified length where the substring is located
      * in the middle, padded with a character on both sides. If uneven, an extra
-     * space will be added to the right side. If the specified 
+     * space will be added to the right side. If the specified
      * {@code totalWidth} is less than the length of the substring, the
      * substring is returned but with the overflowing characters removed.
-     * 
+     *
      * @param substring   the substring to align
      * @param totalWidth  the width of the returned string
      * @param fill        the character to use for padding
      * @return            the padded string
      */
     public static String alignCenter(String substring, int totalWidth, char fill) {
-        if (substring.length() > totalWidth) {
-            return substring.substring(0, totalWidth);
-        } else {
-            final double padding = (totalWidth - substring.length()) / 2d;
-            final int left  = (int) Math.floor(padding);
-            final int right = (int) Math.ceil(padding);
-            return repeat("" + fill, left) + substring + repeat("" + fill, right);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns a string of the specified length where the substring is located
-     * to the left, padded spaces on the right. If the specified 
+     * to the left, padded spaces on the right. If the specified
      * {@code totalWidth} is less than the length of the substring, the
      * substring is returned but with the overflowing characters removed.
-     * 
+     *
      * @param substring   the substring to align
      * @param totalWidth  the width of the returned string
      * @return            the padded string
      */
     public static String alignLeft(String substring, int totalWidth) {
-        return alignLeft(substring, totalWidth, ' ');
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a string of the specified length where the substring is located
-     * to the left, padded with a character on the right. If the specified 
+     * to the left, padded with a character on the right. If the specified
      * {@code totalWidth} is less than the length of the substring, the
      * substring is returned but with the overflowing characters removed.
-     * 
+     *
      * @param substring   the substring to align
      * @param totalWidth  the width of the returned string
      * @param fill        the character to use for padding
      * @return            the padded string
      */
     public static String alignLeft(String substring, int totalWidth, char fill) {
-        if (substring.length() > totalWidth) {
-            return substring.substring(0, totalWidth);
-        } else {
-            return substring + repeat("" + fill, totalWidth - substring.length());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a string of the specified length where the substring is located
-     * to the right, padded with spaces on the left. If the specified 
+     * to the right, padded with spaces on the left. If the specified
      * {@code totalWidth} is less than the length of the substring, the
      * substring is returned but with the overflowing characters removed.
-     * 
+     *
      * @param substring   the substring to align
      * @param totalWidth  the width of the returned string
      * @return            the padded string
      */
     public static String alignRight(String substring, int totalWidth) {
-        return alignRight(substring, totalWidth, ' ');
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns a string of the specified length where the substring is located
-     * to the right, padded with a character on the left. If the specified 
+     * to the right, padded with a character on the left. If the specified
      * {@code totalWidth} is less than the length of the substring, the
      * substring is returned but with the overflowing characters removed.
-     * 
+     *
      * @param substring   the substring to align
      * @param totalWidth  the width of the returned string
      * @param fill        the character to use for padding
      * @return            the padded string
      */
     public static String alignRight(String substring, int totalWidth, char fill) {
-        if (substring.length() > totalWidth) {
-            return substring.substring(0, totalWidth);
-        } else {
-            return repeat("" + fill, totalWidth - substring.length()) + substring;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-
 }

@@ -20,7 +20,6 @@ import com.speedment.common.codegen.internal.util.Copier;
 import com.speedment.common.codegen.model.Value;
 import com.speedment.common.codegen.model.trait.HasCopy;
 import com.speedment.common.codegen.model.value.InvocationValue;
-
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,6 +35,7 @@ public final class InvocationValueImpl implements InvocationValue {
     private final List<Value<?>> args;
 
     private Type type;
+
     private String value;
 
     public InvocationValueImpl() {
@@ -43,63 +43,48 @@ public final class InvocationValueImpl implements InvocationValue {
     }
 
     private InvocationValueImpl(InvocationValue prototype) {
-        args  = Copier.copy(prototype.getValues(), HasCopy::copy);
-        type  = prototype.getType();
+        args = Copier.copy(prototype.getValues(), HasCopy::copy);
+        type = prototype.getType();
         value = prototype.getValue();
     }
 
     @Override
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InvocationValue setValue(String value) {
-        this.value = value;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InvocationValue set(Type type) {
-        this.type = type;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Value<?>> getValues() {
-        return args;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Value<String> copy() {
-        return new InvocationValueImpl(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof InvocationValue)) return false;
-
-        final InvocationValue that = (InvocationValue) o;
-        return args.equals(that.getValues())
-            && (getType() != null
-            ? getType().equals(that.getType())
-            : that.getType() == null
-        ) && (getValue() != null
-            ? getValue().equals(that.getValue())
-            : that.getValue() == null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = args.hashCode();
-        result = 31 * result + (getType() != null ? getType().hashCode() : 0);
-        result = 31 * result + (getValue() != null ? getValue().hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

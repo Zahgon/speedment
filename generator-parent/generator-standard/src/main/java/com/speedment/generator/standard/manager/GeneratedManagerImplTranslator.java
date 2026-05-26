@@ -20,7 +20,6 @@ import static com.speedment.common.codegen.constant.DefaultAnnotationUsage.OVERR
 import static com.speedment.generator.standard.internal.util.GenerateMethodBodyUtil.generateFields;
 import static java.util.Comparator.comparing;
 import static java.util.stream.Collectors.joining;
-
 import com.speedment.common.codegen.constant.DefaultType;
 import com.speedment.common.codegen.constant.SimpleParameterizedType;
 import com.speedment.common.codegen.model.Class;
@@ -38,18 +37,17 @@ import com.speedment.runtime.config.trait.HasColumn;
 import com.speedment.runtime.config.trait.HasEnabled;
 import com.speedment.runtime.core.manager.AbstractManager;
 import com.speedment.runtime.core.manager.AbstractViewManager;
-
 import java.util.Optional;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Emil Forslund
  * @since 2.3.0
  */
 public final class GeneratedManagerImplTranslator extends AbstractEntityAndManagerTranslator<Class> {
 
     private static final String FIELDS_METHOD = "fields";
+
     private static final String PRIMARY_KEYS_FIELDS_METHOD = "primaryKeyFields";
 
     public GeneratedManagerImplTranslator(Injector injector, Table table) {
@@ -58,77 +56,21 @@ public final class GeneratedManagerImplTranslator extends AbstractEntityAndManag
 
     @Override
     protected Class makeCodeGenModel(File file) {
-
-        return newBuilder(file, getSupport().generatedManagerImplName())
-            ////////////////////////////////////////////////////////////////////
-            // The table specific methods.                                    //
-            ////////////////////////////////////////////////////////////////////
-            .forEveryTable((clazz, table) -> {
-                file.add(Import.of(getSupport().managerType()));
-                file.add(Import.of(getSupport().entityImplType()));
-
-                clazz
-                    .public_()
-                    .abstract_()
-                    .setSupertype(SimpleParameterizedType.create(
-                        table.isView()
-                        ? AbstractViewManager.class
-                        : AbstractManager.class,
-                        getSupport().entityType()
-                    ))
-                    .add(getSupport().generatedManagerType())
-                    .add(Field.of("tableIdentifier", SimpleParameterizedType.create(TableIdentifier.class, getSupport().entityType())).private_().final_())
-                    .add(Constructor.of().protected_()
-                        .add("this.tableIdentifier = " + TableIdentifier.class.getSimpleName() + ".of("
-                            + Stream.of(getSupport().dbmsOrThrow().getId(), getSupport().schemaOrThrow().getId(), getSupport().tableOrThrow().getId())
-                                .map(s -> "\"" + s + "\"").collect(joining(", "))
-                            + ");")
-                    )
-                    .add(Method.of("create", SimpleParameterizedType.create(getSupport().entityType()))
-                        .public_().add(OVERRIDE)
-                        .add("return new " + getSupport().entityImplName() + "();")
-                    )
-                    .add(Method.of("getTableIdentifier", SimpleParameterizedType.create(TableIdentifier.class, getSupport().entityType()))
-                        .public_().add(OVERRIDE)
-                        .add("return tableIdentifier;")
-                    )
-                    .add(
-                        Method.of(FIELDS_METHOD,
-                            DefaultType.stream(
-                                SimpleParameterizedType.create(
-                                    com.speedment.runtime.field.Field.class,
-                                    getSupport().entityType()
-                                )
-                            )
-                        )
-                            .public_().add(OVERRIDE)
-                            .add("return " + getSupport().managerName() + ".FIELDS.stream();")
-                    )
-                    .add(generateFields(getSupport(), file, PRIMARY_KEYS_FIELDS_METHOD,
-                        () -> table.primaryKeyColumns()
-                            .sorted(comparing(PrimaryKeyColumn::getOrdinalPosition))
-                            .filter(HasEnabled::test)
-                            .map(HasColumn::findColumn)
-                            .filter(Optional::isPresent)
-                            .map(Optional::get)
-                    ));
-            })
-            .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getJavadocRepresentText() {
-        return "The generated base implementation for the manager of every {@link "
-            + getSupport().entityType().getTypeName() + "} entity.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getClassOrInterfaceName() {
-        return getSupport().generatedManagerImplName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isInGeneratedPackage() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

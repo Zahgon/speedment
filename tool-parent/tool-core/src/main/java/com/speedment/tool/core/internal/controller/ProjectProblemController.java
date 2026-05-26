@@ -37,48 +37,42 @@ import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 import javafx.util.Callback;
-
 import java.io.File;
 import java.net.URL;
 import java.util.ResourceBundle;
 
 public final class ProjectProblemController implements Initializable {
-    
-    @FXML private ListView<Issue> lstProjectProblems;
-    @FXML private TextFlow txtDescription;
-    @FXML private Button btnClose;
-    @FXML private Button btnProceed;
-    
+
+    @FXML
+    private ListView<Issue> lstProjectProblems;
+
+    @FXML
+    private TextFlow txtDescription;
+
+    @FXML
+    private Button btnClose;
+
+    @FXML
+    private Button btnProceed;
+
     private final ObservableList<Issue> issues;
+
     private final BooleanExpression hasErrors;
 
-    @Inject public ConfigFileHelper configFileHelper;
-    @Inject public IssueComponent issueComponent;
-    
-    public ProjectProblemController(){
+    @Inject
+    public ConfigFileHelper configFileHelper;
+
+    @Inject
+    public IssueComponent issueComponent;
+
+    public ProjectProblemController() {
         issues = FXCollections.observableArrayList();
         hasErrors = Bindings.isNotEmpty(issues.filtered(issue -> issue.getLevel() == Issue.Level.ERROR));
     }
-    
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        Bindings.bindContent(issues, issueComponent.getIssues());
-        
-        lstProjectProblems.setItems(issues);
-        lstProjectProblems.setCellFactory(listViewListCellCallback());
-        lstProjectProblems.getSelectionModel().selectedItemProperty().addListener((ov, oldValue, newValue) -> {
-            txtDescription.getChildren().clear();
-            if( newValue != null ) {
-                txtDescription.getChildren().addAll( new Text(newValue.getDescription() ) );
-            }
-        });
-
-        btnClose.setOnAction(ev -> closeWindow() );
-        
-        btnProceed.setOnAction(ev -> closeWindowAndGenerate());
-        btnProceed.disableProperty().bind(hasErrors);
-        //We need to attach a scene listener somewhere, so this button will do
-        btnProceed.sceneProperty().addListener(sceneChangeListener());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ChangeListener<Scene> sceneChangeListener() {
@@ -88,9 +82,7 @@ public final class ProjectProblemController implements Initializable {
                 if (window != null) {
                     window.setOnCloseRequest(ev -> closeWindow());
                 } else {
-                    newVal.windowProperty().addListener((ob, oldW, newW) ->
-                        newW.setOnCloseRequest(ev -> closeWindow())
-                    );
+                    newVal.windowProperty().addListener((ob, oldW, newW) -> newW.setOnCloseRequest(ev -> closeWindow()));
                 }
             }
         };
@@ -98,22 +90,10 @@ public final class ProjectProblemController implements Initializable {
 
     private Callback<ListView<Issue>, ListCell<Issue>> listViewListCellCallback() {
         return (ListView<Issue> param) -> new ListCell<Issue>() {
+
             @Override
             protected void updateItem(Issue item, boolean empty) {
-                super.updateItem(item, empty);
-                if (item != null) {
-                    setText(item.getLevel() + " - " + item.getTitle());
-                    Issue.Level i = item.getLevel();
-                    if (i == Issue.Level.ERROR) {
-                        setTextFill(Color.RED);
-
-                    } else if (i == Issue.Level.WARNING) {
-                        setTextFill(Color.DARKORANGE);
-
-                    }
-                } else {
-                    setText("");
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
     }
@@ -126,7 +106,7 @@ public final class ProjectProblemController implements Initializable {
         configFileHelper.generateSources();
         closeWindow();
     }
-    
+
     private void closeWindow() {
         issueComponent.clear();
         final Stage stage = (Stage) btnClose.getScene().getWindow();

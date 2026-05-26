@@ -21,7 +21,6 @@ import com.speedment.tool.actions.ProjectTreeComponent;
 import com.speedment.tool.actions.internal.menues.ToggleExpandedActionImpl;
 import com.speedment.tool.actions.menues.ToggleExpandedAction;
 import com.speedment.tool.actions.menues.ToggleTablesEnabledAction;
-
 import static com.speedment.common.injector.State.RESOLVED;
 
 /**
@@ -40,6 +39,6 @@ public final class DelegateExpandedAction implements ToggleExpandedAction {
 
     @ExecuteBefore(RESOLVED)
     public void installMenuItems(ProjectTreeComponent projectTree) {
-        inner.installMenuItems(projectTree);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

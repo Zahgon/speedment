@@ -42,7 +42,6 @@ public enum NullOrder {
     }
 
     public NullOrder reversed() {
-        return REVERSED_MAP.get(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

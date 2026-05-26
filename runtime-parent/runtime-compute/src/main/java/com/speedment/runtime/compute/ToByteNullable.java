@@ -27,7 +27,6 @@ import com.speedment.runtime.compute.internal.expression.OrElseGetUtil;
 import com.speedment.runtime.compute.internal.expression.OrElseThrowUtil;
 import com.speedment.runtime.compute.internal.expression.OrElseUtil;
 import com.speedment.runtime.compute.trait.*;
-
 import java.util.function.Function;
 
 /**
@@ -43,19 +42,7 @@ import java.util.function.Function;
  * @since 3.1.0
  */
 @FunctionalInterface
-public interface ToByteNullable<T>
-extends Expression<T>,
-        ToByteFunction<T>,
-        ToNullable<T, Byte, ToByte<T>>,
-        HasAbs<ToByteNullable<T>>,
-        HasSign<ToByteNullable<T>>,
-        HasSqrt<ToDoubleNullable<T>>,
-        HasNegate<ToByteNullable<T>>,
-        HasMapToDoubleIfPresent<T, ByteToDoubleFunction>,
-        HasMapIfPresent<T, ByteUnaryOperator, ToByteNullable<T>>,
-        HasHash<T>,
-        HasCompare<T>,
-        HasCompose<T> {
+public interface ToByteNullable<T> extends Expression<T>, ToByteFunction<T>, ToNullable<T, Byte, ToByte<T>>, HasAbs<ToByteNullable<T>>, HasSign<ToByteNullable<T>>, HasSqrt<ToDoubleNullable<T>>, HasNegate<ToByteNullable<T>>, HasMapToDoubleIfPresent<T, ByteToDoubleFunction>, HasMapIfPresent<T, ByteUnaryOperator, ToByteNullable<T>>, HasHash<T>, HasCompare<T>, HasCompose<T> {
 
     /**
      * Returns a typed {@code ToByteNullable<T>} using the provided
@@ -70,163 +57,76 @@ extends Expression<T>,
      * {@code null}
      */
     static <T> ToByteNullable<T> of(Function<T, Byte> lambda) {
-        if (lambda instanceof ToByteNullable) {
-            return (ToByteNullable<T>) lambda;
-        } else {
-            return lambda::apply;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     default ExpressionType expressionType() {
-        return ExpressionType.BYTE_NULLABLE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default byte applyAsByte(T object) {
-        return apply(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToByte<T> orThrow() {
-        return OrElseThrowUtil.byteOrElseThrow(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToByte<T> orElseGet(ToByte<T> getter) {
-        return OrElseGetUtil.byteOrElseGet(this, getter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToByte<T> orElse(Byte value) {
-        return OrElseUtil.byteOrElse(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToByteNullable<T> abs() {
-        return Expressions.absOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToByteNullable<T> negate() {
-        return Expressions.negateOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToByteNullable<T> sign() {
-        return Expressions.signOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDoubleNullable<T> sqrt() {
-        return Expressions.sqrtOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDoubleNullable<T> mapToDoubleIfPresent(ByteToDoubleFunction mapper) {
-        final ToByteNullable<T> delegate = this;
-        return new ToDoubleNullable<T>() {
-            @Override
-            public Double apply(T object) {
-                return delegate.isNull(object) ? null
-                    : mapper.applyAsDouble(delegate.applyAsByte(object));
-            }
-
-            @Override
-            public double applyAsDouble(T object) {
-                return mapper.applyAsDouble(delegate.applyAsByte(object));
-            }
-
-            @Override
-            public ToDouble<T> orElseGet(ToDouble<T> getter) {
-                return object -> delegate.isNull(object)
-                    ? getter.applyAsDouble(object)
-                    : mapper.applyAsDouble(delegate.applyAsByte(object));
-            }
-
-            @Override
-            public ToDouble<T> orElse(Double value) {
-                return object -> delegate.isNull(object)
-                    ? value
-                    : mapper.applyAsDouble(delegate.applyAsByte(object));
-            }
-
-            @Override
-            public boolean isNull(T object) {
-                return delegate.isNull(object);
-            }
-
-            @Override
-            public boolean isNotNull(T object) {
-                return delegate.isNotNull(object);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToByteNullable<T> mapIfPresent(ByteUnaryOperator mapper) {
-        final ToByteNullable<T> delegate = this;
-        return new ToByteNullable<T>() {
-            @Override
-            public Byte apply(T object) {
-                return delegate.isNull(object) ? null
-                    : mapper.applyAsByte(delegate.applyAsByte(object));
-            }
-
-            @Override
-            public byte applyAsByte(T object) {
-                return mapper.applyAsByte(delegate.applyAsByte(object));
-            }
-
-            @Override
-            public ToByte<T> orElseGet(ToByte<T> getter) {
-                return object -> delegate.isNull(object)
-                    ? getter.applyAsByte(object)
-                    : mapper.applyAsByte(delegate.applyAsByte(object));
-            }
-
-            @Override
-            public ToByte<T> orElse(Byte value) {
-                return object -> delegate.isNull(object)
-                    ? value
-                    : mapper.applyAsByte(delegate.applyAsByte(object));
-            }
-
-            @Override
-            public boolean isNull(T object) {
-                return delegate.isNull(object);
-            }
-
-            @Override
-            public boolean isNotNull(T object) {
-                return delegate.isNotNull(object);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default long hash(T object) {
-        return isNull(object) ? 0 : applyAsByte(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int compare(T first, T second) {
-        if (isNull(first)) {
-            return isNull(second) ? 0 : 1;
-        } else if (isNull(second)) {
-            return -1;
-        } else {
-            return Byte.compare(
-                applyAsByte(first),
-                applyAsByte(second)
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <V> ToByteNullable<V> compose(Function<? super V, ? extends T> before) {
-        @SuppressWarnings("unchecked")
-        final Function<V, T> casted = (Function<V, T>) before;
-        return ComposedUtil.composeToByteNullable(casted, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

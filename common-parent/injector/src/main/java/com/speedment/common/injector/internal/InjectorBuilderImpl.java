@@ -32,7 +32,6 @@ import com.speedment.common.injector.internal.util.ReflectionUtil;
 import com.speedment.common.logger.Level;
 import com.speedment.common.logger.Logger;
 import com.speedment.common.logger.LoggerManager;
-
 import java.io.File;
 import java.lang.reflect.*;
 import java.nio.file.Path;
@@ -43,7 +42,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
-
 import static com.speedment.common.injector.internal.util.InjectorUtil.findIn;
 import static com.speedment.common.injector.internal.util.PrintUtil.HORIZONTAL_LINE;
 import static com.speedment.common.injector.internal.util.PrintUtil.limit;
@@ -58,21 +56,29 @@ import static java.util.stream.Collectors.*;
 
 /**
  * Default implementation of the {@link InjectorBuilder}-interface.
- * 
+ *
  * @author Emil Forslund
  * @since  1.2.0
  */
 public final class InjectorBuilderImpl implements InjectorBuilder {
 
     public static final Logger INTERNAL_LOGGER = LoggerManager.getLogger(InjectorBuilderImpl.class);
-    private static final Object UNINSTANTIATED = new Object(); // Used as a marker of an Object that is not yet created
+
+    // Used as a marker of an Object that is not yet created
+    private static final Object UNINSTANTIATED = new Object();
 
     private final ClassLoader classLoader;
+
     private final Map<String, List<Injectable<?>>> injectables;
+
     private final List<ExecutionBuilder<?>> executions;
+
     private final Map<String, String> overriddenParams;
+
     private final Deque<InjectorProxy> proxies;
+
     private final Map<Class<?>, InjectorProxy> proxyCache;
+
     private Path configFileLocation;
 
     InjectorBuilderImpl() {
@@ -89,16 +95,15 @@ public final class InjectorBuilderImpl implements InjectorBuilder {
 
     private InjectorBuilderImpl(ClassLoader classLoader, Set<Class<?>> injectables) {
         requireNonNull(injectables);
-
-        this.classLoader        = requireNonNull(classLoader);
-        this.injectables        = new LinkedHashMap<>();
-        this.executions         = new LinkedList<>();
-        this.overriddenParams   = new HashMap<>();
-        this.proxies            = new LinkedList<>();
-        this.proxyCache         = new HashMap<>();
+        this.classLoader = requireNonNull(classLoader);
+        this.injectables = new LinkedHashMap<>();
+        this.executions = new LinkedList<>();
+        this.overriddenParams = new HashMap<>();
+        this.proxies = new LinkedList<>();
+        this.proxyCache = new HashMap<>();
         this.configFileLocation = Paths.get("settings.properties");
-
-        withInjectorProxy(new StandardInjectorProxy()); // Use this as default proxy
+        // Use this as default proxy
+        withInjectorProxy(new StandardInjectorProxy());
         injectables.forEach(this::withComponent);
     }
 
@@ -107,32 +112,29 @@ public final class InjectorBuilderImpl implements InjectorBuilder {
         if (!(toCopy instanceof InjectorBuilderImpl)) {
             throw new UnsupportedOperationException("Unable to copy " + toCopy.getClass() + " because only " + InjectorBuilderImpl.class.getSimpleName() + " is supported.");
         }
-        final InjectorBuilderImpl other = (InjectorBuilderImpl)toCopy;
-        this.classLoader        = other.classLoader;
-        this.injectables        = new LinkedHashMap<>(other.injectables);
-        this.executions         = new LinkedList<>(other.executions);
-        this.overriddenParams   = new HashMap<>(other.overriddenParams);
-        this.proxies            = new LinkedList<>(other.proxies);
-        this.proxyCache         = new HashMap<>(); // Do not copy the other.proxyCache
+        final InjectorBuilderImpl other = (InjectorBuilderImpl) toCopy;
+        this.classLoader = other.classLoader;
+        this.injectables = new LinkedHashMap<>(other.injectables);
+        this.executions = new LinkedList<>(other.executions);
+        this.overriddenParams = new HashMap<>(other.overriddenParams);
+        this.proxies = new LinkedList<>(other.proxies);
+        // Do not copy the other.proxyCache
+        this.proxyCache = new HashMap<>();
         this.configFileLocation = other.configFileLocation;
     }
 
     @Override
     public InjectorBuilder withComponent(Class<?> injectableType) {
-        requireNonNull(injectableType);
-        return withComponentAndSupplier(injectableType, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> InjectorBuilder withComponent(Class<T> injectableType, Supplier<T> instanceSupplier) {
-        requireNonNull(injectableType);
-        requireNonNull(instanceSupplier);
-        return withComponentAndSupplier(injectableType, instanceSupplier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T> InjectorBuilder withComponentAndSupplier(Class<T> injectableType, Supplier<T> instanceSupplier) {
         requireNonNull(injectableType);
-
         // This is the only way to inject InjectorProxies via bundles for example
         if (InjectorProxy.class.isAssignableFrom(injectableType)) {
             final InjectorProxy injectorProxy;
@@ -143,214 +145,70 @@ public final class InjectorBuilderImpl implements InjectorBuilder {
             }
             withInjectorProxy(injectorProxy);
         }
-
         final Injectable<T> injectable = new Injectable<>(injectableType, instanceSupplier);
-
         // Append the class itself under its own name
         appendInjectable(injectableType.getName(), injectable, true);
-
         // Append the class under its InjectKey(s) (if any)
-        traverseAncestors(injectableType)
-            .filter(c -> c.isAnnotationPresent(InjectKey.class))
-            .map(c -> c.getAnnotation(InjectKey.class))
-            .forEachOrdered(key -> appendInjectable(key.value().getName(), injectable, key.overwrite()));
-
+        traverseAncestors(injectableType).filter(c -> c.isAnnotationPresent(InjectKey.class)).map(c -> c.getAnnotation(InjectKey.class)).forEachOrdered(key -> appendInjectable(key.value().getName(), injectable, key.overwrite()));
         return this;
     }
 
     @Override
     public InjectorBuilder withBundle(Class<? extends InjectBundle> bundleClass) {
-        final InjectBundle bundle = newInstance(bundleClass);
-        bundle.injectables().forEachOrdered(this::withComponent);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InjectorBuilder withInjectorProxy(InjectorProxy injectorProxy) {
-        requireNonNull(injectorProxy);
-        proxies.addFirst(injectorProxy);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InjectorBuilder withConfigFileLocation(Path configFile) {
-        this.configFileLocation = requireNonNull(configFile);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InjectorBuilder withParam(String name, String value) {
-        overriddenParams.put(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> InjectorBuilder before(ExecutionBuilder<T> executionBuilder) {
-        executions.add(requireNonNull(executionBuilder));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Injector build() throws InstantiationException {
-
-        // Load settings
-        final File configFile = configFileLocation.toFile();
-        final Properties properties = loadProperties(INTERNAL_LOGGER, configFile);
-        overriddenParams.forEach(properties::setProperty);
-
-        final Set<Class<?>> allInjectableTypes = unmodifiableSet(
-            injectables.values().stream()
-                .flatMap(List::stream)
-                .map(Injectable::get)
-                .collect(toSet())
-        );
-
-        final Set<Injectable<?>> injectablesSet = unmodifiableSet(
-            injectables.values().stream()
-                .flatMap(List::stream)
-                .collect(toCollection((Supplier<Set<Injectable<?>>>) LinkedHashSet::new))
-        );
-
-        final DependencyGraph graph = DependencyGraph.create(injectablesSet.stream().map(Injectable::get), this::proxyFor);
-
-        // Create a pre-configured map so that the instance order can
-        // be retained regardless of actual instantiation order, #788
-        final Map<Class<?>, Object> instanceMap = injectablesSet.stream()
-            .map(Injectable::get)
-            .collect(toMap(
-                Function.identity(),
-                i -> UNINSTANTIATED,
-                (a, b) -> a,
-                LinkedHashMap::new
-            ));
-
-        INTERNAL_LOGGER.debug(String.format("Creating %d injectable instances.", injectablesSet.size()));
-
-        INTERNAL_LOGGER.debug(HORIZONTAL_LINE);
-
-        // Create an instance of every injectable type
-        final Set<Injectable<?>> injectablesLeft = new LinkedHashSet<>(injectablesSet);
-        while (!injectablesLeft.isEmpty()) {
-            tryToCreateInstances(properties, allInjectableTypes, instanceMap, injectablesLeft);
-        }
-
-        final LinkedList<Object> instances = instancesSoFarInReversedOrder(instanceMap);
-
-        instanceMap.clear(); // We are done with the map...
-
-        // Build the Injector
-        final Injector injector = new InjectorImpl(
-            injectablesSet,
-            unmodifiableList(instances),
-            properties,
-            classLoader,
-            graph,
-            this
-        );
-        
-        // Create ClassMapper
-        final ClassMapper classMapper = new ClassMapper() {
-            @Override
-            public <T> T apply(Class<T> type) {
-                return findIn(
-                    type, 
-                    injector, 
-                    instances,
-                    true // Required = true
-                );
-            }
-
-            @Override
-            public <T> T applyOrNull(Class<T> type) {
-                return findIn(
-                    type,
-                    injector,
-                    instances,
-                    false
-                );
-            }
-        };
-
-        // Make sure annotations are used correctly
-        instances.forEach(this::assertAnnotationsCorrect);
-
-        // Set the auto-injected fields
-        instances.forEach(instance -> setAutoInjectedFields(instance, instances, injector));
-        
-        // Build explicit executions and add them to the graph
-        executions.stream()
-            .map(builder -> builder.build(graph))
-            .forEachOrdered(execution -> {
-                final DependencyNode node = graph.get(execution.getType());
-                node.getExecutions().add(execution);
-            });
-
-        final AtomicBoolean hasAnythingChanged = new AtomicBoolean();
-        final AtomicInteger nextState = new AtomicInteger(0);
-
-        // Go through every state up and including STARTED.
-        while (nextState.get() <= State.STARTED.ordinal()) {
-            handleNextState(graph, instances, injector, classMapper, hasAnythingChanged, nextState);
-        }
-
-        INTERNAL_LOGGER.debug(HORIZONTAL_LINE);
-        INTERNAL_LOGGER.debug(
-            "| %-79s |",
-            "All " + instances.size() + " components have been configured!"
-        );
-        INTERNAL_LOGGER.debug(HORIZONTAL_LINE);
-
-        return injector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void handleNextState(DependencyGraph graph, LinkedList<Object> instances, Injector injector, ClassMapper classMapper, AtomicBoolean hasAnythingChanged, AtomicInteger nextState) {
-        Set<DependencyNode> unfinished;// Get a set of the nodes that has not yet reached that state,
+        // Get a set of the nodes that has not yet reached that state,
+        Set<DependencyNode> unfinished;
         // and operate upon it until it is empty
-        while (!(unfinished = graph.nodes()
-            .filter(n -> n.getCurrentState().ordinal() < nextState.get())
-            .collect(toSet())).isEmpty()) {
-
+        while (!(unfinished = graph.nodes().filter(n -> n.getCurrentState().ordinal() < nextState.get()).collect(toSet())).isEmpty()) {
             hasAnythingChanged.set(false);
-
             unfinished.forEach(n -> {
                 // Determine the next state of this node.
                 final State state = n.getCurrentState().next();
-
                 // Check if all its dependencies have been satisfied.
                 if (n.canBe(state)) {
-
                     INTERNAL_LOGGER.debug(HORIZONTAL_LINE);
-
                     // Retrieve the instance for that node
-                    final Object instance = findIn(
-                        n.getRepresentedType(),
-                        injector,
-                        instances,
-                        false
-                    );
+                    final Object instance = findIn(n.getRepresentedType(), injector, instances, false);
                     // Execute all the executions for the next step.
-                    n.getExecutions().stream()
-                        .filter(e -> e.getState() == state)
-                        .map(exec -> {
-                            @SuppressWarnings("unchecked")
-                            final Execution<Object> casted =
-                                (Execution<Object>) exec;
-                            return casted;
-                        })
-                        .forEach(exec -> executionHandler(graph, classMapper, instance, exec));
-
+                    n.getExecutions().stream().filter(e -> e.getState() == state).map(exec -> {
+                        @SuppressWarnings("unchecked")
+                        final Execution<Object> casted = (Execution<Object>) exec;
+                        return casted;
+                    }).forEach(exec -> executionHandler(graph, classMapper, instance, exec));
                     // Update its state to the new state.
                     n.setState(state);
                     hasAnythingChanged.set(true);
-
-                    INTERNAL_LOGGER.debug(
-                        "| %-66s %12s |",
-                        limit(n.getRepresentedType().getSimpleName(), 66),
-                        limit(state.name(), 12)
-                    );
+                    INTERNAL_LOGGER.debug("| %-66s %12s |", limit(n.getRepresentedType().getSimpleName(), 66), limit(state.name(), 12));
                 }
             });
-
             // The set was not empty when we entered the 'while' clause,
             // and yet nothing has changed. This means that we are stuck
             // in an infinite loop.
@@ -358,7 +216,6 @@ public final class InjectorBuilderImpl implements InjectorBuilder {
                 throw new IllegalStateException("The injector appears to be stuck in an infinite loop.");
             }
         }
-
         // Every node has reached the desired state.
         // Begin working with the next state.
         nextState.incrementAndGet();
@@ -367,28 +224,16 @@ public final class InjectorBuilderImpl implements InjectorBuilder {
     private void executionHandler(DependencyGraph graph, ClassMapper classMapper, Object instance, Execution<Object> exec) {
         // We might want to log exactly which steps we
         // have completed.
-        if (INTERNAL_LOGGER.getLevel()
-            .isEqualOrLowerThan(Level.DEBUG)) {
-
-            INTERNAL_LOGGER.debug(
-                "| -> %-76s |",
-                limit(exec.toString(), 76)
-            );
+        if (INTERNAL_LOGGER.getLevel().isEqualOrLowerThan(Level.DEBUG)) {
+            INTERNAL_LOGGER.debug("| -> %-76s |", limit(exec.toString(), 76));
         }
-
         try {
             if (!exec.invoke(instance, classMapper)) {
                 final MissingArgumentStrategy i = exec.getMissingArgumentStrategy();
                 if (i == MissingArgumentStrategy.THROW_EXCEPTION) {
-                    throw new InjectorException(format(
-                        "The injector could not invoke the method '%s' " +
-                            "before state '%s' since one of the parameters is not available.",
-                        exec.getName(), exec.getState()));
+                    throw new InjectorException(format("The injector could not invoke the method '%s' " + "before state '%s' since one of the parameters is not available.", exec.getName(), exec.getState()));
                 } else if (i == MissingArgumentStrategy.SKIP_INVOCATION && INTERNAL_LOGGER.getLevel().isEqualOrLowerThan(Level.DEBUG)) {
-                    INTERNAL_LOGGER.debug(
-                        "|      %-74s |",
-                        limit("(Not invoked due to missing optional dependencies.)", 74)
-                    );
+                    INTERNAL_LOGGER.debug("|      %-74s |", limit("(Not invoked due to missing optional dependencies.)", 74));
                 }
             }
         } catch (final ReflectiveOperationException ex) {
@@ -397,163 +242,58 @@ public final class InjectorBuilderImpl implements InjectorBuilder {
     }
 
     static void throwInjectorException(DependencyGraph graph, Execution<Object> exec, Exception ex) {
-        INTERNAL_LOGGER.error("Exception thrown by method invoked by Injector:");
-        if (ex.getCause() != null) {
-            INTERNAL_LOGGER.error("Exception: " + ex.getCause().getClass().getSimpleName());
-        }
-        INTERNAL_LOGGER.error("Class: " + exec.getType().getName());
-        INTERNAL_LOGGER.error("    @ExecuteBefore(" + exec.getState().name() + ")");
-
-        if (exec instanceof ReflectionExecutionImpl) {
-            final Method method = ((ReflectionExecutionImpl<?>) exec).getMethod();
-            INTERNAL_LOGGER.error(format("   %s %s %s%s",
-                Modifier.toString(method.getModifiers()),
-                method.getReturnType().getSimpleName(),
-                method.getName(),
-                method.getParameterCount() == 0 ? "()" : "("));
-
-            if (method.getParameterCount() > 0) {
-                Stream.of(method.getParameters())
-                    .map(param -> formatParameter(graph, param))
-                    .forEachOrdered(INTERNAL_LOGGER::error);
-                INTERNAL_LOGGER.error("    );");
-            }
-        }
-        throw new InjectorException(ex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String formatParameter(DependencyGraph graph, Parameter param) {
         final Config config = param.getAnnotation(Config.class);
         final WithState withState = param.getAnnotation(WithState.class);
         if (config != null) {
-            return format("        @Config(name=\"%s\", value=\"%s\") %s",
-                config.name(),
-                config.value(),
-                param.getType().getSimpleName()
-            );
+            return format("        @Config(name=\"%s\", value=\"%s\") %s", config.name(), config.value(), param.getType().getSimpleName());
         } else {
-            return format("        %s%s (%s)",
-                withState == null ? "" : format("@WithState(%s) ", withState.value().name()),
-                param.getType().getSimpleName(),
-                graph.getIfPresent(param.getType())
-                    .map(node -> String.format(
-                        "Implemented as: %s, state: %s",
-                        node.getRepresentedType().getSimpleName(),
-                        node.getCurrentState().name()
-                    ))
-                    .orElse("No implementation found")
-            );
+            return format("        %s%s (%s)", withState == null ? "" : format("@WithState(%s) ", withState.value().name()), param.getType().getSimpleName(), graph.getIfPresent(param.getType()).map(node -> String.format("Implemented as: %s, state: %s", node.getRepresentedType().getSimpleName(), node.getCurrentState().name())).orElse("No implementation found"));
         }
     }
 
     private void setAutoInjectedFields(Object instance, LinkedList<Object> instances, Injector injector) {
-        traverseFields(instance.getClass())
-            .filter(f -> f.isAnnotationPresent(Inject.class)
-                      || f.isAnnotationPresent(InjectOrNull.class)
-            )
-            .distinct()
-            .forEachOrdered(field -> {
-                final Object value;
-
-                if (Injector.class.isAssignableFrom(field.getType())) {
-                    value = injector;
-                } else {
-                    try {
-                        value = findIn(
-                            field.getType(),
-                            injector,
-                            instances,
-                            field.isAnnotationPresent(Inject.class)
-                        );
-                    } catch (final IllegalArgumentException ex) {
-                        throw new IllegalArgumentException(String.format(
-                            "The injectable class %s has a member field '%s' " +
-                            "of type %s that could not be resolved in the " +
-                            "Injector. You might be missing a required " +
-                            "InjectBundle or Component. If the field should " +
-                            "not be injected when it doesn't exist, try " +
-                            "solving the problem by removing the " +
-                            "@Inject-annotation from the field and pass it " +
-                            "through an @Inject-annotated constructor " +
-                            "instead, or change the annotation on the field " +
-                            "to @InjectOrNull.",
-                            instance.getClass().getSimpleName(),
-                            field.getName(),
-                            field.getType().getSimpleName()
-                        ), ex);
-                    }
-                }
-
+        traverseFields(instance.getClass()).filter(f -> f.isAnnotationPresent(Inject.class) || f.isAnnotationPresent(InjectOrNull.class)).distinct().forEachOrdered(field -> {
+            final Object value;
+            if (Injector.class.isAssignableFrom(field.getType())) {
+                value = injector;
+            } else {
                 try {
-                    INTERNAL_LOGGER.warn("Setting fields is deprecated: " + field);
-                    set(field, instance, value);
-                } catch (final IllegalAccessException ex) {
-                    throw new InjectorException(
-                        "Could not access field '" + field.getName()
-                            + "' in class '" + field.getDeclaringClass().getName()
-                            + "' of type '" + field.getType()
-                            + "'.", ex
-                    );
+                    value = findIn(field.getType(), injector, instances, field.isAnnotationPresent(Inject.class));
+                } catch (final IllegalArgumentException ex) {
+                    throw new IllegalArgumentException(String.format("The injectable class %s has a member field '%s' " + "of type %s that could not be resolved in the " + "Injector. You might be missing a required " + "InjectBundle or Component. If the field should " + "not be injected when it doesn't exist, try " + "solving the problem by removing the " + "@Inject-annotation from the field and pass it " + "through an @Inject-annotated constructor " + "instead, or change the annotation on the field " + "to @InjectOrNull.", instance.getClass().getSimpleName(), field.getName(), field.getType().getSimpleName()), ex);
                 }
-            });
+            }
+            try {
+                INTERNAL_LOGGER.warn("Setting fields is deprecated: " + field);
+                set(field, instance, value);
+            } catch (final IllegalAccessException ex) {
+                throw new InjectorException("Could not access field '" + field.getName() + "' in class '" + field.getDeclaringClass().getName() + "' of type '" + field.getType() + "'.", ex);
+            }
+        });
     }
 
     private void assertAnnotationsCorrect(Object instance) {
-        traverseMethods(instance.getClass())
-            .filter(m -> m.isAnnotationPresent(ExecuteBefore.class))
-            .forEach(m -> {
-                final ExecuteBefore execute = m.getAnnotation(ExecuteBefore.class);
-                final List<Parameter> errenousParams = Stream.of(m.getParameters())
-                    .filter(p -> p.isAnnotationPresent(WithState.class))
-                    .filter(p -> {
-                        final State paramState = p.getAnnotation(WithState.class).value();
-                        return !(paramState == execute.value()
-                        || (paramState.isBefore(State.STARTED) && paramState.next() == execute.value()));
-                    })
-                    .collect(toList());
-
-                if (!errenousParams.isEmpty()) {
-                    throw new MisusedAnnotationException(format(
-                        "The class %s has an auto-executed method %s(%s) " +
-                        "that should execute just before the instance " +
-                        "enters the %s state, so the parameters must %s " +
-                        "when the method is invoked. Yet, the " +
-                        "@WithState-annotation is present on %d " +
-                        "parameter%s with requested state%s %s.",
-                        instance.getClass().getSimpleName(),
-                        m.getName(),
-                        Stream.of(m.getParameters())
-                            .map(Parameter::getType)
-                            .map(Class::getSimpleName)
-                            .collect(joining(", ")),
-                        execute.value().name(),
-                        execute.value() == State.CREATED
-                            ? "also be in the CREATED state"
-                            : String.format(
-                                "either be in the %s or the %s state",
-                                execute.value().previous().name(),
-                                execute.value().name()
-                            ),
-                        errenousParams.size(),
-                        errenousParams.size() > 1 ? "s" : "",
-                        errenousParams.size() > 1 ? "s" : "",
-                        commaAnd(errenousParams.stream()
-                            .map(p -> p.getAnnotation(WithState.class))
-                            .map(WithState::value)
-                            .map(State::name)
-                            .toArray(String[]::new))
-                    ));
-                }
-            });
+        traverseMethods(instance.getClass()).filter(m -> m.isAnnotationPresent(ExecuteBefore.class)).forEach(m -> {
+            final ExecuteBefore execute = m.getAnnotation(ExecuteBefore.class);
+            final List<Parameter> errenousParams = Stream.of(m.getParameters()).filter(p -> p.isAnnotationPresent(WithState.class)).filter(p -> {
+                final State paramState = p.getAnnotation(WithState.class).value();
+                return !(paramState == execute.value() || (paramState.isBefore(State.STARTED) && paramState.next() == execute.value()));
+            }).collect(toList());
+            if (!errenousParams.isEmpty()) {
+                throw new MisusedAnnotationException(format("The class %s has an auto-executed method %s(%s) " + "that should execute just before the instance " + "enters the %s state, so the parameters must %s " + "when the method is invoked. Yet, the " + "@WithState-annotation is present on %d " + "parameter%s with requested state%s %s.", instance.getClass().getSimpleName(), m.getName(), Stream.of(m.getParameters()).map(Parameter::getType).map(Class::getSimpleName).collect(joining(", ")), execute.value().name(), execute.value() == State.CREATED ? "also be in the CREATED state" : String.format("either be in the %s or the %s state", execute.value().previous().name(), execute.value().name()), errenousParams.size(), errenousParams.size() > 1 ? "s" : "", errenousParams.size() > 1 ? "s" : "", commaAnd(errenousParams.stream().map(p -> p.getAnnotation(WithState.class)).map(WithState::value).map(State::name).toArray(String[]::new))));
+            }
+        });
     }
 
     private void tryToCreateInstances(Properties properties, Set<Class<?>> allInjectableTypes, Map<Class<?>, Object> instanceMap, Set<Injectable<?>> injectablesLeft) throws InstantiationException {
         int injectablesLeftSize = injectablesLeft.size();
         final Iterator<Injectable<?>> it = injectablesLeft.iterator();
-
         while (it.hasNext()) {
             final Injectable<?> injectable = it.next();
-
             boolean created = false;
             if (injectable.hasSupplier()) {
                 final Object instance = injectable.supplier().get();
@@ -567,7 +307,6 @@ public final class InjectorBuilderImpl implements InjectorBuilder {
                     created = true;
                 }
             }
-
             if (created) {
                 // If we are currently debugging, print out every created
                 // instance and which configuration options are available for
@@ -581,7 +320,6 @@ public final class InjectorBuilderImpl implements InjectorBuilder {
                 logPending(injectable);
             }
         }
-
         // Check if no injectables was instantiated this pass
         if (injectablesLeftSize == injectablesLeft.size()) {
             throwNewConstructorResolutionException(injectablesLeft, instanceMap);
@@ -590,32 +328,15 @@ public final class InjectorBuilderImpl implements InjectorBuilder {
 
     private void logPending(Injectable<?> injectable) {
         if (INTERNAL_LOGGER.getLevel().isEqualOrLowerThan(Level.DEBUG)) {
-            INTERNAL_LOGGER.debug("| %-71s PENDING |",
-                limit(injectable.get().getSimpleName(), 71)
-            );
+            INTERNAL_LOGGER.debug("| %-71s PENDING |", limit(injectable.get().getSimpleName(), 71));
             INTERNAL_LOGGER.debug(HORIZONTAL_LINE);
         }
     }
 
     private void logCreated(Properties properties, Injectable<?> injectable) {
         if (INTERNAL_LOGGER.getLevel().isEqualOrLowerThan(Level.DEBUG)) {
-            INTERNAL_LOGGER.debug("| %-71s CREATED |",
-                limit(injectable.get().getSimpleName(), 71)
-            );
-
-            traverseFields(injectable.get())
-                .filter(f -> f.isAnnotationPresent(Config.class))
-                .map(f -> f.getAnnotation(Config.class))
-                .map(a -> format(
-                    "|     %-48s %26s |",
-                    limit(a.name(), 48),
-                    limit(properties.containsKey(a.name())
-                        ? properties.get(a.name()).toString()
-                        : a.value(), 26
-                    )
-                ))
-                .forEachOrdered(INTERNAL_LOGGER::debug);
-
+            INTERNAL_LOGGER.debug("| %-71s CREATED |", limit(injectable.get().getSimpleName(), 71));
+            traverseFields(injectable.get()).filter(f -> f.isAnnotationPresent(Config.class)).map(f -> f.getAnnotation(Config.class)).map(a -> format("|     %-48s %26s |", limit(a.name(), 48), limit(properties.containsKey(a.name()) ? properties.get(a.name()).toString() : a.value(), 26))).forEachOrdered(INTERNAL_LOGGER::debug);
             INTERNAL_LOGGER.debug(HORIZONTAL_LINE);
         }
     }
@@ -625,40 +346,25 @@ public final class InjectorBuilderImpl implements InjectorBuilder {
         msg.append(injectablesLeft.size());
         msg.append(" injectables could not be instantiated. These where: [\n");
         final List<Object> instancesSoFarInCorrectOrder = instancesSoFarInReversedOrder(instanceMap);
-        injectablesLeft.stream()
-            .map(Injectable::get)
-            .map(c -> ReflectionUtil.errorMsg(c, instancesSoFarInCorrectOrder))
-            .forEachOrdered(s -> msg.append("  ").append(s).append('\n'));
-        msg.append("]\n")
-            .append("Available candidates were: ")
-            .append(
-                injectables.entrySet().stream()
-                    .map(e -> String.format("%s:%d", e.getKey(), e.getValue().size()))
-                    .collect(joining(", ", "[", "]"))
-            );
+        injectablesLeft.stream().map(Injectable::get).map(c -> ReflectionUtil.errorMsg(c, instancesSoFarInCorrectOrder)).forEachOrdered(s -> msg.append("  ").append(s).append('\n'));
+        msg.append("]\n").append("Available candidates were: ").append(injectables.entrySet().stream().map(e -> String.format("%s:%d", e.getKey(), e.getValue().size())).collect(joining(", ", "[", "]")));
         throw new ConstructorResolutionException(msg.toString());
     }
 
     @Override
     public InjectorProxy proxyFor(Class<?> clazz) {
-        return proxyCache.computeIfAbsent(clazz, this::computeProxyFor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private LinkedList<Object> instancesSoFarInReversedOrder(Map<Class<?>, Object> instanceMap) {
-        return instanceMap.values().stream()
-            .filter(o -> o != UNINSTANTIATED)
-            .collect(LinkedList::new, LinkedList::addFirst, LinkedList::addFirst);
+        return instanceMap.values().stream().filter(o -> o != UNINSTANTIATED).collect(LinkedList::new, LinkedList::addFirst, LinkedList::addFirst);
     }
 
     private void appendInjectable(String key, Injectable<?> clazz, boolean overwrite) {
-        final List<Injectable<?>> list = Optional.ofNullable(
-            injectables.remove(key)
-        ).orElseGet(LinkedList::new);
-
+        final List<Injectable<?>> list = Optional.ofNullable(injectables.remove(key)).orElseGet(LinkedList::new);
         if (overwrite) {
             list.clear();
         }
-
         list.add(clazz);
         injectables.put(key, list);
     }
@@ -669,13 +375,7 @@ public final class InjectorBuilderImpl implements InjectorBuilder {
     }
 
     private InjectorProxy computeProxyFor(Class<?> clazz) {
-        return proxies.stream()
-            .filter(p -> p.isApplicable(clazz))
-            .findFirst()
-            .orElseThrow(() -> new NoSuchElementException(
-                "Unable to find an InjectorProxy for " + clazz.getName() + ". " +
-                "Available proxies: " + proxies.stream().map(Object::toString).collect(toList()))
-            );
+        return proxies.stream().filter(p -> p.isApplicable(clazz)).findFirst().orElseThrow(() -> new NoSuchElementException("Unable to find an InjectorProxy for " + clazz.getName() + ". " + "Available proxies: " + proxies.stream().map(Object::toString).collect(toList())));
     }
 
     private static ClassLoader defaultClassLoader() {
@@ -691,5 +391,4 @@ public final class InjectorBuilderImpl implements InjectorBuilder {
             throw new NoDefaultConstructorException(e);
         }
     }
-
 }

@@ -25,10 +25,8 @@ import com.speedment.tool.core.menubar.MenuBarTabHandler;
 import javafx.collections.ObservableList;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
-
 import java.util.EnumMap;
 import java.util.Map;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -47,27 +45,16 @@ public final class MenuBarComponentImpl implements MenuBarComponent {
 
     @ExecuteBefore(State.INITIALIZED)
     public void populateHandlers(Injector injector) {
-        for (final MenuBarTab tab : MenuBarTab.values()) {
-            handlers.put(tab, new MenuBarTabHandlerImpl(injector));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MenuBarTabHandler forTab(MenuBarTab tab) {
-        return requireNonNull(handlers.get(tab));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void populate(MenuBar menuBar) {
-        final ObservableList<Menu> menus = menuBar.getMenus();
-        menus.clear();
-
-        for (final Map.Entry<MenuBarTab, MenuBarTabHandler> e : handlers.entrySet()) {
-            final Menu menu = new Menu(e.getKey().getText());
-            e.getValue().populate(menu);
-            if (!menu.getItems().isEmpty()) {
-                menus.add(menu);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

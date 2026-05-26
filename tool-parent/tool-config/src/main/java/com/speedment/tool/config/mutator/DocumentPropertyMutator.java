@@ -16,56 +16,54 @@
  */
 package com.speedment.tool.config.mutator;
 
-
 import com.speedment.tool.config.*;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-
 public final class DocumentPropertyMutator {
 
     public static ColumnPropertyMutator of(ColumnProperty column) {
-        return new ColumnPropertyMutator(column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static DbmsPropertyMutator of(DbmsProperty column) {
-        return new DbmsPropertyMutator(column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ForeignKeyColumnPropertyMutator of(ForeignKeyColumnProperty fkcolumn) {
-        return new ForeignKeyColumnPropertyMutator(fkcolumn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ForeignKeyPropertyMutator of(ForeignKeyProperty fk) {
-        return new ForeignKeyPropertyMutator(fk);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static IndexColumnPropertyMutator of(IndexColumnProperty indexColumn) {
-        return new IndexColumnPropertyMutator(indexColumn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static IndexPropertyMutator of(IndexProperty index) {
-        return new IndexPropertyMutator(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static PrimaryKeyColumnPropertyMutator of(PrimaryKeyColumnProperty pkColumn) {
-        return new PrimaryKeyColumnPropertyMutator(pkColumn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ProjectPropertyMutator of(ProjectProperty project) {
-        return new ProjectPropertyMutator(project);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static SchemaPropertyMutator of(SchemaProperty schema) {
-        return new SchemaPropertyMutator(schema);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TablePropertyMutator of(TableProperty table) {
-        return new TablePropertyMutator(table);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    private DocumentPropertyMutator() {}
+
+    private DocumentPropertyMutator() {
+    }
 }

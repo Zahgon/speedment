@@ -21,31 +21,30 @@ import java.util.List;
 
 /**
  * A trait for models that contain {@link Initializer} components.
- * 
+ *
  * @param <T>  the extending type
- * 
+ *
  * @author Emil Forslund
  * @since  2.0.0
  */
 public interface HasInitializers<T extends HasInitializers<T>> {
-    
+
     /**
      * Adds the specified {@link Initializer} to this model.
-     * 
+     *
      * @param init  the new child
      * @return      a reference to this
      */
     @SuppressWarnings("unchecked")
     default T add(final Initializer init) {
-        getInitializers().add(init.setParent(this));
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a list of all intializers in this model.
      * <p>
      * The list returned must be mutable for changes!
-     * 
+     *
      * @return  the initalizers
      */
     List<Initializer> getInitializers();

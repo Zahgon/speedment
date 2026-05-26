@@ -17,7 +17,6 @@
 package com.speedment.common.codegen.model.trait;
 
 import com.speedment.common.codegen.model.Javadoc;
-
 import java.util.Optional;
 
 /**
@@ -29,10 +28,10 @@ import java.util.Optional;
  * @since  2.0
  */
 public interface HasJavadoc<T extends HasJavadoc<T>> {
-    
+
     /**
      * Sets the {@link Javadoc} of this model.
-     * 
+     *
      * @param doc  the javadoc
      * @return     a reference to this
      */
@@ -48,13 +47,13 @@ public interface HasJavadoc<T extends HasJavadoc<T>> {
      * @since 2.5
      */
     default T javadoc(final Javadoc doc) {
-        return set(doc);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Returns the documentation of this model if such exists, else 
+     * Returns the documentation of this model if such exists, else
      * <code>empty</code>.
-     * 
+     *
      * @return  the documentation or <code>empty</code>
      */
     Optional<Javadoc> getJavadoc();

@@ -17,16 +17,14 @@
 package com.speedment.runtime.core.internal.component.sql.override.def.longs;
 
 import static java.util.Objects.requireNonNull;
-
 import com.speedment.runtime.core.component.sql.SqlStreamOptimizerInfo;
 import com.speedment.runtime.core.component.sql.override.longs.LongCountTerminator;
 import com.speedment.runtime.core.internal.manager.sql.SqlStreamTerminator;
 import com.speedment.runtime.core.internal.stream.builder.pipeline.LongPipeline;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 public final class DefaultLongCountTerminator<ENTITY> implements LongCountTerminator<ENTITY> {
 
@@ -34,21 +32,9 @@ public final class DefaultLongCountTerminator<ENTITY> implements LongCountTermin
     }
 
     @Override
-    public long apply(
-        final SqlStreamOptimizerInfo<ENTITY> info,        
-        final SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        final LongPipeline pipeline
-    ) {
-        requireNonNull(info);
-        requireNonNull(sqlStreamTerminator);
-        requireNonNull(pipeline);
-
-        final LongPipeline optimizedPipeline = sqlStreamTerminator.optimize(pipeline);
-        return sqlStreamTerminator
-            .attachTraceData(optimizedPipeline)
-            .getAsLongStream().count();
+    public long apply(final SqlStreamOptimizerInfo<ENTITY> info, final SqlStreamTerminator<ENTITY> sqlStreamTerminator, final LongPipeline pipeline) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final LongCountTerminator<?> DEFAULT = new DefaultLongCountTerminator<>();
-
 }

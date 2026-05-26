@@ -30,9 +30,7 @@ import com.speedment.runtime.config.trait.HasMutator;
 import com.speedment.runtime.config.trait.HasName;
 import com.speedment.runtime.config.trait.HasPackageName;
 import com.speedment.runtime.config.util.DocumentUtil;
-
 import static com.speedment.runtime.config.ProjectUtil.*;
-
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Map;
@@ -40,23 +38,14 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 /**
- * A typed {@link Document} that represents a database project. A 
- * {@code Project} is the root of the document tree and can have multiple 
+ * A typed {@link Document} that represents a database project. A
+ * {@code Project} is the root of the document tree and can have multiple
  * {@link Dbms Dbmses} as children.
- * 
+ *
  * @author  Emil Forslund
  * @since   2.0.0
  */
-public interface Project
-extends Document,
-        HasEnabled,
-        HasDeepCopy,
-        HasId,        
-        HasName,
-        HasPackageName,
-        HasChildren,
-        HasMainInterface,
-        HasMutator<ProjectMutator<? extends Project>> {
+public interface Project extends Document, HasEnabled, HasDeepCopy, HasId, HasName, HasPackageName, HasChildren, HasMainInterface, HasMutator<ProjectMutator<? extends Project>> {
 
     /**
      * Creates and returns a mutable deep-copy of the specified project.
@@ -66,16 +55,16 @@ extends Document,
      * @since 3.0.22
      */
     static Project deepCopy(Project existing) {
-        return DocumentUtil.deepCopy(existing, ProjectImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the name of the company that should be used in generated code.
-     * 
+     *
      * @return  the name of the company generating code
      */
     default String getCompanyName() {
-        return getAsString(COMPANY_NAME).orElse(DEFAULT_COMPANY_NAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +73,7 @@ extends Document,
      * @return the package location
      */
     default String getPackageLocation() {
-        return getAsString(PACKAGE_LOCATION).orElse(DEFAULT_PACKAGE_LOCATION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +95,7 @@ extends Document,
      * @since  3.0.21
      */
     default Optional<String> getSpeedmentVersion() {
-        return getAsString(SPEEDMENT_VERSION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,11 +106,7 @@ extends Document,
      * @return  the app id
      */
     default String getAppId() {
-        return getAsString(APP_ID).orElseThrow(
-            () -> new SpeedmentConfigException(
-                "All applications must have an 'appId' property."
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,9 +117,9 @@ extends Document,
      * @return the path to the configuration file
      */
     default Optional<Path> getConfigPath() {
-        return getAsString(CONFIG_PATH).map(Paths::get);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Return a {@code Stream} of all dbmses that exists in this Project.
      *
@@ -144,12 +129,12 @@ extends Document,
 
     @Override
     default Class<Project> mainInterface() {
-        return Project.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ProjectMutator<? extends Project> mutator() {
-        return DocumentMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,36 +153,12 @@ extends Document,
      * @return the table found
      */
     default Table findTableByName(String fullName) {
-
-        final String[] parts = SPLIT_PATTERN.split(fullName);
-
-        if (parts.length != 3) {
-            throw new IllegalArgumentException(
-                "fullName should consist of three parts separated by dots. "
-                + "These are dbms-name, schema-name and table-name."
-            );
-        }
-
-        final String dbmsId = parts[0];
-        final String schemaId = parts[1];
-        final String tableId = parts[2];
-       
-        return dbmses()
-            .filter(d -> dbmsId.equals(d.getId()))
-            .findAny()
-            .orElseThrow(() -> new IllegalArgumentException(
-                "Could not find dbms: '" + dbmsId + "'."))
-            .schemas().filter(s -> schemaId.equals(s.getId())).findAny()
-            .orElseThrow(() -> new IllegalArgumentException(
-                "Could not find schema: '" + schemaId + "'."))
-            .tables().filter(t -> tableId.equals(t.getId())).findAny()
-            .orElseThrow(() -> new IllegalArgumentException(
-                "Could not find table: '" + tableId + "'."));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Project deepCopy() {
-        return DocumentUtil.deepCopy(this, ProjectImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -209,7 +170,7 @@ extends Document,
      * @throws NullPointerException if the provided {@code data} is {@code null}
      */
     static Project create(Map<String, Object> data) {
-        return new ProjectImpl(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,11 +184,10 @@ extends Document,
      * @throws NullPointerException if the provided {@code data} is {@code null}
      */
     static Project create(Document parent, Map<String, Object> data) {
-        return new ProjectImpl(parent, data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Project createImmutable(Project project) {
-        return new ImmutableProject(project.getData());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

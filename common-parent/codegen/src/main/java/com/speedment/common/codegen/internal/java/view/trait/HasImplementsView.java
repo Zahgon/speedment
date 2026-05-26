@@ -21,59 +21,38 @@ import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.trait.HasImplements;
 import com.speedment.common.codegen.model.trait.HasSupertype;
 import com.speedment.common.codegen.util.Formatting;
-
 import static com.speedment.common.codegen.util.CollectorUtil.joinIfNotEmpty;
 
 /**
- * A trait with the functionality to render models with the trait 
+ * A trait with the functionality to render models with the trait
  * {@link HasImplements}.
- * 
+ *
  * @author     Emil Forslund
  * @param <M>  The model type
  * @see        Transform
  */
-public interface HasImplementsView<M extends HasImplements<M>> extends 
-    Transform<M, String> {
-    
+public interface HasImplementsView<M extends HasImplements<M>> extends Transform<M, String> {
+
     /**
      * Returns the correct term to use when describing the supertype of this
-     * component. In java, <code>"extends"</code> is used when an interface 
-     * has another interface as a supertype and <code>"implements"</code> when a 
+     * component. In java, <code>"extends"</code> is used when an interface
+     * has another interface as a supertype and <code>"implements"</code> when a
      * class and an enum uses it.
-     * 
+     *
      * @return  "extends" or "implements".
      */
     String extendsOrImplementsInterfaces();
-    
+
     /**
-     * Render the supertype-part of the model. The 
+     * Render the supertype-part of the model. The
      * {@link #extendsOrImplementsInterfaces()}-method should be implemented to
      * answer which wording to use; 'implements' or 'extends'.
-     * 
+     *
      * @param gen    the generator
      * @param model  the model
      * @return       the generated code
      */
     default String renderInterfaces(Generator gen, M model) {
-        if ((model instanceof HasSupertype)
-        && ((HasSupertype<?>) model).getSupertype().isPresent()
-        && !model.getInterfaces().isEmpty()) {
-            final int spaces = extendsOrImplementsInterfaces().length() - 1;
-            return gen.onEach(model.getInterfaces()).collect(
-                joinIfNotEmpty(
-                    "," + Formatting.nl() + Formatting.repeat(" ", spaces),
-                    Formatting.nl() + extendsOrImplementsInterfaces(),
-                    " "
-                )
-            );
-        } else {
-            return gen.onEach(model.getInterfaces()).collect(
-                joinIfNotEmpty(
-                    ", ",
-                    extendsOrImplementsInterfaces(),
-                    " "
-                )
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

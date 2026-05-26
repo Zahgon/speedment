@@ -19,17 +19,15 @@ package com.speedment.runtime.core.util;
 import java.util.Map;
 import java.util.TreeMap;
 
-
 /**
- *
  * @author Per Minborg
  */
 public final class CaseInsensitiveMaps {
 
-    private CaseInsensitiveMaps() {}
-
-    public static <T> Map<String, T> newCaseInsensitiveMap() {
-        return new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+    private CaseInsensitiveMaps() {
     }
 
+    public static <T> Map<String, T> newCaseInsensitiveMap() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

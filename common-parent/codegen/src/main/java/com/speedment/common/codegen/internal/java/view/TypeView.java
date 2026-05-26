@@ -30,26 +30,20 @@ import java.util.stream.Stream;
 
 /**
  * Transforms from a {@link Type} to java code.
- * 
+ *
  * @author Emil Forslund
  */
 public final class TypeView implements Transform<Type, String> {
 
-	@Override
-	public Optional<String> transform(Generator gen, Type model) {
-        requireNonNulls(gen, model);
-        
-		if (shouldUseShortName(gen, model)) {
-			return Optional.of(shortName(renderTypeName(gen, model)));
-		} else {
-			return Optional.of(renderTypeName(gen, model));
-		}
-	}
-    
+    @Override
+    public Optional<String> transform(Generator gen, Type model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     /**
-     * Renders the type name of the specified type, including any type 
+     * Renders the type name of the specified type, including any type
      * parameters it might have.
-     * 
+     *
      * @param gen    the generator used
      * @param model  the model
      * @return       the rendered type name
@@ -57,42 +51,31 @@ public final class TypeView implements Transform<Type, String> {
     private String renderTypeName(Generator gen, Type model) {
         final StringBuilder name = new StringBuilder();
         name.append(model.getTypeName().replace('$', '.'));
-        
         if (model instanceof ParameterizedType) {
             final ParameterizedType hasTypes = (ParameterizedType) model;
-            name.append(
-                Stream.of(hasTypes.getActualTypeArguments())
-                    .map(gen::on)
-                    .map(Optional::get)
-                    .collect(joinIfNotEmpty(", ", "<", ">"))
-            );
+            name.append(Stream.of(hasTypes.getActualTypeArguments()).map(gen::on).map(Optional::get).collect(joinIfNotEmpty(", ", "<", ">")));
         }
-        
         return name.toString();
     }
-    
+
     /**
      * Returns whether or not to use the short name for the type.
-     * 
+     *
      * @param gen   the generator
      * @param type  the type
      * @return      {@code true} if the short name should be used.
      */
     private boolean shouldUseShortName(Generator gen, Type type) {
         requireNonNulls(gen, type);
-        
         final DependencyManager mgr = gen.getDependencyMgr();
         final String name = Formatting.stripGenerics(type.getTypeName().replace('$', '.'));
-        
         if (mgr.isIgnored(name)) {
             return true;
         }
-        
         if (mgr.isLoaded(name)) {
             return true;
         }
-        
         final Optional<String> current = mgr.getCurrentPackage();
-		return current.isPresent() && name.startsWith(current.get());
-	}
+        return current.isPresent() && name.startsWith(current.get());
+    }
 }

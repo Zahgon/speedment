@@ -31,11 +31,11 @@ public final class DelegateResultSetMapperComponent implements ResultSetMapperCo
 
     @Override
     public <T> ResultSetMapping<T> apply(DbmsType dbmsType, Class<T> javaClass) {
-        return inner.apply(dbmsType, javaClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> ResultSetMapping<T> apply(Class<T> javaClass) {
-        return inner.apply(javaClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

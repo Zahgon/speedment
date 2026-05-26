@@ -18,7 +18,6 @@ package com.speedment.runtime.core.internal.component.sql;
 
 import static com.speedment.common.injector.State.STARTED;
 import static java.util.Objects.requireNonNull;
-
 import com.speedment.common.injector.Injector;
 import com.speedment.common.injector.annotation.Config;
 import com.speedment.common.injector.annotation.ExecuteBefore;
@@ -33,7 +32,6 @@ import com.speedment.runtime.core.component.sql.SqlTraceComponent;
 import com.speedment.runtime.core.component.sql.override.SqlStreamTerminatorComponent;
 import com.speedment.runtime.core.db.SqlFunction;
 import com.speedment.runtime.core.stream.parallel.ParallelStrategy;
-
 import java.sql.ResultSet;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -49,57 +47,28 @@ import java.util.stream.Stream;
 public final class SqlStreamSupplierComponentImpl implements SqlStreamSupplierComponent {
 
     private final Map<TableIdentifier<?>, SqlStreamSupplier<?>> supportMap;
+
     private final boolean allowStreamIteratorAndSpliterator;
 
-    public SqlStreamSupplierComponentImpl(
-        @Config(name = "allowStreamIteratorAndSpliterator", value = "false") final boolean allowStreamIteratorAndSpliterator
-    ) {
+    public SqlStreamSupplierComponentImpl(@Config(name = "allowStreamIteratorAndSpliterator", value = "false") final boolean allowStreamIteratorAndSpliterator) {
         this.supportMap = new ConcurrentHashMap<>();
         this.allowStreamIteratorAndSpliterator = allowStreamIteratorAndSpliterator;
     }
 
     @ExecuteBefore(STARTED)
     @SuppressWarnings("unchecked")
-    public void startStreamSuppliers(
-        final Injector injector,
-        final ProjectComponent projectComponent,
-        final DbmsHandlerComponent dbmsHandlerComponent,
-        final ManagerComponent managerComponent,
-        final SqlStreamOptimizerComponent sqlStreamOptimizerComponent,
-        final SqlStreamTerminatorComponent sqlStreamTerminatorComponent
-    ) {
-        // the trace component is optional
-        final SqlTraceComponent sqlTraceComponent = injector.get(SqlTraceComponent.class).orElse(null);
-
-        injector.stream(SqlAdapter.class)
-            .forEach(sa -> {
-                final SqlStreamSupplier<Object> supplier = new SqlStreamSupplierImpl<>(
-                    (TableIdentifier<Object>) sa.identifier(),
-                    (SqlFunction<ResultSet, Object>) sa.entityMapper(),
-                    projectComponent,
-                    dbmsHandlerComponent,
-                    managerComponent,
-                    sqlStreamOptimizerComponent,
-                    sqlStreamTerminatorComponent,
-                    sqlTraceComponent,
-                    allowStreamIteratorAndSpliterator
-                );
-                supportMap.put(sa.identifier(), supplier);
-            });
+    public void startStreamSuppliers(final Injector injector, final ProjectComponent projectComponent, final DbmsHandlerComponent dbmsHandlerComponent, final ManagerComponent managerComponent, final SqlStreamOptimizerComponent sqlStreamOptimizerComponent, final SqlStreamTerminatorComponent sqlStreamTerminatorComponent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> Stream<ENTITY> stream(TableIdentifier<ENTITY> tableIdentifier, ParallelStrategy parallelStrategy) {
-        final SqlStreamSupplier<ENTITY> supplier = getStreamSupplier(tableIdentifier);
-        return supplier.stream(parallelStrategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <ENTITY> SqlStreamSupplier<ENTITY> getStreamSupplier(TableIdentifier<ENTITY> tableIdentifier) {
         @SuppressWarnings("unchecked")
         final SqlStreamSupplier<ENTITY> streamSupplier = (SqlStreamSupplier<ENTITY>) supportMap.get(tableIdentifier);
-        return requireNonNull(streamSupplier,
-            "No Sql Stream Supplier installed for table identifier "
-            + tableIdentifier
-        );
+        return requireNonNull(streamSupplier, "No Sql Stream Supplier installed for table identifier " + tableIdentifier);
     }
 }

@@ -18,11 +18,9 @@ package com.speedment.generator.standard;
 
 import com.speedment.common.injector.InjectBundle;
 import com.speedment.generator.standard.provider.DelegateStandardTranslatorComponent;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @author  Emil Forslund
  * @since   3.0.1
  */
@@ -30,7 +28,6 @@ public final class StandardTranslatorBundle implements InjectBundle {
 
     @Override
     public Stream<Class<?>> injectables() {
-        return Stream.of(DelegateStandardTranslatorComponent.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

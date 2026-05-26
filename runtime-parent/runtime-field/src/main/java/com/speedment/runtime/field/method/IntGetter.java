@@ -17,7 +17,6 @@
 package com.speedment.runtime.field.method;
 
 import com.speedment.common.annotation.GeneratedCode;
-
 import java.util.function.Function;
 import java.util.function.ToIntFunction;
 
@@ -31,32 +30,32 @@ import java.util.function.ToIntFunction;
  *         int getXXX();
  *     }
  * }
- * 
+ *
  * @param <ENTITY> the entity
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
 @FunctionalInterface
 public interface IntGetter<ENTITY> extends Getter<ENTITY>, ToIntFunction<ENTITY> {
-    
+
     /**
      * Returns the member represented by this getter in the specified instance.
-     * 
+     *
      * @param instance the instance to get from
      * @return         the value
      */
     @Override
     int applyAsInt(ENTITY instance);
-    
+
     @Override
     default Integer apply(ENTITY instance) {
-        return applyAsInt(instance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     default Function<ENTITY, Integer> asFunction() {
-        return this::apply;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,22 +20,15 @@ import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegenxml.ContentElement;
 import com.speedment.common.codegenxml.internal.view.trait.HasValueView;
-
 import java.util.Optional;
 
 /**
- *
  * @author Per Minborg
  */
-public class ContentElementView implements Transform<ContentElement, String>,
-    HasValueView<ContentElement> {
+public class ContentElementView implements Transform<ContentElement, String>, HasValueView<ContentElement> {
 
     @Override
     public Optional<String> transform(Generator gen, ContentElement model) {
-        if (model.isEscape()) {
-            return transformValue(model);
-        } else {
-            return model.getValue();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

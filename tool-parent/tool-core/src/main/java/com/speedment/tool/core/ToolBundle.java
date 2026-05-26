@@ -28,29 +28,15 @@ import com.speedment.tool.core.internal.toolbar.ToolbarComponentImpl;
 import com.speedment.tool.core.internal.util.ConfigFileHelper;
 import com.speedment.tool.core.internal.util.InjectionLoaderImpl;
 import com.speedment.tool.core.provider.DelegateUserInterfaceComponent;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  */
 public class ToolBundle implements InjectBundle {
 
     @Override
     public Stream<Class<?>> injectables() {
-        return InjectBundle.of(UserInterfaceComponentImpl.class)
-            .withBundle(DelegateUserInterfaceComponent.include())
-            .withBundle(new ToolActionsBundle())
-            .withComponent(VersionComponentImpl.class)
-            .withComponent(RuleComponentImpl.class)
-            .withComponent(ConfigFileHelper.class)
-            .withComponent(InjectionLoaderImpl.class)
-            .withComponent(ToolbarComponentImpl.class)
-            .withComponent(DefaultToolbarItems.class)
-            .withComponent(DefaultMenuItemFactories.class)
-            .withComponent(MenuBarComponentImpl.class)
-            .injectables();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

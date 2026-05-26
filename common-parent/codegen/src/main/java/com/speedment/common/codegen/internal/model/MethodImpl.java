@@ -20,10 +20,8 @@ import com.speedment.common.codegen.internal.util.Copier;
 import com.speedment.common.codegen.model.*;
 import com.speedment.common.codegen.model.modifier.Modifier;
 import com.speedment.common.codegen.model.trait.HasMethods;
-
 import java.lang.reflect.Type;
 import java.util.*;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -38,15 +36,25 @@ import static java.util.Objects.requireNonNull;
 public final class MethodImpl implements Method {
 
     private HasMethods<?> parent;
+
     private String name;
+
     private Type type;
+
     private Javadoc javadoc;
+
     private final List<AnnotationUsage> annotations;
+
     private final List<Import> imports;
+
     private final List<Generic> generics;
+
     private final List<Field> params;
+
     private final List<String> code;
+
     private final Set<Modifier> modifiers;
+
     private final Set<Type> exceptions;
 
     /**
@@ -59,16 +67,16 @@ public final class MethodImpl implements Method {
      * @param type the type
      */
     public MethodImpl(String name, Type type) {
-        this.name        = requireNonNull(name);
-        this.type        = requireNonNull(type);
-        this.javadoc     = null;
+        this.name = requireNonNull(name);
+        this.type = requireNonNull(type);
+        this.javadoc = null;
         this.annotations = new ArrayList<>();
-        this.imports     = new ArrayList<>();
-        this.generics    = new ArrayList<>();
-        this.params      = new ArrayList<>();
-        this.code        = new ArrayList<>();
-        this.modifiers   = EnumSet.noneOf(Modifier.class);
-        this.exceptions  = new HashSet<>();
+        this.imports = new ArrayList<>();
+        this.generics = new ArrayList<>();
+        this.params = new ArrayList<>();
+        this.code = new ArrayList<>();
+        this.modifiers = EnumSet.noneOf(Modifier.class);
+        this.exceptions = new HashSet<>();
     }
 
     /**
@@ -77,163 +85,106 @@ public final class MethodImpl implements Method {
      * @param prototype the prototype
      */
     protected MethodImpl(final Method prototype) {
-        parent      = prototype.getParent().orElse(null);
-        name        = requireNonNull(prototype).getName();
-        type        = requireNonNull(prototype.getType());
-        javadoc     = prototype.getJavadoc().map(Copier::copy).orElse(null);
+        parent = prototype.getParent().orElse(null);
+        name = requireNonNull(prototype).getName();
+        type = requireNonNull(prototype.getType());
+        javadoc = prototype.getJavadoc().map(Copier::copy).orElse(null);
         annotations = Copier.copy(prototype.getAnnotations());
-        imports     = Copier.copy(prototype.getImports());
-        generics    = Copier.copy(prototype.getGenerics());
-        params      = Copier.copy(prototype.getFields());
-        code        = Copier.copy(prototype.getCode(), s -> s);
-        modifiers   = Copier.copy(prototype.getModifiers(), Modifier::copy, EnumSet.noneOf(Modifier.class));
-        exceptions  = new HashSet<>(prototype.getExceptions());
+        imports = Copier.copy(prototype.getImports());
+        generics = Copier.copy(prototype.getGenerics());
+        params = Copier.copy(prototype.getFields());
+        code = Copier.copy(prototype.getCode(), s -> s);
+        modifiers = Copier.copy(prototype.getModifiers(), Modifier::copy, EnumSet.noneOf(Modifier.class));
+        exceptions = new HashSet<>(prototype.getExceptions());
     }
 
     @Override
     public Method setParent(HasMethods<?> parent) {
-        this.parent = parent;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<HasMethods<?>> getParent() {
-        return Optional.ofNullable(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Method setName(String name) {
-        this.name = requireNonNull(name);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Import> getImports() {
-        return imports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Method set(Type type) {
-        this.type = requireNonNull(type);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Field> getFields() {
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Modifier> getModifiers() {
-        return modifiers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Method set(Javadoc doc) {
-        javadoc = doc.setParent(this);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Javadoc> getJavadoc() {
-        return Optional.ofNullable(javadoc);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<AnnotationUsage> getAnnotations() {
-        return annotations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Generic> getGenerics() {
-        return generics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Type> getExceptions() {
-        return exceptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MethodImpl copy() {
-        return new MethodImpl(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 71 * hash + HashUtil.identityHashForParent(this);
-        hash = 71 * hash + Objects.hashCode(this.name);
-        hash = 71 * hash + Objects.hashCode(this.type);
-        hash = 71 * hash + Objects.hashCode(this.javadoc);
-        hash = 71 * hash + Objects.hashCode(this.annotations);
-        hash = 71 * hash + Objects.hashCode(this.imports);
-        hash = 71 * hash + Objects.hashCode(this.generics);
-        hash = 71 * hash + Objects.hashCode(this.params);
-        hash = 71 * hash + Objects.hashCode(this.code);
-        hash = 71 * hash + Objects.hashCode(this.modifiers);
-        hash = 71 * hash + Objects.hashCode(this.exceptions);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final MethodImpl other = (MethodImpl) obj;
-        if (!Objects.equals(this.parent, other.parent)) {
-            return false;
-        }
-        if (!Objects.equals(this.name, other.name)) {
-            return false;
-        }
-        if (!Objects.equals(this.type, other.type)) {
-            return false;
-        }
-        if (!Objects.equals(this.javadoc, other.javadoc)) {
-            return false;
-        }
-        if (!Objects.equals(this.annotations, other.annotations)) {
-            return false;
-        }
-        if (!Objects.equals(this.imports, other.imports)) {
-            return false;
-        }
-        if (!Objects.equals(this.generics, other.generics)) {
-            return false;
-        }
-        if (!Objects.equals(this.params, other.params)) {
-            return false;
-        }
-        if (!Objects.equals(this.code, other.code)) {
-            return false;
-        }
-        if (!Objects.equals(this.modifiers, other.modifiers)) {
-            return false;
-        }
-        return Objects.equals(this.exceptions, other.exceptions);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

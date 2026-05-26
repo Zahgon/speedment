@@ -20,12 +20,10 @@ import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.value.InvocationValue;
 import com.speedment.common.codegen.util.Formatting;
-
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.util.NoSuchElementException;
 import java.util.Optional;
-
 import static java.util.stream.Collectors.joining;
 
 /**
@@ -34,28 +32,10 @@ import static java.util.stream.Collectors.joining;
  * @author Emil Forslund
  * @since  2.4.6
  */
-public final class InvocationValueView
-implements Transform<InvocationValue, String> {
+public final class InvocationValueView implements Transform<InvocationValue, String> {
 
     @Override
     public Optional<String> transform(Generator gen, InvocationValue model) {
-        final Type realType;
-        if (model.getType() instanceof ParameterizedType) {
-            realType = ((ParameterizedType) model.getType()).getRawType();
-        } else {
-            realType = model.getType();
-        }
-
-        return Optional.of(
-            (model.getType() == null ? "" :
-                gen.on(realType).orElseThrow(NoSuchElementException::new) + ".") +
-            model.getValue() +
-            (model.getValues().size() <= 3
-                ? gen.onEach(model.getValues()).collect(joining(", ", "(", ")"))
-                : ("(" + Formatting.nl() + Formatting.indent(gen.onEach(model.getValues())
-                    .collect(joining("," + Formatting.nl()))) + Formatting.nl() + ")"
-                )
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

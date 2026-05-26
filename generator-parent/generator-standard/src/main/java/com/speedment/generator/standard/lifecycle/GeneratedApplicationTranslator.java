@@ -24,9 +24,7 @@ import com.speedment.runtime.application.AbstractApplicationBuilder;
 import com.speedment.runtime.config.Project;
 import com.speedment.runtime.core.Speedment;
 
-
 /**
- *
  * @author Emil Forslund
  * @since  2.0.0
  */
@@ -38,26 +36,21 @@ public final class GeneratedApplicationTranslator extends AbstractJavaClassTrans
 
     @Override
     protected String getClassOrInterfaceName() {
-        return "Generated" + getSupport().typeName(getSupport().projectOrThrow()) + "Application";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isInGeneratedPackage() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Interface makeCodeGenModel(File file) {
-        return newBuilder(file, getClassOrInterfaceName())
-            .forEveryProject((clazz, project) ->
-                clazz.public_().add(Speedment.class)
-            ).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getJavadocRepresentText() {
-        return "The generated {@link " + AbstractApplicationBuilder.class.getName() + 
-            "} application interface for the {@link " + Project.class.getName() + 
-            "} named " + getSupport().projectOrThrow().getId() + ".";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

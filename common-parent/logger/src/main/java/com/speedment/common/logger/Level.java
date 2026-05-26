@@ -102,7 +102,7 @@ public enum Level {
      * @return the default level for the Logging framework
      */
     public static Level defaultLevel() {
-        return INFO;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,7 +112,7 @@ public enum Level {
      * @return if this level is equal or lower than the provided level
      */
     public boolean isEqualOrLowerThan(Level otherLevel) {
-        return ordinal() <= otherLevel.ordinal();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,7 +122,7 @@ public enum Level {
      * @return if this level is equal or higher than the provided level
      */
     public boolean isEqualOrHigherThan(Level otherLevel) {
-        return ordinal() >= otherLevel.ordinal();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,7 +131,6 @@ public enum Level {
      * @return the text to use in the output logger for this level
      */
     public String toText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

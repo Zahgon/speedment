@@ -46,282 +46,301 @@ import com.speedment.runtime.core.internal.component.sql.override.optimized.refe
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
 public final class SqlStreamTerminatorComponentImpl implements SqlStreamTerminatorComponent {
 
     // Reference
     private ForEachTerminator<?> forEachTerminator = ForEachTerminator.defaultTerminator();
+
     private ForEachOrderedTerminator<?> forEachOrderedTerminator = ForEachOrderedTerminator.defaultTerminator();
+
     private ToArrayTerminator<?> toArrayTerminator = ToArrayTerminator.defaultTerminator();
+
     private ToArrayGeneratorTerminator<?> toArrayGeneratorTerminator = ToArrayGeneratorTerminator.defaultTerminator();
+
     private ReduceTerminator<?> reduceTerminator = ReduceTerminator.defaultTerminator();
+
     private ReduceIdentityTerminator<?> reduceIdentityTerminator = ReduceIdentityTerminator.defaultTerminator();
+
     private ReduceIdentityCombinerTerminator<?> reduceIdentityCombinerTerminator = ReduceIdentityCombinerTerminator.defaultTerminator();
+
     private CollectTerminator<?> collectTerminator = CollectTerminator.defaultTerminator();
+
     private CollectSupplierAccumulatorCombinerTerminator<?> collectSupplierAccumulatorCombinerTerminator = CollectSupplierAccumulatorCombinerTerminator.defaultTerminator();
+
     private MinTerminator<?> minTerminator = MinTerminator.defaultTerminator();
+
     private MaxTerminator<?> maxTerminator = MaxTerminator.defaultTerminator();
+
     private AnyMatchTerminator<?> anyMatchTerminator = AnyMatchTerminator.defaultTerminator();
+
     private AllMatchTerminator<?> allMatchTerminator = AllMatchTerminator.defaultTerminator();
+
     private NoneMatchTerminator<?> noneMatchTerminator = NoneMatchTerminator.defaultTerminator();
+
     private FindFirstTerminator<?> findFirstTerminator = FindFirstTerminator.defaultTerminator();
+
     private FindAnyTerminator<?> findAnyTerminator = FindAnyTerminator.defaultTerminator();
+
     private CountTerminator<?> countTerminator = OptimizedCountTerminator.create();
+
     private SpliteratorTerminator<?> spliteratorTerminator = SpliteratorTerminator.defaultTerminator();
+
     private IteratorTerminator<?> iteratorTerminator = IteratorTerminator.defaultTerminator();
+
     // double
     private DoubleCountTerminator<?> doubleCountTerminator = OptimizedDoubleCountTerminator.create();
+
     // int
     private IntCountTerminator<?> intCountTerminator = OptimizedIntCountTerminator.create();
+
     // long
     private LongCountTerminator<?> longCountTerminator = OptimizedLongCountTerminator.create();
 
-    /// Reference    
+    /// Reference
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> ForEachTerminator<ENTITY> getForEachTerminator() {
-        return (ForEachTerminator<ENTITY>) forEachTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setForEachTerminator(ForEachTerminator<ENTITY> forEach) {
-        this.forEachTerminator = requireNonNull(forEach);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> ForEachOrderedTerminator<ENTITY> getForEachOrderedTerminator() {
-        return (ForEachOrderedTerminator<ENTITY>) forEachOrderedTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setForEachOrderedTerminator(ForEachOrderedTerminator<ENTITY> forEachOrdered) {
-        this.forEachOrderedTerminator = requireNonNull(forEachOrdered);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> ToArrayTerminator<ENTITY> getToArrayTerminator() {
-        return (ToArrayTerminator<ENTITY>) toArrayTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setToArrayTerminator(ToArrayTerminator<ENTITY> toArray) {
-        this.toArrayTerminator = requireNonNull(toArray);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> ToArrayGeneratorTerminator<ENTITY> getToArrayGeneratorTerminator() {
-        return (ToArrayGeneratorTerminator<ENTITY>) toArrayGeneratorTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setToArrayGeneratorTerminator(ToArrayGeneratorTerminator<ENTITY> toArray) {
-        this.toArrayGeneratorTerminator = requireNonNull(toArray);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> ReduceTerminator<ENTITY> getReduceTerminator() {
-        return (ReduceTerminator<ENTITY>) reduceTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setReduceTerminator(ReduceTerminator<ENTITY> reduce) {
-        this.reduceTerminator = requireNonNull(reduce);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> ReduceIdentityTerminator<ENTITY> getReduceIdentityTerminator() {
-        return (ReduceIdentityTerminator<ENTITY>) reduceIdentityTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setReduceIdentityTerminator(ReduceIdentityTerminator<ENTITY> reduce) {
-        this.reduceIdentityTerminator = requireNonNull(reduce);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> ReduceIdentityCombinerTerminator<ENTITY> getReduceIdentityCombinerTerminator() {
-        return (ReduceIdentityCombinerTerminator<ENTITY>) reduceIdentityCombinerTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setReduceIdentityCombinerTerminator(ReduceIdentityCombinerTerminator<ENTITY> reduce) {
-        this.reduceIdentityCombinerTerminator = requireNonNull(reduce);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> CollectTerminator<ENTITY> getCollectTerminator() {
-        return (CollectTerminator<ENTITY>) collectTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setCollectTerminator(CollectTerminator<ENTITY> collect) {
-        this.collectTerminator = requireNonNull(collect);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> CollectSupplierAccumulatorCombinerTerminator<ENTITY> getCollectSupplierAccumulatorCombinerTerminator() {
-        return (CollectSupplierAccumulatorCombinerTerminator<ENTITY>) collectSupplierAccumulatorCombinerTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setCollectSupplierAccumulatorCombinerTerminator(CollectSupplierAccumulatorCombinerTerminator<ENTITY> collect) {
-        this.collectSupplierAccumulatorCombinerTerminator = requireNonNull(collect);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> MinTerminator<ENTITY> getMinTerminator() {
-        return (MinTerminator<ENTITY>) minTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setMinTerminator(MinTerminator<ENTITY> collect) {
-        this.minTerminator = requireNonNull(collect);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> MaxTerminator<ENTITY> getMaxTerminator() {
-        return (MaxTerminator<ENTITY>) maxTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setMaxTerminator(MaxTerminator<ENTITY> collect) {
-        this.maxTerminator = requireNonNull(collect);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> AnyMatchTerminator<ENTITY> getAnyMatchTerminator() {
-        return (AnyMatchTerminator<ENTITY>) anyMatchTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setAnyMatchTerminator(AnyMatchTerminator<ENTITY> anyMatch) {
-        this.anyMatchTerminator = requireNonNull(anyMatch);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> AllMatchTerminator<ENTITY> getAllMatchTerminator() {
-        return (AllMatchTerminator<ENTITY>) allMatchTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setAllMatchTerminator(AllMatchTerminator<ENTITY> allMatch) {
-        this.allMatchTerminator = requireNonNull(allMatch);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> NoneMatchTerminator<ENTITY> getNoneMatchTerminator() {
-        return (NoneMatchTerminator<ENTITY>) noneMatchTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setNoneMatchTerminator(NoneMatchTerminator<ENTITY> noneMatch) {
-        this.noneMatchTerminator = requireNonNull(noneMatch);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> FindFirstTerminator<ENTITY> getFindFirstTerminator() {
-        return (FindFirstTerminator<ENTITY>) findFirstTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setFindFirstTerminator(FindFirstTerminator<ENTITY> noneMatch) {
-        this.findFirstTerminator = requireNonNull(noneMatch);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> FindAnyTerminator<ENTITY> getFindAnyTerminator() {
-        return (FindAnyTerminator<ENTITY>) findAnyTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setFindAnyTerminator(FindAnyTerminator<ENTITY> noneMatch) {
-        this.findAnyTerminator = requireNonNull(noneMatch);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> CountTerminator<ENTITY> getCountTerminator() {
-        return (CountTerminator<ENTITY>) countTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setCountTerminator(CountTerminator<ENTITY> count) {
-        this.countTerminator = requireNonNull(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> SpliteratorTerminator<ENTITY> getSpliteratorTerminator() {
-        return (SpliteratorTerminator<ENTITY>) spliteratorTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setSpliteratorTerminator(SpliteratorTerminator<ENTITY> count) {
-        this.spliteratorTerminator = requireNonNull(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> IteratorTerminator<ENTITY> getIteratorTerminator() {
-        return (IteratorTerminator<ENTITY>) iteratorTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setIteratorTerminator(IteratorTerminator<ENTITY> count) {
-        this.iteratorTerminator = requireNonNull(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // double
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> DoubleCountTerminator<ENTITY> getDoubleCountTerminator() {
-        return (DoubleCountTerminator<ENTITY>) doubleCountTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setDoubleCountTerminator(DoubleCountTerminator<ENTITY> count) {
-        this.doubleCountTerminator = requireNonNull(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // int
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> IntCountTerminator<ENTITY> getIntCountTerminator() {
-        return (IntCountTerminator<ENTITY>) intCountTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setIntCountTerminator(IntCountTerminator<ENTITY> count) {
-        this.intCountTerminator = requireNonNull(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // long
     @Override
     @SuppressWarnings("unchecked")
     public <ENTITY> LongCountTerminator<ENTITY> getLongCountTerminator() {
-        return (LongCountTerminator<ENTITY>) longCountTerminator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setLongCountTerminator(LongCountTerminator<ENTITY> count) {
-        this.longCountTerminator = requireNonNull(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

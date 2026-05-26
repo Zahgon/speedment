@@ -17,56 +17,47 @@
 package com.speedment.common.rest;
 
 import java.util.Objects;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * Abstract base class for different types of {@link Option} implementations.
- * 
+ *
  * @author  Emil Forslund
  * @since   1.0.0
  */
 abstract class AbstractOption implements Option {
-    
+
     private final String key;
+
     private final String value;
-    
+
     AbstractOption(String key, String value) {
-        this.key   = requireNonNull(key);
+        this.key = requireNonNull(key);
         this.value = requireNonNull(value);
     }
 
     @Override
     public final String getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int hashCode() {
-        int hash = 5;
-        hash = 53 * hash + Objects.hashCode(this.key);
-        hash = 53 * hash + Objects.hashCode(this.value);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean equals(Object obj) {
-        if (this == obj) return true;
-        else if (obj == null) return false;
-        else if (getClass() != obj.getClass()) return false;
-        
-        final Option other = (Option) obj;
-        return Objects.equals(this.key, other.getKey())
-            && Objects.equals(this.value, other.getValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return key + '=' + value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,7 +16,6 @@
  */
 package com.speedment.tool.core.util;
 
-
 import javafx.animation.TranslateTransition;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.value.ChangeListener;
@@ -25,7 +24,6 @@ import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.scene.Node;
 import javafx.util.Duration;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -34,7 +32,7 @@ import java.util.Map;
  * additional items are added to a Region, and the layout has changed, then the
  * layout animator makes the transition by sliding each item into its final
  * place.
- * 
+ *
  * @author  jewelsea
  * @since   2.3.0
  * @see     <a href="https://gist.github.com/jewelsea/5683558">Original Gist</a>
@@ -42,6 +40,7 @@ import java.util.Map;
 public final class LayoutAnimator implements ChangeListener<Number>, ListChangeListener<Node> {
 
     private final Map<Node, TranslateTransition> nodeXTransitions = new HashMap<>();
+
     private final Map<Node, TranslateTransition> nodeYTransitions = new HashMap<>();
 
     /**
@@ -55,12 +54,11 @@ public final class LayoutAnimator implements ChangeListener<Number>, ListChangeL
      * @param nodes  the nodes to observe
      */
     public void observe(ObservableList<Node> nodes) {
-        nodes.forEach(this::observe);
-        nodes.addListener(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void unobserve(ObservableList<Node> nodes) {
-        nodes.removeListener(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void observe(Node n) {
@@ -75,42 +73,11 @@ public final class LayoutAnimator implements ChangeListener<Number>, ListChangeL
 
     @Override
     public void changed(ObservableValue<? extends Number> ov, Number oldValue, Number newValue) {
-        final double delta = newValue.doubleValue() - oldValue.doubleValue();
-        final DoubleProperty doubleProperty = (DoubleProperty) ov;
-        final Node node = (Node) doubleProperty.getBean();
-
-        TranslateTransition t;
-        if (doubleProperty.getName().equals("layoutX")) {
-            t = nodeXTransitions.get(node);
-            if (t == null) {
-                t = new TranslateTransition(Duration.millis(150), node);
-                t.setToX(0);
-                nodeXTransitions.put(node, t);
-            }
-            t.setFromX(node.getTranslateX() - delta);
-            node.setTranslateX(node.getTranslateX() - delta);
-        } else { //layout Y
-            t = nodeYTransitions.get(node);
-            if (t == null) {
-                t = new TranslateTransition(Duration.millis(150), node);
-                t.setToY(0);
-                nodeYTransitions.put(node, t);
-            }
-            t.setFromY(node.getTranslateY() - delta);
-            node.setTranslateY(node.getTranslateY() - delta);
-        }
-
-        t.playFromStart();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onChanged(Change<? extends Node> change) {
-        while (change.next()) {
-            if (change.wasAdded()) {
-                change.getAddedSubList().forEach(this::observe);
-            } else if (change.wasRemoved()) {
-                change.getRemoved().forEach(this::unobserve);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

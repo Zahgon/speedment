@@ -21,7 +21,6 @@ import com.speedment.runtime.config.mutator.ColumnMutator;
 import com.speedment.runtime.config.mutator.DocumentMutator;
 import com.speedment.runtime.config.trait.*;
 import com.speedment.runtime.config.util.DocumentUtil;
-
 import java.util.Map;
 
 /**
@@ -31,22 +30,7 @@ import java.util.Map;
  * @author  Emil Forslund
  * @since   2.0.0
  */
-public interface Column extends
-        Document,
-        HasParent<Table>,
-        HasEnabled,
-        HasDeepCopy,
-        HasId,
-        HasName,
-        HasAlias,
-        HasNullable,
-        HasOrdinalPosition,
-        HasTypeMapper,
-        HasDecimalDigits,
-        HasColumnSize,
-        HasMainInterface,
-        HasEnumConstants,
-        HasMutator<ColumnMutator<? extends Column>> {
+public interface Column extends Document, HasParent<Table>, HasEnabled, HasDeepCopy, HasId, HasName, HasAlias, HasNullable, HasOrdinalPosition, HasTypeMapper, HasDecimalDigits, HasColumnSize, HasMainInterface, HasEnumConstants, HasMutator<ColumnMutator<? extends Column>> {
 
     /**
      * Returns whether or not this column will auto increment when new values
@@ -55,22 +39,22 @@ public interface Column extends
      * @return  {@code true} if the column auto increments, else {@code false}
      */
     default boolean isAutoIncrement() {
-        return getAsBoolean(ColumnUtil.AUTO_INCREMENT).orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Class<Column> mainInterface() {
-        return Column.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ColumnMutator<? extends Column> mutator() {
-        return DocumentMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Column deepCopy() {
-        return DocumentUtil.deepCopy(this, ColumnImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,6 +68,6 @@ public interface Column extends
      * @throws NullPointerException if the provided {@code data} is {@code null}
      */
     static Column create(Table parent, Map<String, Object> data) {
-        return new ColumnImpl(parent, data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

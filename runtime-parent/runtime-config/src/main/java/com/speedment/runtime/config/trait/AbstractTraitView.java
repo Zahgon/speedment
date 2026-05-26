@@ -23,13 +23,12 @@ import static java.util.Objects.requireNonNull;
 
 /**
  * An abstract base implementation for a view of a particular trait.
- * 
+ *
  * @author  Emil Forslund
  * @since   3.0.1
  */
-abstract class AbstractTraitView
-extends BaseDocument implements HasMainInterface {
-        
+abstract class AbstractTraitView extends BaseDocument implements HasMainInterface {
+
     private final Class<? extends Document> mainInterface;
 
     protected AbstractTraitView(Document parent, Map<String, Object> data, Class<? extends Document> mainInterface) {
@@ -39,6 +38,6 @@ extends BaseDocument implements HasMainInterface {
 
     @Override
     public final Class<? extends Document> mainInterface() {
-        return mainInterface;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

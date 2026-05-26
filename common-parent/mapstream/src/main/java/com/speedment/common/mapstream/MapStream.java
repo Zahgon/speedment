@@ -17,14 +17,12 @@
 package com.speedment.common.mapstream;
 
 import com.speedment.common.mapstream.util.CollectorUtil;
-
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentNavigableMap;
 import java.util.concurrent.ConcurrentSkipListMap;
 import java.util.function.*;
 import java.util.stream.*;
-
 import static java.util.Collections.newSetFromMap;
 import static java.util.Objects.requireNonNull;
 
@@ -37,7 +35,7 @@ import static java.util.Objects.requireNonNull;
  * @author     Per Minborg
  * @param <K>  the key type
  * @param <V>  the value type
- * 
+ *
  * @since      2.1.0
  */
 public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
@@ -46,29 +44,30 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
 
     /**
      * Constructs a new {@code MapStream} from a single entry.
-     * 
+     *
      * @param <K>    key type
      * @param <V>    value type
      * @param entry  the entry
      * @return       created {@code MapStream}
      */
     public static <K, V> MapStream<K, V> of(Map.Entry<K, V> entry) {
-        return new MapStream<>(requireNonNull(Stream.of(entry)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Constructs a new {@code MapStream} from an array of entries.
-     * 
+     *
      * @param <K>      key type
      * @param <V>      value type
      * @param entries  elements to stream over
      * @return         created {@code MapStream}
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
-    @SafeVarargs // Creating a Stream of an array is safe.
-    @SuppressWarnings({"unchecked", "varargs"})
+    // Creating a Stream of an array is safe.
+    @SafeVarargs
+    @SuppressWarnings({ "unchecked", "varargs" })
     public static <K, V> MapStream<K, V> of(Map.Entry<K, V>... entries) {
-        return new MapStream<>(Stream.of(requireNonNull(entries)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,7 +76,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is equivalent to writing:
      * {@code MapStream.of(map.entrySet().stream());}
-     * 
+     *
      * @param <K>  key type
      * @param <V>  value type
      * @param map  elements to stream over
@@ -85,9 +84,9 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public static <K, V> MapStream<K, V> of(Map<K, V> map) {
-        return of(requireNonNull(map), false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Constructs a new {@code MapStream} from a map of key-value pairs. The map
      * will not be affected.
@@ -95,7 +94,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * This is equivalent to writing the following if {@code parallel} is set to
      * {@code true}:
      * {@code MapStream.of(map.entrySet().stream().parallel());}
-     * 
+     *
      * @param <K>       key type
      * @param <V>       value type
      * @param map       elements to stream over
@@ -104,16 +103,14 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public static <K, V> MapStream<K, V> of(Map<K, V> map, boolean parallel) {
-        final MapStream<K, V> stream = new MapStream<>(requireNonNull(map).entrySet().stream());
-        if (parallel) stream.inner = stream.inner.parallel();
-        return stream;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Constructs a new {@code MapStream} by wrapping a key-value pair stream. 
+     * Constructs a new {@code MapStream} by wrapping a key-value pair stream.
      * The provided stream will be wrapped in this stream. After this method is
      * called, no more changes should be done to the stream!
-     * 
+     *
      * @param <K>     key type
      * @param <V>     value type
      * @param stream  stream to wrap
@@ -121,13 +118,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public static <K, V> MapStream<K, V> of(Stream<Map.Entry<K, V>> stream) {
-        return new MapStream<>(requireNonNull(stream));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Constructs a new {@code MapStream} by wrapping a key-stream and 
+     * Constructs a new {@code MapStream} by wrapping a key-stream and
      * calculating the corresponding values using the supplied function.
-     * 
+     *
      * @param <K>           key type
      * @param <V>           value type
      * @param keys          stream of keys to wrap
@@ -136,15 +133,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public static <K, V> MapStream<K, V> fromKeys(Stream<K> keys, Function<K, V> valueFromKey) {
-        requireNonNull(keys);
-        requireNonNull(valueFromKey);
-        return new MapStream<>(keys.map(k -> new AbstractMap.SimpleEntry<>(k, valueFromKey.apply(k))));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Constructs a new {@code MapStream} by wrapping a value-stream and 
+     * Constructs a new {@code MapStream} by wrapping a value-stream and
      * calculating the corresponding keys using the supplied function.
-     * 
+     *
      * @param <K>           key type
      * @param <V>           value type
      * @param values        stream of values to wrap
@@ -153,15 +148,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public static <K, V> MapStream<K, V> fromValues(Stream<V> values, Function<V, K> keyFromValue) {
-        requireNonNull(values);
-        requireNonNull(keyFromValue);
-        return new MapStream<>(values.map(v -> new AbstractMap.SimpleEntry<>(keyFromValue.apply(v), v)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Constructs a new {@code MapStream} by wrapping a stream of objects and 
+     * Constructs a new {@code MapStream} by wrapping a stream of objects and
      * calculating both keys and values using the supplied functions.
-     * 
+     *
      * @param <E>          original stream type
      * @param <K>          key type
      * @param <V>          value type
@@ -172,33 +165,25 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public static <E, K, V> MapStream<K, V> fromStream(Stream<E> stream, Function<E, K> keyMapper, Function<E, V> valueMapper) {
-        requireNonNull(stream);
-        requireNonNull(keyMapper);
-        requireNonNull(valueMapper);
-        return new MapStream<>(stream.map(
-            e -> new AbstractMap.SimpleEntry<>(
-                keyMapper.apply(e),
-                valueMapper.apply(e)
-            )
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Constructs an empty {@code MapStream}.
-     * 
+     *
      * @param <K>  key type
      * @param <V>  value type
      * @return     an empty {@code MapStream}
      */
     public static <K, V> MapStream<K, V> empty() {
-        return new MapStream<>(Stream.empty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Produces a new MapStream by flipping the specified one so that keys 
+     * Produces a new MapStream by flipping the specified one so that keys
      * become values and values become keys. This will consume the supplied
      * stream.
-     * 
+     *
      * @param <K>       original key type
      * @param <V>       original value type
      * @param original  original MapStream
@@ -206,11 +191,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public static <K, V> MapStream<V, K> flip(MapStream<K, V> original) {
-        return MapStream.fromStream(
-            requireNonNull(original),
-            Map.Entry::getValue, 
-            Map.Entry::getKey
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,15 +200,14 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is an intermediate operation.
      *
-     * @param predicate  a non-interfering, stateless predicate to apply to each 
+     * @param predicate  a non-interfering, stateless predicate to apply to each
      *                   element to determine if it should be included
      * @return           the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     @Override
     public MapStream<K, V> filter(Predicate<? super Map.Entry<K, V>> predicate) {
-        inner = inner.filter(requireNonNull(predicate));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,14 +216,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is an intermediate operation.
      *
-     * @param predicate  a non-interfering, stateless predicate to apply to each 
+     * @param predicate  a non-interfering, stateless predicate to apply to each
      *                   key-value pair to determine if it should be included
      * @return           the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public MapStream<K, V> filter(BiPredicate<? super K, ? super V> predicate) {
-        requireNonNull(predicate);
-        return filter(e -> predicate.test(e.getKey(), e.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -252,32 +231,30 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is an intermediate operation.
      *
-     * @param predicate  a non-interfering, stateless predicate to apply to each 
+     * @param predicate  a non-interfering, stateless predicate to apply to each
      *                   key to determine if the entry should be included
      * @return           the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public MapStream<K, V> filterKey(Predicate<? super K> predicate) {
-        requireNonNull(predicate);
-        return filter(e -> predicate.test(e.getKey()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Returns a stream consisting of the elements of this stream where the 
+     * Returns a stream consisting of the elements of this stream where the
      * value component matches the given predicate.
      * <p>
      * This is an intermediate operation.
      *
-     * @param predicate  a non-interfering, stateless predicate to apply to each 
+     * @param predicate  a non-interfering, stateless predicate to apply to each
      *                   value to determine if the entry should be included
      * @return           the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public MapStream<K, V> filterValue(Predicate<? super V> predicate) {
-        requireNonNull(predicate);
-        return filter(e -> predicate.test(e.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a stream consisting of the results of applying the given
      * function to the elements of this stream.
@@ -285,14 +262,14 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * This is an intermediate operation.
      *
      * @param <R>    the element type of the new stream
-     * @param mapper a non-interfering, stateless function to apply to each 
+     * @param mapper a non-interfering, stateless function to apply to each
      *               element
      * @return       the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     @Override
     public <R> Stream<R> map(Function<? super Map.Entry<K, V>, ? extends R> mapper) {
-        return inner.map(requireNonNull(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -302,14 +279,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * This is an intermediate operation.
      *
      * @param <R>     the element type of the new stream
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                key-value pair
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public <R> Stream<R> map(BiFunction<? super K, ? super V, ? extends R> mapper) {
-        requireNonNull(mapper);
-        return map(e -> mapper.apply(e.getKey(), e.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -319,19 +295,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * This is an intermediate operation.
      *
      * @param <R>     the element type of the new stream
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                key in the stream
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public <R> MapStream<R, V> mapKey(BiFunction<? super K, ? super V, ? extends R> mapper) {
-        requireNonNull(mapper);
-        return new MapStream<>(inner.map(e
-            -> new AbstractMap.SimpleEntry<>(
-                mapper.apply(e.getKey(), e.getValue()),
-                e.getValue()
-            )
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -341,19 +311,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * This is an intermediate operation.
      *
      * @param <R>     the element type of the new stream
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                key in the stream
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public <R> MapStream<R, V> mapKey(Function<? super K, ? extends R> mapper) {
-        requireNonNull(mapper);
-        return new MapStream<>(inner.map(e
-            -> new AbstractMap.SimpleEntry<>(
-                mapper.apply(e.getKey()),
-                e.getValue()
-            )
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -363,19 +327,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * This is an intermediate operation.
      *
      * @param <R>     the element type of the new stream
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                value in the stream
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public <R> MapStream<K, R> mapValue(BiFunction<? super K, ? super V, ? extends R> mapper) {
-        requireNonNull(mapper);
-        return new MapStream<>(inner.map(e
-            -> new AbstractMap.SimpleEntry<>(
-                e.getKey(),
-                mapper.apply(e.getKey(), e.getValue())
-            )
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -385,19 +343,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * This is an intermediate operation.
      *
      * @param <R>     the element type of the new stream
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                value in the stream
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public <R> MapStream<K, R> mapValue(Function<? super V, ? extends R> mapper) {
-        requireNonNull(mapper);
-        return new MapStream<>(inner.map(e
-            -> new AbstractMap.SimpleEntry<>(
-                e.getKey(),
-                mapper.apply(e.getValue())
-            )
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -406,14 +358,14 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is an intermediate operation.
      *
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                element
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     @Override
     public IntStream mapToInt(ToIntFunction<? super Map.Entry<K, V>> mapper) {
-        return inner.mapToInt(mapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -422,14 +374,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is an intermediate operation.
      *
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                element
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public IntStream mapToInt(ToIntBiFunction<? super K, ? super V> mapper) {
-        requireNonNull(mapper);
-        return inner.mapToInt(e -> mapper.applyAsInt(e.getKey(), e.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -438,14 +389,14 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is an intermediate operation.
      *
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                element
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     @Override
     public LongStream mapToLong(ToLongFunction<? super Map.Entry<K, V>> mapper) {
-        return inner.mapToLong(requireNonNull(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -454,14 +405,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is an intermediate operation.
      *
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                element
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public LongStream mapToLong(ToLongBiFunction<? super K, ? super V> mapper) {
-        requireNonNull(mapper);
-        return inner.mapToLong(e -> mapper.applyAsLong(e.getKey(), e.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -470,14 +420,14 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is an intermediate operation.
      *
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                element
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     @Override
     public DoubleStream mapToDouble(ToDoubleFunction<? super Map.Entry<K, V>> mapper) {
-        return inner.mapToDouble(requireNonNull(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -486,14 +436,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is an intermediate operation.
      *
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                element
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public DoubleStream mapToDouble(ToDoubleBiFunction<? super K, ? super V> mapper) {
-        requireNonNull(mapper);
-        return inner.mapToDouble(e -> mapper.applyAsDouble(e.getKey(), e.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -531,14 +480,14 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * creates a stream of words from that array.
      *
      * @param <R>     the element type of the new stream
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                element which produces a stream of new elements
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     @Override
     public <R> Stream<R> flatMap(Function<? super Map.Entry<K, V>, ? extends Stream<? extends R>> mapper) {
-        return inner.flatMap(requireNonNull(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -576,21 +525,20 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * creates a stream of words from that array.
      *
      * @param <R>     the element type of the new stream
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                element which produces a stream of new elements
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public <R> Stream<R> flatMap(BiFunction<? super K, ? super V, ? extends Stream<? extends R>> mapper) {
-        requireNonNull(mapper);
-        return inner.flatMap(e -> mapper.apply(e.getKey(), e.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Returns a stream where the key-component of this stream has been replaced 
+     * Returns a stream where the key-component of this stream has been replaced
      * by the result of applying the specified mapping function to the entry.
-     * Each mapped stream is {@link java.util.stream.BaseStream#close() closed} 
-     * after its contents have been placed into this stream. (If a mapped stream 
+     * Each mapped stream is {@link java.util.stream.BaseStream#close() closed}
+     * after its contents have been placed into this stream. (If a mapped stream
      * is {@code null} an empty stream is used, instead.)
      * <p>
      * This is an intermediate operation.
@@ -599,31 +547,22 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * The {@code flatMap()} operation has the effect of applying a one-to-many
      * transformation to the elements of the stream, and then flattening the
      * resulting elements into a new stream.
-     * 
+     *
      * @param <R>     the element type of the new stream
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                key-value pair which produces a stream of new keys
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public <R> MapStream<R, V> flatMapKey(BiFunction<? super K, ? super V, ? extends Stream<? extends R>> mapper) {
-        requireNonNull(mapper);
-        return new MapStream<>(inner.flatMap(e
-            -> mapper.apply(e.getKey(), e.getValue())
-            .map(k
-                -> new AbstractMap.SimpleEntry<>(
-                    k,
-                    e.getValue()
-                )
-            )
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns a stream where the key-component of this stream has been replaced 
+     * Returns a stream where the key-component of this stream has been replaced
      * by the result of applying the specified mapping function to the entry.
-     * Each mapped stream is {@link java.util.stream.BaseStream#close() closed} 
-     * after its contents have been placed into this stream. (If a mapped stream 
+     * Each mapped stream is {@link java.util.stream.BaseStream#close() closed}
+     * after its contents have been placed into this stream. (If a mapped stream
      * is {@code null} an empty stream is used, instead.)
      * <p>
      * This is an intermediate operation.
@@ -632,32 +571,23 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * The {@code flatMap()} operation has the effect of applying a one-to-many
      * transformation to the elements of the stream, and then flattening the
      * resulting elements into a new stream.
-     * 
+     *
      * @param <R>     the element type of the new stream
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                key-value pair which produces a stream of new keys
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public <R> MapStream<R, V> flatMapKey(Function<? super K, ? extends Stream<? extends R>> mapper) {
-        requireNonNull(mapper);
-        return new MapStream<>(inner.flatMap(e
-            -> mapper.apply(e.getKey())
-            .map(k
-                -> new AbstractMap.SimpleEntry<>(
-                    k,
-                    e.getValue()
-                )
-            )
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns a stream where the value-component of this stream has been 
-     * replaced by the result of applying the specified mapping function to the 
-     * entry. Each mapped stream is 
-     * {@link java.util.stream.BaseStream#close() closed} after its contents 
-     * have been placed into this stream. (If a mapped stream is {@code null} an 
+     * Returns a stream where the value-component of this stream has been
+     * replaced by the result of applying the specified mapping function to the
+     * entry. Each mapped stream is
+     * {@link java.util.stream.BaseStream#close() closed} after its contents
+     * have been placed into this stream. (If a mapped stream is {@code null} an
      * empty stream is used, instead.)
      * <p>
      * This is an intermediate operation.
@@ -666,32 +596,23 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * The {@code flatMap()} operation has the effect of applying a one-to-many
      * transformation to the elements of the stream, and then flattening the
      * resulting elements into a new stream.
-     * 
+     *
      * @param <R>     the element type of the new stream
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                key-value pair which produces a stream of new values
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public <R> MapStream<K, R> flatMapValue(BiFunction<? super K, ? super V, ? extends Stream<? extends R>> mapper) {
-        requireNonNull(mapper);
-        return new MapStream<>(inner.flatMap(e
-            -> mapper.apply(e.getKey(), e.getValue())
-            .map(v
-                -> new AbstractMap.SimpleEntry<>(
-                    e.getKey(),
-                    v
-                )
-            )
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns a stream where the value-component of this stream has been 
-     * replaced by the result of applying the specified mapping function to the 
-     * entry. Each mapped stream is 
-     * {@link java.util.stream.BaseStream#close() closed} after its contents 
-     * have been placed into this stream. (If a mapped stream is {@code null} an 
+     * Returns a stream where the value-component of this stream has been
+     * replaced by the result of applying the specified mapping function to the
+     * entry. Each mapped stream is
+     * {@link java.util.stream.BaseStream#close() closed} after its contents
+     * have been placed into this stream. (If a mapped stream is {@code null} an
      * empty stream is used, instead.)
      * <p>
      * This is an intermediate operation.
@@ -700,24 +621,15 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * The {@code flatMap()} operation has the effect of applying a one-to-many
      * transformation to the elements of the stream, and then flattening the
      * resulting elements into a new stream.
-     * 
+     *
      * @param <R>     the element type of the new stream
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                key-value pair which produces a stream of new values
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public <R> MapStream<K, R> flatMapValue(Function<? super V, ? extends Stream<? extends R>> mapper) {
-        requireNonNull(mapper);
-        return new MapStream<>(inner.flatMap(e
-            -> mapper.apply(e.getValue())
-            .map(v
-                -> new AbstractMap.SimpleEntry<>(
-                    e.getKey(),
-                    v
-                )
-            )
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -730,38 +642,37 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is an intermediate operation.
      *
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                element which produces a stream of new elements
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
-     * 
+     *
      * @see #flatMap(Function)
      */
     @Override
     public IntStream flatMapToInt(Function<? super Map.Entry<K, V>, ? extends IntStream> mapper) {
-        return inner.flatMapToInt(requireNonNull(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns an {@code IntStream} consisting of the results of replacing each
-     * key-value pair of this stream with the contents of a mapped stream 
-     * produced by applying the provided mapping function to each element. Each 
-     * mapped stream is {@link java.util.stream.BaseStream#close() closed} after 
+     * key-value pair of this stream with the contents of a mapped stream
+     * produced by applying the provided mapping function to each element. Each
+     * mapped stream is {@link java.util.stream.BaseStream#close() closed} after
      * its contents have been placed into this stream.  (If a mapped stream is
      * {@code null} an empty stream is used, instead.)
      * <p>
      * This is an intermediate operation.
      *
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                key-value pair which produces a stream of new elements
      * @return        the new stream
-     * 
+     *
      * @see #flatMap(Function)
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public IntStream flatMapToInt(BiFunction<? super K, ? super V, ? extends IntStream> mapper) {
-        requireNonNull(mapper);
-        return inner.flatMapToInt(e -> mapper.apply(e.getKey(), e.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -774,38 +685,37 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is an intermediate operation.
      *
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                element which produces a stream of new elements
      * @return        the new stream
-     * 
+     *
      * @see #flatMap(Function)
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     @Override
     public LongStream flatMapToLong(Function<? super Map.Entry<K, V>, ? extends LongStream> mapper) {
-        return inner.flatMapToLong(requireNonNull(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns an {@code LongStream} consisting of the results of replacing each
-     * key-value pair of this stream with the contents of a mapped stream 
-     * produced by applying the provided mapping function to each element. Each 
-     * mapped stream is {@link java.util.stream.BaseStream#close() closed} after 
+     * key-value pair of this stream with the contents of a mapped stream
+     * produced by applying the provided mapping function to each element. Each
+     * mapped stream is {@link java.util.stream.BaseStream#close() closed} after
      * its contents have been placed into this stream.  (If a mapped stream is
      * {@code null} an empty stream is used, instead.)
      * <p>
      * This is an intermediate operation.
      *
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                key-value pair which produces a stream of new elements
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
-     * 
+     *
      * @see #flatMap(Function)
      */
     public LongStream flatMapToLong(BiFunction<? super K, ? super V, ? extends LongStream> mapper) {
-        requireNonNull(mapper);
-        return inner.flatMapToLong(e -> mapper.apply(e.getKey(), e.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -818,60 +728,59 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is an intermediate operation.
      *
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                element which produces a stream of new elements
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
-     * 
+     *
      * @see #flatMap(Function)
      */
     @Override
     public DoubleStream flatMapToDouble(Function<? super Map.Entry<K, V>, ? extends DoubleStream> mapper) {
-        return inner.flatMapToDouble(requireNonNull(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns an {@code DoubleStream} consisting of the results of replacing
-     * each key-value pair of this stream with the contents of a mapped stream 
-     * produced by applying the provided mapping function to each element. Each 
-     * mapped stream is {@link java.util.stream.BaseStream#close() closed} after 
+     * each key-value pair of this stream with the contents of a mapped stream
+     * produced by applying the provided mapping function to each element. Each
+     * mapped stream is {@link java.util.stream.BaseStream#close() closed} after
      * its contents have placed been into this stream.  (If a mapped stream is
      * {@code null} an empty stream is used, instead.)
      * <p>
      * This is an intermediate operation.
      *
-     * @param mapper  a non-interfering, stateless function to apply to each 
+     * @param mapper  a non-interfering, stateless function to apply to each
      *                key-value pair which produces a stream of new elements
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
-     * 
+     *
      * @see #flatMap(Function)
      */
     public DoubleStream flatMapToDouble(BiFunction<? super K, ? super V, ? extends DoubleStream> mapper) {
-        requireNonNull(mapper);
-        return inner.flatMapToDouble(e -> mapper.apply(e.getKey(), e.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns a stream of only the keys in this {@code MapStream}.
      * <p>
      * This is an intermediate operation.
-     * 
+     *
      * @return  a new stream of all keys
      */
     public Stream<K> keys() {
-        return inner.map(Map.Entry::getKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns a stream of only the values in this {@code MapStream}.
      * <p>
      * This is an intermediate operation.
-     * 
+     *
      * @return  a new stream of all values
      */
     public Stream<V> values() {
-        return inner.map(Map.Entry::getValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -902,13 +811,12 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      */
     @Override
     public MapStream<K, V> distinct() {
-        inner = inner.distinct();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a stream consisting of the distinct elements (according to
-     * {@link Object#equals(Object)}) of this stream based on the key only. If 
+     * {@link Object#equals(Object)}) of this stream based on the key only. If
      * the same key is encountered multiple times, only the first occurence will
      * be allowed to pass.
      * <p>
@@ -917,21 +825,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @return the new stream
      */
     public MapStream<K, V> distinctKeys() {
-        final Set<K> temp = newSetFromMap(new ConcurrentHashMap<>());
-        
-        inner = inner.flatMap(e -> 
-            temp.add(e.getKey()) 
-                ? Stream.of(e) 
-                : Stream.empty()
-        );
-        
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a stream consisting of the distinct elements (according to
-     * {@link Object#equals(Object)}) of this stream based on the value only. If 
-     * the same value is encountered multiple times, only the first occurence 
+     * {@link Object#equals(Object)}) of this stream based on the value only. If
+     * the same value is encountered multiple times, only the first occurence
      * will be allowed to pass.
      * <p>
      * This is a stateful intermediate operation.
@@ -939,21 +839,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @return the new stream
      */
     public MapStream<K, V> distinctValues() {
-        final Set<V> temp = newSetFromMap(new ConcurrentHashMap<>());
-        
-        inner = inner.flatMap(e -> 
-            temp.add(e.getValue()) 
-                ? Stream.of(e) 
-                : Stream.empty()
-        );
-        
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a stream consisting of the distinct elements (according to
-     * {@link Object#equals(Object)}) of this stream based on the key only. If 
-     * the same key is encountered multiple times, the specified value merger 
+     * {@link Object#equals(Object)}) of this stream based on the key only. If
+     * the same key is encountered multiple times, the specified value merger
      * will be used to determine which value can pass.
      * <p>
      * This operation will consume the wrapped stream and produce a new one. The
@@ -966,26 +858,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public MapStream<K, V> distinctKeys(BinaryOperator<V> merger) {
-        requireNonNull(merger);
-        final boolean parallel = isParallel();
-        final Map<K, V> result = parallel
-            ? Collections.synchronizedMap(new LinkedHashMap<>())
-            : new LinkedHashMap<>();
-        
-        inner.forEachOrdered(e ->
-            result.compute(e.getKey(), (k, v) -> 
-                v == null 
-                    ? e.getValue()
-                    : merger.apply(e.getValue(), v)
-            ));
-        
-        return MapStream.of(result, parallel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a stream consisting of the distinct elements (according to
-     * {@link Object#equals(Object)}) of this stream based on the value only. If 
-     * the same value is encountered multiple times, the specified key merger 
+     * {@link Object#equals(Object)}) of this stream based on the value only. If
+     * the same value is encountered multiple times, the specified key merger
      * will be used to determine which value can pass.
      * <p>
      * This operation will consume the wrapped stream and produce a new one. The
@@ -998,8 +877,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public MapStream<K, V> distinctValues(BinaryOperator<K> merger) {
-        requireNonNull(merger);
-        return MapStream.flip(MapStream.flip(this).distinctKeys(merger));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1018,21 +896,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      */
     @Override
     public MapStream<K, V> sorted() {
-        final Comparator<K> c = (a, b) -> {
-            if (a == null && b == null) {
-                return 0;
-            } else if (b != null && a instanceof Comparable<?>) {
-                @SuppressWarnings("unchecked")
-                final Comparable<K> ac = (Comparable<K>) a;
-
-                return ac.compareTo(b);
-            }
-
-            throw new UnsupportedOperationException("Can only sort keys that implement Comparable.");
-        };
-
-        inner = inner.sorted((a, b) -> c.compare(a.getKey(), b.getKey()));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1044,15 +908,14 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is a stateful intermediate operation.
      *
-     * @param comparator  a non-interfering, stateless {@code Comparator} to be 
+     * @param comparator  a non-interfering, stateless {@code Comparator} to be
      *                    used to compare stream elements
      * @return            the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     @Override
     public MapStream<K, V> sorted(Comparator<? super Map.Entry<K, V>> comparator) {
-        inner = inner.sorted(requireNonNull(comparator));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1065,14 +928,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is a stateful intermediate operation.
      *
-     * @param comparator  a non-interfering, stateless {@code Comparator} to be 
+     * @param comparator  a non-interfering, stateless {@code Comparator} to be
      *                    used to compare entity keys
      * @return            the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public MapStream<K, V> sortedByKey(Comparator<K> comparator) {
-        inner = inner.sorted(byKeyOnly(requireNonNull(comparator)));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1085,14 +947,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is a stateful intermediate operation.
      *
-     * @param comparator  a non-interfering, stateless {@code Comparator} to be 
+     * @param comparator  a non-interfering, stateless {@code Comparator} to be
      *                    used to compare entity values
      * @return            the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public MapStream<K, V> sortedByValue(Comparator<V> comparator) {
-        inner = inner.sorted(byValueOnly(requireNonNull(comparator)));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1125,13 +986,12 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      */
     @Override
     public MapStream<K, V> peek(Consumer<? super Map.Entry<K, V>> action) {
-        inner = inner.peek(requireNonNull(action));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns a stream consisting of the key-value pairs of this stream, 
-     * additionally performing the provided action on each element as elements 
+     * Returns a stream consisting of the key-value pairs of this stream,
+     * additionally performing the provided action on each element as elements
      * are consumed from the resulting stream.
      * <p>
      * This is an intermediate operation.
@@ -1152,15 +1012,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      *         .collect(Collectors.toList());
      * }</pre>
      *
-     * @param action  a non-interfering action to perform on the key-value pairs 
+     * @param action  a non-interfering action to perform on the key-value pairs
      *                as they are consumed from the stream
      * @return        the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public MapStream<K, V> peek(BiConsumer<? super K, ? super V> action) {
-        requireNonNull(action);
-        inner = inner.peek(e -> action.accept(e.getKey(), e.getValue()));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1189,8 +1047,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      */
     @Override
     public MapStream<K, V> limit(long maxSize) {
-        inner = inner.limit(maxSize);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1221,8 +1078,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      */
     @Override
     public MapStream<K, V> skip(long n) {
-        inner = inner.skip(n);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1243,7 +1099,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      */
     @Override
     public void forEach(Consumer<? super Map.Entry<K, V>> action) {
-        inner.forEach(requireNonNull(action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1263,8 +1119,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public void forEach(BiConsumer<? super K, ? super V> action) {
-        requireNonNull(action);
-        inner.forEach(e -> action.accept(e.getKey(), e.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1275,8 +1130,8 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This operation processes the elements one at a time, in encounter
      * order if one exists.  Performing the action for one element
-     * <i>happens-before</i> performing the action for subsequent elements, but 
-     * for any given element, the action may be performed in whatever thread the 
+     * <i>happens-before</i> performing the action for subsequent elements, but
+     * for any given element, the action may be performed in whatever thread the
      * library chooses.
      *
      * @param action  a non-interfering action to perform on the elements
@@ -1285,20 +1140,20 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      */
     @Override
     public void forEachOrdered(Consumer<? super Map.Entry<K, V>> action) {
-        inner.forEachOrdered(requireNonNull(action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Performs an action for each key-value pair of this stream, in the 
-     * encounter order of the stream if the stream has a defined encounter 
+     * Performs an action for each key-value pair of this stream, in the
+     * encounter order of the stream if the stream has a defined encounter
      * order.
      * <p>
      * This is a terminal operation.
      * <p>
      * This operation processes the key-value pairs one at a time, in encounter
      * order if one exists. Performing the action for one element
-     * <i>happens-before</i> performing the action for subsequent key-value 
-     * pairs, but for any given element, the action may be performed in whatever 
+     * <i>happens-before</i> performing the action for subsequent key-value
+     * pairs, but for any given element, the action may be performed in whatever
      * thread the library chooses.
      *
      * @param action  a non-interfering action to perform on the key-value pairs
@@ -1306,8 +1161,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @see #forEach(Consumer)
      */
     public void forEachOrdered(BiConsumer<? super K, ? super V> action) {
-        requireNonNull(action);
-        inner.forEachOrdered(e -> action.accept(e.getKey(), e.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1319,7 +1173,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      */
     @Override
     public Object[] toArray() {
-        return inner.toArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1344,19 +1198,19 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @param generator  a function which produces a new array of the desired
      *                   type and the provided length
      * @return           an array containing the elements in this stream
-     * @throws           ArrayStoreException if the runtime type of the array 
-     *                   returned from the array generator is not a supertype of 
+     * @throws           ArrayStoreException if the runtime type of the array
+     *                   returned from the array generator is not a supertype of
      *                   the runtime type of every element in this stream
      * @throws           NullPointerException if any of the provided parameters are {@code null}
      */
     @Override
     public <A> A[] toArray(IntFunction<A[]> generator) {
-        return inner.toArray(generator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Performs a reduction on the elements of this stream, using the provided 
-     * identity value and an associative accumulation function, and returns the 
+     * Performs a reduction on the elements of this stream, using the provided
+     * identity value and an associative accumulation function, and returns the
      * reduced value. This is equivalent to:
      * <pre>{@code
      *     T result = identity;
@@ -1393,19 +1247,19 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * synchronization and with greatly reduced risk of data races.
      *
      * @param identity     the identity value for the accumulating function
-     * @param accumulator  an associative, non-interfering stateless function 
+     * @param accumulator  an associative, non-interfering stateless function
      *                     for combining two values
      * @return             the result of the reduction
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     @Override
     public Map.Entry<K, V> reduce(Map.Entry<K, V> identity, BinaryOperator<Map.Entry<K, V>> accumulator) {
-        return inner.reduce(requireNonNull(identity), requireNonNull(accumulator));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Performs a reduction on the elements of this stream, using an associative 
-     * accumulation function, and returns an {@code Optional} describing the 
+     * Performs a reduction on the elements of this stream, using an associative
+     * accumulation function, and returns an {@code Optional} describing the
      * reduced value, if any. This is equivalent to:
      * <pre>{@code
      *     boolean foundAny = false;
@@ -1427,24 +1281,24 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is a terminal operation.
      *
-     * @param accumulator  an associative, non-interfering, stateless function 
+     * @param accumulator  an associative, non-interfering, stateless function
      *                     for combining two values
-     * @return             an {@link Optional} describing the result of the 
+     * @return             an {@link Optional} describing the result of the
      *                     reduction
      * @throws NullPointerException if the result of the reduction is null or
      * if any of the provided parameters are {@code null}
-     * 
+     *
      * @see #reduce(BinaryOperator)
      * @see #min(Comparator)
      * @see #max(Comparator)
      */
     @Override
     public Optional<Map.Entry<K, V>> reduce(BinaryOperator<Map.Entry<K, V>> accumulator) {
-        return inner.reduce(requireNonNull(accumulator));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Performs a reduction on the elements of this stream, using the provided 
+     * Performs a reduction on the elements of this stream, using the provided
      * identity, accumulation and combining functions.  This is equivalent to:
      * <pre>{@code
      *     U result = identity;
@@ -1475,29 +1329,26 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      *
      * @param <U>          the type of the result
      * @param identity     the identity value for the combiner function
-     * @param accumulator  an associative, non-interfering, stateless function 
+     * @param accumulator  an associative, non-interfering, stateless function
      *                     for incorporating an additional element into a result
      * @param combiner     an associative, non-interfering, stateless
      *                     function for combining two values, which must be
      *                     compatible with the accumulator function
      * @return             the result of the reduction
      * @throws NullPointerException if any of the provided parameters are {@code null}
-     * 
+     *
      * @see #reduce(BinaryOperator)
      */
     @Override
     public <U> U reduce(U identity, BiFunction<U, ? super Map.Entry<K, V>, U> accumulator, BinaryOperator<U> combiner) {
-        // identity is nullable
-        requireNonNull(accumulator);
-        requireNonNull(combiner);
-        return inner.reduce(identity, accumulator, combiner);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Performs a mutable reduction operation on the elements of this stream. A 
-     * mutable reduction is one in which the reduced value is a mutable result 
-     * container, such as an {@code ArrayList}, and elements are incorporated by 
-     * updating the state of the result rather than by replacing the result. 
+     * Performs a mutable reduction operation on the elements of this stream. A
+     * mutable reduction is one in which the reduced value is a mutable result
+     * container, such as an {@code ArrayList}, and elements are incorporated by
+     * updating the state of the result rather than by replacing the result.
      * This produces a result equivalent to:
      * <pre>{@code
      *     R result = supplier.get();
@@ -1530,30 +1381,30 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @param <R>          type of the result
      * @param supplier     a function that creates a new result container. For a
      *                     parallel execution, this function may be called
-     *                     multiple times and must return a fresh value each 
+     *                     multiple times and must return a fresh value each
      *                     time.
-     * @param accumulator  an associative, non-interfering, stateless function 
+     * @param accumulator  an associative, non-interfering, stateless function
      *                     for incorporating an additional element into a result
-     * @param combiner     an associative, non-interfering, stateless function 
-     *                     for combining two values, which must be compatible 
+     * @param combiner     an associative, non-interfering, stateless function
+     *                     for combining two values, which must be compatible
      *                     with the accumulator function
      * @return             the result of the reduction
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     @Override
     public <R> R collect(Supplier<R> supplier, BiConsumer<R, ? super Map.Entry<K, V>> accumulator, BiConsumer<R, R> combiner) {
-        return inner.collect(requireNonNull(supplier), requireNonNull(accumulator), requireNonNull(combiner));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Performs a mutable reduction operation on the elements of this stream 
-     * using a {@code Collector}. A {@code Collector} encapsulates the functions 
-     * used as arguments to {@link #collect(Supplier, BiConsumer, BiConsumer)}, 
-     * allowing for reuse of collection strategies and composition of collect 
+     * Performs a mutable reduction operation on the elements of this stream
+     * using a {@code Collector}. A {@code Collector} encapsulates the functions
+     * used as arguments to {@link #collect(Supplier, BiConsumer, BiConsumer)},
+     * allowing for reuse of collection strategies and composition of collect
      * operations such as multiple-level grouping or partitioning.
      * <p>
-     * If the stream is parallel, and the {@code Collector} is 
-     * {@link Collector.Characteristics#CONCURRENT concurrent}, and either the 
+     * If the stream is parallel, and the {@code Collector} is
+     * {@link Collector.Characteristics#CONCURRENT concurrent}, and either the
      * stream is unordered or the collector is
      * {@link Collector.Characteristics#UNORDERED unordered},
      * then a concurrent reduction will be performed (see {@link Collector} for
@@ -1588,18 +1439,18 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * }</pre>
      *
      * @param <R>        the type of the result
-     * @param <A>        the intermediate accumulation type of the 
+     * @param <A>        the intermediate accumulation type of the
      *                   {@code Collector}
      * @param collector  the {@code Collector} describing the reduction
      * @return           the result of the reduction
      * @throws NullPointerException if any of the provided parameters are {@code null}
-     * 
+     *
      * @see #collect(Supplier, BiConsumer, BiConsumer)
      * @see Collectors
      */
     @Override
     public <R, A> R collect(Collector<? super Map.Entry<K, V>, A, R> collector) {
-        return inner.collect(requireNonNull(collector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1609,16 +1460,14 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * same key.
      * <p>
      * This is a stateful intermediate operation.
-     * 
+     *
      * @param <K2>     the type of the new key
      * @param grouper  the function to use for grouping entries
      * @return         the new stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public <K2> MapStream<K2, List<V>> groupingBy(Function<V, K2> grouper) {
-        requireNonNull(grouper);
-        return inner.map(Map.Entry::getValue)
-            .collect(CollectorUtil.groupBy(grouper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1627,58 +1476,58 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is a terminal operation.
      *
-     * @param comparator  a non-interfering, stateless {@code Comparator} to 
+     * @param comparator  a non-interfering, stateless {@code Comparator} to
      *                    compare elements of this stream
-     * @return            an {@code Optional} describing the minimum element of 
-     *                    this stream, or an empty {@code Optional} if the 
+     * @return            an {@code Optional} describing the minimum element of
+     *                    this stream, or an empty {@code Optional} if the
      *                    stream is empty
-     * 
+     *
      * @throws NullPointerException if the minimum element is null or if any of the
      * provided parameters are {@code null}
      */
     @Override
     public Optional<Map.Entry<K, V>> min(Comparator<? super Map.Entry<K, V>> comparator) {
-        return inner.min(requireNonNull(comparator));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the minimum element of this stream according to the provided
-     * {@code Comparator} applied to the key-components of this stream. This is 
+     * {@code Comparator} applied to the key-components of this stream. This is
      * a special case of a reduction.
      * <p>
      * This is a terminal operation.
      *
-     * @param comparator  a non-interfering, stateless {@code Comparator} to 
+     * @param comparator  a non-interfering, stateless {@code Comparator} to
      *                    compare keys of this stream
-     * @return            an {@code Optional} describing the minimum element of 
-     *                    this stream, or an empty {@code Optional} if the 
+     * @return            an {@code Optional} describing the minimum element of
+     *                    this stream, or an empty {@code Optional} if the
      *                    stream is empty
-     * 
+     *
      * @throws NullPointerException if the minimum element is null or if any of the
      *      * provided parameters are {@code null}
      */
     public Optional<Map.Entry<K, V>> minByKey(Comparator<K> comparator) {
-        return inner.min(byKeyOnly(requireNonNull(comparator)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the minimum element of this stream according to the provided
-     * {@code Comparator} applied to the value-components of this stream. This 
+     * {@code Comparator} applied to the value-components of this stream. This
      * is a special case of a reduction.
      * <p>
      * This is a terminal operation.
      *
-     * @param comparator  a non-interfering, stateless {@code Comparator} to 
+     * @param comparator  a non-interfering, stateless {@code Comparator} to
      *                    compare values of this stream
-     * @return            an {@code Optional} describing the minimum element of 
-     *                    this stream, or an empty {@code Optional} if the 
+     * @return            an {@code Optional} describing the minimum element of
+     *                    this stream, or an empty {@code Optional} if the
      *                    stream is empty
-     * 
+     *
      * @throws NullPointerException if the minimum element is null or if any of the
      *         provided parameters are {@code null}
      */
     public Optional<Map.Entry<K, V>> minByValue(Comparator<V> comparator) {
-        return inner.min(byValueOnly(requireNonNull(comparator)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1687,58 +1536,58 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * <p>
      * This is a terminal operation.
      *
-     * @param comparator  a non-interfering, stateless {@code Comparator} to 
+     * @param comparator  a non-interfering, stateless {@code Comparator} to
      *                    compare elements of this stream
-     * @return            an {@code Optional} describing the maximum element of 
-     *                    this stream, or an empty {@code Optional} if the 
+     * @return            an {@code Optional} describing the maximum element of
+     *                    this stream, or an empty {@code Optional} if the
      *                    stream is empty
-     * 
+     *
      * @throws NullPointerException if the maximum element is null or if any of the
      *         provided parameters are {@code null}
      */
     @Override
     public Optional<Map.Entry<K, V>> max(Comparator<? super Map.Entry<K, V>> comparator) {
-        return inner.max(requireNonNull(comparator));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the maximum element of this stream according to the provided
-     * {@code Comparator} applied to the key-components of this stream. This 
+     * {@code Comparator} applied to the key-components of this stream. This
      * is a special case of a reduction.
      * <p>
      * This is a terminal operation.
      *
-     * @param comparator  a non-interfering, stateless {@code Comparator} to 
+     * @param comparator  a non-interfering, stateless {@code Comparator} to
      *                    compare keys of this stream
-     * @return            an {@code Optional} describing the maximum element of 
-     *                    this stream, or an empty {@code Optional} if the 
+     * @return            an {@code Optional} describing the maximum element of
+     *                    this stream, or an empty {@code Optional} if the
      *                    stream is empty
-     * 
+     *
      * @throws NullPointerException if the maximum element is null or if any of the
      *         provided parameters are {@code null}
      */
     public Optional<Map.Entry<K, V>> maxByKey(Comparator<K> comparator) {
-        return inner.max(byKeyOnly(requireNonNull(comparator)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the maximum element of this stream according to the provided
-     * {@code Comparator} applied to the value-components of this stream. This 
+     * {@code Comparator} applied to the value-components of this stream. This
      * is a special case of a reduction.
      * <p>
      * This is a terminal operation.
      *
-     * @param comparator  a non-interfering, stateless {@code Comparator} to 
+     * @param comparator  a non-interfering, stateless {@code Comparator} to
      *                    compare values of this stream
-     * @return            an {@code Optional} describing the maximum element of 
-     *                    this stream, or an empty {@code Optional} if the 
+     * @return            an {@code Optional} describing the maximum element of
+     *                    this stream, or an empty {@code Optional} if the
      *                    stream is empty
-     * 
+     *
      * @throws NullPointerException if the maximum element is null or if any of the
      *        provided parameters are {@code null}
      */
     public Optional<Map.Entry<K, V>> maxByValue(Comparator<V> comparator) {
-        return inner.max(byValueOnly(requireNonNull(comparator)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1754,7 +1603,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      */
     @Override
     public long count() {
-        return inner.count();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1769,15 +1618,15 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * This method evaluates the <em>existential quantification</em> of the
      * predicate over the elements of the stream (for some x P(x)).
      *
-     * @param predicate  a non-interfering, stateless predicate to apply to 
+     * @param predicate  a non-interfering, stateless predicate to apply to
      *                   elements of this stream
-     * @return           {@code true} if any elements of the stream match the 
+     * @return           {@code true} if any elements of the stream match the
      *                   provided predicate, otherwise {@code false}
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     @Override
     public boolean anyMatch(Predicate<? super Map.Entry<K, V>> predicate) {
-        return inner.anyMatch(requireNonNull(predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1792,15 +1641,14 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * This method evaluates the <em>existential quantification</em> of the
      * predicate over the elements of the stream (for some x P(x)).
      *
-     * @param predicate  a non-interfering, stateless predicate to apply to 
+     * @param predicate  a non-interfering, stateless predicate to apply to
      *                   key-value pairs of this stream
-     * @return           {@code true} if any key-value pairs of the stream match 
+     * @return           {@code true} if any key-value pairs of the stream match
      *                   the provided predicate, otherwise {@code false}
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public boolean anyMatch(BiPredicate<? super K, ? super V> predicate) {
-        requireNonNull(predicate);
-        return inner.anyMatch(e -> predicate.test(e.getKey(), e.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1817,22 +1665,22 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * stream is empty, the quantification is said to be <em>vacuously
      * satisfied</em> and is always {@code true} (regardless of P(x)).
      *
-     * @param predicate  a non-interfering, stateless predicate to apply to 
+     * @param predicate  a non-interfering, stateless predicate to apply to
      *                   elements of this stream
-     * @return           {@code true} if either all elements of the stream match 
-     *                   the provided predicate or the stream is empty, 
+     * @return           {@code true} if either all elements of the stream match
+     *                   the provided predicate or the stream is empty,
      *                   otherwise {@code false}
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     @Override
     public boolean allMatch(Predicate<? super Map.Entry<K, V>> predicate) {
-        return inner.allMatch(requireNonNull(predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns whether all key-value pairs of this stream match the provided 
-     * predicate. May not evaluate the predicate on all key-value pairs if not 
-     * necessary for determining the result. If the stream is empty then 
+     * Returns whether all key-value pairs of this stream match the provided
+     * predicate. May not evaluate the predicate on all key-value pairs if not
+     * necessary for determining the result. If the stream is empty then
      * {@code true} is returned and the predicate is not evaluated.
      * <p>
      * This is a short-circuiting terminal operation.
@@ -1843,16 +1691,15 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * stream is empty, the quantification is said to be <em>vacuously
      * satisfied</em> and is always {@code true} (regardless of P(x)).
      *
-     * @param predicate  a non-interfering, stateless predicate to apply to 
+     * @param predicate  a non-interfering, stateless predicate to apply to
      *                   key-value pairs of this stream
-     * @return           {@code true} if either all key-value pairs of the 
-     *                   stream match the provided predicate or the stream is 
+     * @return           {@code true} if either all key-value pairs of the
+     *                   stream match the provided predicate or the stream is
      *                   empty, otherwise {@code false}
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public boolean allMatch(BiPredicate<? super K, ? super V> predicate) {
-        requireNonNull(predicate);
-        return inner.allMatch(e -> predicate.test(e.getKey(), e.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1869,22 +1716,22 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * the stream is empty, the quantification is said to be vacuously satisfied
      * and is always {@code true}, regardless of P(x).
      *
-     * @param predicate  a non-interfering, stateless predicate to apply to 
+     * @param predicate  a non-interfering, stateless predicate to apply to
      *                   elements of this stream
-     * @return           {@code true} if either no elements of the stream match 
-     *                   the provided predicate or the stream is empty, 
+     * @return           {@code true} if either no elements of the stream match
+     *                   the provided predicate or the stream is empty,
      *                   otherwise {@code false}
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     @Override
     public boolean noneMatch(Predicate<? super Map.Entry<K, V>> predicate) {
-        return inner.noneMatch(requireNonNull(predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns whether no key-value pairs of this stream match the provided 
-     * predicate. May not evaluate the predicate on all key-value pairs if not 
-     * necessary for determining the result. If the stream is empty then 
+     * Returns whether no key-value pairs of this stream match the provided
+     * predicate. May not evaluate the predicate on all key-value pairs if not
+     * necessary for determining the result. If the stream is empty then
      * {@code true} is returned and the predicate is not evaluated.
      * <p>
      * This is a short-circuiting terminal operation.
@@ -1895,16 +1742,15 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * the stream is empty, the quantification is said to be vacuously satisfied
      * and is always {@code true}, regardless of P(x).
      *
-     * @param predicate  a non-interfering, stateless predicate to apply to 
+     * @param predicate  a non-interfering, stateless predicate to apply to
      *                   key-value pairs of this stream
-     * @return           {@code true} if either no key-value pairs of the 
-     *                   stream match the provided predicate or the stream is 
+     * @return           {@code true} if either no key-value pairs of the
+     *                   stream match the provided predicate or the stream is
      *                   empty, otherwise {@code false}
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     public boolean noneMatch(BiPredicate<? super K, ? super V> predicate) {
-        requireNonNull(predicate);
-        return inner.noneMatch(e -> predicate.test(e.getKey(), e.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1916,12 +1762,12 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      *
      * @return  an {@code Optional} describing the first element of this stream,
      *          or an empty {@code Optional} if the stream is empty
-     * 
+     *
      * @throws NullPointerException if the element selected is null
      */
     @Override
     public Optional<Map.Entry<K, V>> findFirst() {
-        return inner.findFirst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1938,13 +1784,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      *
      * @return  an {@code Optional} describing some element of this stream, or an
      *          empty {@code Optional} if the stream is empty
-     * 
+     *
      * @throws NullPointerException if the element selected is null
      * @see #findFirst()
      */
     @Override
     public Optional<Map.Entry<K, V>> findAny() {
-        return inner.findAny();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1956,7 +1802,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      */
     @Override
     public Iterator<Map.Entry<K, V>> iterator() {
-        return inner.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1968,7 +1814,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      */
     @Override
     public Spliterator<Map.Entry<K, V>> spliterator() {
-        return inner.spliterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1980,7 +1826,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      */
     @Override
     public boolean isParallel() {
-        return inner.isParallel();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1994,8 +1840,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      */
     @Override
     public MapStream<K, V> sequential() {
-        inner = inner.sequential();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2009,8 +1854,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      */
     @Override
     public MapStream<K, V> parallel() {
-        inner = inner.parallel();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2025,8 +1869,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      */
     @Override
     public MapStream<K, V> unordered() {
-        inner = inner.unordered();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2044,13 +1887,12 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * This is an intermediate operation.
      *
      * @param closeHandler  a task to execute when the stream is closed
-     * @return              a stream with a handler that is run if the stream is 
+     * @return              a stream with a handler that is run if the stream is
      *                      closed
      */
     @Override
     public MapStream<K, V> onClose(Runnable closeHandler) {
-        inner = inner.onClose(requireNonNull(closeHandler));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2061,7 +1903,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      */
     @Override
     public void close() {
-        inner.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2080,7 +1922,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * not required that results are inserted into the {@code Map} in encounter
      * order, using {@link #toConcurrentMap()}
      * may offer better parallel performance.
-     * 
+     *
      * @return  a {@code Map} whose keys and values are identical to the entries
      *          of this stream
      *
@@ -2088,17 +1930,14 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @see #toConcurrentMap()
      */
     public Map<K, V> toMap() {
-        return inner.collect(Collectors.toMap(
-            Map.Entry::getKey,
-            Map.Entry::getValue
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Accumulates all key-value pairs of this {@code MapStream} into a {@code Map}.
      * <p>
-     * If the mapped keys contains duplicates (according to 
-     * {@link Object#equals(Object)}), the values are merged using the provided 
+     * If the mapped keys contains duplicates (according to
+     * {@link Object#equals(Object)}), the values are merged using the provided
      * merging function.
      *
      * <p>
@@ -2115,11 +1954,11 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * order, using {@link #toConcurrentMap(BinaryOperator)}
      * may offer better parallel performance.
      *
-     * @param mergeFunction  a merge function, used to resolve collisions 
-     *                       between values associated with the same key, as 
+     * @param mergeFunction  a merge function, used to resolve collisions
+     *                       between values associated with the same key, as
      *                       supplied to {@link Map#merge(Object, Object, BiFunction)}
-     * @return               a {@code Map} whose keys and values are identical 
-     *                       to the entries of this stream with any collisions 
+     * @return               a {@code Map} whose keys and values are identical
+     *                       to the entries of this stream with any collisions
      *                       handled
      * @throws NullPointerException if any of the provided parameters are {@code null}
      *
@@ -2127,16 +1966,11 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @see #toConcurrentMap(BinaryOperator)
      */
     public Map<K, V> toMap(BinaryOperator<V> mergeFunction) {
-        requireNonNull(mergeFunction);
-        return inner.collect(Collectors.toMap(
-            Map.Entry::getKey,
-            Map.Entry::getValue,
-            mergeFunction
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Accumulates all key-value pairs of this {@code MapStream} into a 
+     * Accumulates all key-value pairs of this {@code MapStream} into a
      * {@code ConcurrentMap}.
      * <p>
      * If the mapped keys contains duplicates (according to
@@ -2158,19 +1992,16 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @see #toConcurrentMap(BinaryOperator)
      */
     public Map<K, V> toConcurrentMap() {
-        return inner.collect(Collectors.toConcurrentMap(
-            Map.Entry::getKey,
-            Map.Entry::getValue
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Accumulates all key-value pairs of this {@code MapStream} into a 
+     * Accumulates all key-value pairs of this {@code MapStream} into a
      * {@code ConcurrentMap}.
      * <p>
-     * If the mapped keys contains duplicates (according to 
-     * {@link Object#equals(Object)}), the value mapping function is applied to 
-     * each equal element, and the results are merged using the provided merging 
+     * If the mapped keys contains duplicates (according to
+     * {@link Object#equals(Object)}), the value mapping function is applied to
+     * each equal element, and the results are merged using the provided merging
      * function.
      *
      * <p>
@@ -2178,7 +2009,7 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * mapping to the same key.  The other forms of {@code toConcurrentMap} simply use
      * a merge function that throws unconditionally, but you can easily write
      * more flexible merge policies.
-     * 
+     *
      * @param mergeFunction a merge function, used to resolve collisions between
      *                      values associated with the same key, as supplied
      *                      to {@link Map#merge(Object, Object, BiFunction)}
@@ -2189,16 +2020,11 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @see #toMap(BinaryOperator)
      */
     public Map<K, V> toConcurrentMap(BinaryOperator<V> mergeFunction) {
-        requireNonNull(mergeFunction);
-        return inner.collect(Collectors.toConcurrentMap(
-            Map.Entry::getKey,
-            Map.Entry::getValue,
-            mergeFunction
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Accumulates all key-value pairs of this {@code MapStream} into a 
+     * Accumulates all key-value pairs of this {@code MapStream} into a
      * {@code SortedMap}.
      * <p>
      * If the mapped keys contains duplicates (according to
@@ -2207,16 +2033,16 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * may have duplicates, use {@link #toSortedMap(BinaryOperator)}
      * instead.
      * <p>
-     * If the keys are not {@link Comparable}, a 
-     * {@code java.lang.ClassCastException} may be thrown when the terminal 
-     * operation is executed. It is therefore better to use 
-     * {@link #toSortedMapByKey(Comparator)} since it allows you to specify 
+     * If the keys are not {@link Comparable}, a
+     * {@code java.lang.ClassCastException} may be thrown when the terminal
+     * operation is executed. It is therefore better to use
+     * {@link #toSortedMapByKey(Comparator)} since it allows you to specify
      * a comparator to use when comparing the keys.
      *
      * <p>
      * The returned {@code Map} is not concurrent. For parallel stream
      * pipelines, use {@link #toConcurrentNavigableMap()} instead.
-     * 
+     *
      * @return  a {@code Map} whose keys and values are identical to the entries
      *          of this stream
      *
@@ -2224,16 +2050,11 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @see #toConcurrentMap()
      */
     public SortedMap<K, V> toSortedMap() {
-        return inner.collect(Collectors.toMap(
-            Map.Entry::getKey,
-            Map.Entry::getValue,
-            throwingMerger(),
-            TreeMap::new
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Accumulates all key-value pairs of this {@code MapStream} into a 
+     * Accumulates all key-value pairs of this {@code MapStream} into a
      * {@code SortedMap}, sorting the entries by applying the specified
      * comparator to the keys of the stream.
      * <p>
@@ -2242,13 +2063,13 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * thrown when the collection operation is performed. If the mapped keys
      * may have duplicates, use {@link #toSortedMap(Comparator, BinaryOperator)}
      * instead.
-     * 
+     *
      * <p>
      * The returned {@code Map} is not concurrent. For parallel stream
      * pipelines, use {@link #toConcurrentNavigableMap()} instead.
-     * 
+     *
      * @param keyComparator  the comparator to use when sorting the keys
-     * @return               a {@code SortedMap} whose keys and values are 
+     * @return               a {@code SortedMap} whose keys and values are
      *                       identical to the entries of this stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      *
@@ -2257,27 +2078,21 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @see #toSortedMap()
      */
     public SortedMap<K, V> toSortedMapByKey(Comparator<K> keyComparator) {
-        requireNonNull(keyComparator);
-        return inner.collect(Collectors.toMap(
-            Map.Entry::getKey,
-            Map.Entry::getValue,
-            throwingMerger(),
-            () -> new TreeMap<>(keyComparator)
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Accumulates all key-value pairs of this {@code MapStream} into a 
+     * Accumulates all key-value pairs of this {@code MapStream} into a
      * {@code SortedMap}.
      * <p>
-     * If the mapped keys contains duplicates (according to 
-     * {@link Object#equals(Object)}), the values are merged using the provided 
+     * If the mapped keys contains duplicates (according to
+     * {@link Object#equals(Object)}), the values are merged using the provided
      * merging function.
      *
      * <p>
      * There are multiple ways to deal with collisions between multiple elements
-     * mapping to the same key. The other forms of {@code toSortedMap} simply 
-     * use a merge function that throws unconditionally, but you can easily 
+     * mapping to the same key. The other forms of {@code toSortedMap} simply
+     * use a merge function that throws unconditionally, but you can easily
      * write more flexible merge policies.
      *
      * <p>
@@ -2288,11 +2103,11 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * order, using {@link #toConcurrentNavigableMap(BinaryOperator)}
      * may offer better parallel performance.
      *
-     * @param mergeFunction  a merge function, used to resolve collisions 
-     *                       between values associated with the same key, as 
+     * @param mergeFunction  a merge function, used to resolve collisions
+     *                       between values associated with the same key, as
      *                       supplied to {@link Map#merge(Object, Object, BiFunction)}
-     * @return               a {@code SortedMap} whose keys and values are identical 
-     *                       to the entries of this stream with any collisions 
+     * @return               a {@code SortedMap} whose keys and values are identical
+     *                       to the entries of this stream with any collisions
      *                       handled
      * @throws NullPointerException if any of the provided parameters are {@code null}
      *
@@ -2301,28 +2116,22 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @see #toConcurrentMap(BinaryOperator)
      */
     public SortedMap<K, V> toSortedMap(BinaryOperator<V> mergeFunction) {
-        requireNonNull(mergeFunction);
-        return inner.collect(Collectors.toMap(
-            Map.Entry::getKey,
-            Map.Entry::getValue,
-            mergeFunction,
-            TreeMap::new
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Accumulates all key-value pairs of this {@code MapStream} into a 
+     * Accumulates all key-value pairs of this {@code MapStream} into a
      * {@code SortedMap}, sorting the entries by applying the specified
      * comparator to the keys of the stream.
      * <p>
-     * If the mapped keys contains duplicates (according to 
-     * {@link Object#equals(Object)}), the values are merged using the provided 
+     * If the mapped keys contains duplicates (according to
+     * {@link Object#equals(Object)}), the values are merged using the provided
      * merging function.
      *
      * <p>
      * There are multiple ways to deal with collisions between multiple elements
-     * mapping to the same key. The other forms of {@code toSortedMap} simply 
-     * use a merge function that throws unconditionally, but you can easily 
+     * mapping to the same key. The other forms of {@code toSortedMap} simply
+     * use a merge function that throws unconditionally, but you can easily
      * write more flexible merge policies.
      *
      * <p>
@@ -2335,11 +2144,11 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      *
      * @param keyComparator  the comparator to use for determining the order of
      *                       the keys
-     * @param mergeFunction  a merge function, used to resolve collisions 
-     *                       between values associated with the same key, as 
+     * @param mergeFunction  a merge function, used to resolve collisions
+     *                       between values associated with the same key, as
      *                       supplied to {@link Map#merge(Object, Object, BiFunction)}
-     * @return               a {@code SortedMap} whose keys and values are identical 
-     *                       to the entries of this stream with any collisions 
+     * @return               a {@code SortedMap} whose keys and values are identical
+     *                       to the entries of this stream with any collisions
      *                       handled
      * @throws NullPointerException if any of the provided parameters are {@code null}
      *
@@ -2348,18 +2157,11 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @see #toConcurrentMap(BinaryOperator)
      */
     public SortedMap<K, V> toSortedMap(Comparator<K> keyComparator, BinaryOperator<V> mergeFunction) {
-        requireNonNull(keyComparator);
-        requireNonNull(mergeFunction);
-        return inner.collect(Collectors.toMap(
-            Map.Entry::getKey,
-            Map.Entry::getValue,
-            mergeFunction,
-            () -> new TreeMap<>(keyComparator)
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Accumulates all key-value pairs of this {@code MapStream} into a 
+     * Accumulates all key-value pairs of this {@code MapStream} into a
      * {@code ConcurrentNavigableMap}.
      * <p>
      * If the mapped keys contains duplicates (according to
@@ -2368,30 +2170,25 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * may have duplicates, use {@link #toConcurrentNavigableMap(BinaryOperator)}
      * instead.
      * <p>
-     * If the keys are not {@link Comparable}, a 
-     * {@code java.lang.ClassCastException} may be thrown when the terminal 
-     * operation is executed. It is therefore better to use 
-     * {@link #toConcurrentNavigableMapByKey(Comparator)} since it allows you to specify 
+     * If the keys are not {@link Comparable}, a
+     * {@code java.lang.ClassCastException} may be thrown when the terminal
+     * operation is executed. It is therefore better to use
+     * {@link #toConcurrentNavigableMapByKey(Comparator)} since it allows you to specify
      * a comparator to use when comparing the keys.
-     * 
-     * @return  a {@code ConcurrentNavigableMap} whose keys and values are 
+     *
+     * @return  a {@code ConcurrentNavigableMap} whose keys and values are
      *          identical to the entries of this stream
      *
      * @see #toMap(BinaryOperator)
      * @see #toConcurrentMap()
      */
     public ConcurrentNavigableMap<K, V> toConcurrentNavigableMap() {
-        return inner.collect(Collectors.toConcurrentMap(
-            Map.Entry::getKey,
-            Map.Entry::getValue,
-            throwingMerger(),
-            ConcurrentSkipListMap::new
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Accumulates all key-value pairs of this {@code MapStream} into a 
-     * {@code ConcurrentNavigableMap}, sorting the entries by applying the 
+     * Accumulates all key-value pairs of this {@code MapStream} into a
+     * {@code ConcurrentNavigableMap}, sorting the entries by applying the
      * specified comparator to the keys of the stream.
      * <p>
      * If the mapped keys contains duplicates (according to
@@ -2399,9 +2196,9 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * thrown when the collection operation is performed. If the mapped keys
      * may have duplicates, use {@link #toConcurrentNavigableMap(Comparator, BinaryOperator)}
      * instead.
-     * 
+     *
      * @param keyComparator  the comparator to use when sorting the keys
-     * @return               a {@code ConcurrentNavigableMap} whose keys and 
+     * @return               a {@code ConcurrentNavigableMap} whose keys and
      *                       values are identical to the entries of this stream
      * @throws NullPointerException if any of the provided parameters are {@code null}
      *
@@ -2410,34 +2207,28 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @see #toSortedMap()
      */
     public ConcurrentNavigableMap<K, V> toConcurrentNavigableMapByKey(Comparator<K> keyComparator) {
-        requireNonNull(keyComparator);
-        return inner.collect(Collectors.toConcurrentMap(
-            Map.Entry::getKey,
-            Map.Entry::getValue,
-            throwingMerger(),
-            () -> new ConcurrentSkipListMap<>(keyComparator)
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Accumulates all key-value pairs of this {@code MapStream} into a 
+     * Accumulates all key-value pairs of this {@code MapStream} into a
      * {@code ConcurrentNavigableMap}.
      * <p>
-     * If the mapped keys contains duplicates (according to 
-     * {@link Object#equals(Object)}), the values are merged using the provided 
+     * If the mapped keys contains duplicates (according to
+     * {@link Object#equals(Object)}), the values are merged using the provided
      * merging function.
      *
      * <p>
      * There are multiple ways to deal with collisions between multiple elements
-     * mapping to the same key. The other forms of {@code toConcurrentNavigableMap} simply 
-     * use a merge function that throws unconditionally, but you can easily 
+     * mapping to the same key. The other forms of {@code toConcurrentNavigableMap} simply
+     * use a merge function that throws unconditionally, but you can easily
      * write more flexible merge policies.
      *
-     * @param mergeFunction  a merge function, used to resolve collisions 
-     *                       between values associated with the same key, as 
+     * @param mergeFunction  a merge function, used to resolve collisions
+     *                       between values associated with the same key, as
      *                       supplied to {@link Map#merge(Object, Object, BiFunction)}
-     * @return               a {@code ConcurrentNavigableMap} whose keys and 
-     *                       values are identical to the entries of this stream 
+     * @return               a {@code ConcurrentNavigableMap} whose keys and
+     *                       values are identical to the entries of this stream
      *                       with any collisions handled
      * @throws NullPointerException if any of the provided parameters are {@code null}
      *
@@ -2446,37 +2237,31 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @see #toConcurrentMap(BinaryOperator)
      */
     public ConcurrentNavigableMap<K, V> toConcurrentNavigableMap(BinaryOperator<V> mergeFunction) {
-        requireNonNull(mergeFunction);
-        return inner.collect(Collectors.toConcurrentMap(
-            Map.Entry::getKey,
-            Map.Entry::getValue,
-            mergeFunction,
-            ConcurrentSkipListMap::new
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Accumulates all key-value pairs of this {@code MapStream} into a 
-     * {@code ConcurrentNavigableMap}, sorting the entries by applying the 
+     * Accumulates all key-value pairs of this {@code MapStream} into a
+     * {@code ConcurrentNavigableMap}, sorting the entries by applying the
      * specified comparator to the keys of the stream.
      * <p>
-     * If the mapped keys contains duplicates (according to 
-     * {@link Object#equals(Object)}), the values are merged using the provided 
+     * If the mapped keys contains duplicates (according to
+     * {@link Object#equals(Object)}), the values are merged using the provided
      * merging function.
      *
      * <p>
      * There are multiple ways to deal with collisions between multiple elements
-     * mapping to the same key. The other forms of 
-     * {@code toConcurrentNavigableMap} simply use a merge function that throws 
+     * mapping to the same key. The other forms of
+     * {@code toConcurrentNavigableMap} simply use a merge function that throws
      * unconditionally, but you can easily write more flexible merge policies.
      *
      * @param keyComparator  the comparator to use for determining the order of
      *                       the keys
-     * @param mergeFunction  a merge function, used to resolve collisions 
-     *                       between values associated with the same key, as 
+     * @param mergeFunction  a merge function, used to resolve collisions
+     *                       between values associated with the same key, as
      *                       supplied to {@link Map#merge(Object, Object, BiFunction)}
-     * @return               a {@code ConcurrentNavigableMap} whose keys and 
-     *                       values are identical to the entries of this stream 
+     * @return               a {@code ConcurrentNavigableMap} whose keys and
+     *                       values are identical to the entries of this stream
      *                       with any collisions handled
      * @throws NullPointerException if any of the provided parameters are {@code null}
      *
@@ -2485,32 +2270,25 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @see #toConcurrentMap(BinaryOperator)
      */
     public ConcurrentNavigableMap<K, V> toConcurrentNavigableMap(Comparator<K> keyComparator, BinaryOperator<V> mergeFunction) {
-        requireNonNull(keyComparator);
-        requireNonNull(mergeFunction);
-        return inner.collect(Collectors.toConcurrentMap(
-            Map.Entry::getKey,
-            Map.Entry::getValue,
-            mergeFunction,
-            () -> new ConcurrentSkipListMap<>(keyComparator)
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Accumulates all entries of this {@code MapStream} into a {@code List}.
-     * 
+     *
      * <p>
      * The returned {@code List} is not concurrent.
-     * 
+     *
      * @return  a {@code List} that contains all the entities of the stream
      */
     public List<Map.Entry<K, V>> toList() {
-        return inner.collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Utility method for creating a composed comparator that begins by 
+     * Utility method for creating a composed comparator that begins by
      * comparing the first value and if it is equal, continues to the next one.
-     * 
+     *
      * @param <K>      the type of the key to compare
      * @param methods  methods for comparing the key ordered by priority
      * @return         a composite comparator that checks the key using the
@@ -2518,29 +2296,10 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
      * @throws NullPointerException if any of the provided parameters are {@code null}
      */
     @SuppressWarnings("varargs")
-    @SafeVarargs // Iterating over an array is safe.
+    // Iterating over an array is safe.
+    @SafeVarargs
     public static <K> Comparator<K> comparing(Function<K, ? extends Comparable<?>>... methods) {
-        requireNonNull(methods);
-        if (Stream.of(methods).anyMatch(Objects::isNull)) {
-            throw new NullPointerException("One of the methods was null");
-        }
-        return (a, b) -> {
-            for (Function<K, ? extends Comparable<?>> method : methods) {
-                @SuppressWarnings(value = "unchecked")
-                final Function<K, ? extends Comparable<Object>> m
-                    = (Function<K, ? extends Comparable<Object>>) method;
-
-                final Comparable<Object> ac = m.apply(a);
-                final Comparable<Object> bc = m.apply(b);
-                final int c = ac.compareTo(bc);
-
-                if (c != 0) {
-                    return c;
-                }
-            }
-
-            return 0;
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private MapStream(Stream<Map.Entry<K, V>> inner) {
@@ -2558,17 +2317,15 @@ public final class MapStream<K, V> implements Stream<Map.Entry<K, V>> {
     /**
      * Returns a merge function, suitable for use in
      * {@link Map#merge(Object, Object, BiFunction) Map.merge()} or
-     * {@link Collectors#toMap(Function, Function, BinaryOperator) toMap()}, 
-     * which always throws {@code IllegalStateException}. This can be used to 
+     * {@link Collectors#toMap(Function, Function, BinaryOperator) toMap()},
+     * which always throws {@code IllegalStateException}. This can be used to
      * enforce the assumption that the elements being collected are distinct.
      *
      * @param <T>  the type of input arguments to the merge function
-     * @return     a merge function which always throw 
+     * @return     a merge function which always throw
      *             {@code IllegalStateException}
      */
     public static <T> BinaryOperator<T> throwingMerger() {
-        return (u, v) -> {
-            throw new IllegalStateException(String.format("Duplicate key %s", u));
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

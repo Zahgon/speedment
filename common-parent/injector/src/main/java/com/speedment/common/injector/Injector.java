@@ -22,34 +22,33 @@ import com.speedment.common.injector.annotation.Inject;
 import com.speedment.common.injector.annotation.InjectOrNull;
 import com.speedment.common.injector.internal.InjectorImpl;
 import com.speedment.common.logger.Logger;
-
 import java.util.Optional;
 import java.util.stream.Stream;
 
 /**
  * The factory used to produce instances of classes with dependency injection.
  * This interface is expected to be implemented using a builder pattern.
- * 
+ *
  * @author  Emil Forslund
  * @since   1.0.0
- * 
+ *
  * @see Inject
  * @see InjectOrNull
  * @see Execute
  * @see ExecuteBefore
  */
 public interface Injector {
-    
+
     /**
      * Returns the instance associated with the specified class token.
      * <p>
      * If the specified type could not be found, an
      * {@code IllegalArgumentException} is thrown.
-     * 
+     *
      * @param <T>   the class signature of the injectable type
      * @param type  the expected type
      * @return      the automatically resolved instance
-     * 
+     *
      * @throws IllegalArgumentException  if it could not be found
      */
     <T> T getOrThrow(Class<T> type);
@@ -88,7 +87,7 @@ public interface Injector {
      * Looks for an dependency injectable instance of the specified class token
      * and if it exists, returns it. If it does not exist, an empty NotRequired
      * is returned.
-     * 
+     *
      * @param <T>   the type to look for
      * @param type  type or super type of that to be returned
      * @return      the found instance
@@ -123,11 +122,10 @@ public interface Injector {
      */
     <T> Optional<T> getAfter(Class<T> type, T before);
 
-
     /**
      * Returns a stream of all the instances associated with the specified class
      * token.
-     * 
+     *
      * @param <T>   the class signature of the injectable type
      * @param type  the expected type
      * @return      the automatically resolved instances
@@ -137,71 +135,71 @@ public interface Injector {
     /**
      * Returns a stream of all the injectable types that are accessible from
      * this Injector.
-     * 
+     *
      * @return  stream of injectable types
      */
     Stream<Class<?>> injectables();
-    
+
     /**
      * Sets all the {@link Inject}-annotated fields in the specified instance.
      * This method does <b>not</b> invoke any {@link Execute}-annotated methods
      * since it is typically called after the platform has been constructed.
-     * 
+     *
      * @param <T>       the type to configure
      * @param instance  the instance to configure (must not be null)
      * @return          the instance created
      */
     <T> T inject(T instance);
-    
+
     /**
-     * Stop all installed components by calling their 
+     * Stop all installed components by calling their
      * {@code @ExecuteBefore(STOPPED)}-methods in the correct order.
      */
     void stop();
-    
+
     /**
      * Returns the {@code ClassLoader} used by the injector.
-     * 
+     *
      * @return  the class loader in use
      */
     ClassLoader classLoader();
-    
+
     /**
      * Returns a new Injector builder based on the classes installed into
      * this one.
-     * 
+     *
      * @return  the new injector builder
      */
     InjectorBuilder newBuilder();
-    
+
     /**
      * Returns a new builder for the {@link Injector} interface that uses the
      * default implementation.
-     * 
+     *
      * @return  the builder
      */
     static InjectorBuilder builder() {
-        return InjectorImpl.builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Returns a new builder for the {@link Injector} interface that uses the 
+     * Returns a new builder for the {@link Injector} interface that uses the
      * default implementation.
-     * 
+     *
      * @param classLoader  the class loader to use
      * @return             the builder
      */
     static InjectorBuilder builder(ClassLoader classLoader) {
-        return InjectorImpl.builder(classLoader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the {@link Logger} object used by the default implementation of
      * the {@code Injector}.
-     * 
+     *
      * @return  the default logger
      */
     static Logger logger() {
-        return InjectorImpl.LOGGER_INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

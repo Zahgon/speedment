@@ -30,21 +30,22 @@ import static java.util.Objects.requireNonNull;
 public final class Mapping {
 
     private String databaseType;
+
     private String implementation;
 
     public String getDatabaseType() {
-        return databaseType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getImplementation() {
-        return implementation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDatabaseType(String databaseType) {
-        this.databaseType = requireNonNull(databaseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setImplementation(String implementation) {
-        this.implementation = requireNonNull(implementation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

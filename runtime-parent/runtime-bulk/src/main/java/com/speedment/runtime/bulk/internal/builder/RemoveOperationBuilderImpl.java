@@ -26,7 +26,6 @@ import java.util.List;
 import java.util.function.Predicate;
 
 /**
- *
  * @author Per Minborg
  * @param <ENTITY> type
  */
@@ -42,13 +41,11 @@ public final class RemoveOperationBuilderImpl<ENTITY> extends AbstractOperationB
     @Override
     @SuppressWarnings("unchecked")
     public Remove<ENTITY> where(Predicate<ENTITY> filter) {
-        filters.add(filter);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     Operation<ENTITY> buildCurrent() {
-        return new RemoveOperationImpl<>(manager(), filters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

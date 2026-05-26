@@ -18,57 +18,52 @@ package com.speedment.runtime.core.internal.util;
 
 import com.speedment.runtime.core.util.ProgressMeasure;
 import com.speedment.runtime.core.util.ProgressMeasureUtil;
-
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
-
 import static java.util.Collections.newSetFromMap;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
 public final class ProgressMeasureImpl implements ProgressMeasure {
 
     private final Set<Consumer<ProgressMeasure>> listeners;
+
     private double progress;
+
     private String currentAction;
 
     public ProgressMeasureImpl() {
-        listeners     = newSetFromMap(new ConcurrentHashMap<>());
-        progress      = ProgressMeasureUtil.INDETERMINATE;
+        listeners = newSetFromMap(new ConcurrentHashMap<>());
+        progress = ProgressMeasureUtil.INDETERMINATE;
         currentAction = "";
     }
 
     @Override
     public void setProgress(double value) {
-        this.progress = value;
-        callListeners();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double getProgress() {
-        return progress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setCurrentAction(String action) {
-        this.currentAction = action;
-        callListeners();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getCurrentAction() {
-        return currentAction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProgressMeasure addListener(Consumer<ProgressMeasure> listener) {
-        requireNonNull(listener);
-        listeners.add(listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void callListeners() {

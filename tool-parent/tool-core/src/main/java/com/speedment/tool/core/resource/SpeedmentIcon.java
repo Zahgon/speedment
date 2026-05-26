@@ -24,13 +24,11 @@ import com.speedment.runtime.core.exception.SpeedmentException;
 import com.speedment.tool.config.trait.HasIconPath;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-
 import java.io.InputStream;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -102,7 +100,6 @@ public enum SpeedmentIcon implements Icon {
     HELP("/pics/vectors_rendered/help.png"),
     SCRIPT_ADD("/pics/vectors_rendered/scriptAdd.png"),
     SCRIPT_DELETE("/pics/vectors_rendered/scriptDelete.png"),
-
     DATABASE_MONO("/pics/vectors_rendered/mono-database.png"),
     DISK_MONO("/pics/vectors_rendered/mono-disk2.png"),
     EXCLAMATION_MONO("/pics/vectors_rendered/mono-exclamation.png"),
@@ -117,6 +114,7 @@ public enum SpeedmentIcon implements Icon {
     private final String filename;
 
     private static final Logger LOGGER = LoggerManager.getLogger(SpeedmentIcon.class);
+
     private static final Map<Class<?>, SpeedmentIcon> NODE_ICONS;
 
     static {
@@ -135,54 +133,16 @@ public enum SpeedmentIcon implements Icon {
     }
 
     public Image load() {
-        return new Image(getFileInputStream());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImageView view() {
-        return new ImageView(load());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ImageView forNode(Document node) {
-        requireNonNull(node);
-
-        final Optional<String> path = Optional.of(node)
-            .filter(HasIconPath.class::isInstance)
-            .map(HasIconPath.class::cast)
-            .map(HasIconPath::getIconPath);
-
-        if (path.isPresent()) {
-            final InputStream stream = SpeedmentIcon.class.getResourceAsStream(path.get());
-            if (stream != null) {
-                return new ImageView(new Image(stream));
-            } else {
-                LOGGER.error(
-                    "Config node '" + node.getClass().getSimpleName()
-                    + "' specified a custom icon '" + path.get() + "' that could not be loaded."
-                );
-            }
-        }
-
-        final SpeedmentIcon icon;
-        if (node instanceof Table) {
-            icon = ((Table) node).isView()
-                ? TABLE_LINK : TABLE;
-        } else {
-            icon = NODE_ICONS.get(
-                Optional.of(node)
-                    .filter(HasMainInterface.class::isInstance)
-                    .map(HasMainInterface.class::cast)
-                    .map(HasMainInterface::mainInterface)
-                    .orElse(null)
-            );
-        }
-
-        if (icon != null) {
-            return icon.view();
-        } else {
-            LOGGER.error("Found no predefined icon for node type '" + node.getClass().getSimpleName() + "'.");
-            return SpeedmentIcon.HELP.view();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     SpeedmentIcon(String filename) {
@@ -195,10 +155,9 @@ public enum SpeedmentIcon implements Icon {
             throw new SpeedmentException("Could not find icon: '" + filename + "'.");
         }
         return stream;
-
     }
 
     public String getFilename() {
-        return filename;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

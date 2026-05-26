@@ -21,7 +21,6 @@ import com.speedment.runtime.field.predicate.trait.HasInclusion;
 import com.speedment.runtime.field.internal.util.Cast;
 import com.speedment.runtime.field.predicate.FieldPredicate;
 import com.speedment.runtime.field.predicate.Inclusion;
-
 import java.util.Set;
 
 /**
@@ -31,7 +30,10 @@ import java.util.Set;
  * @since   3.0.11
  */
 public final class PredicateOperandUtil {
-    private PredicateOperandUtil() {}
+
+    private PredicateOperandUtil() {
+    }
+
     /**
      * Returns the first operand of the specified {@link FieldPredicate},
      * throwing an exception if it doesn't exist. The operand may however be
@@ -41,7 +43,7 @@ public final class PredicateOperandUtil {
      * @return   the operand
      */
     public static Object getFirstOperandAsRaw(FieldPredicate<?> p) {
-        return Cast.castOrFail(p, Tuple.class).get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,7 +55,7 @@ public final class PredicateOperandUtil {
      * @return   the operand
      */
     public static Set<?> getFirstOperandAsRawSet(FieldPredicate<?> p) {
-        return Cast.castOrFail(getFirstOperandAsRaw(p), Set.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,7 +67,7 @@ public final class PredicateOperandUtil {
      * @return   the operand
      */
     public static Object getSecondOperand(FieldPredicate<?> p) {
-        return Cast.castOrFail(p, Tuple.class).get(1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,7 +79,6 @@ public final class PredicateOperandUtil {
      * @return   the operand
      */
     public static Inclusion getInclusionOperand(FieldPredicate<?> p) {
-        return Cast.castOrFail(p, HasInclusion.class).getInclusion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

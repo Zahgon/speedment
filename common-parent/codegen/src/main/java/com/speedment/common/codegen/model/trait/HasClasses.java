@@ -17,50 +17,47 @@
 package com.speedment.common.codegen.model.trait;
 
 import com.speedment.common.codegen.model.ClassOrInterface;
-
 import java.util.Collection;
 import java.util.List;
 
 /**
  * A trait for models that contain {@link ClassOrInterface} components.
- * 
+ *
  * @author Emil Forslund
  * @param <T> The extending type
  * @since  2.0
  */
 public interface HasClasses<T extends HasClasses<T>> {
-    
+
     /**
      * Adds the specified {@link ClassOrInterface} to this model.
-     * 
+     *
      * @param member  the new child
      * @return        a reference to this
      */
     @SuppressWarnings("unchecked")
     default T add(ClassOrInterface<?> member) {
-        getClasses().add(member.setParent(this));
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Adds all the specified {@link ClassOrInterface} members to this model.
-     * 
+     *
      * @param members  the new children
      * @return         a reference to this
      */
     @SuppressWarnings("unchecked")
     default T addAllClasses(Collection<? extends ClassOrInterface<?>> members) {
-        members.forEach(this::add);
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Returns a list of all the classes, interfaces and enumerations in this 
+     * Returns a list of all the classes, interfaces and enumerations in this
      * model.
      * <p>
      * The list returned must be mutable for changes!
-     * 
+     *
      * @return all the classes
      */
-	List<ClassOrInterface<?>> getClasses();
+    List<ClassOrInterface<?>> getClasses();
 }

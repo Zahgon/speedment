@@ -22,16 +22,11 @@ import com.speedment.common.codegenxml.trait.HasElements;
 import com.speedment.common.codegenxml.trait.HasName;
 
 /**
- *
  * @author Per Minborg
  */
-public interface TagElement extends
-    Element,
-    HasName<TagElement>,
-    HasElements<TagElement>,
-    HasAttributes<TagElement> {
+public interface TagElement extends Element, HasName<TagElement>, HasElements<TagElement>, HasAttributes<TagElement> {
 
     static TagElement of(String name) {
-        return new TagElementImpl(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

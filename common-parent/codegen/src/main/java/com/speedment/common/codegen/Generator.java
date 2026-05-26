@@ -18,7 +18,6 @@ package com.speedment.common.codegen;
 
 import com.speedment.common.codegen.internal.GeneratorImpl;
 import com.speedment.common.codegen.internal.java.JavaGenerator;
-
 import java.util.Collection;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -26,7 +25,7 @@ import java.util.stream.Stream;
 /**
  * A hook to the generator that can be passed to various stages in the pipeline.
  * Contains multiple methods for generating model-to-model or model-to-text.
- * 
+ *
  * @author  Emil Forslund
  * @since   2.0
  */
@@ -34,9 +33,9 @@ public interface Generator {
 
     /**
      * Returns the {@link DependencyManager} currently being used.
-     * 
+     *
      * @return  the dependency manager
-     * 
+     *
      * @see DependencyManager
      */
     DependencyManager getDependencyMgr();
@@ -51,11 +50,11 @@ public interface Generator {
      * peek on the second element from the top.
      *
      * @return  the current rendering stack
-     * 
+     *
      * @see RenderStack
      */
     RenderStack getRenderStack();
-    
+
     /**
      * Renders the specified model into a stream of code models. This is used
      * internally to provide the other interface methods.
@@ -65,11 +64,11 @@ public interface Generator {
      * @param from  the model to generate
      * @param to    the model type to transform to
      * @return      a stream of meta objects
-     * 
+     *
      * @see Meta
      */
     <A, B> Stream<Meta<A, B>> metaOn(A from, Class<B> to);
-    
+
     /**
      * Renders the specified model into a stream of code models. This is used
      * internally to provide the other interface methods.
@@ -83,16 +82,11 @@ public interface Generator {
      * @param to         the model type to transform to
      * @param transform  the specified transform to use
      * @return           a stream of meta objects
-     * 
+     *
      * @see Meta
      */
-    default <A, B> Stream<Meta<A, B>> metaOn(
-            A from, 
-            Class<B> to, 
-            Class<? extends Transform<A, B>> transform) {
-        
-        return metaOn(from, to)
-            .filter(meta -> transform.equals(meta.getTransform().getClass()));
+    default <A, B> Stream<Meta<A, B>> metaOn(A from, Class<B> to, Class<? extends Transform<A, B>> transform) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,11 +96,11 @@ public interface Generator {
      * @param <M>    the model type
      * @param model  the model to generate
      * @return       a stream of meta objects
-     * 
+     *
      * @see Meta
      */
     default <M> Stream<Meta<M, String>> metaOn(M model) {
-        return metaOn(model, String.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,13 +110,13 @@ public interface Generator {
      * @param <A>     the input type
      * @param models  the models to generate
      * @return        a stream of meta objects
-     * 
+     *
      * @see Meta
      */
     default <A> Stream<Meta<A, String>> metaOn(Collection<A> models) {
-        return models.stream().flatMap(this::metaOn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Renders all the specified models into a stream of code models. This is
      * used internally to provide the other interface methods.
@@ -132,15 +126,13 @@ public interface Generator {
      * @param models  the models to generate
      * @param to      the expected result type
      * @return        a stream of meta objects
-     * 
+     *
      * @see Meta
      */
-    default <A, B> Stream<Meta<A, B>> metaOn(
-            Collection<A> models, Class<B> to) {
-        
-        return models.stream().flatMap(model -> metaOn(model, to));
+    default <A, B> Stream<Meta<A, B>> metaOn(Collection<A> models, Class<B> to) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Renders all the specified models into a stream of code models. This is
      * used internally to provide the other interface methods. This will only
@@ -148,47 +140,30 @@ public interface Generator {
      * <p>
      * If the specified transform is not installed, an empty stream will be
      * returned.
-     * 
+     *
      * @param <A>        the input type
      * @param <B>        the expected output type
      * @param models     the models to generate
      * @param to         the expected result type
      * @param transform  the specific transform to use
      * @return           a stream of meta objects
-     * 
+     *
      * @see Meta
      */
-    default <A, B> Stream<Meta<A, B>> metaOn(
-            Collection<A> models, 
-            Class<B> to, 
-            Class<? extends Transform<A, B>> transform) {
-        
-        return metaOn(models, to)
-            .filter(meta -> meta.getTransform().is(transform));
+    default <A, B> Stream<Meta<A, B>> metaOn(Collection<A> models, Class<B> to, Class<? extends Transform<A, B>> transform) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Locates the {@link Transform} that corresponds to the specified model
-     * and uses it to generate a <code>String</code>. If no view is associated 
+     * and uses it to generate a <code>String</code>. If no view is associated
      * with the model type, an empty <code>Optional</code> will be returned.
      *
      * @param model  the model
      * @return       the generated text if any
      */
     default Optional<String> on(Object model) {
-        final Object m;
-        
-        if (model instanceof Optional) {
-            final Optional<?> result = (Optional<?>) model;
-            if (result.isPresent()) {
-                m = result.get();
-            } else {
-                return Optional.empty();
-            }
-        } else {
-            m = model;
-        }
-        return metaOn(m).map(Meta::getResult).findAny();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -199,27 +174,24 @@ public interface Generator {
      * @return        a stream of meta objects
      */
     default <M> Stream<String> onEach(Collection<M> models) {
-        return metaOn(models).map(Meta::getResult);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Transforms the specified model using the specified {@link Transform} from 
+     * Transforms the specified model using the specified {@link Transform} from
      * the specified {@link TransformFactory}.
-     * 
+     *
      * @param <A>        the input type
      * @param <B>        the expected output type
      * @param transform  the transform to use
      * @param model      the inputed model
      * @param factory    the factory used when instantiating the transform
      * @return           the meta object if successful, else empty
-     * 
+     *
      * @see    Transform
      * @see    TransformFactory
      */
-    <A, B> Optional<Meta<A, B>> transform(
-            Transform<A, B> transform, 
-            A model, 
-            TransformFactory factory);
+    <A, B> Optional<Meta<A, B>> transform(Transform<A, B> transform, A model, TransformFactory factory);
 
     /**
      * Returns an implementation of this interface that uses the default
@@ -228,7 +200,7 @@ public interface Generator {
      * @return  the default generator for Java
      */
     static Generator forJava() {
-        return new JavaGenerator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -242,7 +214,6 @@ public interface Generator {
      * parameters are {@code null}
      */
     static Generator create(DependencyManager mgr, TransformFactory factory) {
-        return new GeneratorImpl(mgr, factory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

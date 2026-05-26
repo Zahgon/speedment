@@ -22,22 +22,19 @@ import com.speedment.runtime.config.identifier.ColumnIdentifier;
 import com.speedment.runtime.core.component.ProjectComponent;
 import com.speedment.runtime.core.manager.Manager;
 import com.speedment.runtime.field.Field;
-
 import java.util.Set;
 import java.util.stream.Stream;
-
 import static com.speedment.common.invariant.NullUtil.requireNonNullElements;
 import static com.speedment.plugins.json.internal.JsonUtil.jsonField;
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.toSet;
 
 /**
- *
  * @author  Emil Forslund
  * @since   3.0.1
  */
 public final class JsonComponentImpl implements JsonComponent {
-    
+
     private final ProjectComponent projectComponent;
 
     public JsonComponentImpl(ProjectComponent projectComponent) {
@@ -46,46 +43,18 @@ public final class JsonComponentImpl implements JsonComponent {
 
     @Override
     public <ENTITY> JsonEncoder<ENTITY> noneOf(Manager<ENTITY> manager) {
-        return new JsonEncoderImpl<>(projectComponent.getProject(), manager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> JsonEncoder<ENTITY> allOf(Manager<ENTITY> manager) {
-        requireNonNull(manager);
-
-        final JsonEncoder<ENTITY> formatter = noneOf(manager);
-
-        manager.fields()
-            .forEachOrdered(f ->
-                formatter.put(jsonField(projectComponent.getProject(), f.identifier()),
-                    f.getter()::apply
-                )
-            );
-
-        return formatter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SafeVarargs
     @SuppressWarnings("varargs")
     @Override
     public final <ENTITY> JsonEncoder<ENTITY> of(Manager<ENTITY> manager, Field<ENTITY>... fields) {
-        requireNonNull(manager);
-        requireNonNullElements(fields);
-        final JsonEncoder<ENTITY> formatter = noneOf(manager);
-
-        final Set<String> fieldNames = Stream.of(fields)
-            .map(Field::identifier)
-            .map(ColumnIdentifier::getColumnId)
-            .collect(toSet());
-
-        manager.fields()
-            .filter(f -> fieldNames.contains(f.identifier().getColumnId()))
-            .forEachOrdered(f
-                -> formatter.put(jsonField(projectComponent.getProject(), f.identifier()),
-                    f.getter()::apply
-                )
-            );
-
-        return formatter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

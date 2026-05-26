@@ -31,7 +31,6 @@ import com.speedment.runtime.compute.trait.HasCompare;
 import com.speedment.runtime.compute.trait.HasCompose;
 import com.speedment.runtime.compute.trait.HasHash;
 import com.speedment.runtime.compute.trait.HasMap;
-
 import java.util.function.Function;
 
 /**
@@ -47,18 +46,8 @@ import java.util.function.Function;
  * @since 3.1.0
  */
 @FunctionalInterface
-public interface ToChar<T>
-extends Expression<T>,
-        ToCharFunction<T>,
-        HasAsDouble<T>,
-        HasAsInt<T>,
-        HasAsLong<T>,
-        HasMap<T, CharUnaryOperator, ToChar<T>>,
-        HasCase<T, ToChar<T>>,
-        HasHash<T>,
-        HasCompare<T>,
-        HasCompose<T> {
-    
+public interface ToChar<T> extends Expression<T>, ToCharFunction<T>, HasAsDouble<T>, HasAsInt<T>, HasAsLong<T>, HasMap<T, CharUnaryOperator, ToChar<T>>, HasCase<T, ToChar<T>>, HasHash<T>, HasCompare<T>, HasCompose<T> {
+
     /**
      * Returns a typed {@code ToChar<T>} using the provided {@code lambda}.
      *
@@ -70,64 +59,56 @@ extends Expression<T>,
      * {@code null}
      */
     static <T> ToChar<T> of(ToCharFunction<T> lambda) {
-        if (lambda instanceof ToChar) {
-            return (ToChar<T>) lambda;
-        } else {
-            return lambda::applyAsChar;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ExpressionType expressionType() {
-        return ExpressionType.CHAR;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDouble<T> asDouble() {
-        return CastUtil.castCharToDouble(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToInt<T> asInt() {
-        return CastUtil.castCharToInt(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToLong<T> asLong() {
-        return CastUtil.castCharToLong(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToChar<T> map(CharUnaryOperator operator) {
-        return MapperUtil.mapChar(this, operator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToChar<T> toUpperCase() {
-        return map(Character::toUpperCase);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToChar<T> toLowerCase() {
-        return map(Character::toLowerCase);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default long hash(T object) {
-        return applyAsChar(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int compare(T first, T second) {
-        final char f = applyAsChar(first);
-        final char s = applyAsChar(second);
-        return Character.compare(f, s);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <V> ToCharNullable<V> compose(Function<? super V, ? extends T> before) {
-        @SuppressWarnings("unchecked")
-        final Function<V, T> casted = (Function<V, T>) before;
-        return ComposedUtil.composeToChar(casted, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

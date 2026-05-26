@@ -20,13 +20,11 @@ import com.speedment.common.codegen.util.Formatting;
 import com.speedment.common.function.CharUnaryOperator;
 import com.speedment.common.injector.annotation.InjectKey;
 import com.speedment.generator.translator.internal.namer.JavaLanguageNamerImpl;
-
 import static java.util.Objects.requireNonNull;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  * @since 2.2.0
  */
@@ -68,25 +66,25 @@ public interface JavaLanguageNamer {
     String javaPackageName(final String externalName);
 
     /**
-     * Returns the java name (e.g. "someName") by first applying the 
+     * Returns the java name (e.g. "someName") by first applying the
      * {@link #nameFromExternal(java.lang.String) } method and then applying the
      * given mutator on the first character (if any).
      *
      * @param externalName to base the name on
      * @param mutator to apply to the initial character
-     * @return the java name (e.g. "someName") by first applying the 
+     * @return the java name (e.g. "someName") by first applying the
      * {@link #javaNameFromExternal(java.lang.String) } method and then applying
      * the given mutator on the first character (if any)
      */
     String javaName(final String externalName, CharUnaryOperator mutator);
 
     /**
-     * Returns the java name (e.g. "someName") by applying the 
+     * Returns the java name (e.g. "someName") by applying the
      * {@link #nameFromExternal(java.lang.String) } method and then replacing
      * some reserved Java words.
      *
      * @param externalName to base the name on
-     * @return the java name (e.g. "someName") by applying the 
+     * @return the java name (e.g. "someName") by applying the
      * {@link #nameFromExternal(java.lang.String) } method and then replacing
      * some reserved Java words
      */
@@ -150,22 +148,7 @@ public interface JavaLanguageNamer {
      * @return a String that is easy to read for a human
      */
     static String toHumanReadable(String javaName) {
-        requireNonNull(javaName);
-        javaName = javaName.trim();
-        if (javaName.startsWith("\"") && javaName.endsWith("\"")) {
-            // Un-quote the name
-            javaName = javaName.substring(1, javaName.length() - 1);
-        }
-        return Stream.of(
-            javaName
-                .replaceAll("([A-Z]+)", "_$1")
-                .split("[^A-Za-z0-9]")
-        )
-            .map(String::trim)
-            .filter(s -> !s.isEmpty())
-            .map(String::toLowerCase)
-            .map(Formatting::ucfirst)
-            .collect(Collectors.joining(" "));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,6 +157,6 @@ public interface JavaLanguageNamer {
      * @return new {@link JavaLanguageNamer} with the given parameters
      */
     static JavaLanguageNamer create() {
-        return new JavaLanguageNamerImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -25,9 +25,9 @@ import java.util.function.Predicate;
 /**
  * A variation of the standard {@code java.util.function.Predicate} that throws
  * a {@code SQLException} if an error occurred while the predicate was tested.
- * 
+ *
  * @param <T>  input type
- * 
+ *
  * @author  Per Minborg
  */
 @FunctionalInterface
@@ -36,31 +36,22 @@ public interface SqlPredicate<T> {
     boolean test(T t) throws SQLException;
 
     static <T> SqlPredicate<T> wrap(Predicate<T> inner) {
-        return requireNonNull(inner)::test;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default Predicate<T> unWrap() {
-        return t -> {
-            try {
-                return this.test(t);
-            } catch (SQLException sqle) {
-                throw new SpeedmentException(sqle);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default SqlPredicate<T> and(SqlPredicate<? super T> other) {
-        Objects.requireNonNull(other);
-        return t -> test(t) && other.test(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default SqlPredicate<T> negate() {
-        return t -> !test(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default SqlPredicate<T> or(Predicate<? super T> other) {
-        Objects.requireNonNull(other);
-        return t -> test(t) || other.test(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

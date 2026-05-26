@@ -27,70 +27,60 @@ import static java.util.Objects.requireNonNull;
 
 /**
  * A predicate that evaluates if a value is between two doubles.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
-public final class DoubleBetweenPredicate<ENTITY, D> 
-extends AbstractFieldPredicate<ENTITY, HasDoubleValue<ENTITY, D>> 
-implements HasInclusion,
-          Tuple2<Double, Double> {
-    
+public final class DoubleBetweenPredicate<ENTITY, D> extends AbstractFieldPredicate<ENTITY, HasDoubleValue<ENTITY, D>> implements HasInclusion, Tuple2<Double, Double> {
+
     private final double start;
+
     private final double end;
+
     private final Inclusion inclusion;
-    
-    public DoubleBetweenPredicate(
-            HasDoubleValue<ENTITY, D> field,
-            double start,
-            double end,
-            Inclusion inclusion) {
+
+    public DoubleBetweenPredicate(HasDoubleValue<ENTITY, D> field, double start, double end, Inclusion inclusion) {
         super(PredicateType.BETWEEN, field, entity -> {
             final double fieldValue = field.getAsDouble(entity);
-            
-            switch (inclusion) {
-                case START_EXCLUSIVE_END_EXCLUSIVE :
+            switch(inclusion) {
+                case START_EXCLUSIVE_END_EXCLUSIVE:
                     return (start < fieldValue && end > fieldValue);
-                
-                case START_EXCLUSIVE_END_INCLUSIVE :
+                case START_EXCLUSIVE_END_INCLUSIVE:
                     return (start < fieldValue && end >= fieldValue);
-                
-                case START_INCLUSIVE_END_EXCLUSIVE :
+                case START_INCLUSIVE_END_EXCLUSIVE:
                     return (start <= fieldValue && end > fieldValue);
-                
-                case START_INCLUSIVE_END_INCLUSIVE :
+                case START_INCLUSIVE_END_INCLUSIVE:
                     return (start <= fieldValue && end >= fieldValue);
-                
-                default : throw new IllegalStateException("Inclusion unknown: " + inclusion);
+                default:
+                    throw new IllegalStateException("Inclusion unknown: " + inclusion);
             }
         });
-        
-        this.start     = start;
-        this.end       = end;
+        this.start = start;
+        this.end = end;
         this.inclusion = requireNonNull(inclusion);
     }
-    
+
     @Override
     public Double get0() {
-        return start;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Double get1() {
-        return end;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Inclusion getInclusion() {
-        return inclusion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public DoubleNotBetweenPredicate<ENTITY, D> negate() {
-        return new DoubleNotBetweenPredicate<>(getField(), start, end, inclusion);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

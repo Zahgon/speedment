@@ -30,7 +30,6 @@ import com.speedment.runtime.compute.internal.expression.PlusUtil;
 import com.speedment.runtime.compute.internal.expression.PowUtil;
 import com.speedment.runtime.compute.internal.expression.SignUtil;
 import com.speedment.runtime.compute.internal.expression.SqrtUtil;
-
 import static java.util.Arrays.asList;
 
 /**
@@ -42,15 +41,16 @@ import static java.util.Arrays.asList;
 @SuppressWarnings("overloads")
 public final class Expressions {
 
-     /**
+    /**
      * Utility classes should not be instantiated.
      */
-    private Expressions() {throw new UnsupportedOperationException();}
+    private Expressions() {
+        throw new UnsupportedOperationException();
+    }
 
     ////////////////////////////////////////////////////////////////////////////
     //                               Conversions                              //
     ////////////////////////////////////////////////////////////////////////////
-
     /**
      * Creates and returns an expression that converts the result of the
      * specified expression into a {@code double} by casting.
@@ -60,7 +60,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> byteToDouble(ToByte<T> expression) {
-        return expression.asDouble();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +72,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> shortToDouble(ToShort<T> expression) {
-        return expression.asDouble();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +84,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> intToDouble(ToInt<T> expression) {
-        return expression.asDouble();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +96,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> longToDouble(ToLong<T> expression) {
-        return expression.asDouble();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +108,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> floatToDouble(ToFloat<T> expression) {
-        return expression.asDouble();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,7 +122,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDoubleNullable<T> byteToDoubleNullable(ToByteNullable<T> expression) {
-        return expression.mapToDoubleIfPresent(b -> b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,7 +136,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDoubleNullable<T> shortToDoubleNullable(ToShortNullable<T> expression) {
-        return expression.mapToDoubleIfPresent(b -> b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,7 +150,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDoubleNullable<T> intToDoubleNullable(ToIntNullable<T> expression) {
-        return expression.mapToDoubleIfPresent(b -> b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -164,7 +164,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDoubleNullable<T> longToDoubleNullable(ToLongNullable<T> expression) {
-        return expression.mapToDoubleIfPresent(b -> b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,13 +178,12 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDoubleNullable<T> floatToDoubleNullable(ToFloatNullable<T> expression) {
-        return expression.mapToDoubleIfPresent(b -> b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     ////////////////////////////////////////////////////////////////////////////
     //                              Absolute Value                            //
     ////////////////////////////////////////////////////////////////////////////
-
     /**
      * Returns an expression that takes an expression and returns its absolute
      * (removing the negation sign if any).
@@ -194,7 +193,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToByte<T> abs(ToByte<T> expression) {
-        return AbsUtil.absByte(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,7 +205,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToShort<T> abs(ToShort<T> expression) {
-        return AbsUtil.absShort(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,7 +217,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToInt<T> abs(ToInt<T> expression) {
-        return AbsUtil.absInt(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,7 +229,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToLong<T> abs(ToLong<T> expression) {
-        return AbsUtil.absLong(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -242,7 +241,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToFloat<T> abs(ToFloat<T> expression) {
-        return AbsUtil.absFloat(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -254,7 +253,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> abs(ToDouble<T> expression) {
-        return AbsUtil.absDouble(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -268,7 +267,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToByteNullable<T> absOrNull(ToByteNullable<T> expression) {
-        return AbsUtil.absByteOrNull(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -282,7 +281,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToShortNullable<T> absOrNull(ToShortNullable<T> expression) {
-        return AbsUtil.absShortOrNull(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -296,7 +295,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToIntNullable<T> absOrNull(ToIntNullable<T> expression) {
-        return AbsUtil.absIntOrNull(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -310,7 +309,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToLongNullable<T> absOrNull(ToLongNullable<T> expression) {
-        return AbsUtil.absLongOrNull(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -324,7 +323,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToFloatNullable<T> absOrNull(ToFloatNullable<T> expression) {
-        return AbsUtil.absFloatOrNull(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -338,13 +337,12 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDoubleNullable<T> absOrNull(ToDoubleNullable<T> expression) {
-        return AbsUtil.absDoubleOrNull(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                               Get The Sign                             //
     ////////////////////////////////////////////////////////////////////////////
-
     /**
      * Creates and returns an expression that returns {@code 1} if the result of
      * the input expression is positive, {@code -1} if the result of the input
@@ -356,7 +354,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToByte<T> sign(ToByte<T> expression) {
-        return SignUtil.signByte(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -370,7 +368,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToByte<T> sign(ToShort<T> expression) {
-        return SignUtil.signShort(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -384,7 +382,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToByte<T> sign(ToInt<T> expression) {
-        return SignUtil.signInt(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -398,7 +396,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToByte<T> sign(ToLong<T> expression) {
-        return SignUtil.signLong(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -412,7 +410,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToByte<T> sign(ToFloat<T> expression) {
-        return SignUtil.signFloat(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -426,7 +424,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToByte<T> sign(ToDouble<T> expression) {
-        return SignUtil.signDouble(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -440,7 +438,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToByte<T> sign(ToBigDecimal<T> expression) {
-        return SignUtil.signBigDecimal(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -456,9 +454,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToByteNullable<T> signOrNull(ToByteNullable<T> expression) {
-        return new ToByteNullableImpl<>(
-            SignUtil.signByte(expression.orThrow()),
-            expression.isNull());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -474,9 +470,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToByteNullable<T> signOrNull(ToShortNullable<T> expression) {
-        return new ToByteNullableImpl<>(
-            SignUtil.signShort(expression.orThrow()),
-            expression.isNull());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -492,9 +486,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToByteNullable<T> signOrNull(ToIntNullable<T> expression) {
-        return new ToByteNullableImpl<>(
-            SignUtil.signInt(expression.orThrow()),
-            expression.isNull());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -510,9 +502,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToByteNullable<T> signOrNull(ToLongNullable<T> expression) {
-        return new ToByteNullableImpl<>(
-            SignUtil.signLong(expression.orThrow()),
-            expression.isNull());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -528,9 +518,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToByteNullable<T> signOrNull(ToFloatNullable<T> expression) {
-        return new ToByteNullableImpl<>(
-            SignUtil.signFloat(expression.orThrow()),
-            expression.isNull());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -546,15 +534,12 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToByteNullable<T> signOrNull(ToDoubleNullable<T> expression) {
-        return new ToByteNullableImpl<>(
-            SignUtil.signDouble(expression.orThrow()),
-            expression.isNull());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                               Square Root                              //
     ////////////////////////////////////////////////////////////////////////////
-
     /**
      * Creates and returns an expression that returns the square root of the
      * result from the input expression.
@@ -564,7 +549,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> sqrt(ToByte<T> expression) {
-        return SqrtUtil.sqrtByte(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -576,7 +561,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> sqrt(ToShort<T> expression) {
-        return SqrtUtil.sqrtShort(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -588,7 +573,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> sqrt(ToInt<T> expression) {
-        return SqrtUtil.sqrtInt(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -600,7 +585,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> sqrt(ToLong<T> expression) {
-        return SqrtUtil.sqrtLong(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -612,7 +597,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> sqrt(ToFloat<T> expression) {
-        return SqrtUtil.sqrtFloat(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -624,7 +609,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> sqrt(ToDouble<T> expression) {
-        return SqrtUtil.sqrtDouble(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -638,10 +623,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDoubleNullable<T> sqrtOrNull(ToByteNullable<T> expression) {
-        return new ToDoubleNullableImpl<>(
-            SqrtUtil.sqrtByte(expression.orThrow()),
-            expression.isNull()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -655,10 +637,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDoubleNullable<T> sqrtOrNull(ToShortNullable<T> expression) {
-        return new ToDoubleNullableImpl<>(
-            SqrtUtil.sqrtShort(expression.orThrow()),
-            expression.isNull()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -672,10 +651,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDoubleNullable<T> sqrtOrNull(ToIntNullable<T> expression) {
-        return new ToDoubleNullableImpl<>(
-            SqrtUtil.sqrtInt(expression.orThrow()),
-            expression.isNull()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -689,10 +665,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDoubleNullable<T> sqrtOrNull(ToLongNullable<T> expression) {
-        return new ToDoubleNullableImpl<>(
-            SqrtUtil.sqrtLong(expression.orThrow()),
-            expression.isNull()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -706,10 +679,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDoubleNullable<T> sqrtOrNull(ToFloatNullable<T> expression) {
-        return new ToDoubleNullableImpl<>(
-            SqrtUtil.sqrtFloat(expression.orThrow()),
-            expression.isNull()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -723,16 +693,12 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDoubleNullable<T> sqrtOrNull(ToDoubleNullable<T> expression) {
-        return new ToDoubleNullableImpl<>(
-            SqrtUtil.sqrtDouble(expression.orThrow()),
-            expression.isNull()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                                 Power                                  //
     ////////////////////////////////////////////////////////////////////////////
-
     /**
      * Creates and returns an expression that takes the result of an input
      * expression and multiplies it with itself {@code power} times.
@@ -743,7 +709,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToByte<T> expression, int power) {
-        return PowUtil.bytePowInt(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -756,7 +722,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToByte<T> expression, double power) {
-        return PowUtil.bytePowDouble(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -770,7 +736,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToByte<T> expression, ToInt<T> power) {
-        return PowUtil.bytePowInt(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -784,7 +750,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToByte<T> expression, ToDouble<T> power) {
-        return PowUtil.bytePowDouble(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -796,12 +762,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToByteNullable<T> expression, int power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.bytePowInt(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToByteNullable<T> expression, int power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -813,12 +775,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToByteNullable<T> expression, double power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.bytePowDouble(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToByteNullable<T> expression, double power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -831,12 +789,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToByteNullable<T> expression, ToInt<T> power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.bytePowInt(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToByteNullable<T> expression, ToInt<T> power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -849,12 +803,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToByteNullable<T> expression, ToDouble<T> power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.bytePowDouble(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToByteNullable<T> expression, ToDouble<T> power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -867,7 +817,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToShort<T> expression, int power) {
-        return PowUtil.shortPowInt(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -880,7 +830,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToShort<T> expression, double power) {
-        return PowUtil.shortPowDouble(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -894,7 +844,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToShort<T> expression, ToInt<T> power) {
-        return PowUtil.shortPowInt(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -908,7 +858,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToShort<T> expression, ToDouble<T> power) {
-        return PowUtil.shortPowDouble(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -920,12 +870,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToShortNullable<T> expression, int power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.shortPowInt(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToShortNullable<T> expression, int power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -937,12 +883,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToShortNullable<T> expression, double power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.shortPowDouble(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToShortNullable<T> expression, double power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -955,12 +897,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToShortNullable<T> expression, ToInt<T> power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.shortPowInt(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToShortNullable<T> expression, ToInt<T> power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -973,12 +911,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToShortNullable<T> expression, ToDouble<T> power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.shortPowDouble(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToShortNullable<T> expression, ToDouble<T> power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -991,7 +925,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToInt<T> expression, int power) {
-        return PowUtil.intPowInt(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1004,7 +938,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToInt<T> expression, double power) {
-        return PowUtil.intPowDouble(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1018,7 +952,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToInt<T> expression, ToInt<T> power) {
-        return PowUtil.intPowInt(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1032,7 +966,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToInt<T> expression, ToDouble<T> power) {
-        return PowUtil.intPowDouble(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1044,12 +978,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToIntNullable<T> expression, int power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.intPowInt(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToIntNullable<T> expression, int power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1061,12 +991,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToIntNullable<T> expression, double power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.intPowDouble(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToIntNullable<T> expression, double power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1079,12 +1005,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToIntNullable<T> expression, ToInt<T> power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.intPowInt(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToIntNullable<T> expression, ToInt<T> power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1097,12 +1019,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToIntNullable<T> expression, ToDouble<T> power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.intPowDouble(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToIntNullable<T> expression, ToDouble<T> power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1115,7 +1033,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToLong<T> expression, int power) {
-        return PowUtil.longPowInt(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1128,7 +1046,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToLong<T> expression, double power) {
-        return PowUtil.longPowDouble(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1142,7 +1060,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToLong<T> expression, ToInt<T> power) {
-        return PowUtil.longPowInt(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1156,7 +1074,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToLong<T> expression, ToDouble<T> power) {
-        return PowUtil.longPowDouble(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1168,12 +1086,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToLongNullable<T> expression, int power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.longPowInt(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToLongNullable<T> expression, int power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1185,12 +1099,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToLongNullable<T> expression, double power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.longPowDouble(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToLongNullable<T> expression, double power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1203,12 +1113,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToLongNullable<T> expression, ToInt<T> power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.longPowInt(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToLongNullable<T> expression, ToInt<T> power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1221,12 +1127,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToLongNullable<T> expression, ToDouble<T> power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.longPowDouble(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToLongNullable<T> expression, ToDouble<T> power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1239,7 +1141,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToFloat<T> expression, int power) {
-        return PowUtil.floatPowInt(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1252,7 +1154,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToFloat<T> expression, double power) {
-        return PowUtil.floatPowDouble(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1266,7 +1168,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToFloat<T> expression, ToInt<T> power) {
-        return PowUtil.floatPowInt(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1280,7 +1182,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToFloat<T> expression, ToDouble<T> power) {
-        return PowUtil.floatPowDouble(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1292,12 +1194,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToFloatNullable<T> expression, int power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.floatPowInt(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToFloatNullable<T> expression, int power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1309,12 +1207,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToFloatNullable<T> expression, double power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.floatPowDouble(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToFloatNullable<T> expression, double power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1327,12 +1221,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToFloatNullable<T> expression, ToInt<T> power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.floatPowInt(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToFloatNullable<T> expression, ToInt<T> power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1345,12 +1235,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToFloatNullable<T> expression, ToDouble<T> power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.floatPowDouble(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToFloatNullable<T> expression, ToDouble<T> power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1363,7 +1249,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToDouble<T> expression, int power) {
-        return PowUtil.doublePowInt(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1376,7 +1262,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToDouble<T> expression, double power) {
-        return PowUtil.doublePowDouble(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1390,7 +1276,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToDouble<T> expression, ToInt<T> power) {
-        return PowUtil.doublePowInt(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1404,7 +1290,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> pow(ToDouble<T> expression, ToDouble<T> power) {
-        return PowUtil.doublePowDouble(expression, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1416,12 +1302,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToDoubleNullable<T> expression, int power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.doublePowInt(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToDoubleNullable<T> expression, int power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1433,12 +1315,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToDoubleNullable<T> expression, double power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.doublePowDouble(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToDoubleNullable<T> expression, double power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1451,12 +1329,8 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToDoubleNullable<T> expression, ToInt<T> power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.doublePowInt(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToDoubleNullable<T> expression, ToInt<T> power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1469,18 +1343,13 @@ public final class Expressions {
      * @param <T>         the input type
      * @return            the new expression
      */
-    public static <T> ToDoubleNullable<T>
-    powOrNull(ToDoubleNullable<T> expression, ToDouble<T> power) {
-        return new ToDoubleNullableImpl<>(
-            PowUtil.doublePowDouble(expression.orThrow(), power),
-            expression.isNull()
-        );
+    public static <T> ToDoubleNullable<T> powOrNull(ToDoubleNullable<T> expression, ToDouble<T> power) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     ////////////////////////////////////////////////////////////////////////////
     //                                 Negate                                 //
     ////////////////////////////////////////////////////////////////////////////
-
     /**
      * Creates and returns an expression that will compute the negative result
      * of the specified expression.
@@ -1490,7 +1359,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToByte<T> negate(ToByte<T> expression) {
-        return NegateUtil.negateByte(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1502,7 +1371,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToShort<T> negate(ToShort<T> expression) {
-        return NegateUtil.negateShort(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1514,7 +1383,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToInt<T> negate(ToInt<T> expression) {
-        return NegateUtil.negateInt(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1526,7 +1395,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToLong<T> negate(ToLong<T> expression) {
-        return NegateUtil.negateLong(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1538,7 +1407,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToFloat<T> negate(ToFloat<T> expression) {
-        return NegateUtil.negateFloat(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1550,7 +1419,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDouble<T> negate(ToDouble<T> expression) {
-        return NegateUtil.negateDouble(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1562,9 +1431,8 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToBigDecimal<T> negate(ToBigDecimal<T> expression) {
-        return NegateUtil.negateBigDecimal(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Creates and returns an expression that will compute the negative result
@@ -1575,7 +1443,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToBoolean<T> negate(ToBoolean<T> expression) {
-        return NegateUtil.negateBoolean(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1588,7 +1456,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToByteNullable<T> negateOrNull(ToByteNullable<T> expression) {
-        return NegateUtil.negateByteOrNull(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1601,7 +1469,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToShortNullable<T> negateOrNull(ToShortNullable<T> expression) {
-        return NegateUtil.negateShortOrNull(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1614,7 +1482,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToIntNullable<T> negateOrNull(ToIntNullable<T> expression) {
-        return NegateUtil.negateIntOrNull(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1627,7 +1495,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToLongNullable<T> negateOrNull(ToLongNullable<T> expression) {
-        return NegateUtil.negateLongOrNull(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1640,7 +1508,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToFloatNullable<T> negateOrNull(ToFloatNullable<T> expression) {
-        return NegateUtil.negateFloatOrNull(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1653,7 +1521,7 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToDoubleNullable<T> negateOrNull(ToDoubleNullable<T> expression) {
-        return NegateUtil.negateDoubleOrNull(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1666,13 +1534,12 @@ public final class Expressions {
      * @return            the new expression
      */
     public static <T> ToBooleanNullable<T> negateOrNull(ToBooleanNullable<T> expression) {
-        return NegateUtil.negateBooleanOrNull(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                                  Plus                                  //
     ////////////////////////////////////////////////////////////////////////////
-
     /**
      * Creates and returns an expression that takes the result of the expression
      * and adds a constant to it.
@@ -1683,7 +1550,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToShort<T> plus(ToByte<T> first, byte second) {
-        return PlusUtil.bytePlusByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1696,7 +1563,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> plus(ToByte<T> first, int second) {
-        return PlusUtil.bytePlusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1709,7 +1576,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> plus(ToByte<T> first, long second) {
-        return PlusUtil.bytePlusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1722,7 +1589,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToShort<T> plus(ToByte<T> first, ToByte<T> second) {
-        return PlusUtil.bytePlusByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1735,7 +1602,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> plus(ToShort<T> first, byte second) {
-        return PlusUtil.shortPlusByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1748,7 +1615,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> plus(ToShort<T> first, int second) {
-        return PlusUtil.shortPlusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1761,7 +1628,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> plus(ToShort<T> first, long second) {
-        return PlusUtil.shortPlusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1774,7 +1641,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToShort<T> plus(ToShort<T> first, ToShort<T> second) {
-        return PlusUtil.shortPlusShort(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1787,7 +1654,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> plus(ToInt<T> first, byte second) {
-        return PlusUtil.intPlusByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1800,7 +1667,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> plus(ToInt<T> first, int second) {
-        return PlusUtil.intPlusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1813,7 +1680,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> plus(ToInt<T> first, long second) {
-        return PlusUtil.intPlusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1826,7 +1693,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> plus(ToInt<T> first, ToByte<T> second) {
-        return PlusUtil.intPlusByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1839,7 +1706,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> plus(ToInt<T> first, ToInt<T> second) {
-        return PlusUtil.intPlusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1852,7 +1719,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> plus(ToLong<T> first, byte second) {
-        return PlusUtil.longPlusByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1865,7 +1732,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> plus(ToLong<T> first, int second) {
-        return PlusUtil.longPlusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1878,7 +1745,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> plus(ToLong<T> first, long second) {
-        return PlusUtil.longPlusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1891,7 +1758,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> plus(ToLong<T> first, ToInt<T> second) {
-        return PlusUtil.longPlusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1904,7 +1771,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> plus(ToLong<T> first, ToLong<T> second) {
-        return PlusUtil.longPlusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1917,7 +1784,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToFloat<T> plus(ToFloat<T> first, int second) {
-        return PlusUtil.floatPlusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1930,7 +1797,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> plus(ToFloat<T> first, long second) {
-        return PlusUtil.floatPlusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1943,7 +1810,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToFloat<T> plus(ToFloat<T> first, float second) {
-        return PlusUtil.floatPlusFloat(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1956,7 +1823,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToFloat<T> plus(ToFloat<T> first, ToInt<T> second) {
-        return PlusUtil.floatPlusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1969,7 +1836,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> plus(ToFloat<T> first, ToLong<T> second) {
-        return PlusUtil.floatPlusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1982,7 +1849,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToFloat<T> plus(ToFloat<T> first, ToFloat<T> second) {
-        return PlusUtil.floatPlusFloat(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1995,7 +1862,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> plus(ToDouble<T> first, int second) {
-        return PlusUtil.doublePlusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2008,7 +1875,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> plus(ToDouble<T> first, long second) {
-        return PlusUtil.doublePlusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2021,7 +1888,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> plus(ToDouble<T> first, double second) {
-        return PlusUtil.doublePlusDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2034,7 +1901,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> plus(ToDouble<T> first, ToInt<T> second) {
-        return PlusUtil.doublePlusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2047,7 +1914,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> plus(ToDouble<T> first, ToLong<T> second) {
-        return PlusUtil.doublePlusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2060,13 +1927,12 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> plus(ToDouble<T> first, ToDouble<T> second) {
-        return PlusUtil.doublePlusDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     ////////////////////////////////////////////////////////////////////////////
     //                                Minus                                   //
     ////////////////////////////////////////////////////////////////////////////
-
     /**
      * Creates and returns an expression that takes the result of the expression
      * and subtracts a constant from it.
@@ -2077,7 +1943,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToShort<T> minus(ToByte<T> first, byte second) {
-        return MinusUtil.byteMinusByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2090,7 +1956,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> minus(ToByte<T> first, int second) {
-        return MinusUtil.byteMinusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2103,7 +1969,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> minus(ToByte<T> first, long second) {
-        return MinusUtil.byteMinusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2116,7 +1982,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToShort<T> minus(ToByte<T> first, ToByte<T> second) {
-        return MinusUtil.byteMinusByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2129,7 +1995,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> minus(ToShort<T> first, byte second) {
-        return MinusUtil.shortMinusByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2142,7 +2008,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> minus(ToShort<T> first, int second) {
-        return MinusUtil.shortMinusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2155,7 +2021,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> minus(ToShort<T> first, long second) {
-        return MinusUtil.shortMinusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2168,7 +2034,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToShort<T> minus(ToShort<T> first, ToShort<T> second) {
-        return MinusUtil.shortMinusShort(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2181,7 +2047,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> minus(ToInt<T> first, byte second) {
-        return MinusUtil.intMinusByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2194,7 +2060,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> minus(ToInt<T> first, int second) {
-        return MinusUtil.intMinusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2207,7 +2073,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> minus(ToInt<T> first, long second) {
-        return MinusUtil.intMinusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2220,7 +2086,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> minus(ToInt<T> first, ToByte<T> second) {
-        return MinusUtil.intMinusByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2233,7 +2099,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> minus(ToInt<T> first, ToInt<T> second) {
-        return MinusUtil.intMinusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2246,7 +2112,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> minus(ToLong<T> first, byte second) {
-        return MinusUtil.longMinusByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2259,7 +2125,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> minus(ToLong<T> first, int second) {
-        return MinusUtil.longMinusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2272,7 +2138,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> minus(ToLong<T> first, long second) {
-        return MinusUtil.longMinusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2285,7 +2151,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> minus(ToLong<T> first, ToInt<T> second) {
-        return MinusUtil.longMinusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2298,7 +2164,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> minus(ToLong<T> first, ToLong<T> second) {
-        return MinusUtil.longMinusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2311,7 +2177,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToFloat<T> minus(ToFloat<T> first, int second) {
-        return MinusUtil.floatMinusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2324,7 +2190,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> minus(ToFloat<T> first, long second) {
-        return MinusUtil.floatMinusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2337,7 +2203,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToFloat<T> minus(ToFloat<T> first, float second) {
-        return MinusUtil.floatMinusFloat(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2350,7 +2216,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToFloat<T> minus(ToFloat<T> first, ToInt<T> second) {
-        return MinusUtil.floatMinusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2363,7 +2229,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> minus(ToFloat<T> first, ToLong<T> second) {
-        return MinusUtil.floatMinusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2376,7 +2242,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToFloat<T> minus(ToFloat<T> first, ToFloat<T> second) {
-        return MinusUtil.floatMinusFloat(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2389,7 +2255,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> minus(ToDouble<T> first, int second) {
-        return MinusUtil.doubleMinusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2402,7 +2268,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> minus(ToDouble<T> first, long second) {
-        return MinusUtil.doubleMinusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2415,7 +2281,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> minus(ToDouble<T> first, double second) {
-        return MinusUtil.doubleMinusDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2428,7 +2294,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> minus(ToDouble<T> first, ToInt<T> second) {
-        return MinusUtil.doubleMinusInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2441,7 +2307,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> minus(ToDouble<T> first, ToLong<T> second) {
-        return MinusUtil.doubleMinusLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2454,13 +2320,12 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> minus(ToDouble<T> first, ToDouble<T> second) {
-        return MinusUtil.doubleMinusDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                               Multiply                                 //
     ////////////////////////////////////////////////////////////////////////////
-
     /**
      * Creates and returns an expression that takes the result of the expression
      * and multiplies a constant to it.
@@ -2471,7 +2336,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> multiply(ToByte<T> first, byte second) {
-        return MultiplyUtil.byteMultiplyByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2484,7 +2349,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> multiply(ToByte<T> first, int second) {
-        return MultiplyUtil.byteMultiplyInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2497,7 +2362,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> multiply(ToByte<T> first, long second) {
-        return MultiplyUtil.byteMultiplyLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2510,7 +2375,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> multiply(ToByte<T> first, ToByte<T> second) {
-        return MultiplyUtil.byteMultiplyByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2523,7 +2388,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> multiply(ToShort<T> first, byte second) {
-        return MultiplyUtil.shortMultiplyByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2536,7 +2401,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> multiply(ToShort<T> first, int second) {
-        return MultiplyUtil.shortMultiplyInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2549,7 +2414,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> multiply(ToShort<T> first, long second) {
-        return MultiplyUtil.shortMultiplyLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2562,7 +2427,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> multiply(ToShort<T> first, ToShort<T> second) {
-        return MultiplyUtil.shortMultiplyShort(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2575,7 +2440,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> multiply(ToInt<T> first, byte second) {
-        return MultiplyUtil.intMultiplyByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2588,7 +2453,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> multiply(ToInt<T> first, int second) {
-        return MultiplyUtil.intMultiplyInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2601,7 +2466,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> multiply(ToInt<T> first, long second) {
-        return MultiplyUtil.intMultiplyLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2614,7 +2479,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> multiply(ToInt<T> first, ToByte<T> second) {
-        return MultiplyUtil.intMultiplyByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2627,7 +2492,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToInt<T> multiply(ToInt<T> first, ToInt<T> second) {
-        return MultiplyUtil.intMultiplyInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2640,7 +2505,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> multiply(ToLong<T> first, byte second) {
-        return MultiplyUtil.longMultiplyByte(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2653,7 +2518,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> multiply(ToLong<T> first, int second) {
-        return MultiplyUtil.longMultiplyInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2666,7 +2531,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> multiply(ToLong<T> first, long second) {
-        return MultiplyUtil.longMultiplyLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2679,7 +2544,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> multiply(ToLong<T> first, ToInt<T> second) {
-        return MultiplyUtil.longMultiplyInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2692,7 +2557,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToLong<T> multiply(ToLong<T> first, ToLong<T> second) {
-        return MultiplyUtil.longMultiplyLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2705,7 +2570,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToFloat<T> multiply(ToFloat<T> first, int second) {
-        return MultiplyUtil.floatMultiplyInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2718,7 +2583,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> multiply(ToFloat<T> first, long second) {
-        return MultiplyUtil.floatMultiplyLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2731,7 +2596,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToFloat<T> multiply(ToFloat<T> first, float second) {
-        return MultiplyUtil.floatMultiplyFloat(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2744,7 +2609,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToFloat<T> multiply(ToFloat<T> first, ToInt<T> second) {
-        return MultiplyUtil.floatMultiplyInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2757,7 +2622,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> multiply(ToFloat<T> first, ToLong<T> second) {
-        return MultiplyUtil.floatMultiplyLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2770,7 +2635,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToFloat<T> multiply(ToFloat<T> first, ToFloat<T> second) {
-        return MultiplyUtil.floatMultiplyFloat(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2783,7 +2648,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> multiply(ToDouble<T> first, int second) {
-        return MultiplyUtil.doubleMultiplyInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2796,7 +2661,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> multiply(ToDouble<T> first, long second) {
-        return MultiplyUtil.doubleMultiplyLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2809,7 +2674,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> multiply(ToDouble<T> first, double second) {
-        return MultiplyUtil.doubleMultiplyDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2822,7 +2687,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> multiply(ToDouble<T> first, ToInt<T> second) {
-        return MultiplyUtil.doubleMultiplyInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2835,7 +2700,7 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> multiply(ToDouble<T> first, ToLong<T> second) {
-        return MultiplyUtil.doubleMultiplyLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2848,13 +2713,12 @@ public final class Expressions {
      * @return        the new expression
      */
     public static <T> ToDouble<T> multiply(ToDouble<T> first, ToDouble<T> second) {
-        return MultiplyUtil.doubleMultiplyDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                               Division                                 //
     ////////////////////////////////////////////////////////////////////////////
-
     /**
      * Returns an expression that takes the result from the first expression and
      * divides it with the result of the second expression. The second
@@ -2866,7 +2730,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToByte<T> first, int second) {
-        return DivideUtil.byteDivideInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2880,7 +2744,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToByte<T> first, long second) {
-        return DivideUtil.byteDivideLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2894,7 +2758,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToByte<T> first, double second) {
-        return DivideUtil.byteDivideDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2908,7 +2772,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToByte<T> first, ToInt<T> second) {
-        return DivideUtil.byteDivideInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2922,7 +2786,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToByte<T> first, ToLong<T> second) {
-        return DivideUtil.byteDivideLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2936,7 +2800,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToByte<T> first, ToDouble<T> second) {
-        return DivideUtil.byteDivideDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2950,7 +2814,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToShort<T> first, int second) {
-        return DivideUtil.shortDivideInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2964,7 +2828,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToShort<T> first, long second) {
-        return DivideUtil.shortDivideLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2978,7 +2842,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToShort<T> first, double second) {
-        return DivideUtil.shortDivideDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2992,7 +2856,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToShort<T> first, ToInt<T> second) {
-        return DivideUtil.shortDivideInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3006,7 +2870,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToShort<T> first, ToLong<T> second) {
-        return DivideUtil.shortDivideLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3020,7 +2884,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToShort<T> first, ToDouble<T> second) {
-        return DivideUtil.shortDivideDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3034,7 +2898,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToInt<T> first, int second) {
-        return DivideUtil.intDivideInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3048,7 +2912,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToInt<T> first, long second) {
-        return DivideUtil.intDivideLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3062,7 +2926,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToInt<T> first, double second) {
-        return DivideUtil.intDivideDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3076,7 +2940,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToInt<T> first, ToInt<T> second) {
-        return DivideUtil.intDivideInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3090,7 +2954,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToInt<T> first, ToLong<T> second) {
-        return DivideUtil.intDivideLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3104,7 +2968,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToInt<T> first, ToDouble<T> second) {
-        return DivideUtil.intDivideDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3118,7 +2982,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToLong<T> first, int second) {
-        return DivideUtil.longDivideInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3132,7 +2996,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToLong<T> first, long second) {
-        return DivideUtil.longDivideLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3146,7 +3010,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToLong<T> first, double second) {
-        return DivideUtil.longDivideDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3160,7 +3024,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToLong<T> first, ToInt<T> second) {
-        return DivideUtil.longDivideInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3174,7 +3038,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToLong<T> first, ToLong<T> second) {
-        return DivideUtil.longDivideLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3188,13 +3052,12 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToLong<T> first, ToDouble<T> second) {
-        return DivideUtil.longDivideDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                                 ToFloat                                //
     ////////////////////////////////////////////////////////////////////////////
-
     /**
      * Returns an expression that takes the result from the first expression and
      * divides it with the result of the second expression. The second
@@ -3206,7 +3069,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToFloat<T> first, int second) {
-        return DivideUtil.floatDivideInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3220,7 +3083,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToFloat<T> first, long second) {
-        return DivideUtil.floatDivideLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3234,7 +3097,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToFloat<T> first, double second) {
-        return DivideUtil.floatDivideDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3248,7 +3111,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToFloat<T> first, ToInt<T> second) {
-        return DivideUtil.floatDivideInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3262,7 +3125,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToFloat<T> first, ToLong<T> second) {
-        return DivideUtil.floatDivideLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3276,7 +3139,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToFloat<T> first, ToDouble<T> second) {
-        return DivideUtil.floatDivideDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3290,7 +3153,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToDouble<T> first, int second) {
-        return DivideUtil.doubleDivideInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3304,7 +3167,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToDouble<T> first, long second) {
-        return DivideUtil.doubleDivideLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3318,7 +3181,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToDouble<T> first, double second) {
-        return DivideUtil.doubleDivideDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3332,7 +3195,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToDouble<T> first, ToInt<T> second) {
-        return DivideUtil.doubleDivideInt(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3346,7 +3209,7 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToDouble<T> first, ToLong<T> second) {
-        return DivideUtil.doubleDivideLong(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3360,13 +3223,12 @@ public final class Expressions {
      * @return        the division expression
      */
     public static <T> ToDouble<T> divide(ToDouble<T> first, ToDouble<T> second) {
-        return DivideUtil.doubleDivideDouble(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                                ToString                                //
     ////////////////////////////////////////////////////////////////////////////
-
     /**
      * Returns an expression that represents the result of the two specified
      * expressions joined together, forming a single string.
@@ -3376,10 +3238,8 @@ public final class Expressions {
      * @param <T>     the input entity type
      * @return        the joined expression
      */
-    public static <T> ToString<T> joining(
-            ToString<T> first,
-            ToString<T> second) {
-        return joining("", first, second);
+    public static <T> ToString<T> joining(ToString<T> first, ToString<T> second) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3393,11 +3253,8 @@ public final class Expressions {
      * @param <T>        the input entity type
      * @return           the joined expression
      */
-    public static <T> ToString<T> joining(
-            CharSequence separator,
-            ToString<T> first,
-            ToString<T> second) {
-        return joining(separator, "", "", first, second);
+    public static <T> ToString<T> joining(CharSequence separator, ToString<T> first, ToString<T> second) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3413,13 +3270,8 @@ public final class Expressions {
      * @param <T>        the input entity type
      * @return           the joined expression
      */
-    public static <T> ToString<T> joining(
-            CharSequence separator,
-            CharSequence prefix,
-            CharSequence suffix,
-            ToString<T> first,
-            ToString<T> second) {
-        return new BinaryJoiningExpressionImpl<>(separator, prefix, suffix, first, second);
+    public static <T> ToString<T> joining(CharSequence separator, CharSequence prefix, CharSequence suffix, ToString<T> first, ToString<T> second) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3432,9 +3284,8 @@ public final class Expressions {
      */
     @SuppressWarnings("varargs")
     @SafeVarargs
-    public static <T> ToString<T> joining(
-            ToString<T>... expressions) {
-        return joining("", expressions);
+    public static <T> ToString<T> joining(ToString<T>... expressions) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3449,10 +3300,8 @@ public final class Expressions {
      */
     @SuppressWarnings("varargs")
     @SafeVarargs
-    public static <T> ToString<T> joining(
-            CharSequence separator,
-            ToString<T>... expressions) {
-        return joining(separator, "", "", expressions);
+    public static <T> ToString<T> joining(CharSequence separator, ToString<T>... expressions) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3469,11 +3318,7 @@ public final class Expressions {
      */
     @SuppressWarnings("varargs")
     @SafeVarargs
-    public static <T> ToString<T> joining(
-            CharSequence separator,
-            CharSequence prefix,
-            CharSequence suffix,
-            ToString<T>... expressions) {
-        return new JoiningExpressionImpl<>(separator, prefix, suffix, asList(expressions));
+    public static <T> ToString<T> joining(CharSequence separator, CharSequence prefix, CharSequence suffix, ToString<T>... expressions) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

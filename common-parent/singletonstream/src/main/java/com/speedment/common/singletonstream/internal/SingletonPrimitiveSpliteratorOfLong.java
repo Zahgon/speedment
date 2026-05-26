@@ -23,6 +23,7 @@ import java.util.function.LongConsumer;
 public final class SingletonPrimitiveSpliteratorOfLong implements Spliterator.OfLong {
 
     private final long element;
+
     private long estimatedSize = 1;
 
     public SingletonPrimitiveSpliteratorOfLong(long element) {
@@ -31,33 +32,26 @@ public final class SingletonPrimitiveSpliteratorOfLong implements Spliterator.Of
 
     @Override
     public OfLong trySplit() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean tryAdvance(LongConsumer consumer) {
-        Objects.requireNonNull(consumer);
-        if (estimatedSize > 0) {
-            estimatedSize--;
-            consumer.accept(element);
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forEachRemaining(LongConsumer consumer) {
-        tryAdvance(consumer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        return estimatedSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        return Spliterator.NONNULL | Spliterator.SIZED | Spliterator.SUBSIZED | Spliterator.IMMUTABLE
-                | Spliterator.DISTINCT | Spliterator.ORDERED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

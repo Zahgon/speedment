@@ -26,7 +26,6 @@ import com.speedment.runtime.core.internal.component.sql.SqlPersistenceComponent
 import com.speedment.runtime.core.manager.PersistenceProvider;
 
 /**
- *
  * @author Per Minborg
  * @since 3.2.0
  */
@@ -34,17 +33,12 @@ public final class DelegateSqlPersistenceComponent implements SqlPersistenceComp
 
     private final SqlPersistenceComponent inner;
 
-    public DelegateSqlPersistenceComponent(
-        final ProjectComponent projectComponent,
-        final DbmsHandlerComponent dbmsHandlerComponent,
-        final ManagerComponent managerComponent,
-        final ResultSetMapperComponent resultSetMapperComponent
-    ) {
+    public DelegateSqlPersistenceComponent(final ProjectComponent projectComponent, final DbmsHandlerComponent dbmsHandlerComponent, final ManagerComponent managerComponent, final ResultSetMapperComponent resultSetMapperComponent) {
         inner = new SqlPersistenceComponentImpl(projectComponent, dbmsHandlerComponent, managerComponent, resultSetMapperComponent);
     }
 
     @Override
     public <ENTITY> PersistenceProvider<ENTITY> persistenceProvider(PersistenceTableInfo<ENTITY> tableMetaData) {
-        return inner.persistenceProvider(tableMetaData);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

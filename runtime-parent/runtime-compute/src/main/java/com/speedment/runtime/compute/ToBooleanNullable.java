@@ -17,7 +17,6 @@
 package com.speedment.runtime.compute;
 
 import static java.util.Objects.requireNonNull;
-
 import com.speedment.common.function.BooleanToDoubleFunction;
 import com.speedment.common.function.BooleanUnaryOperator;
 import com.speedment.common.function.ToBooleanFunction;
@@ -33,7 +32,6 @@ import com.speedment.runtime.compute.trait.HasHash;
 import com.speedment.runtime.compute.trait.HasMapIfPresent;
 import com.speedment.runtime.compute.trait.HasMapToDoubleIfPresent;
 import com.speedment.runtime.compute.trait.ToNullable;
-
 import java.util.function.Function;
 
 /**
@@ -49,15 +47,7 @@ import java.util.function.Function;
  * @since 3.1.0
  */
 @FunctionalInterface
-public interface ToBooleanNullable<T>
-extends Expression<T>,
-        ToBooleanFunction<T>,
-        ToNullable<T, Boolean, ToBoolean<T>>,
-        HasMapToDoubleIfPresent<T, BooleanToDoubleFunction>,
-        HasMapIfPresent<T, BooleanUnaryOperator, ToBooleanNullable<T>>,
-        HasHash<T>,
-        HasCompare<T>,
-        HasCompose<T> {
+public interface ToBooleanNullable<T> extends Expression<T>, ToBooleanFunction<T>, ToNullable<T, Boolean, ToBoolean<T>>, HasMapToDoubleIfPresent<T, BooleanToDoubleFunction>, HasMapIfPresent<T, BooleanUnaryOperator, ToBooleanNullable<T>>, HasHash<T>, HasCompare<T>, HasCompose<T> {
 
     /**
      * Returns a typed {@code ToBooleanNullable<T>} using the provided
@@ -74,148 +64,56 @@ extends Expression<T>,
     // Note that Function<T, Boolean> is not the same as Predicate<T>
     // since the former returns Boolean and the later boolean
     static <T> ToBooleanNullable<T> of(Function<T, Boolean> lambda) {
-        requireNonNull(lambda);
-        if (lambda instanceof ToBooleanNullable) {
-            return (ToBooleanNullable<T>) lambda;
-        } else {
-            return lambda::apply;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     default ExpressionType expressionType() {
-        return ExpressionType.BOOLEAN_NULLABLE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default boolean applyAsBoolean(T object) {
-        return apply(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToBoolean<T> orThrow() {
-        return OrElseThrowUtil.booleanOrElseThrow(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToBoolean<T> orElseGet(ToBoolean<T> getter) {
-        return OrElseGetUtil.booleanOrElseGet(this, getter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToBoolean<T> orElse(Boolean value) {
-        return OrElseUtil.booleanOrElse(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDoubleNullable<T> mapToDoubleIfPresent(BooleanToDoubleFunction mapper) {
-        final ToBooleanNullable<T> delegate = this;
-        return new ToDoubleNullable<T>() {
-            @Override
-            public Double apply(T object) {
-                return delegate.isNull(object) ? null
-                    : mapper.applyAsDouble(delegate.applyAsBoolean(object));
-            }
-
-            @Override
-            public double applyAsDouble(T object) {
-                return mapper.applyAsDouble(delegate.applyAsBoolean(object));
-            }
-
-            @Override
-            public ToDouble<T> orElseGet(ToDouble<T> getter) {
-                return object -> delegate.isNull(object)
-                    ? getter.applyAsDouble(object)
-                    : mapper.applyAsDouble(delegate.applyAsBoolean(object));
-            }
-
-            @Override
-            public ToDouble<T> orElse(Double value) {
-                return object -> delegate.isNull(object)
-                    ? value
-                    : mapper.applyAsDouble(delegate.applyAsBoolean(object));
-            }
-
-            @Override
-            public boolean isNull(T object) {
-                return delegate.isNull(object);
-            }
-
-            @Override
-            public boolean isNotNull(T object) {
-                return delegate.isNotNull(object);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToBooleanNullable<T> mapIfPresent(BooleanUnaryOperator mapper) {
-        final ToBooleanNullable<T> delegate = this;
-        return new ToBooleanNullable<T>() {
-            @Override
-            public Boolean apply(T object) {
-                return delegate.isNull(object) ? null
-                    : mapper.applyAsBoolean(delegate.applyAsBoolean(object));
-            }
-
-            @Override
-            public boolean applyAsBoolean(T object) {
-                return mapper.applyAsBoolean(delegate.applyAsBoolean(object));
-            }
-
-            @Override
-            public ToBoolean<T> orElseGet(ToBoolean<T> getter) {
-                return object -> delegate.isNull(object)
-                    ? getter.applyAsBoolean(object)
-                    : mapper.applyAsBoolean(delegate.applyAsBoolean(object));
-            }
-
-            @Override
-            public ToBoolean<T> orElse(Boolean value) {
-                return object -> delegate.isNull(object)
-                    ? value
-                    : mapper.applyAsBoolean(delegate.applyAsBoolean(object));
-            }
-
-            @Override
-            public boolean isNull(T object) {
-                return delegate.isNull(object);
-            }
-
-            @Override
-            public boolean isNotNull(T object) {
-                return delegate.isNotNull(object);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default long hash(T object) {
-        if (isNull(object)) {
-            return 0;
-        }
-        return applyAsBoolean(object) ? 1 : 2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int compare(T first, T second) {
-        if (isNull(first)) {
-            return isNull(second) ? 0 : 1;
-        } else if (isNull(second)) {
-            return -1;
-        } else {
-            return Boolean.compare(
-                applyAsBoolean(first),
-                applyAsBoolean(second)
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <V> ToBooleanNullable<V> compose(Function<? super V, ? extends T> before) {
-        requireNonNull(before);
-        @SuppressWarnings("unchecked")
-        final Function<V, T> casted = (Function<V, T>) before;
-        return ComposedUtil.composeToBooleanNullable(casted, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

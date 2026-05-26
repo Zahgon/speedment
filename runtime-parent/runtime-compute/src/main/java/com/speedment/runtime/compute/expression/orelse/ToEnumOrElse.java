@@ -30,8 +30,7 @@ import com.speedment.runtime.compute.expression.NonNullableExpression;
  * @author Emil Forslund
  * @since  3.1.0
  */
-public interface ToEnumOrElse<T, E extends Enum<E>>
-extends NonNullableExpression<T, ToEnumNullable<T, E>>, ToEnum<T, E> {
+public interface ToEnumOrElse<T, E extends Enum<E>> extends NonNullableExpression<T, ToEnumNullable<T, E>>, ToEnum<T, E> {
 
     /**
      * Returns the default value used when {@link #innerNullable()} would
@@ -43,6 +42,6 @@ extends NonNullableExpression<T, ToEnumNullable<T, E>>, ToEnum<T, E> {
 
     @Override
     default NullStrategy nullStrategy() {
-        return NullStrategy.USE_DEFAULT_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

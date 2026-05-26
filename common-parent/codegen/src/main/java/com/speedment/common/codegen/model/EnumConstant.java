@@ -18,7 +18,6 @@ package com.speedment.common.codegen.model;
 
 import com.speedment.common.codegen.internal.model.EnumConstantImpl;
 import com.speedment.common.codegen.model.trait.*;
-
 import java.util.List;
 
 /**
@@ -28,17 +27,7 @@ import java.util.List;
  * @see Enum
  * @since  2.0
  */
-public interface EnumConstant 
-extends HasParent<Enum, EnumConstant>,
-        HasImports<EnumConstant>,
-        HasCopy<EnumConstant>,
-        HasName<EnumConstant>, 
-        HasJavadoc<EnumConstant>,
-        HasClasses<EnumConstant>,
-        HasInitializers<EnumConstant>,
-        HasAnnotationUsage<EnumConstant>,
-        HasMethods<EnumConstant>,
-        HasFields<EnumConstant> {
+public interface EnumConstant extends HasParent<Enum, EnumConstant>, HasImports<EnumConstant>, HasCopy<EnumConstant>, HasName<EnumConstant>, HasJavadoc<EnumConstant>, HasClasses<EnumConstant>, HasInitializers<EnumConstant>, HasAnnotationUsage<EnumConstant>, HasMethods<EnumConstant>, HasFields<EnumConstant> {
 
     /**
      * Adds the specified construction parameter to this constant.
@@ -47,8 +36,7 @@ extends HasParent<Enum, EnumConstant>,
      * @return a reference to this model
      */
     default EnumConstant add(Value<?> value) {
-        getValues().add(value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,6 +55,6 @@ extends HasParent<Enum, EnumConstant>,
      * @return the new instance
      */
     static EnumConstant of(String name) {
-        return new EnumConstantImpl(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

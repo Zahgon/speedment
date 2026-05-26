@@ -20,7 +20,6 @@ import com.speedment.common.codegen.constant.DefaultJavadocTag;
 import com.speedment.common.codegen.model.Import;
 import com.speedment.common.codegen.model.JavadocTag;
 import com.speedment.common.codegen.util.Formatting;
-
 import java.lang.reflect.Type;
 import java.util.List;
 
@@ -33,17 +32,16 @@ import java.util.List;
  * @since  2.0
  */
 public interface HasJavadocTags<T extends HasJavadocTags<T>> extends HasImports<T> {
-    
+
     /**
      * Adds the specified {@link JavadocTag} to this model.
-     * 
+     *
      * @param tag  the new child
      * @return     a reference to this
      */
     @SuppressWarnings("unchecked")
     default T add(final JavadocTag tag) {
-        getTags().add(tag);
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,7 +52,7 @@ public interface HasJavadocTags<T extends HasJavadocTags<T>> extends HasImports<
      * @return      a reference to this
      */
     default T author(final String name) {
-        return add(DefaultJavadocTag.AUTHOR.setValue(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,7 +63,7 @@ public interface HasJavadocTags<T extends HasJavadocTags<T>> extends HasImports<
      * @return             a reference to this
      */
     default T returns(final String description) {
-        return add(DefaultJavadocTag.RETURN.setValue(description));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +74,7 @@ public interface HasJavadocTags<T extends HasJavadocTags<T>> extends HasImports<
      * @return         a reference to this
      */
     default T since(final String version) {
-        return add(DefaultJavadocTag.SINCE.setValue(version));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,9 +85,7 @@ public interface HasJavadocTags<T extends HasJavadocTags<T>> extends HasImports<
      * @return      a reference to this
      */
     default T see(final Type type) {
-        return add(DefaultJavadocTag.SEE.setValue("{@link " +
-                Formatting.shortName(type.getTypeName()) + "}"))
-            .add(Import.of(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,14 +97,14 @@ public interface HasJavadocTags<T extends HasJavadocTags<T>> extends HasImports<
      * @return      a reference to this
      */
     default T param(final String name, String description) {
-        return add(DefaultJavadocTag.PARAM.setValue(name).setText(description));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a list of all documentation tags of this model.
      * <p>
      * The list returned must be mutable for changes!
-     * 
+     *
      * @return  the javadoc tags
      */
     List<JavadocTag> getTags();

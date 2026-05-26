@@ -20,29 +20,29 @@ package com.speedment.common.rest;
  * A header parameter that will become part of the connection header. This can
  * be used to pass configuration options such as expected result type and the
  * format of the input.
- * 
+ *
  * @author  Emil Forslund
  * @since   1.0.0
  */
 public final class Header extends AbstractOption {
 
     /**
-     * Returns a new {@code Header} option. This method is intended to be 
+     * Returns a new {@code Header} option. This method is intended to be
      * imported statically.
-     * 
+     *
      * @param key    the key
      * @param value  the value
      * @return       the created header
      */
     public static Header header(String key, String value) {
-        return new Header(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getType() {
-        return Option.Type.HEADER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private Header(String key, String value) {
         super(key, value);
     }

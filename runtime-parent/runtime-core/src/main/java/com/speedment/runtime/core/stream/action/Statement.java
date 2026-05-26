@@ -20,18 +20,18 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author  Per Minborg
  * @since   2.1.0
  */
 public final class Statement {
 
     private final Verb verb;
+
     private final Property property;
+
     private static final Map<Statement, Statement> SINGLETONS = new HashMap<>();
 
     private Statement(Verb verb, Property property) {
@@ -41,41 +41,28 @@ public final class Statement {
 
     @Override
     public String toString() {
-        return getVerb() + " " + getProperty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getVerb(), getProperty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final Statement other = (Statement) obj;
-        if (this.getVerb() != other.getVerb()) {
-            return false;
-        }
-        return this.getProperty() == other.getProperty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Verb getVerb() {
-        return verb;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Property getProperty() {
-        return property;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Statement of(Verb verb, Property propery) {
-        requireNonNull(verb);
-        requireNonNull(propery);
-        return SINGLETONS.computeIfAbsent(new Statement(verb, propery), Function.identity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

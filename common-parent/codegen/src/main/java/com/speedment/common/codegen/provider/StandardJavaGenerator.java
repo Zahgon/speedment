@@ -23,7 +23,6 @@ import com.speedment.common.codegen.RenderStack;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.TransformFactory;
 import com.speedment.common.codegen.internal.java.JavaGenerator;
-
 import java.util.Optional;
 import java.util.stream.Stream;
 
@@ -37,24 +36,21 @@ public final class StandardJavaGenerator implements Generator {
 
     @Override
     public DependencyManager getDependencyMgr() {
-        return generator.getDependencyMgr();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RenderStack getRenderStack() {
-        return generator.getRenderStack();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <A, B> Stream<Meta<A, B>> metaOn(A from,
-            Class<B> to) {
-        return generator.metaOn(from, to);
+    public <A, B> Stream<Meta<A, B>> metaOn(A from, Class<B> to) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <A, B> Optional<Meta<A, B>> transform(
-            Transform<A, B> transform, A model,
-            TransformFactory factory) {
-        return generator.transform(transform, model, factory);
+    public <A, B> Optional<Meta<A, B>> transform(Transform<A, B> transform, A model, TransformFactory factory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

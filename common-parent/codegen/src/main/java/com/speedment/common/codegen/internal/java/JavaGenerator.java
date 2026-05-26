@@ -17,7 +17,6 @@
 package com.speedment.common.codegen.internal.java;
 
 import com.speedment.common.codegen.*;
-
 import java.util.Collection;
 import java.util.Optional;
 import java.util.Set;
@@ -30,28 +29,16 @@ import java.util.stream.Stream;
  * Contains multiple methods for generating model-to-model or model-to-text.
  * <p>
  * The <code>JavaGenerator</code> comes with all the basic types
- * of the java language and the 'java.lang'-package ignored in imports and 
+ * of the java language and the 'java.lang'-package ignored in imports and
  * has views of all the basic language concepts preinstalled.
- * 
+ *
  * @author Emil Forslund
  */
 public final class JavaGenerator implements Generator {
-    
-	private static final Pattern[] IGNORED = compileAll(
-        "^void$",
-		"^byte$",
-        "^short$",
-        "^char$",
-        "^int$",
-        "^long$",
-        "^boolean$",
-        "^float$",
-        "^double$",
-        "^java\\.lang\\.[^\\.]+$"
-    );
 
-	private final Generator inner;
+    private static final Pattern[] IGNORED = compileAll("^void$", "^byte$", "^short$", "^char$", "^int$", "^long$", "^boolean$", "^float$", "^double$", "^java\\.lang\\.[^\\.]+$");
 
+    private final Generator inner;
 
     /**
      * Instantiates the JavaGenerator.
@@ -59,84 +46,81 @@ public final class JavaGenerator implements Generator {
     public JavaGenerator() {
         this(new JavaTransformFactory());
     }
-	
+
     /**
-     * Instantiates the JavaGenerator using an array of custom 
+     * Instantiates the JavaGenerator using an array of custom
      * {@link TransformFactory}.
      * <p>
      * Warning! If you use this constructor, no transforms will be installed
      * by default!
-     * 
+     *
      * @param factory  the transform factory to use
      */
-	public JavaGenerator(TransformFactory factory) {
-	    inner = Generator.create(DependencyManager.create(IGNORED), factory);
-	}
+    public JavaGenerator(TransformFactory factory) {
+        inner = Generator.create(DependencyManager.create(IGNORED), factory);
+    }
 
     @Override
     public DependencyManager getDependencyMgr() {
-        return inner.getDependencyMgr();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RenderStack getRenderStack() {
-        return inner.getRenderStack();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A, B> Stream<Meta<A, B>> metaOn(A from, Class<B> to) {
-        return inner.metaOn(from, to);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A, B> Stream<Meta<A, B>> metaOn(A from, Class<B> to, Class<? extends Transform<A, B>> transform) {
-        return inner.metaOn(from, to, transform);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <M> Stream<Meta<M, String>> metaOn(M model) {
-        return inner.metaOn(model);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A> Stream<Meta<A, String>> metaOn(Collection<A> models) {
-        return inner.metaOn(models);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A, B> Stream<Meta<A, B>> metaOn(Collection<A> models, Class<B> to) {
-        return inner.metaOn(models, to);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A, B> Stream<Meta<A, B>> metaOn(Collection<A> models, Class<B> to, Class<? extends Transform<A, B>> transform) {
-        return inner.metaOn(models, to, transform);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> on(Object model) {
-        return inner.on(model);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <M> Stream<String> onEach(Collection<M> models) {
-        return inner.onEach(models);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A, B> Optional<Meta<A, B>> transform(Transform<A, B> transform, A model, TransformFactory factory) {
-        return inner.transform(transform, model, factory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Generator create(DependencyManager mgr, TransformFactory factory) {
-        return Generator.create(mgr, factory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Pattern[] compileAll(String... regexp) {
-        final Set<Pattern> patterns = Stream.of(regexp)
-            .map(Pattern::compile)
-            .collect(Collectors.toSet());
-
+        final Set<Pattern> patterns = Stream.of(regexp).map(Pattern::compile).collect(Collectors.toSet());
         return patterns.toArray(new Pattern[patterns.size()]);
     }
 }

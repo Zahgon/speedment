@@ -21,38 +21,32 @@ import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.Method;
 import com.speedment.common.codegen.model.trait.HasMethods;
 import com.speedment.common.codegen.util.Formatting;
-
 import java.util.stream.Collectors;
 
-
 /**
- * A trait with the functionality to render models with the trait 
+ * A trait with the functionality to render models with the trait
  * {@link HasMethods}.
- * 
+ *
  * @author     Emil Forslund
  * @param <M>  The model type
  * @see        Transform
  */
 public interface HasMethodsView<M extends HasMethods<M>> extends Transform<M, String> {
-    
+
     /**
-     * Render the methods-part of the model separated with two new-line 
+     * Render the methods-part of the model separated with two new-line
      * characters. The {@link #wrapMethod(Method)}-method
      * can be overridden to change the implementation type of the methods before
      * rendering.
-     * 
+     *
      * @param gen    the generator
      * @param model  the model
      * @return       the generated code
      */
     default String renderMethods(Generator gen, M model) {
-        return gen.onEach(
-            model.getMethods().stream()
-                .map(this::wrapMethod)
-                .collect(Collectors.toList())
-        ).collect(Collectors.joining(Formatting.dnl()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * This method is called for every method being generated to give the
      * implementing class a chance to change the implementation before rendering.
@@ -61,11 +55,11 @@ public interface HasMethodsView<M extends HasMethods<M>> extends Transform<M, St
      * <p>
      * The default behaviour of this method is to return the input without any
      * modifications.
-     * 
+     *
      * @param method  the method to wrap
      * @return        a model derived from the method
      */
     default Object wrapMethod(Method method) {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

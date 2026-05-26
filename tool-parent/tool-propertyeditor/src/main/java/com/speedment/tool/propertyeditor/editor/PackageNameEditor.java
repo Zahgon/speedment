@@ -21,28 +21,20 @@ import com.speedment.common.injector.annotation.Inject;
 import com.speedment.tool.config.trait.HasPackageNameProperty;
 import com.speedment.tool.propertyeditor.PropertyEditor;
 import com.speedment.tool.propertyeditor.item.DefaultTextFieldItem;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @author Simon Jonasson
  * @param <T>  the document type
  * @since 3.0.0
  */
-public class PackageNameEditor<T extends HasPackageNameProperty> implements PropertyEditor<T>{
+public class PackageNameEditor<T extends HasPackageNameProperty> implements PropertyEditor<T> {
 
-    public @Inject Injector injector;
-    
+    @Inject
+    public Injector injector;
+
     @Override
     public Stream<Item> fieldsFor(T document) {
-        return Stream.of( 
-            new DefaultTextFieldItem(
-                "Package Name",
-                document.defaultPackageNameProperty(injector),
-                document.packageNameProperty(),
-                "The package where generated classes will be located."
-            )
-        );
-    }    
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

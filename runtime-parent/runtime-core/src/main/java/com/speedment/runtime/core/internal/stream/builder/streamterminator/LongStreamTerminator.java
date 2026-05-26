@@ -17,124 +17,88 @@
 package com.speedment.runtime.core.internal.stream.builder.streamterminator;
 
 import com.speedment.runtime.core.internal.stream.builder.pipeline.LongPipeline;
-
 import java.util.*;
 import java.util.function.*;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author pemi
  */
 public interface LongStreamTerminator extends BaseStreamTerminator {
 
     default void forEach(LongPipeline pipeline, LongConsumer action) {
-        requireNonNull(pipeline);
-        requireNonNull(action);
-        optimize(pipeline).getAsLongStream().forEach(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default void forEachOrdered(LongPipeline pipeline, LongConsumer action) {
-        requireNonNull(pipeline);
-        requireNonNull(action);
-        optimize(pipeline).getAsLongStream().forEachOrdered(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default long[] toArray(LongPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsLongStream().toArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default long reduce(LongPipeline pipeline, long identity, LongBinaryOperator op) {
-        requireNonNull(pipeline);
-        requireNonNull(identity);
-        requireNonNull(op);
-        return optimize(pipeline).getAsLongStream().reduce(identity, op);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalLong reduce(LongPipeline pipeline, LongBinaryOperator op) {
-        requireNonNull(pipeline);
-        requireNonNull(op);
-        return optimize(pipeline).getAsLongStream().reduce(op);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default <R> R collect(LongPipeline pipeline, Supplier<R> supplier,
-        ObjLongConsumer<R> accumulator,
-        BiConsumer<R, R> combiner) {
-        requireNonNull(pipeline);
-        requireNonNull(supplier);
-        requireNonNull(accumulator);
-        requireNonNull(combiner);
-        return optimize(pipeline).getAsLongStream().collect(supplier, accumulator, combiner);
+    default <R> R collect(LongPipeline pipeline, Supplier<R> supplier, ObjLongConsumer<R> accumulator, BiConsumer<R, R> combiner) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default long sum(LongPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsLongStream().sum();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalLong min(LongPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsLongStream().min();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalLong max(LongPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsLongStream().max();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default long count(LongPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsLongStream().count();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalDouble average(LongPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsLongStream().average();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default LongSummaryStatistics summaryStatistics(LongPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsLongStream().summaryStatistics();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean anyMatch(LongPipeline pipeline, LongPredicate predicate) {
-        requireNonNull(pipeline);
-        requireNonNull(predicate);
-        return optimize(pipeline).getAsLongStream().anyMatch(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean allMatch(LongPipeline pipeline, LongPredicate predicate) {
-        requireNonNull(pipeline);
-        requireNonNull(predicate);
-        return optimize(pipeline).getAsLongStream().allMatch(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean noneMatch(LongPipeline pipeline, LongPredicate predicate) {
-        requireNonNull(pipeline);
-        requireNonNull(predicate);
-        return optimize(pipeline).getAsLongStream().noneMatch(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalLong findFirst(LongPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsLongStream().findFirst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalLong findAny(LongPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsLongStream().findAny();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default PrimitiveIterator.OfLong iterator(LongPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsLongStream().iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default Spliterator.OfLong spliterator(LongPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsLongStream().spliterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

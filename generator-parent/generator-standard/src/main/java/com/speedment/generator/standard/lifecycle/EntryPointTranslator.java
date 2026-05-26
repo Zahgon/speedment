@@ -14,11 +14,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-
 package com.speedment.generator.standard.lifecycle;
 
 import static com.speedment.common.codegen.util.Formatting.indent;
-
 import com.speedment.common.codegen.model.Class;
 import com.speedment.common.codegen.model.Field;
 import com.speedment.common.codegen.model.File;
@@ -39,26 +37,17 @@ public final class EntryPointTranslator extends AbstractJavaClassTranslator<Proj
 
     @Override
     protected String getClassOrInterfaceName() {
-        return getSupport().typeName(getSupport().projectOrThrow()) + "EntryPoint";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Class makeCodeGenModel(File file) {
-        return newBuilder(file, getClassOrInterfaceName())
-            .forEveryProject((clazz, project) -> {
-                clazz.public_().final_();
-                clazz.add(mainMethod());
-            }).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Method mainMethod() {
-        final Method method = Method.of("main", void.class)
-            .public_()
-            .static_()
-            .add(Field.of("args", String[].class));
-
+        final Method method = Method.of("main", void.class).public_().static_().add(Field.of("args", String[].class));
         final String projectName = getSupport().typeName(getSupport().projectOrThrow());
-
         method.add("final " + projectName + "Application application = new " + projectName + "ApplicationBuilder()");
         method.add(indent("// Add bundles, auth information, etc."));
         method.add(indent(".build();"));
@@ -71,7 +60,6 @@ public final class EntryPointTranslator extends AbstractJavaClassTranslator<Proj
 
     @Override
     protected String getJavadocRepresentText() {
-        return "The entry point for the {@link " + Project.class.getName() + "} "
-                + "named " + getSupport().projectOrThrow().getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

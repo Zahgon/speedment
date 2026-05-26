@@ -16,20 +16,17 @@
  */
 package com.speedment.runtime.config.mutator.trait;
 
-
 import com.speedment.runtime.config.mutator.DocumentMutator;
 import com.speedment.runtime.config.trait.HasName;
 import com.speedment.runtime.config.trait.HasNameUtil;
 
 /**
- *
  * @author       Per Minborg
  * @param <DOC>  document type
  */
-
 public interface HasNameMutator<DOC extends HasName> extends DocumentMutator<DOC> {
-    
+
     default void setName(String name) {
-        put(HasNameUtil.NAME, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

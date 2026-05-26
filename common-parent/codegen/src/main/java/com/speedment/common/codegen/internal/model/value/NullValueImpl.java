@@ -20,17 +20,16 @@ import com.speedment.common.codegen.internal.model.ValueImpl;
 import com.speedment.common.codegen.model.value.NullValue;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class NullValueImpl extends ValueImpl<Number> implements NullValue {
 
-	public NullValueImpl() {
-		super(0);
-	}
+    public NullValueImpl() {
+        super(0);
+    }
 
-	@Override
-	public NullValueImpl copy() {
-		return this;
-	}
+    @Override
+    public NullValueImpl copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

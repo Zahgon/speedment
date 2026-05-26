@@ -28,50 +28,39 @@ import com.speedment.runtime.config.trait.HasMutator;
 import com.speedment.runtime.config.trait.HasName;
 import com.speedment.runtime.config.trait.HasParent;
 import com.speedment.runtime.config.util.DocumentUtil;
-
 import java.util.Map;
 import java.util.stream.Stream;
 
 /**
- * A typed {@link Document} that represents a foreign key instance in the 
- * database. A {@code ForeignKey} is located inside a {@link Table} and can have 
+ * A typed {@link Document} that represents a foreign key instance in the
+ * database. A {@code ForeignKey} is located inside a {@link Table} and can have
  * multiple {@link ForeignKeyColumn ForeignKeyColumns} as children.
- * 
+ *
  * @author  Emil Forslund
  * @since   2.0.0
  */
-
-public interface ForeignKey extends
-        Document,
-        HasParent<Table>,
-        HasDeepCopy,
-        HasEnabled,
-        HasId,        
-        HasName,
-        HasChildren,
-        HasMainInterface,
-        HasMutator<ForeignKeyMutator<? extends ForeignKey>> {
+public interface ForeignKey extends Document, HasParent<Table>, HasDeepCopy, HasEnabled, HasId, HasName, HasChildren, HasMainInterface, HasMutator<ForeignKeyMutator<? extends ForeignKey>> {
 
     /**
      * Creates a stream of foreign key columns located in this document.
-     * 
+     *
      * @return  foreign key columns
      */
     Stream<ForeignKeyColumn> foreignKeyColumns();
 
     @Override
     default Class<ForeignKey> mainInterface() {
-        return ForeignKey.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ForeignKeyMutator<? extends ForeignKey> mutator() {
-        return DocumentMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ForeignKey deepCopy() {
-        return DocumentUtil.deepCopy(this, ForeignKeyImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,6 +74,6 @@ public interface ForeignKey extends
      * @throws NullPointerException if the provided {@code data} is {@code null}
      */
     static ForeignKey create(Table parent, Map<String, Object> data) {
-        return new ForeignKeyImpl(parent, data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

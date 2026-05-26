@@ -18,7 +18,6 @@ package com.speedment.plugins.enums;
 
 import static com.speedment.common.injector.State.INITIALIZED;
 import static com.speedment.common.injector.State.RESOLVED;
-
 import com.speedment.common.injector.InjectBundle;
 import com.speedment.common.injector.Injector;
 import com.speedment.common.injector.annotation.ExecuteBefore;
@@ -53,33 +52,11 @@ import com.speedment.tool.propertyeditor.provider.DelegatePropertyEditorComponen
 public final class EnumGeneratorComponent {
 
     static InjectBundle include() {
-        return InjectBundle.of(
-            StandardTypeMapperComponent.class,
-            StandardCodeGenerationComponent.class,
-            DelegatePropertyEditorComponent.class
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @ExecuteBefore(RESOLVED)
-    public void installDecorators(
-        final Injector injector,
-        @WithState(INITIALIZED) final TypeMapperComponent typeMappers,
-        @WithState(INITIALIZED) final CodeGenerationComponent codeGen,
-        @WithState(RESOLVED) final PropertyEditorComponent editors
-    ) {
-        typeMappers.install(String.class, StringToEnumTypeMapper::new);
-        typeMappers.install(Integer.class, IntegerToEnumTypeMapper::new);
-
-        codeGen.add(
-            Table.class,
-            StandardTranslatorKey.GENERATED_ENTITY,
-            new GeneratedEntityDecorator(injector)
-        );
-
-        editors.install(
-            HasEnumConstantsProperty.class,
-            HasEnumConstantsUtil.ENUM_CONSTANTS,
-            CommaSeparatedStringEditor::new
-        );
+    public void installDecorators(final Injector injector, @WithState(INITIALIZED) final TypeMapperComponent typeMappers, @WithState(INITIALIZED) final CodeGenerationComponent codeGen, @WithState(RESOLVED) final PropertyEditorComponent editors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,42 +21,36 @@ import com.speedment.runtime.config.Project;
 import com.speedment.runtime.core.component.sql.SqlTypeMapperHelper;
 import com.speedment.runtime.field.Field;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import static com.speedment.runtime.config.util.DocumentDbUtil.referencedColumn;
 
 /**
  * Default implementation of the {@link SqlTypeMapperHelper}-interface.
- * 
+ *
  * @param <ENTITY>     the entity type
  * @param <DB_TYPE>    the JDBC type of the field
  * @param <JAVA_TYPE>  the java type of the field
- * 
+ *
  * @author  Emil Forslund
  * @since   3.0.1
  */
-public final class SqlTypeMapperHelperImpl<ENTITY, DB_TYPE, JAVA_TYPE> 
-implements SqlTypeMapperHelper<DB_TYPE, JAVA_TYPE> {
+public final class SqlTypeMapperHelperImpl<ENTITY, DB_TYPE, JAVA_TYPE> implements SqlTypeMapperHelper<DB_TYPE, JAVA_TYPE> {
 
     private final TypeMapper<DB_TYPE, JAVA_TYPE> typeMapper;
+
     private final Column column;
+
     private final Class<ENTITY> entityClass;
 
-    public SqlTypeMapperHelperImpl(
-            Project project,
-            Field<ENTITY> field,
-            Class<ENTITY> entityClass) {
-
+    public SqlTypeMapperHelperImpl(Project project, Field<ENTITY> field, Class<ENTITY> entityClass) {
         @SuppressWarnings("unchecked")
-        final TypeMapper<DB_TYPE, JAVA_TYPE> casted = 
-            (TypeMapper<DB_TYPE, JAVA_TYPE>) field.typeMapper();
-        
-        this.typeMapper  = casted;
-        this.column      = referencedColumn(project, field.identifier());
+        final TypeMapper<DB_TYPE, JAVA_TYPE> casted = (TypeMapper<DB_TYPE, JAVA_TYPE>) field.typeMapper();
+        this.typeMapper = casted;
+        this.column = referencedColumn(project, field.identifier());
         this.entityClass = entityClass;
     }
 
     @Override
     public JAVA_TYPE apply(DB_TYPE dbValue) {
-        return typeMapper.toJavaType(column, entityClass, dbValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

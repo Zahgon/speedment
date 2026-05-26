@@ -23,11 +23,9 @@ import com.speedment.runtime.core.component.ProjectComponent;
 import com.speedment.runtime.core.component.resultset.ResultSetMapperComponent;
 import com.speedment.runtime.core.component.sql.SqlPersistenceComponent;
 import com.speedment.runtime.core.manager.PersistenceProvider;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Emil Forslund
  * @author Dan Lawesson
  * @since 3.0.1
@@ -35,16 +33,14 @@ import static java.util.Objects.requireNonNull;
 public final class SqlPersistenceComponentImpl implements SqlPersistenceComponent {
 
     private final ProjectComponent projectComponent;
+
     private final DbmsHandlerComponent dbmsHandlerComponent;
+
     private final ManagerComponent managerComponent;
+
     private final ResultSetMapperComponent resultSetMapperComponent;
 
-    public SqlPersistenceComponentImpl(
-        final ProjectComponent projectComponent,
-        final DbmsHandlerComponent dbmsHandlerComponent,
-        final ManagerComponent managerComponent,
-        final ResultSetMapperComponent resultSetMapperComponent
-    ) {
+    public SqlPersistenceComponentImpl(final ProjectComponent projectComponent, final DbmsHandlerComponent dbmsHandlerComponent, final ManagerComponent managerComponent, final ResultSetMapperComponent resultSetMapperComponent) {
         this.projectComponent = requireNonNull(projectComponent);
         this.dbmsHandlerComponent = requireNonNull(dbmsHandlerComponent);
         this.managerComponent = requireNonNull(managerComponent);
@@ -53,12 +49,6 @@ public final class SqlPersistenceComponentImpl implements SqlPersistenceComponen
 
     @Override
     public <ENTITY> PersistenceProvider<ENTITY> persistenceProvider(PersistenceTableInfo<ENTITY> tableInfo) {
-        return new SqlPersistenceProviderImpl<>(
-            tableInfo,
-            projectComponent,
-            dbmsHandlerComponent,
-            managerComponent,
-            resultSetMapperComponent
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

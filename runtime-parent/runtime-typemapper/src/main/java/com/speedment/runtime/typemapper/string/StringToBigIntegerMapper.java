@@ -18,7 +18,6 @@ package com.speedment.runtime.typemapper.string;
 
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.lang.reflect.Type;
 import java.math.BigInteger;
 
@@ -29,37 +28,35 @@ import java.math.BigInteger;
  * @author Emil Forslund
  * @since  3.0.23
  */
-public final class StringToBigIntegerMapper
-implements TypeMapper<String, BigInteger> {
+public final class StringToBigIntegerMapper implements TypeMapper<String, BigInteger> {
 
     @Override
     public String getLabel() {
-        return "String to BigInteger Mapper";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getJavaType(Column column) {
-        return BigInteger.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Category getJavaTypeCategory(Column column) {
-        return Category.COMPARABLE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigInteger toJavaType(Column column, Class<?> entityType, String value) {
-        return value == null ? null : new BigInteger(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toDatabaseType(BigInteger value) {
-        return value == null ? null : value.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Ordering getOrdering() {
-        // Alphabetic order and numeric order might differ
-        return Ordering.UNSPECIFIED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

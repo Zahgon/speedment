@@ -17,7 +17,6 @@
 package com.speedment.common.injector.internal;
 
 import com.speedment.common.injector.InjectorProxy;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
@@ -27,21 +26,21 @@ final class StandardInjectorProxy implements InjectorProxy {
 
     @Override
     public boolean isApplicable(Class<?> clazz) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(Field field, Object instance, Object value) throws IllegalAccessException {
-        field.set(instance, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T newInstance(Constructor<T> constructor, Object... args) throws InstantiationException, IllegalAccessException, InvocationTargetException {
-        return constructor.newInstance(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object invoke(Method m, Object obj, Object... args) throws IllegalAccessException, InvocationTargetException {
-        return m.invoke(obj, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

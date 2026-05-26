@@ -19,10 +19,8 @@ package com.speedment.common.singletonstream;
 import static com.speedment.common.singletonstream.internal.SingletonUtil.MESSAGE_STREAM_CONSUMED;
 import static com.speedment.common.singletonstream.internal.SingletonUtil.STRICT;
 import static java.util.Objects.requireNonNull;
-
 import com.speedment.common.singletonstream.internal.SingletonPrimitiveIteratorOfLong;
 import com.speedment.common.singletonstream.internal.SingletonPrimitiveSpliteratorOfLong;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.LongSummaryStatistics;
@@ -76,289 +74,197 @@ public class SingletonLongStream implements LongStream {
     }
 
     public static LongStream of(long element) {
-        return new SingletonLongStream(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream filter(LongPredicate predicate) {
-        requireNonNull(predicate);
-        if (STRICT) {
-            return toStream().filter(predicate);
-        }
-        return predicate.test(element) ? this : empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream map(LongUnaryOperator mapper) {
-        requireNonNull(mapper);
-        if (STRICT) {
-            return toStream().map(mapper);
-        }
-        return of(mapper.applyAsLong(element));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> Stream<U> mapToObj(LongFunction<? extends U> mapper) {
-        requireNonNull(mapper);
-        if (STRICT) {
-            return toStream().mapToObj(mapper);
-        }
-        return SingletonStream.of(mapper.apply(element));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream mapToInt(LongToIntFunction mapper) {
-        requireNonNull(mapper);
-        if (STRICT) {
-            return toStream().mapToInt(mapper);
-        }
-        return SingletonIntStream.of(mapper.applyAsInt(element));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DoubleStream mapToDouble(LongToDoubleFunction mapper) {
-        requireNonNull(mapper);
-        if (STRICT) {
-            return toStream().mapToDouble(mapper);
-        }
-        return DoubleStream.of(mapper.applyAsDouble(element));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream flatMap(LongFunction<? extends LongStream> mapper) {
-        requireNonNull(mapper);
-        if (STRICT) {
-            return toStream().flatMap(mapper);
-        }
-        return mapper.apply(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream distinct() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream sorted() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream peek(LongConsumer action) {
-        requireNonNull(action);
-        return toStream().peek(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream limit(long maxSize) {
-        if (maxSize == 0) {
-            return empty();
-        }
-        if (maxSize > 0) {
-            return this;
-        }
-        throw new IllegalArgumentException(Long.toString(maxSize));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream skip(long n) {
-        if (n == 0) {
-            return this;
-        }
-        if (n > 0) {
-            return empty();
-        }
-        throw new IllegalArgumentException(Long.toString(n));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forEach(LongConsumer action) {
-        checkConsumed();
-        requireNonNull(action);
-        action.accept(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forEachOrdered(LongConsumer action) {
-        checkConsumed();
-        requireNonNull(action);
-        action.accept(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long[] toArray() {
-        checkConsumed();
-        final long[] result = new long[1];
-        result[0] = element;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long reduce(long identity, LongBinaryOperator op) {
-        checkConsumed();
-        requireNonNull(op);
-        return op.applyAsLong(identity, element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalLong reduce(LongBinaryOperator op) {
-        checkConsumed();
-        // Just one element so the accumulator is never called.
-        return toOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <R> R collect(Supplier<R> supplier, ObjLongConsumer<R> accumulator, BiConsumer<R, R> combiner) {
-        checkConsumed();
-        requireNonNull(supplier);
-        requireNonNull(accumulator);
-        final R value = supplier.get();
-        accumulator.accept(value, element);
-        // the combiner is never used in a non-parallell stream
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long sum() {
-        checkConsumed();
-        return element;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalLong min() {
-        checkConsumed();
-        return toOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalLong max() {
-        checkConsumed();
-        return toOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long count() {
-        checkConsumed();
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalDouble average() {
-        checkConsumed();
-        return OptionalDouble.of(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongSummaryStatistics summaryStatistics() {
-        checkConsumed();
-        final LongSummaryStatistics result = new LongSummaryStatistics();
-        result.accept(element);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean anyMatch(LongPredicate predicate) {
-        checkConsumed();
-        requireNonNull(predicate);
-        return predicate.test(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean allMatch(LongPredicate predicate) {
-        checkConsumed();
-        requireNonNull(predicate);
-        return predicate.test(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean noneMatch(LongPredicate predicate) {
-        checkConsumed();
-        requireNonNull(predicate);
-        return !predicate.test(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalLong findFirst() {
-        checkConsumed();
-        return toOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalLong findAny() {
-        checkConsumed();
-        return toOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DoubleStream asDoubleStream() {
-        return DoubleStream.of(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Long> boxed() {
-        return mapToObj(Long::valueOf);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream sequential() {
-        this.parallel = false;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream parallel() {
-        this.parallel = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public PrimitiveIterator.OfLong iterator() {
-        checkConsumed();
-        return new SingletonPrimitiveIteratorOfLong(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Spliterator.OfLong spliterator() {
-        checkConsumed();
-        return new SingletonPrimitiveSpliteratorOfLong(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isParallel() {
-        return parallel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream unordered() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream onClose(Runnable closeHandler) {
-        checkConsumed(false);
-
-        if (closeHandler == null) {
-            return this;
-        }
-
-        if (closeHandlers == null) {
-            this.closeHandlers = new ArrayList<>();
-        }
-
-        closeHandlers.add(closeHandler);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        consumed = true;
-
-        if (closeHandlers == null || closeHandlers.isEmpty()) {
-            return;
-        }
-
-        closeHandlers.forEach(Runnable::run);
-        closeHandlers = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private LongStream toStream() {
@@ -367,7 +273,7 @@ public class SingletonLongStream implements LongStream {
     }
 
     private OptionalLong toOptional() {
-        // if element is null, Optional will throw an NPE 
+        // if element is null, Optional will throw an NPE
         // just as the standard Stream implementation does.
         return OptionalLong.of(element);
     }
@@ -384,7 +290,6 @@ public class SingletonLongStream implements LongStream {
         if (consumed) {
             throw new IllegalStateException(MESSAGE_STREAM_CONSUMED);
         }
-
         if (setConsumed) {
             consumed = true;
         }
@@ -400,12 +305,7 @@ public class SingletonLongStream implements LongStream {
      * @return the new stream
      */
     public LongStream takeWhile(LongPredicate predicate) {
-        requireNonNull(predicate);
-        if (predicate.test(element)) {
-            return this;
-        } else {
-            return empty();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -421,11 +321,6 @@ public class SingletonLongStream implements LongStream {
      * @return new new stream
      */
     public LongStream dropWhile(LongPredicate predicate) {
-        requireNonNull(predicate);
-        if (predicate.test(element)) {
-            return empty();
-        } else {
-            return this;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

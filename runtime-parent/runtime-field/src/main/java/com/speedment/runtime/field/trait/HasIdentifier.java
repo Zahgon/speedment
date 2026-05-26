@@ -16,7 +16,6 @@
  */
 package com.speedment.runtime.field.trait;
 
-
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.config.Project;
 import com.speedment.runtime.config.identifier.ColumnIdentifier;
@@ -24,31 +23,28 @@ import com.speedment.runtime.config.util.DocumentDbUtil;
 import java.util.Optional;
 
 /**
- *
  * @param <ENTITY>  the entity type
- * 
+ *
  * @author  Emil Forslund
  * @since   3.0.0
  */
-
 public interface HasIdentifier<ENTITY> {
-    
+
     /**
      * Returns the unique identifier of this field.
-     * 
+     *
      * @return  the identifier
      */
     ColumnIdentifier<ENTITY> identifier();
-    
+
     /**
      * Locates the column that this field is referencing by using the specified
      * {@link Project} instance.
-     * 
+     *
      * @param project  the project instance
      * @return         the column
      */
     default Optional<? extends Column> findColumn(Project project) {
-        return DocumentDbUtil.referencedColumnIfPresent(project, identifier());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

@@ -27,7 +27,6 @@ import com.speedment.runtime.core.db.DbmsOperationalHandlerBuilder;
 import com.speedment.runtime.core.db.SqlFunction;
 import com.speedment.runtime.core.stream.parallel.ParallelStrategy;
 import com.speedment.runtime.field.Field;
-
 import java.sql.*;
 import java.util.Arrays;
 import java.util.Collection;
@@ -37,7 +36,6 @@ import java.util.function.LongConsumer;
 import java.util.stream.Stream;
 
 /**
- *
  * @author  Emil Forslund
  * @author  Dan Lawesson
  * @since   3.0.0
@@ -45,103 +43,90 @@ import java.util.stream.Stream;
 public final class PostgresDbmsOperationHandler implements DbmsOperationHandler {
 
     private static final int FETCH_SIZE = 4096;
-    
+
     // Five elements - list is surely more efficient than a hash set
-    private static final List<Integer> LONG_GETTABLE_TYPES = Arrays.asList(
-        Types.TINYINT,
-        Types.SMALLINT,
-        Types.INTEGER,
-        Types.BIGINT,
-        Types.NUMERIC
-    );
+    private static final List<Integer> LONG_GETTABLE_TYPES = Arrays.asList(Types.TINYINT, Types.SMALLINT, Types.INTEGER, Types.BIGINT, Types.NUMERIC);
 
     private final DbmsOperationHandler inner;
 
-    PostgresDbmsOperationHandler(
-        final ConnectionPoolComponent connectionPoolComponent,
-        final TransactionComponent transactionComponent
-    ) {
-        inner = DbmsOperationalHandlerBuilder.create(connectionPoolComponent, transactionComponent)
-            .withGeneratedKeysHandler(PostgresDbmsOperationHandler::generatedKeysHandler)
-            .withConfigureSelectPreparedStatement(ps -> ps.setFetchSize(FETCH_SIZE))
-            .withConfigureSelectResultSet(rs -> rs.setFetchSize(FETCH_SIZE))
-            .build();
+    PostgresDbmsOperationHandler(final ConnectionPoolComponent connectionPoolComponent, final TransactionComponent transactionComponent) {
+        inner = DbmsOperationalHandlerBuilder.create(connectionPoolComponent, transactionComponent).withGeneratedKeysHandler(PostgresDbmsOperationHandler::generatedKeysHandler).withConfigureSelectPreparedStatement(ps -> ps.setFetchSize(FETCH_SIZE)).withConfigureSelectResultSet(rs -> rs.setFetchSize(FETCH_SIZE)).build();
     }
 
     @ExecuteBefore(State.STOPPED)
     @Override
     public void close() {
-        inner.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configureSelect(PreparedStatement statement) throws SQLException {
-        inner.configureSelect(statement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configureSelect(ResultSet resultSet) throws SQLException {
-        inner.configureSelect(resultSet);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Clob createClob(Dbms dbms) throws SQLException {
-        return inner.createClob(dbms);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Blob createBlob(Dbms dbms) throws SQLException {
-        return inner.createBlob(dbms);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NClob createNClob(Dbms dbms) throws SQLException {
-        return inner.createNClob(dbms);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SQLXML createSQLXML(Dbms dbms) throws SQLException {
-        return inner.createSQLXML(dbms);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Array createArray(Dbms dbms, String typeName, Object[] elements) throws SQLException {
-        return inner.createArray(dbms, typeName, elements);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Struct createStruct(Dbms dbms, String typeName, Object[] attributes) throws SQLException {
-        return inner.createStruct(dbms, typeName, attributes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Stream<T> executeQuery(Dbms dbms, String sql, SqlFunction<ResultSet, T> rsMapper) {
-        return inner.executeQuery(dbms, sql, rsMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Stream<T> executeQuery(Dbms dbms, String sql, List<?> values, SqlFunction<ResultSet, T> rsMapper) {
-        return inner.executeQuery(dbms, sql, values, rsMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> AsynchronousQueryResult<T> executeQueryAsync(Dbms dbms, String sql, List<?> values, SqlFunction<ResultSet, T> rsMapper, ParallelStrategy parallelStrategy) {
-        return inner.executeQueryAsync(dbms, sql, values, rsMapper, parallelStrategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void executeInsert(Dbms dbms, String sql, List<?> values, Collection<Field<ENTITY>> generatedKeyFields, Consumer<List<Long>> generatedKeyConsumer) throws SQLException {
-        inner.executeInsert(dbms, sql, values, generatedKeyFields, generatedKeyConsumer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void executeUpdate(Dbms dbms, String sql, List<?> values) throws SQLException {
-        inner.executeUpdate(dbms, sql, values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void executeDelete(Dbms dbms, String sql, List<?> values) throws SQLException {
-        inner.executeDelete(dbms, sql, values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void generatedKeysHandler(PreparedStatement ps, LongConsumer longConsumer) throws SQLException {
@@ -155,7 +140,6 @@ public final class PostgresDbmsOperationHandler implements DbmsOperationHandler 
          * Below we instead handle auto generated fields that can be retrieved as Long. This fix clearly only
          * works for generated fields that are also auto generated.
          */
-
         try (final ResultSet generatedKeys = ps.getGeneratedKeys()) {
             while (generatedKeys.next()) {
                 final int columnType = generatedKeys.getMetaData().getColumnType(1);
@@ -165,5 +149,4 @@ public final class PostgresDbmsOperationHandler implements DbmsOperationHandler 
             }
         }
     }
-
 }

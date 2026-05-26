@@ -18,14 +18,12 @@ package com.speedment.common.codegen.constant;
 
 import com.speedment.common.codegen.model.AnnotationUsage;
 import com.speedment.common.codegen.model.Value;
-
 import java.lang.annotation.*;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-
 import static com.speedment.common.codegen.constant.DefaultValue.string;
 import static java.util.Objects.requireNonNull;
 
@@ -35,45 +33,44 @@ import static java.util.Objects.requireNonNull;
  * into a non-enum value before the value is changed in the clone. This makes
  * it possible to safely set values in the constants without changing their
  * actual state.
- * 
+ *
  * @author Emil Forslund
  */
 public enum DefaultAnnotationUsage implements AnnotationUsage {
-    
-    OVERRIDE    (Override.class),
-    DOCUMENTED  (Documented.class),
-    INHERITED   (Inherited.class),
-    NATIVE      (Native.class),
-    REPEATABLE  (Repeatable.class),
-    RETENTION   (Retention.class),
-    TARGET      (Target.class),
-    DEPRECATED  (Deprecated.class),
-    SUPPRESS_WARNINGS_UNCHECKED (
-        SuppressWarnings.class, string("unchecked")
-    );
-    
+
+    OVERRIDE(Override.class),
+    DOCUMENTED(Documented.class),
+    INHERITED(Inherited.class),
+    NATIVE(Native.class),
+    REPEATABLE(Repeatable.class),
+    RETENTION(Retention.class),
+    TARGET(Target.class),
+    DEPRECATED(Deprecated.class),
+    SUPPRESS_WARNINGS_UNCHECKED(SuppressWarnings.class, string("unchecked"));
+
     private final Type type;
-	private final Value<?> value;
-	
+
+    private final Value<?> value;
+
     /**
      * Constructs the AnnotationUsage based on a {@link Type}.
-     * 
+     *
      * @param type  the type
      */
-	DefaultAnnotationUsage(Type type) {
-		this (type, null);
-	}
-    
+    DefaultAnnotationUsage(Type type) {
+        this(type, null);
+    }
+
     /**
      * Constructs the AnnotationUsage based on a {@link Type} and a {@link Value}.
-     * 
+     *
      * @param type  the type
      */
     DefaultAnnotationUsage(Type type, Value<?> value) {
-		this.type	= requireNonNull(type);
-		this.value	= value;
-	}
-    
+        this.type = requireNonNull(type);
+        this.value = value;
+    }
+
     /**
      * {@inheritDoc}
      * <p>
@@ -81,51 +78,49 @@ public enum DefaultAnnotationUsage implements AnnotationUsage {
      * operation will then be performed on the copy.
      */
     @Override
-	public AnnotationUsage set(Type type) {
-		return copy().set(requireNonNull(type));
-	}
-	
+    public AnnotationUsage set(Type type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     /**
      * {@inheritDoc}
      * <p>
      * Since this is a constant, the model will first be copied and the
      * operation will then be performed on the copy.
      */
-	@Override
-	public AnnotationUsage set(Value<?> val) {
-		return copy().set(val);
-	}
-    
-	/**
+    @Override
+    public AnnotationUsage set(Value<?> val) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
      * {@inheritDoc}
      * <p>
      * Since this is a constant, the model will first be copied and the
      * operation will then be performed on the copy.
      */
     @Override
-	public AnnotationUsage put(String key, Value<?> val) {
-		return copy().put(requireNonNull(key), val);
-	}
+    public AnnotationUsage put(String key, Value<?> val) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-	public Type getType() {
-		return type;
-	}
-
-	@Override
-	public Optional<Value<?>> getValue() {
-		return Optional.ofNullable(value).map(Value::copy);
-	}
+    public Type getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-	public List<Map.Entry<String, Value<?>>> getValues() {
-		return new ArrayList<>();
-	}
+    public Optional<Value<?>> getValue() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-	public AnnotationUsage copy() {
-        final AnnotationUsage copy = AnnotationUsage.of(getType());
-        getValue().ifPresent(copy::set);
-        return copy;
-	}
+    public List<Map.Entry<String, Value<?>>> getValues() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public AnnotationUsage copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

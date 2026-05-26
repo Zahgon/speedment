@@ -25,49 +25,22 @@ import com.speedment.common.codegen.internal.java.view.trait.HasJavadocView;
 import com.speedment.common.codegen.internal.java.view.trait.HasLicenseTermView;
 import com.speedment.common.codegen.model.File;
 import com.speedment.common.codegen.util.Formatting;
-
 import java.util.Optional;
-
 import static com.speedment.common.codegen.internal.util.NullUtil.requireNonNulls;
 import static com.speedment.common.codegen.util.Formatting.*;
 
 /**
  * Transforms from a {@link File} to java code.
- * 
+ *
  * @author Emil Forslund
  */
-public final class FileView implements Transform<File, String>,
-		HasLicenseTermView<File>,
-		HasImportsView<File>,
-        HasJavadocView<File>,
-        HasClassesView<File> {
+public final class FileView implements Transform<File, String>, HasLicenseTermView<File>, HasImportsView<File>, HasJavadocView<File>, HasClassesView<File> {
 
-	@Override
-	public Optional<String> transform(Generator gen, File model) {
-        requireNonNulls(gen, model);
-        
-		final DependencyManager mgr = gen.getDependencyMgr();
-        mgr.clearDependencies();
-        
-        final String pack = fileToClassName(model.getName())
-            .flatMap(Formatting::packageName)
-            .orElse("");
-        
-        mgr.setCurrentPackage(pack);
+    @Override
+    public Optional<String> transform(Generator gen, File model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		final Optional<String> view = Optional.of(
-			renderLicenseTerm(gen, model) +
-			renderJavadoc(gen, model) +
-			renderPackage(model) +
-            renderImports(gen, model) +
-            renderClasses(gen, model)
-		);
-		
-		mgr.unsetCurrentPackage(pack);
-		
-		return view;
-	}
-    
     /**
      * Renders the 'package'-part of the file. In java, the package should only
      * be present if the file is located in a directory in the sources folder.
@@ -77,19 +50,18 @@ public final class FileView implements Transform<File, String>,
      * was outputted.
      * <p>
      * Example: <pre>"package com.speedment.example;\n\n"</pre>
-     * 
+     *
      * @param file  the file
      * @return      the package part or an empty string
      */
     private String renderPackage(File file) {
-		final Optional<String> name = fileToClassName(file.getName());
-		if (name.isPresent()) {
-			final Optional<String> pack = packageName(name.get());
-			if (pack.isPresent()) {
-				return "package " + pack.get() + ";" + dnl();
-			}
-		}
-		
-		return "";
-	}
+        final Optional<String> name = fileToClassName(file.getName());
+        if (name.isPresent()) {
+            final Optional<String> pack = packageName(name.get());
+            if (pack.isPresent()) {
+                return "package " + pack.get() + ";" + dnl();
+            }
+        }
+        return "";
+    }
 }

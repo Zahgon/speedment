@@ -20,7 +20,7 @@ import java.util.function.BiConsumer;
 
 /**
  * A short-cut functional reference to the {@code setXXX(value)} method for a
- * particular field in an entity. The referenced method should return a 
+ * particular field in an entity. The referenced method should return a
  * reference to itself.
  * <p>
  * A {@code ReferenceSetter<ENTITY, V>} has the following signature:
@@ -29,23 +29,18 @@ import java.util.function.BiConsumer;
  *          void setXXX(V value);
  *      }
  * }
- * 
+ *
  * @param <ENTITY>  the entity
  * @param <V>       the type of the value to be set
- * 
+ *
  * @author  Emil Forslund
  * @since   2.2.0
  */
-
 @FunctionalInterface
-public interface ReferenceSetter<ENTITY, V> 
-extends Setter<ENTITY>, BiConsumer<ENTITY, V> {
+public interface ReferenceSetter<ENTITY, V> extends Setter<ENTITY>, BiConsumer<ENTITY, V> {
 
     @Override
     default void set(ENTITY entity, Object value) {
-        @SuppressWarnings("unchecked")
-        final V casted = (V) value;
-        accept(entity, casted);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

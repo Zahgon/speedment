@@ -17,51 +17,47 @@
 package com.speedment.common.codegen.internal.util;
 
 import com.speedment.common.codegen.model.trait.HasCopy;
-
 import java.util.*;
 import java.util.function.UnaryOperator;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class Copier {
 
-	private Copier() { }
-
-	public static <T extends HasCopy<T>> T copy(T prototype) {
-        return prototype == null ? null : prototype.copy();
+    private Copier() {
     }
-    
+
+    public static <T extends HasCopy<T>> T copy(T prototype) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     public static <T extends HasCopy<T>> Optional<T> copy(Optional<T> prototype) {
-		return Copier.copy(prototype, HasCopy::copy);
-	}
-	
-	public static <T> Optional<T> copy(Optional<T> prototype, UnaryOperator<T> copier) {
-		return prototype.map(t -> requireNonNull(copier).apply(t));
-	}
-	
-	public static <T extends HasCopy<T>> List<T> copy(List<T> prototype) {
-		return Copier.copy(requireNonNull(prototype), HasCopy::copy);
-	}
-	
-	public static <T> List<T> copy(List<T> prototype, UnaryOperator<T> copier) {
-		return copy(requireNonNull(prototype), copier, new ArrayList<>());
-	}
-	
-	public static <T extends HasCopy<T>> Set<T> copy(Set<T> prototype) {
-		return Copier.copy(requireNonNull(prototype), HasCopy::copy);
-	}
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static <T> Set<T> copy(Set<T> prototype, UnaryOperator<T> copier) {
-		return copy(requireNonNull(prototype), copier, new HashSet<>());
-	}
-	
-	public static <T, L extends Collection<T>> L copy(Collection<T> prototype, UnaryOperator<T> copier, L empty) {
-		requireNonNull(prototype).forEach(e -> empty.add(copier.apply(e)));
-		return empty;
-	}
+    public static <T> Optional<T> copy(Optional<T> prototype, UnaryOperator<T> copier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public static <T extends HasCopy<T>> List<T> copy(List<T> prototype) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static <T> List<T> copy(List<T> prototype, UnaryOperator<T> copier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static <T extends HasCopy<T>> Set<T> copy(Set<T> prototype) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static <T> Set<T> copy(Set<T> prototype, UnaryOperator<T> copier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static <T, L extends Collection<T>> L copy(Collection<T> prototype, UnaryOperator<T> copier, L empty) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

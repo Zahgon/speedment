@@ -22,9 +22,7 @@ import com.speedment.common.codegen.internal.java.view.trait.HasAnnotationUsageV
 import com.speedment.common.codegen.internal.java.view.trait.HasJavadocView;
 import com.speedment.common.codegen.internal.java.view.trait.HasNameView;
 import com.speedment.common.codegen.model.Annotation;
-
 import java.util.Optional;
-
 import static com.speedment.common.codegen.internal.util.NullUtil.requireNonNulls;
 import static com.speedment.common.codegen.util.Formatting.*;
 import static java.util.stream.Collectors.joining;
@@ -34,31 +32,10 @@ import static java.util.stream.Collectors.joining;
  *
  * @author Emil Forslund
  */
-public final class AnnotationView implements Transform<Annotation, String>,
-        HasJavadocView<Annotation>,
-        HasAnnotationUsageView<Annotation>,
-        HasNameView<Annotation> {
+public final class AnnotationView implements Transform<Annotation, String>, HasJavadocView<Annotation>, HasAnnotationUsageView<Annotation>, HasNameView<Annotation> {
 
     @Override
     public Optional<String> transform(Generator gen, Annotation model) {
-        requireNonNulls(gen, model);
-
-        return Optional.of(
-            renderAnnotations(gen, model)
-            + renderAnnotations(gen, model)
-            + "@interface "
-            + renderName(gen, model)
-            + block(
-                model.getFields().stream().map(f
-                    -> // Field javadoc (optional)
-                    renderJavadoc(gen, model)
-                    + // Field declaration
-                    gen.on(f.getType()) + " " + f.getName() + "()"
-                    + // Default value (optional)
-                    ifelse(gen.on(f.getValue()), v -> " default " + v, "")
-                    + ";"
-                ).collect(joining(dnl()))
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

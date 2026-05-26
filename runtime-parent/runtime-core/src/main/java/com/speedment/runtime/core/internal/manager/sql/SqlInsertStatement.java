@@ -18,54 +18,46 @@ package com.speedment.runtime.core.internal.manager.sql;
 
 import com.speedment.runtime.core.manager.sql.HasGeneratedKeys;
 import com.speedment.runtime.field.Field;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
-public final class SqlInsertStatement
-extends AbstractSqlStatement
-implements HasGeneratedKeys {
+public final class SqlInsertStatement extends AbstractSqlStatement implements HasGeneratedKeys {
 
     private final List<Long> generatedKeys;
+
     private final List<Field<?>> generatedFields;
+
     private final Consumer<List<Long>> generatedKeysConsumer;
 
-    public SqlInsertStatement(
-            String sql,
-            List<?> values,
-            List<Field<?>> generatedFields,
-            Consumer<List<Long>> generatedKeyListeners) {
-        
+    public SqlInsertStatement(String sql, List<?> values, List<Field<?>> generatedFields, Consumer<List<Long>> generatedKeyListeners) {
         super(sql, values);
-        this.generatedKeys         = new ArrayList<>();
-        this.generatedFields       = requireNonNull(generatedFields);
+        this.generatedKeys = new ArrayList<>();
+        this.generatedFields = requireNonNull(generatedFields);
         this.generatedKeysConsumer = requireNonNull(generatedKeyListeners);
     }
 
     @Override
     public List<Field<?>> getGeneratedColumnFields() {
-        return generatedFields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addGeneratedKey(Long generatedKey) {
-        generatedKeys.add(generatedKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void notifyGeneratedKeyListener() {
-        generatedKeysConsumer.accept(generatedKeys);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getType() {
-        return Type.INSERT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

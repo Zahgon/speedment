@@ -30,8 +30,7 @@ import com.speedment.runtime.config.trait.HasDecimalDigitsUtil;
  * @author Emil Forslund
  * @since  3.1.10
  */
-public interface HasDecimalDigitsMutator<DOC extends Document>
-        extends DocumentMutator<DOC>{
+public interface HasDecimalDigitsMutator<DOC extends Document> extends DocumentMutator<DOC> {
 
     /**
      * Mutates the {@link HasDecimalDigits#getDecimalDigits() decimal digits} of
@@ -40,6 +39,6 @@ public interface HasDecimalDigitsMutator<DOC extends Document>
      * @param digits  the new decimal digits count (or {@code null}).
      */
     default void setDecimalDigits(Integer digits) {
-        put(HasDecimalDigitsUtil.DECIMAL_DIGITS, digits);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

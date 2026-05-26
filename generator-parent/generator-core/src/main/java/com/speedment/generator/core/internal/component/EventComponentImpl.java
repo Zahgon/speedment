@@ -19,7 +19,6 @@ package com.speedment.generator.core.internal.component;
 import com.speedment.generator.core.component.EventComponent;
 import com.speedment.generator.core.event.DefaultEvent;
 import com.speedment.generator.core.event.Event;
-
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
@@ -28,60 +27,49 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class EventComponentImpl implements EventComponent {
 
     private final Map<DefaultEvent, Set<Consumer<DefaultEvent>>> defaultEventListeners;
+
     private final Map<Class<? extends Event>, Set<Consumer<Event>>> otherEventListeners;
+
     private final Set<Consumer<Event>> anyEventListeners;
 
     public EventComponentImpl() {
-        final EnumMap<DefaultEvent, Set<Consumer<DefaultEvent>>> defaultListeners = 
-            new EnumMap<>(DefaultEvent.class);
-        
+        final EnumMap<DefaultEvent, Set<Consumer<DefaultEvent>>> defaultListeners = new EnumMap<>(DefaultEvent.class);
         for (final DefaultEvent ev : DefaultEvent.values()) {
             defaultListeners.put(ev, Collections.newSetFromMap(new ConcurrentHashMap<>()));
         }
-        
         defaultEventListeners = Collections.unmodifiableMap(defaultListeners);
-        otherEventListeners   = new ConcurrentHashMap<>();
-        anyEventListeners     = Collections.newSetFromMap(new ConcurrentHashMap<>());
+        otherEventListeners = new ConcurrentHashMap<>();
+        anyEventListeners = Collections.newSetFromMap(new ConcurrentHashMap<>());
     }
 
     @Override
     public void notify(Event event) {
-        if (event instanceof DefaultEvent) {
-            final DefaultEvent ev = (DefaultEvent) event;
-            defaultListeners(ev).forEach(listener -> listener.accept(ev));
-        } else {
-            listeners(event.getClass()).forEach(listener -> listener.accept(event));
-        }
-
-        anyEventListeners.forEach(listener -> listener.accept(event));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <E extends Event> void on(Class<E> event, Consumer<E> action) {
-        listeners(event).add((Consumer<Event>) action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void on(DefaultEvent event, Consumer<DefaultEvent> action) {
-        defaultListeners(event).add(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onAny(Consumer<Event> action) {
-        anyEventListeners.add(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <E extends Event> Set<Consumer<Event>> listeners(Class<E> event) {
-
-        return otherEventListeners
-            .computeIfAbsent(event, ev -> Collections.newSetFromMap(new ConcurrentHashMap<>()));
+        return otherEventListeners.computeIfAbsent(event, ev -> Collections.newSetFromMap(new ConcurrentHashMap<>()));
     }
 
     private Set<Consumer<DefaultEvent>> defaultListeners(DefaultEvent event) {

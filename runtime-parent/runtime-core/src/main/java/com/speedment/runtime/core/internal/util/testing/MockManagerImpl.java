@@ -19,21 +19,23 @@ package com.speedment.runtime.core.internal.util.testing;
 import com.speedment.runtime.config.identifier.TableIdentifier;
 import com.speedment.runtime.core.manager.*;
 import com.speedment.runtime.field.Field;
-
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 /**
- *
  * @author pemi
  * @param <ENTITY> type
  */
 public class MockManagerImpl<ENTITY> implements MockManager<ENTITY> {
 
     private final Manager<ENTITY> inner;
+
     private Supplier<Stream<ENTITY>> streamer;
+
     private Persister<ENTITY> persister;
+
     private Updater<ENTITY> updater;
+
     private Remover<ENTITY> remover;
 
     public MockManagerImpl(Manager<ENTITY> inner) {
@@ -46,96 +48,91 @@ public class MockManagerImpl<ENTITY> implements MockManager<ENTITY> {
 
     @Override
     public MockManager<ENTITY> setStreamer(Supplier<Stream<ENTITY>> streamer) {
-        this.streamer = streamer;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MockManager<ENTITY> setPersister(Persister<ENTITY> persister) {
-        this.persister = persister;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MockManager<ENTITY> setUpdater(Updater<ENTITY> updater) {
-        this.updater = updater;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MockManager<ENTITY> setRemover(Remover<ENTITY> remover) {
-        this.remover = remover;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<ENTITY> getEntityClass() {
-        return inner.getEntityClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ENTITY persist(ENTITY entity) {
-        return persister.apply(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ENTITY update(ENTITY entity) {
-        return updater.apply(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Persister<ENTITY> persister() {
-        return persister;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Persister<ENTITY> persister(HasLabelSet<ENTITY> columns) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ENTITY remove(ENTITY entity) {
-        return remover.apply(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Remover<ENTITY> remover() {
-        return remover;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TableIdentifier<ENTITY> getTableIdentifier() {
-        return inner.getTableIdentifier();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Field<ENTITY>> fields() {
-        return inner.fields();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Field<ENTITY>> primaryKeyFields() {
-        return inner.primaryKeyFields();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<ENTITY> stream() {
-        return streamer.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ENTITY create() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Updater<ENTITY> updater() {
-        return updater;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Updater<ENTITY> updater(HasLabelSet<ENTITY> columns) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

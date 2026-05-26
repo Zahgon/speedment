@@ -30,13 +30,14 @@ import java.nio.charset.StandardCharsets;
  * A utility class that can parse strings into ordinary java objects.
  * <p>
  * JSON is parsed using the {@code RFC 7159} specification.
- * 
+ *
  * @author Emil Forslund
  * @since  1.0.0
  */
 public final class Json {
 
-    private Json() {}
+    private Json() {
+    }
 
     /**
      * Parses the specified object to a JSON string. The following
@@ -52,22 +53,15 @@ public final class Json {
      * <p>
      * This method will output a nicely formatted JSON string (with spaces and
      * new-lines).
-     * 
+     *
      * @param object  the object to parse
      * @return        the parsed string
-     * 
+     *
      * @throws IllegalArgumentException  if the input object is a or contains
      *                                   unsupported types
      */
     public static String toJson(Object object) {
-        try (final ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-            toJson(object, out);
-            return new String(out.toByteArray(), StandardCharsets.UTF_8);
-        } catch (final IOException ex) {
-            throw new JsonException(
-                "Error in internal toString()-stream.", ex
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,18 +87,11 @@ public final class Json {
      *                                   unsupported types
      */
     public static String toJson(Object object, boolean pretty) {
-        try (final ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-            toJson(object, out, pretty);
-            return new String(out.toByteArray(), StandardCharsets.UTF_8);
-        } catch (final IOException ex) {
-            throw new JsonException(
-                "Error in internal toString()-stream.", ex
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Parses the specified object to JSON and prints it to the specified 
+     * Parses the specified object to JSON and prints it to the specified
      * stream. The following objects are supported:
      * <ul>
      *      <li>{@code Map<String, Object>}
@@ -117,16 +104,16 @@ public final class Json {
      * <p>
      * This method will output a nicely formatted JSON string (with spaces and
      * new-lines).
-     * 
+     *
      * @param object  the object to parse
      * @param out     the stream to write the result to
-     * 
+     *
      * @throws IllegalArgumentException  if the inputed object is of or contains
      *                                   unsupported types
      * @throws IOException               if the stream could not be written to
      */
     public static void toJson(Object object, OutputStream out) throws IOException {
-        toJson(object, out, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,10 +139,10 @@ public final class Json {
      *                                   unsupported types
      * @throws IOException               if the stream could not be written to
      */
-    public static void toJson(Object object, OutputStream out, boolean pretty) throws  IOException {
-        new JsonSerializer(out, pretty).print(object);
+    public static void toJson(Object object, OutputStream out, boolean pretty) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Parses the specified JSON string into a java object. The following
      * objects are supported:
@@ -167,23 +154,17 @@ public final class Json {
      *      <li>{@code Long}
      *      <li>{@code null}
      * </ul>
-     * 
+     *
      * @param json  the json to parse
      * @return      the created object
      * @throws JsonSyntaxException if there is a syntax error
      */
     public static Object fromJson(String json) {
-        try (final InputStream stream = 
-            new ByteArrayInputStream(json.getBytes(StandardCharsets.UTF_8))) {
-            
-            return fromJson(stream);
-        } catch (final IOException ex) {
-            throw new JsonException(ex);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Parses the specified JSON stream of unicode characters into a java 
+     * Parses the specified JSON stream of unicode characters into a java
      * object. The following objects are supported:
      * <ul>
      *      <li>{@code Map<String, Object>}
@@ -193,17 +174,14 @@ public final class Json {
      *      <li>{@code Long}
      *      <li>{@code null}
      * </ul>
-     * 
+     *
      * @param in  the json to parse
      * @return    the created object
-     * 
+     *
      * @throws IOException  if the stream can not be read
      * @throws JsonSyntaxException if there is a syntax error
      */
     public static Object fromJson(InputStream in) throws IOException {
-        try (final JsonDeserializer parser = new JsonDeserializer(in)) {
-            return parser.get();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

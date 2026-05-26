@@ -20,7 +20,6 @@ import com.speedment.runtime.application.AbstractApplicationMetadata;
 import java.util.Optional;
 
 /**
- *
  * @author  Emil Forslund
  * @since   3.0.0
  */
@@ -28,7 +27,6 @@ public final class EmptyApplicationMetadata extends AbstractApplicationMetadata 
 
     @Override
     protected Optional<String> getMetadata() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

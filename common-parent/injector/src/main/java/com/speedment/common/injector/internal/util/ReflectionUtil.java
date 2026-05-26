@@ -20,7 +20,6 @@ import com.speedment.common.injector.InjectorProxy;
 import com.speedment.common.injector.MissingArgumentStrategy;
 import com.speedment.common.injector.annotation.*;
 import com.speedment.common.injector.exception.InjectorException;
-
 import java.io.File;
 import java.lang.reflect.*;
 import java.net.URL;
@@ -28,7 +27,6 @@ import java.util.*;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
-
 import static com.speedment.common.injector.internal.util.PropertiesUtil.configureParams;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toSet;
@@ -41,93 +39,27 @@ import static java.util.stream.Collectors.toSet;
  */
 public final class ReflectionUtil {
 
-    private ReflectionUtil() {}
+    private ReflectionUtil() {
+    }
 
     public static Stream<Field> traverseFields(Class<?> clazz) {
-        final Class<?> parent = clazz.getSuperclass();
-        final Stream<Field> inherited;
-
-        if (parent != null) {
-            inherited = traverseFields(parent);
-        } else {
-            inherited = Stream.empty();
-        }
-
-        return Stream.concat(inherited, Stream.of(clazz.getDeclaredFields()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Stream<Method> traverseMethods(Class<?> clazz) {
-        return traverseAncestors(clazz)
-            .flatMap(c -> Stream.of(c.getDeclaredMethods()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Stream<Class<?>> traverseAncestors(Class<?> clazz) {
-        if (clazz.getSuperclass() == null) { // We have reached Object.class
-            return Stream.of(clazz);
-        } else {
-            return Stream.concat(
-                Stream.of(clazz),
-                Stream.concat(
-                    traverseAncestors(clazz.getSuperclass()),
-                    Stream.of(clazz.getInterfaces())
-                )
-            ).distinct();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static MissingArgumentStrategy missingArgumentStrategy(Executable executable) {
-        final Execute execute = executable.getAnnotation(Execute.class);
-        final ExecuteBefore executeBefore = executable.getAnnotation(ExecuteBefore.class);
-        if (execute != null) {
-            return execute.missingArgument();
-        } else if (executeBefore != null) {
-            return executeBefore.missingArgument();
-        } else {
-            return MissingArgumentStrategy.THROW_EXCEPTION;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static <T> Optional<T> tryToCreate(Class<T> clazz, Properties properties, List<Object> instances, Set<Class<?>> allInjectableTypes, InjectorProxy injectorProxy)
-        throws InstantiationException {
-        try {
-            final Optional<Constructor<T>> oConstr = findConstructor(clazz, instances, allInjectableTypes);
-
-            if (!oConstr.isPresent()) {
-                return Optional.empty();
-            }
-
-            final Constructor<T> constr = oConstr.get();
-
-            final Parameter[] params = constr.getParameters();
-            final Object[] args = new Object[params.length];
-            for (int i = 0; i < params.length; i++) {
-                final Parameter param = params[i];
-                final Config config = param.getAnnotation(Config.class);
-                final Object arg;
-                if (config != null) {
-                    arg = configField(clazz, properties, param, config);
-                } else {
-                    arg = notConfigField(clazz, instances, allInjectableTypes, param);
-                    if (arg == null) {
-                        return Optional.empty();
-                    }
-                }
-                args[i] = arg;
-            }
-
-            final T instance = injectorProxy.newInstance(constr, args);
-            configureParams(instance, properties, injectorProxy);
-
-            return Optional.of(instance);
-
-        } catch (final IllegalAccessException
-            | IllegalArgumentException
-            | InvocationTargetException ex) {
-
-            throw new InjectorException(String.format(
-                "Unable to create class '%s'.", clazz.getName()
-            ), ex);
-        }
+    public static <T> Optional<T> tryToCreate(Class<T> clazz, Properties properties, List<Object> instances, Set<Class<?>> allInjectableTypes, InjectorProxy injectorProxy) throws InstantiationException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <T> Object configField(Class<T> clazz, Properties properties, Parameter param, Config config) {
@@ -137,50 +69,29 @@ public final class ReflectionUtil {
         } else {
             serialized = config.value();
         }
-
         final Class<?> type = param.getType();
-        return parse(type, serialized).orElseThrow(() -> new IllegalArgumentException(String.format(
-            "Unsupported type '%s' injected into the " +
-                "constructor of class '%s'.",
-            type.getName(), clazz.getName()
-        )));
-
+        return parse(type, serialized).orElseThrow(() -> new IllegalArgumentException(String.format("Unsupported type '%s' injected into the " + "constructor of class '%s'.", type.getName(), clazz.getName())));
     }
 
     private static <T> Object notConfigField(Class<T> clazz, List<Object> instances, Set<Class<?>> allInjectableTypes, Parameter param) {
         final Class<?> paramType = param.getType();
-        final Optional<? extends Class<?>> injectKeyClass = traverseAncestors(paramType)
-            .filter(c -> c.isAnnotationPresent(InjectKey.class))
-            .map(c -> c.getAnnotation(InjectKey.class).value())
-            .findFirst();
+        final Optional<? extends Class<?>> injectKeyClass = traverseAncestors(paramType).filter(c -> c.isAnnotationPresent(InjectKey.class)).map(c -> c.getAnnotation(InjectKey.class).value()).findFirst();
         if (injectKeyClass.isPresent()) {
             // Make sure that there are no other pending instances that
             // may implement this type, see #758
             //
             // This set contains all classes that we need to be instantiated
             // before we know which one to select
-            final Set<Class<?>> needed = allInjectableTypes.stream()
-                .filter(c -> traverseAncestors(c)
-                    .anyMatch(a -> a.isAnnotationPresent(InjectKey.class) && a.getAnnotation(InjectKey.class).value().equals(injectKeyClass.get()))
-                )
-                .collect(toSet());
-
+            final Set<Class<?>> needed = allInjectableTypes.stream().filter(c -> traverseAncestors(c).anyMatch(a -> a.isAnnotationPresent(InjectKey.class) && a.getAnnotation(InjectKey.class).value().equals(injectKeyClass.get()))).collect(toSet());
             // Remove the existing classes
-            instances.stream()
-                .map(Object::getClass)
-                .forEach(needed::remove);
-
+            instances.stream().map(Object::getClass).forEach(needed::remove);
             if (!needed.isEmpty()) {
                 // We do not know all instances yet so we have to wait for
                 // their creation
                 return null;
             }
         }
-
-        final Optional<Object> value = instances.stream()
-            .filter(o -> paramType.isAssignableFrom(o.getClass()))
-            .findFirst();
-
+        final Optional<Object> value = instances.stream().filter(o -> paramType.isAssignableFrom(o.getClass())).findFirst();
         if (value.isPresent()) {
             return value.get();
         } else {
@@ -192,45 +103,16 @@ public final class ReflectionUtil {
     private static <T> Optional<Constructor<T>> findConstructor(Class<T> clazz, List<Object> instances, Set<Class<?>> allInjectableTypes) {
         // If at least one constructor has the @Inject-annotation, only
         // @Inject-annotated constructors should be considered.
-        return Arrays.stream(clazz.getDeclaredConstructors())
-            .sorted(Comparator.comparing(constr -> constr.isAnnotationPresent(Inject.class) ? 1 : 0))
-            .filter(constr -> isOnlyIfMissingConditionSatisfied(constr, allInjectableTypes))
-            .filter(constr -> canBeInvoked(constr, instances))
-            .map(constr -> (Constructor<T>) constr)
-            .findFirst();
+        return Arrays.stream(clazz.getDeclaredConstructors()).sorted(Comparator.comparing(constr -> constr.isAnnotationPresent(Inject.class) ? 1 : 0)).filter(constr -> isOnlyIfMissingConditionSatisfied(constr, allInjectableTypes)).filter(constr -> canBeInvoked(constr, instances)).map(constr -> (Constructor<T>) constr).findFirst();
     }
 
     @SuppressWarnings("unchecked")
     public static <T> String errorMsg(Class<T> c, List<Object> instances) {
-        final Predicate<Constructor<?>> onlyInject;
-        if (hasConstructorWithInjectAnnotation(c)) {
-            onlyInject = constr -> constr.isAnnotationPresent(Inject.class);
-        } else {
-            onlyInject = constr -> true;
-        }
-
-        return String.format("%s: %n", c.getSimpleName()) + Arrays.stream(c.getDeclaredConstructors())
-            .map(constructor -> (Constructor<T>) constructor)
-            .filter(onlyInject)
-            .map(con ->
-                String.format("  %s %s %n %s ",
-                    con.isAnnotationPresent(Inject.class) ? "@Inject" : "       ",
-                    con.toString(),
-                    Stream.of(con.getParameters())
-                    .map(p -> {
-                        if (paramIsConfig(p)) {
-                            return String.format("      %s %s%n", Config.class.getSimpleName(), p.toString());
-                        } else {
-                            return String.format("      %s %s%n", p.toString(), paramIsInjectable(p, instances) ? "" : " <-- Missing");
-                        }
-                    }).collect(joining(String.format("%n")))
-                )
-            ).collect(joining(String.format("%n")));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean canBeInvoked(Executable executable, List<Object> instances) {
-        return Stream.of(executable.getParameters())
-            .allMatch(p -> paramIsConfig(p) || paramIsInjectable(p, instances));
+        return Stream.of(executable.getParameters()).allMatch(p -> paramIsConfig(p) || paramIsInjectable(p, instances));
     }
 
     private static boolean paramIsConfig(Parameter param) {
@@ -238,41 +120,36 @@ public final class ReflectionUtil {
     }
 
     private static boolean paramIsInjectable(Parameter param, List<Object> instances) {
-        return instances.stream()
-            .anyMatch(o -> param.getType().isAssignableFrom(o.getClass()));
+        return instances.stream().anyMatch(o -> param.getType().isAssignableFrom(o.getClass()));
     }
 
     private static boolean hasConstructorWithInjectAnnotation(Class<?> clazz) {
-        return Stream.of(clazz.getDeclaredConstructors())
-            .anyMatch(constr -> constr.isAnnotationPresent(Inject.class));
+        return Stream.of(clazz.getDeclaredConstructors()).anyMatch(constr -> constr.isAnnotationPresent(Inject.class));
     }
 
     private static boolean isOnlyIfMissingConditionSatisfied(Constructor<?> constr, Set<Class<?>> allInjectableTypes) {
         final OnlyIfMissing missing = constr.getAnnotation(OnlyIfMissing.class);
-
         // If the annotation is not there then this constructor
         // should always be considered.
-        if (missing == null) return true;
-
+        if (missing == null)
+            return true;
+        else
             // If the annotation is present then only if none of the
             // types listed have an implementation in the set should
             // the constructor be considered.
-        else return Stream.of(missing.value()).noneMatch(missingType -> allInjectableTypes.stream().anyMatch(missingType::isAssignableFrom));
+            return Stream.of(missing.value()).noneMatch(missingType -> allInjectableTypes.stream().anyMatch(missingType::isAssignableFrom));
     }
 
     private static final Map<Class<?>, Function<String, Object>> PARSER_MAP;
+
     static {
         final Function<String, Object> characterMapper = s -> {
             if (s.length() == 1) {
                 return s.charAt(0);
             } else {
-                throw new IllegalArgumentException(
-                    "Value '" + s + "' is to long to be " +
-                        "parsed into a field of type char."
-                );
+                throw new IllegalArgumentException("Value '" + s + "' is to long to be " + "parsed into a field of type char.");
             }
         };
-
         final Map<Class<?>, Function<String, Object>> map = new HashMap<>();
         map.put(boolean.class, Boolean::parseBoolean);
         map.put(Boolean.class, Boolean::parseBoolean);
@@ -297,8 +174,6 @@ public final class ReflectionUtil {
     }
 
     public static Optional<Object> parse(Type type, String serialized) {
-        return Optional.ofNullable(PARSER_MAP.get(type))
-            .map(m -> m.apply(serialized));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

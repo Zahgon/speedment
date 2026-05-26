@@ -22,26 +22,14 @@ import com.speedment.tool.config.component.DocumentPropertyComponentUtil;
 import com.speedment.tool.config.mutator.DocumentPropertyMutator;
 import com.speedment.tool.config.mutator.IndexColumnPropertyMutator;
 import com.speedment.tool.config.trait.*;
-
 import java.util.List;
-
 import static com.speedment.tool.config.internal.util.ImmutableListUtil.concat;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-public final class IndexColumnProperty 
-extends AbstractChildDocumentProperty<Index, IndexColumnProperty>
-implements IndexColumn,
-    HasExpandedProperty,
-    HasIdProperty,
-    HasNameProperty,
-    HasNameProtectedProperty,
-    HasOrdinalPositionProperty,
-    HasOrderTypeProperty,
-    HasColumnProperty {
+public final class IndexColumnProperty extends AbstractChildDocumentProperty<Index, IndexColumnProperty> implements IndexColumn, HasExpandedProperty, HasIdProperty, HasNameProperty, HasNameProtectedProperty, HasOrdinalPositionProperty, HasOrderTypeProperty, HasColumnProperty {
 
     public IndexColumnProperty(Index parent) {
         super(parent);
@@ -49,11 +37,11 @@ implements IndexColumn,
 
     @Override
     public IndexColumnPropertyMutator mutator() {
-        return DocumentPropertyMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected List<String> keyPathEndingWith(String key) {
-        return concat(DocumentPropertyComponentUtil.INDEX_COLUMNS, key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

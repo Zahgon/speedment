@@ -23,9 +23,7 @@ import com.speedment.runtime.core.component.ManagerComponent;
 import com.speedment.runtime.core.component.ProjectComponent;
 import com.speedment.runtime.core.component.StreamSupplierComponent;
 import com.speedment.runtime.core.stream.parallel.ParallelStrategy;
-
 import java.util.stream.Stream;
-
 import static com.speedment.common.injector.State.INITIALIZED;
 import static java.lang.String.format;
 import static java.util.Objects.requireNonNull;
@@ -44,11 +42,12 @@ public abstract class AbstractViewManager<ENTITY> implements Manager<ENTITY> {
 
     private StreamSupplierComponent streamSupplierComponent;
 
-    protected AbstractViewManager() {}
+    protected AbstractViewManager() {
+    }
 
     @ExecuteBefore(State.INITIALIZED)
     public final void setStreamSupplierComponent(StreamSupplierComponent streamSupplierComponent) {
-        this.streamSupplierComponent = requireNonNull(streamSupplierComponent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,51 +62,41 @@ public abstract class AbstractViewManager<ENTITY> implements Manager<ENTITY> {
      * @param projectComponent  auto-injected projectComponent
      */
     @ExecuteBefore(INITIALIZED)
-    public final void install(
-            @WithState(INITIALIZED) ManagerComponent managerComponent,
-            @WithState(INITIALIZED) ProjectComponent projectComponent) {
-
-        requireNonNull(projectComponent); // Must be initialized first.
-        managerComponent.put(this);
+    public final void install(@WithState(INITIALIZED) ManagerComponent managerComponent, @WithState(INITIALIZED) ProjectComponent projectComponent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<ENTITY> stream() {
-        return streamSupplierComponent.stream(
-            getTableIdentifier(),
-            ParallelStrategy.computeIntensityDefault()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Persister<ENTITY> persister() {
-        throw readonlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Persister<ENTITY> persister(HasLabelSet<ENTITY> fields) {
-        throw readonlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Updater<ENTITY> updater() {
-        throw readonlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Updater<ENTITY> updater(HasLabelSet<ENTITY> fields) {
-        throw readonlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Remover<ENTITY> remover() {
-        throw readonlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private RuntimeException readonlyException() {
-        return new UnsupportedOperationException(format(
-            "Manager %s is based on a VIEW Table and is therefore read-only.",
-            getClass().getSimpleName()
-        ));
+        return new UnsupportedOperationException(format("Manager %s is based on a VIEW Table and is therefore read-only.", getClass().getSimpleName()));
     }
 }

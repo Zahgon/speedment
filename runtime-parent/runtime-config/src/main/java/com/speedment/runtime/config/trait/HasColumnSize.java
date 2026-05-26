@@ -20,25 +20,25 @@ import com.speedment.runtime.config.Document;
 import java.util.OptionalInt;
 
 /**
- * A trait for documents that contains column size information. The column size 
+ * A trait for documents that contains column size information. The column size
  * is the total number of characters or digits that this document can handle.
  * <p>
- * Example: The value {@code "abc de  "} has a column size of 8 and 
+ * Example: The value {@code "abc de  "} has a column size of 8 and
  * {@code 10 000.00} has a column size of 7.
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.2
  */
 public interface HasColumnSize extends Document {
 
     /**
-     * Gets the column size of this {@link Document}. If no size is present, 
-     * this method will return an empty {@code OptionalInt}. This should be 
+     * Gets the column size of this {@link Document}. If no size is present,
+     * this method will return an empty {@code OptionalInt}. This should be
      * interpreted as no decisions can be made regarding the size of the data.
      *
      * @return the column size of this {@link Document}
      */
     default OptionalInt getColumnSize() {
-        return getAsInt(HasColumnSizeUtil.COLUMN_SIZE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

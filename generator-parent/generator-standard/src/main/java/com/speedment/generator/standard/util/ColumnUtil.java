@@ -19,28 +19,22 @@ package com.speedment.generator.standard.util;
 import com.speedment.generator.standard.internal.util.InternalColumnUtil;
 import com.speedment.runtime.typemapper.TypeMapperComponent;
 import com.speedment.runtime.config.Column;
-
 import java.util.Optional;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class ColumnUtil {
 
-    private ColumnUtil() {}
+    private ColumnUtil() {
+    }
 
     public static boolean usesOptional(Column col) {
-        requireNonNull(col);
-        return InternalColumnUtil.usesOptional(col);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public static Optional<String> optionalGetterName(TypeMapperComponent typeMappers, Column column) {
-        requireNonNull(typeMappers);
-        requireNonNull(column);
-        return InternalColumnUtil.optionalGetterName(typeMappers, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

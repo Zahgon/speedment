@@ -26,54 +26,53 @@ import com.speedment.runtime.typemapper.TypeMapper;
 
 /**
  * A representation of an Entity field that is a primitive {@code byte} type.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
 public interface HasByteValue<ENTITY, D> extends Field<ENTITY> {
-    
+
     @Override
     ByteSetter<ENTITY> setter();
-    
+
     @Override
     GetByte<ENTITY, D> getter();
-    
+
     @Override
     TypeMapper<D, Byte> typeMapper();
-    
+
     /**
      * Gets the value from the Entity field.
-     * 
+     *
      * @param entity the entity
      * @return       the value of the field
      */
     default byte getAsByte(ENTITY entity) {
-        return getter().applyAsByte(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Sets the value in the given Entity.
-     * 
+     *
      * @param entity the entity
      * @param value  to set
      * @return       the entity itself
      */
     default ENTITY set(ENTITY entity, byte value) {
-        setter().setAsByte(entity, value);
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Creates and returns a setter handler with a given value.
-     * 
+     *
      * @param value to set
      * @return      a set-operation with a given value
      */
     default SetToByte<ENTITY, D> setTo(byte value) {
-        return new SetToByteImpl<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

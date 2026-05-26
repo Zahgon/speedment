@@ -28,7 +28,7 @@ import java.util.function.Function;
  *
  * @param <T>  input type
  * @param <R>  result type
- * 
+ *
  * @author  Per Minborg
  */
 @FunctionalInterface
@@ -37,30 +37,22 @@ public interface SqlFunction<T, R> {
     R apply(T t) throws SQLException;
 
     static <T, R> SqlFunction<T, R> wrap(Function<T, R> inner) {
-        return requireNonNull(inner)::apply;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default Function<T, R> unWrap() {
-        return t -> {
-            try {
-                return this.apply(t);
-            } catch (SQLException sqle) {
-                throw new SpeedmentException(sqle);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <V> SqlFunction<V, R> compose(SqlFunction<? super V, ? extends T> before) {
-        Objects.requireNonNull(before);
-        return (V v) -> apply(before.apply(v));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <V> SqlFunction<T, V> andThen(SqlFunction<? super R, ? extends V> after) {
-        Objects.requireNonNull(after);
-        return (T t) -> after.apply(apply(t));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static <T> SqlFunction<T, T> identity() {
-        return (T t) -> t;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

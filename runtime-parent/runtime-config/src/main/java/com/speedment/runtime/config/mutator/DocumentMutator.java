@@ -29,53 +29,52 @@ import com.speedment.runtime.config.Schema;
 import com.speedment.runtime.config.Table;
 
 /**
- *
  * @author       Per Minborg
  * @param <DOC>  document type
  */
 public interface DocumentMutator<DOC extends Document> {
-    
+
     DOC document();
 
     void put(String key, Object value);
 
     static ColumnMutator<Column> of(Column column) {
-        return new ColumnMutator<>(column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static DbmsMutator<Dbms> of(Dbms dbms) {
-        return new DbmsMutator<>(dbms);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static ForeignKeyColumnMutator<ForeignKeyColumn> of(ForeignKeyColumn fkcolumn) {
-        return new ForeignKeyColumnMutator<>(fkcolumn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static ForeignKeyMutator<ForeignKey> of(ForeignKey fk) {
-        return new ForeignKeyMutator<>(fk);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static IndexColumnMutator<IndexColumn> of(IndexColumn indexColumn) {
-        return new IndexColumnMutator<>(indexColumn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static IndexMutator<Index> of(Index index) {
-        return new IndexMutator<>(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static PrimaryKeyColumnMutator<PrimaryKeyColumn> of(PrimaryKeyColumn pkColumn) {
-        return new PrimaryKeyColumnMutator<>(pkColumn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static ProjectMutator<Project> of(Project project) {
-        return new ProjectMutator<>(project);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static SchemaMutator<Schema> of(Schema schema) {
-        return new SchemaMutator<>(schema);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static TableMutator<Table> of(Table table) {
-        return new TableMutator<>(table);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

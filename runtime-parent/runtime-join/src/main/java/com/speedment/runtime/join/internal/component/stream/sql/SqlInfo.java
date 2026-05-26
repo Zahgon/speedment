@@ -30,23 +30,23 @@ import java.util.List;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
 final class SqlInfo {
 
     private final Project project;
+
     private final Dbms dbms;
+
     private final DbmsType dbmsType;
+
     private final DatabaseNamingConvention naming;
+
     private final FieldPredicateView fieldPredicateView;
+
     private final List<Stage<?>> stages;
 
-    SqlInfo(
-        final DbmsHandlerComponent dbmsHandlerComponent,
-        final Project project,
-        final List<Stage<?>> stages
-    ) {
+    SqlInfo(final DbmsHandlerComponent dbmsHandlerComponent, final Project project, final List<Stage<?>> stages) {
         requireNonNull(project);
         requireNonNull(dbmsHandlerComponent);
         this.stages = requireNonNull(stages);
@@ -58,31 +58,26 @@ final class SqlInfo {
     }
 
     Project project() {
-        return project;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Dbms dbms() {
-        return dbms;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     DbmsType dbmsType() {
-        return dbmsType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     DatabaseNamingConvention namingConvention() {
-        return naming;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     FieldPredicateView fieldPredicateView() {
-        return fieldPredicateView;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     List<SqlStage> sqlStages() {
-        final List<SqlStage> sqlStages = new ArrayList<>();
-        for (int i = 0; i < stages.size(); i++) {
-            sqlStages.add(new SqlStage(this, stages.get(i), i));
-        }
-        return sqlStages;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

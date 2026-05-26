@@ -20,41 +20,23 @@ import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.internal.java.view.trait.*;
 import com.speedment.common.codegen.model.Field;
-
 import java.util.Optional;
-
 import static com.speedment.common.codegen.internal.util.NullUtil.requireNonNulls;
 
 /**
  * Transforms from a {@link Field} to java code.
- * 
+ *
  * @author Emil Forslund
  */
-public final class FieldView
-implements Transform<Field, String>,
-           HasNameView<Field>,
-           HasJavadocView<Field>,
-           HasModifiersView<Field>,
-           HasTypeView<Field>,
-           HasValueView<Field>,
-           HasAnnotationUsageView<Field> {
+public final class FieldView implements Transform<Field, String>, HasNameView<Field>, HasJavadocView<Field>, HasModifiersView<Field>, HasTypeView<Field>, HasValueView<Field>, HasAnnotationUsageView<Field> {
 
-	@Override
-	public Optional<String> transform(Generator gen, Field model) {
-        requireNonNulls(gen, model);
-        
-		return Optional.of(
-			renderJavadoc(gen, model) +
-            renderModifiers(gen, model) +
-            renderAnnotations(gen, model) +
-			renderType(gen, model) +
-			renderName(gen, model) +
-			renderValue(gen, model)
-		);
-	}
+    @Override
+    public Optional<String> transform(Generator gen, Field model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public String annotationSeparator() {
-        return " ";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

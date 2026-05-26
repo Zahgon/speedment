@@ -47,7 +47,7 @@ public interface CharUnaryOperator {
      * @return        the combined function
      */
     default CharUnaryOperator compose(CharUnaryOperator before) {
-        return input -> applyAsChar(before.applyAsChar(input));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,6 +58,6 @@ public interface CharUnaryOperator {
      * @return       the combined function
      */
     default CharUnaryOperator andThen(CharUnaryOperator after) {
-        return input -> after.applyAsChar(applyAsChar(input));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

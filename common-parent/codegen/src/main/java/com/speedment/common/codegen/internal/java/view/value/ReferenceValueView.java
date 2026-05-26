@@ -19,23 +19,18 @@ package com.speedment.common.codegen.internal.java.view.value;
 import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.value.ReferenceValue;
-
 import java.util.Optional;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * Transforms from an {@link ReferenceValue} to java code.
- * 
+ *
  * @author Emil Forslund
  */
 public final class ReferenceValueView implements Transform<ReferenceValue, String> {
 
-	@Override
-	public Optional<String> transform(Generator gen, ReferenceValue model) {
-        requireNonNull(gen);
-        requireNonNull(model);
-        
-		return Optional.of(model.getValue());
-	}
+    @Override
+    public Optional<String> transform(Generator gen, ReferenceValue model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

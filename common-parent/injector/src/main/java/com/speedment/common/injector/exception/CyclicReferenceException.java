@@ -20,19 +20,17 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
-
 import static java.util.stream.Collectors.toList;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class CyclicReferenceException extends RuntimeException {
 
     private static final long serialVersionUID = -5890725902790625145L;
-    
+
     private final List<Class<?>> stack;
-    
+
     public CyclicReferenceException(Collection<Class<?>> stack) {
         this.stack = new LinkedList<>(stack);
     }
@@ -49,7 +47,6 @@ public final class CyclicReferenceException extends RuntimeException {
 
     @Override
     public String getMessage() {
-        return "Cyclic dependency prevented class from being injected. Stack: "
-            + stack.stream().map(Class::getSimpleName).collect(toList()) + ".";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

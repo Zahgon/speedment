@@ -20,12 +20,10 @@ import com.speedment.runtime.core.manager.Manager;
 import com.speedment.runtime.core.manager.Persister;
 import com.speedment.runtime.core.manager.Remover;
 import com.speedment.runtime.core.manager.Updater;
-
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 /**
- *
  * @author pemi
  * @param <ENTITY> the entity type
  */
@@ -77,12 +75,12 @@ public interface MockManager<ENTITY> extends Manager<ENTITY> {
 
     /**
      * Wraps the specified manager in a new {@link MockManager}.
-     * 
+     *
      * @param <ENTITY>  the entity type
      * @param manager   the manager to wrap
      * @return          the new {@code MockManager}
      */
     static <ENTITY> MockManager<ENTITY> of(Manager<ENTITY> manager) {
-        return new MockManagerImpl<>(manager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

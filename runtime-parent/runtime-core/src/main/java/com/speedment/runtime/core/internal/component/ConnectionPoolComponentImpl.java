@@ -33,7 +33,6 @@ import com.speedment.runtime.core.db.DbmsType;
 import com.speedment.runtime.core.exception.SpeedmentException;
 import com.speedment.runtime.core.internal.pool.PoolableConnectionImpl;
 import com.speedment.runtime.core.util.DatabaseUtil;
-
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -42,7 +41,6 @@ import java.util.Deque;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedDeque;
-
 import static com.speedment.runtime.core.util.OptionalUtil.unwrap;
 import static java.util.Objects.requireNonNull;
 
@@ -56,21 +54,21 @@ public class ConnectionPoolComponentImpl implements ConnectionPoolComponent {
     private static final Logger LOGGER_CONNECTION = LoggerManager.getLogger(ApplicationBuilder.LogType.CONNECTION.getLoggerName());
 
     private final Map<Long, PoolableConnection> leasedConnections;
+
     private final Map<String, Deque<PoolableConnection>> pools;
+
     private final ConnectionDecorator connectionDecorator;
+
     private final DbmsHandlerComponent dbmsHandlerComponent;
+
     private final PasswordComponent passwordComponent;
+
     private final long maxAge;
+
     private final int maxRetainSize;
 
     @Inject
-    public ConnectionPoolComponentImpl(
-        final ConnectionDecorator connectionDecorator,
-        final DbmsHandlerComponent dbmsHandlerComponent,
-        final PasswordComponent passwordComponent,
-        @Config(name = "connectionpool.maxAge", value = "30000") long maxAge,
-        @Config(name = "connectionpool.maxRetainSize", value = "32") int maxRetainSize
-    ) {
+    public ConnectionPoolComponentImpl(final ConnectionDecorator connectionDecorator, final DbmsHandlerComponent dbmsHandlerComponent, final PasswordComponent passwordComponent, @Config(name = "connectionpool.maxAge", value = "30000") long maxAge, @Config(name = "connectionpool.maxRetainSize", value = "32") int maxRetainSize) {
         this.pools = new ConcurrentHashMap<>();
         this.leasedConnections = new ConcurrentHashMap<>();
         this.connectionDecorator = requireNonNull(connectionDecorator);
@@ -82,120 +80,32 @@ public class ConnectionPoolComponentImpl implements ConnectionPoolComponent {
 
     @ExecuteBefore(State.STOPPED)
     public void closeOpenConnections() {
-        leasedConnections.values().forEach(conn -> {
-            try {
-                if (!conn.isClosed()) {
-                    conn.close();
-                    LOGGER_CONNECTION.warn("Leased connection had to be closed automatically.");
-                }
-            } catch (final SQLException ex) {
-                throw new SpeedmentException(ex);
-            }
-        });
-
-        pools.values().forEach(queue -> {
-            PoolableConnection conn;
-            while ((conn = queue.poll()) != null) {
-                try {
-                    if (!conn.isClosed()) {
-                        conn.rawClose();
-                    }
-                } catch (final SQLException ex) {
-                    throw new SpeedmentException("Error closing connection.", ex);
-                }
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public PoolableConnection getConnection(Dbms dbms) {
-        final String uri = DatabaseUtil.findConnectionUrl(dbmsHandlerComponent, dbms);
-        final DbmsType type = DatabaseUtil.dbmsTypeOf(dbmsHandlerComponent, dbms);
-
-        if (type.hasDatabaseUsers()) {
-            final String username = unwrap(dbms.getUsername());
-            final char[] password = unwrap(passwordComponent.get(dbms));
-            return getConnection(uri, username, password);
-        }
-
-        return getConnection(uri, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public PoolableConnection getConnection(
-        final String uri,
-        final String user,
-        final char[] password
-    ) {
-        requireNonNull(uri);
-        // user nullable
-        // password nullable
-        LOGGER_CONNECTION.debug("getConnection(%s, %s, *****)", uri, user);
-        final String key = makeKey(uri, user, password);
-        final Deque<PoolableConnection> q = acquireDeque(key);
-        final PoolableConnection reusedConnection = pollValidOrNull(q);
-        if (reusedConnection != null) {
-            LOGGER_CONNECTION.debug("Reuse Connection: %s", reusedConnection);
-            return lease(reusedConnection);
-        } else {
-            final Connection newRawConnection = newConnection(uri, user, password);
-            final PoolableConnection newConnection = new PoolableConnectionImpl(uri, user, password, newRawConnection, System.currentTimeMillis() + getMaxAge());
-            newConnection.setOnClose(() -> returnConnection(newConnection));
-            LOGGER_CONNECTION.debug("New Connection: %s", newConnection);
-            return lease(newConnection);
-        }
+    public PoolableConnection getConnection(final String uri, final String user, final char[] password) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Connection newConnection(final Dbms dbms) {
-        final String uri = DatabaseUtil.findConnectionUrl(dbmsHandlerComponent, dbms);
-        final String username = unwrap(dbms.getUsername());
-        final char[] password = unwrap(passwordComponent.get(dbms));
-
-        return newConnection(uri, username, password);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Connection newConnection(
-        final String uri,
-        final String username,
-        final char[] password
-    ) {
-        try {
-            final Connection connection = DriverManager.getConnection(uri, username, charsToString(password));
-            LOGGER_CONNECTION.debug("New external connection: %s", connection);
-            try {
-                connectionDecorator.configure(connection);
-            } catch (SQLException sqle) {
-                LOGGER_CONNECTION.warn(sqle, "Unable to configure connection. Configuration might be ignored.");
-            }
-            return connection;
-        } catch (final SQLException ex) {
-            final String msg = "Unable to get connection using url \"" + uri
-                + "\", user = \"" + username
-                + "\", password = \"********\".";
-
-            LOGGER_CONNECTION.error(ex, msg);
-            throw new SpeedmentException(msg, ex);
-        }
+    public Connection newConnection(final String uri, final String username, final char[] password) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void returnConnection(PoolableConnection connection) {
-        requireNonNull(connection);
-        leaseReturn(connection);
-        if (!isValidOrNull(connection)) {
-            discard(connection);
-        } else {
-            final String key = makeKey(connection);
-            final Deque<PoolableConnection> q = acquireDeque(key);
-            if (q.size() >= getMaxRetainSize()) {
-                discard(connection);
-            } else {
-                LOGGER_CONNECTION.debug("Recycled: %s", connection);
-                q.addFirst(connection);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String charsToString(char[] chars) {
@@ -237,7 +147,8 @@ public class ConnectionPoolComponentImpl implements ConnectionPoolComponent {
         requireNonNull(q);
         PoolableConnection pc = q.pollLast();
         while (!isValidOrNull(pc)) {
-            discard(pc); // If we discover an old connection, we discard it from the queue. Otherwise it will not be closed
+            // If we discover an old connection, we discard it from the queue. Otherwise it will not be closed
+            discard(pc);
             pc = q.pollLast();
         }
         return pc;
@@ -262,26 +173,21 @@ public class ConnectionPoolComponentImpl implements ConnectionPoolComponent {
 
     @Override
     public int poolSize() {
-        return pools
-            .values()
-            .stream()
-            .mapToInt(Collection::size)
-            .sum();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int leaseSize() {
-        return leasedConnections.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getMaxAge() {
-        return maxAge;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxRetainSize() {
-        return maxRetainSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -17,11 +17,9 @@
 package com.speedment.runtime.core.db.metadata;
 
 import com.speedment.runtime.core.internal.db.metadata.ColumnMetaDataImpl;
-
 import java.sql.ResultSet;
 
 /**
- *
  * @author Per Minborg
  */
 public interface ColumnMetaData {
@@ -273,10 +271,8 @@ public interface ColumnMetaData {
      * @return a new ColumnMetadata from the given {@link ResultSet}
      */
     static ColumnMetaData of(ResultSet rs) {
-        return new ColumnMetaDataImpl(rs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
     /*
     TABLE_CAT String => table catalog (may be null)
     TABLE_SCHEM String => table schema (may be null)

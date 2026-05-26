@@ -27,7 +27,6 @@ import com.speedment.runtime.compute.internal.expression.OrElseGetUtil;
 import com.speedment.runtime.compute.internal.expression.OrElseThrowUtil;
 import com.speedment.runtime.compute.internal.expression.OrElseUtil;
 import com.speedment.runtime.compute.trait.*;
-
 import java.util.function.Function;
 
 /**
@@ -36,26 +35,14 @@ import java.util.function.Function;
  * a result of another operation. It has additional methods for operating on it.
  *
  * @param <T> type to extract from
- * 
+ *
  * @see Function
  *
  * @author Emil Forslund
  * @since 3.1.0
  */
 @FunctionalInterface
-public interface ToShortNullable<T>
-extends Expression<T>,
-        ToShortFunction<T>,
-        ToNullable<T, Short, ToShort<T>>,
-        HasAbs<ToShortNullable<T>>,
-        HasSign<ToByteNullable<T>>,
-        HasSqrt<ToDoubleNullable<T>>,
-        HasNegate<ToShortNullable<T>>,
-        HasMapToDoubleIfPresent<T, ShortToDoubleFunction>,
-        HasMapIfPresent<T, ShortUnaryOperator, ToShortNullable<T>>,
-        HasHash<T>,
-        HasCompare<T>,
-        HasCompose<T> {
+public interface ToShortNullable<T> extends Expression<T>, ToShortFunction<T>, ToNullable<T, Short, ToShort<T>>, HasAbs<ToShortNullable<T>>, HasSign<ToByteNullable<T>>, HasSqrt<ToDoubleNullable<T>>, HasNegate<ToShortNullable<T>>, HasMapToDoubleIfPresent<T, ShortToDoubleFunction>, HasMapIfPresent<T, ShortUnaryOperator, ToShortNullable<T>>, HasHash<T>, HasCompare<T>, HasCompose<T> {
 
     /**
      * Returns a typed {@code ToShortNullable<T>} using the provided
@@ -70,163 +57,76 @@ extends Expression<T>,
      * {@code null}
      */
     static <T> ToShortNullable<T> of(Function<T, Short> lambda) {
-        if (lambda instanceof ToShortNullable) {
-            return (ToShortNullable<T>) lambda;
-        } else {
-            return lambda::apply;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     default ExpressionType expressionType() {
-        return ExpressionType.SHORT_NULLABLE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default short applyAsShort(T object) {
-        return apply(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToShort<T> orThrow() {
-        return OrElseThrowUtil.shortOrElseThrow(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToShort<T> orElseGet(ToShort<T> getter) {
-        return OrElseGetUtil.shortOrElseGet(this, getter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToShort<T> orElse(Short value) {
-        return OrElseUtil.shortOrElse(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToShortNullable<T> abs() {
-        return Expressions.absOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToShortNullable<T> negate() {
-        return Expressions.negateOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToByteNullable<T> sign() {
-        return Expressions.signOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDoubleNullable<T> sqrt() {
-        return Expressions.sqrtOrNull(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDoubleNullable<T> mapToDoubleIfPresent(ShortToDoubleFunction mapper) {
-        final ToShortNullable<T> delegate = this;
-        return new ToDoubleNullable<T>() {
-            @Override
-            public Double apply(T object) {
-                return delegate.isNull(object) ? null
-                    : mapper.applyAsDouble(delegate.applyAsShort(object));
-            }
-
-            @Override
-            public double applyAsDouble(T object) {
-                return mapper.applyAsDouble(delegate.applyAsShort(object));
-            }
-
-            @Override
-            public ToDouble<T> orElseGet(ToDouble<T> getter) {
-                return object -> delegate.isNull(object)
-                    ? getter.applyAsDouble(object)
-                    : mapper.applyAsDouble(delegate.applyAsShort(object));
-            }
-
-            @Override
-            public ToDouble<T> orElse(Double value) {
-                return object -> delegate.isNull(object)
-                    ? value
-                    : mapper.applyAsDouble(delegate.applyAsShort(object));
-            }
-
-            @Override
-            public boolean isNull(T object) {
-                return delegate.isNull(object);
-            }
-
-            @Override
-            public boolean isNotNull(T object) {
-                return delegate.isNotNull(object);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToShortNullable<T> mapIfPresent(ShortUnaryOperator mapper) {
-        final ToShortNullable<T> delegate = this;
-        return new ToShortNullable<T>() {
-            @Override
-            public Short apply(T object) {
-                return delegate.isNull(object) ? null
-                    : mapper.applyAsShort(delegate.applyAsShort(object));
-            }
-
-            @Override
-            public short applyAsShort(T object) {
-                return mapper.applyAsShort(delegate.applyAsShort(object));
-            }
-
-            @Override
-            public ToShort<T> orElseGet(ToShort<T> getter) {
-                return object -> delegate.isNull(object)
-                    ? getter.applyAsShort(object)
-                    : mapper.applyAsShort(delegate.applyAsShort(object));
-            }
-
-            @Override
-            public ToShort<T> orElse(Short value) {
-                return object -> delegate.isNull(object)
-                    ? value
-                    : mapper.applyAsShort(delegate.applyAsShort(object));
-            }
-
-            @Override
-            public boolean isNull(T object) {
-                return delegate.isNull(object);
-            }
-
-            @Override
-            public boolean isNotNull(T object) {
-                return delegate.isNotNull(object);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default long hash(T object) {
-        return isNull(object) ? 0 : applyAsShort(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int compare(T first, T second) {
-        if (isNull(first)) {
-            return isNull(second) ? 0 : 1;
-        } else if (isNull(second)) {
-            return -1;
-        } else {
-            return Short.compare(
-                applyAsShort(first),
-                applyAsShort(second)
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <V> ToShortNullable<V> compose(Function<? super V, ? extends T> before) {
-        @SuppressWarnings("unchecked")
-        final Function<V, T> casted = (Function<V, T>) before;
-        return ComposedUtil.composeToShortNullable(casted, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

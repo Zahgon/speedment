@@ -19,24 +19,17 @@ package com.speedment.tool.propertyeditor.editor;
 import com.speedment.tool.config.DbmsProperty;
 import com.speedment.tool.propertyeditor.PropertyEditor;
 import com.speedment.tool.propertyeditor.item.SimpleTextFieldItem;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @author Simon Jonasson
  * @param <T>  the document type
  * @since 3.0.0
  */
-public class UsernamePropertyEditor<T extends DbmsProperty> implements PropertyEditor<T>{
+public class UsernamePropertyEditor<T extends DbmsProperty> implements PropertyEditor<T> {
 
     @Override
     public Stream<Item> fieldsFor(T document) {
-        return Stream.of(new SimpleTextFieldItem(
-                "Username", 
-                document.usernameProperty(), 
-                "The username to use when connecting to the database."
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

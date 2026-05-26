@@ -17,14 +17,11 @@
 package com.speedment.runtime.core.util;
 
 import com.speedment.runtime.core.stream.AutoClosingStream;
-
 import java.util.function.Function;
 import java.util.stream.BaseStream;
 import java.util.stream.Stream;
-
 import static com.speedment.common.invariant.NullUtil.requireNonNullElements;
 import static com.speedment.runtime.core.stream.ComposeRunnableUtil.composedClose;
-
 
 /**
  * Utility methods for making sure composed streams are closed properly.
@@ -33,7 +30,8 @@ import static com.speedment.runtime.core.stream.ComposeRunnableUtil.composedClos
  */
 public final class StreamComposition {
 
-    private StreamComposition() {}
+    private StreamComposition() {
+    }
 
     /**
      * Creates a lazily concatenated Stream whose elements are are all the
@@ -70,17 +68,19 @@ public final class StreamComposition {
      * potentially violate the resulting Stream's AutoClose property.
      */
     @SuppressWarnings("varargs")
-    @SafeVarargs // Creating a Stream of an array is safe.
+    // Creating a Stream of an array is safe.
+    @SafeVarargs
     public static <T> Stream<T> concatAndAutoClose(Stream<T>... streams) {
-        requireNonNullElements(streams);
-        return configureAutoCloseStream(AutoClosingStream.of(Stream.of(streams).flatMap(Function.identity())), streams);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("varargs")
-    @SafeVarargs // Creating a Stream of an array is safe.
+    // Creating a Stream of an array is safe.
+    @SafeVarargs
     private static <T extends BaseStream<?, ?>> T configureAutoCloseStream(T concatStream, T... streams) {
         @SuppressWarnings("rawtypes")
-        final boolean parallel = Stream.of(streams).anyMatch(BaseStream::isParallel); // T:::isParallel gives IDE warning
+        final boolean // T:::isParallel gives IDE warning
+        parallel = Stream.of(streams).anyMatch(BaseStream::isParallel);
         if (parallel) {
             concatStream.parallel();
         }
@@ -108,10 +108,9 @@ public final class StreamComposition {
      * @return the concatenation of the input streams
      */
     @SuppressWarnings("varargs")
-    @SafeVarargs // Creating a Stream of an array is safe.
+    // Creating a Stream of an array is safe.
+    @SafeVarargs
     public static <T> Stream<T> concat(Stream<T>... streams) {
-        requireNonNullElements(streams);
-        return Stream.of(streams).flatMap(Function.identity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -31,7 +31,6 @@ import com.speedment.runtime.config.Schema;
 import com.speedment.runtime.config.Table;
 import com.speedment.runtime.config.trait.HasMainInterface;
 import com.speedment.runtime.config.trait.HasName;
-
 import java.util.stream.Stream;
 
 /**
@@ -113,8 +112,7 @@ public interface CodeGenerationComponent {
      * @param <T>    the generated type (Class, Interface, Enum, etc)
      * @return       the decorator builder
      */
-    <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>>
-    DecoratorBuilder<T> decorate(TranslatorKey<DOC, T> key);
+    <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> DecoratorBuilder<T> decorate(TranslatorKey<DOC, T> key);
 
     /**
      * Puts a new {@code TranslatorConstructor} for the given class/key pair. If
@@ -128,9 +126,8 @@ public interface CodeGenerationComponent {
      * @param constructor  to use when producing Translators of the specified
      *                     type
      */
-    default <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void 
-    put(Class<DOC> docType, TranslatorKey<DOC, T> tKey, TranslatorConstructor<DOC, T> constructor) {
-        put(docType, tKey.getTranslatedType(), tKey.getKey(), constructor);
+    default <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void put(Class<DOC> docType, TranslatorKey<DOC, T> tKey, TranslatorConstructor<DOC, T> constructor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,8 +143,7 @@ public interface CodeGenerationComponent {
      * @param constructor  to use when producing Translators of the specified
      *                     type
      */
-    <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void 
-    put(Class<DOC> docType, Class<T> modelType, String key, TranslatorConstructor<DOC, T> constructor);
+    <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void put(Class<DOC> docType, Class<T> modelType, String key, TranslatorConstructor<DOC, T> constructor);
 
     /**
      * Adds a new {@code TranslatorDecorator} for the given class/key pair.
@@ -158,9 +154,8 @@ public interface CodeGenerationComponent {
      * @param tKey       translatorKey to use
      * @param decorator  the new decorator
      */
-    default <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void 
-    add(Class<DOC> docType, TranslatorKey<DOC, T> tKey, TranslatorDecorator<DOC, T> decorator) {
-        add(docType, tKey.getTranslatedType(), tKey.getKey(), decorator);
+    default <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void add(Class<DOC> docType, TranslatorKey<DOC, T> tKey, TranslatorDecorator<DOC, T> decorator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,8 +168,7 @@ public interface CodeGenerationComponent {
      * @param key        key to use
      * @param decorator  the new decorator
      */
-    <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void 
-    add(Class<DOC> docType, Class<T> modelType, String key, TranslatorDecorator<DOC, T> decorator);
+    <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void add(Class<DOC> docType, Class<T> modelType, String key, TranslatorDecorator<DOC, T> decorator);
 
     /**
      * Removes the {@code TranslatorConstructor} for the given class/key pair.
@@ -184,9 +178,8 @@ public interface CodeGenerationComponent {
      * @param docType  class of the Document
      * @param tKey   translatorKey to use
      */
-    default <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void 
-    remove(Class<DOC> docType, TranslatorKey<DOC, T> tKey) {
-        remove(docType, tKey.getKey());
+    default <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void remove(Class<DOC> docType, TranslatorKey<DOC, T> tKey) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,21 +190,19 @@ public interface CodeGenerationComponent {
      * @param docType  class of the Document
      * @param key      key to use
      */
-    <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void 
-    remove(Class<DOC> docType, String key);
-    
-     /**
+    <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> void remove(Class<DOC> docType, String key);
+
+    /**
      * Returns a Stream of newly created {@code Translator Translators} for the
      * given Document. The translators are all created regardless of its
      * registered key.
      *
      * @param <DOC>     Document type
      * @param document  to use when making translators
-     * @return          a Stream of newly created {@code Translator Translators} 
+     * @return          a Stream of newly created {@code Translator Translators}
      *                  for the given Document
      */
-    <DOC extends HasName & HasMainInterface> Stream<? extends Translator<DOC, ?>> 
-    translators(DOC document);
+    <DOC extends HasName & HasMainInterface> Stream<? extends Translator<DOC, ?>> translators(DOC document);
 
     /**
      * Returns a Stream of newly created {@code Translator Translators} for the
@@ -222,13 +213,11 @@ public interface CodeGenerationComponent {
      * @param <T>       codegen model type
      * @param document  to use when making translators
      * @param key       the key
-     * @return          a Stream of newly created {@code Translator Translators} 
+     * @return          a Stream of newly created {@code Translator Translators}
      *                  for the given Document
-     *
      */
-    default <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> Translator<DOC, T>
-    findTranslator(DOC document, TranslatorKey<DOC, T> key) {
-        return CodeGenerationComponent.this.findTranslator(document, key.getTranslatedType(), key.getKey());
+    default <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> Translator<DOC, T> findTranslator(DOC document, TranslatorKey<DOC, T> key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,15 +230,14 @@ public interface CodeGenerationComponent {
      * @param document   to use when making translators
      * @param modelType  type to indicate return type variables
      * @param key        the key
-     * @return           the newly created {@code Translator Translators} for the 
+     * @return           the newly created {@code Translator Translators} for the
      *                   given Document
      */
-    <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> Translator<DOC, T> 
-    findTranslator(DOC document, Class<T> modelType, String key);
-    
+    <DOC extends HasName & HasMainInterface, T extends ClassOrInterface<T>> Translator<DOC, T> findTranslator(DOC document, Class<T> modelType, String key);
+
     /**
      * Returns a stream over the currently installed translator keys.
-     * 
+     *
      * @return  stream of translator keys
      */
     Stream<String> translatorKeys();

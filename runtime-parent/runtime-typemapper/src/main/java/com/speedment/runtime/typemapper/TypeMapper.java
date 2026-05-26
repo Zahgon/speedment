@@ -16,14 +16,11 @@
  */
 package com.speedment.runtime.typemapper;
 
-
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.internal.IdentityTypeMapper;
 import com.speedment.runtime.typemapper.primitive.PrimitiveTypeMapper;
-
 import java.lang.reflect.Type;
 import java.util.Comparator;
-
 import static java.util.Comparator.comparing;
 
 /**
@@ -46,6 +43,7 @@ public interface TypeMapper<DB_TYPE, JAVA_TYPE> {
      * @since  3.0.10
      */
     enum Category {
+
         BYTE,
         SHORT,
         INT,
@@ -70,7 +68,7 @@ public interface TypeMapper<DB_TYPE, JAVA_TYPE> {
      *         interface
      */
     static Comparator<TypeMapper<?, ?>> standardComparator() {
-      return comparing(TypeMapper::getLabel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,7 +81,7 @@ public interface TypeMapper<DB_TYPE, JAVA_TYPE> {
     /**
      * Returns a type describing the resulting java type when this mapper is
      * applied to a database result.
-     * 
+     *
      * @param column    the column that is being mapped
      * @return          the resulting java type
      */
@@ -97,36 +95,11 @@ public interface TypeMapper<DB_TYPE, JAVA_TYPE> {
      * @return        the category
      */
     default Category getJavaTypeCategory(Column column) {
-        final Type type       = getJavaType(column);
-        final String typeName = type.getTypeName();
-
-        switch (typeName) {
-            case "byte"    : return Category.BYTE;
-            case "short"   : return Category.SHORT;
-            case "int"     : return Category.INT;
-            case "long"    : return Category.LONG;
-            case "double"  : return Category.DOUBLE;
-            case "float"   : return Category.FLOAT;
-            case "boolean" : return Category.BOOLEAN;
-            case "char"    : return Category.CHAR;
-            case "java.lang.String" : return Category.STRING;
-            default :
-                Category x = mapToDefault(type);
-                if (x != null) return x;
-        }
-        return Category.REFERENCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default Category mapToDefault(Type type) {
-        if (type instanceof Class<?>) {
-            final Class<?> clazz = (Class<?>) type;
-            if (Enum.class.isAssignableFrom(clazz)) {
-                return Category.ENUM;
-            } else if (Comparable.class.isAssignableFrom(clazz)) {
-                return Category.COMPARABLE;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,8 +119,8 @@ public interface TypeMapper<DB_TYPE, JAVA_TYPE> {
      * @return       the converted value
      */
     DB_TYPE toDatabaseType(JAVA_TYPE value);
-   
-     /**
+
+    /**
      * Indicates how the ordering of mapped vs un-mapped types relate to each
      * other.
      *
@@ -155,13 +128,14 @@ public interface TypeMapper<DB_TYPE, JAVA_TYPE> {
      * @since  3.0.11
      */
     enum Ordering {
+
         /**
          * Objects of the DB_TYPE type and objects of the the JAVA_TYPE have the
          * same order. I.e. ordering is retained for mapped/un-mapped objects in
          * both directions of mapping.
          */
         RETAIN,
-         /**
+        /**
          * Objects of the DB_TYPE type and objects of the the JAVA_TYPE have the
          * inverted order. I.e. ordering is reversed for mapped/un-mapped objects in
          * both directions of mapping.
@@ -176,8 +150,7 @@ public interface TypeMapper<DB_TYPE, JAVA_TYPE> {
         UNSPECIFIED
     }
 
-    
-     /**
+    /**
      * Returns how the {@link Ordering} of mapped and un-mapped types relate
      * to each other.
      * <p>
@@ -195,8 +168,7 @@ public interface TypeMapper<DB_TYPE, JAVA_TYPE> {
      * @see Ordering#UNSPECIFIED
      */
     default Ordering getOrdering() {
-        // Defensively assume an unspecified order.
-        return Ordering.UNSPECIFIED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -205,7 +177,7 @@ public interface TypeMapper<DB_TYPE, JAVA_TYPE> {
      * @return if type mapper is usable in Speedment tool
      */
     default boolean isToolApplicable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,7 +190,7 @@ public interface TypeMapper<DB_TYPE, JAVA_TYPE> {
      * @return if this TypeMapper is an <em>identity</em> TypeMapper
      */
     default boolean isIdentity() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,9 +200,9 @@ public interface TypeMapper<DB_TYPE, JAVA_TYPE> {
      * @return     an identity type mapper
      */
     static <T> TypeMapper<T, T> identity() {
-        return IdentityTypeMapper.shared();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns an primitive type mapper.
      *
@@ -238,6 +210,6 @@ public interface TypeMapper<DB_TYPE, JAVA_TYPE> {
      * @return     an primitive type mapper
      */
     static <T> TypeMapper<T, T> primitive() {
-        return new PrimitiveTypeMapper<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,28 +21,18 @@ import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.internal.java.view.trait.HasCodeView;
 import com.speedment.common.codegen.internal.java.view.trait.HasModifiersView;
 import com.speedment.common.codegen.model.Initializer;
-
 import java.util.Optional;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * Transforms from an {@link Initializer} to java code.
- * 
+ *
  * @author Emil Forslund
  */
-public final class InitalizerView implements Transform<Initializer, String>,
-        HasModifiersView<Initializer>,
-        HasCodeView<Initializer> {
+public final class InitalizerView implements Transform<Initializer, String>, HasModifiersView<Initializer>, HasCodeView<Initializer> {
 
     @Override
     public Optional<String> transform(Generator gen, Initializer model) {
-        requireNonNull(gen);
-        requireNonNull(model);
-        
-        return Optional.of(
-            renderModifiers(gen, model) +
-            renderCode(gen, model)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

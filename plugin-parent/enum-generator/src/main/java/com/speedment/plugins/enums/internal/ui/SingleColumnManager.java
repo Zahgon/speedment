@@ -29,125 +29,109 @@ import com.speedment.runtime.core.stream.parallel.ParallelStrategy;
 import com.speedment.runtime.field.Field;
 import com.speedment.runtime.field.StringField;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.util.stream.Stream;
-
 import static java.util.Objects.requireNonNull;
 
 final class SingleColumnManager implements Manager<String> {
 
     private final StreamSupplierComponent streamSupplierComponent;
+
     private final StringField<String, String> field;
+
     private final TableIdentifier<String> tableId;
 
-    SingleColumnManager(
-        final StreamSupplierComponent streamSupplierComponent,
-        @Config(name="temp.dbms", value="") final String dbms,
-        @Config(name="temp.schema", value="") final String schema,
-        @Config(name="temp.table", value="") final String table,
-        @Config(name="temp.column", value="") final String column
-    ) {
+    SingleColumnManager(final StreamSupplierComponent streamSupplierComponent, @Config(name = "temp.dbms", value = "") final String dbms, @Config(name = "temp.schema", value = "") final String schema, @Config(name = "temp.table", value = "") final String table, @Config(name = "temp.column", value = "") final String column) {
         this.streamSupplierComponent = requireNonNull(streamSupplierComponent);
         requireNonNull(dbms);
         requireNonNull(schema);
         requireNonNull(table);
         requireNonNull(column);
         this.tableId = TableIdentifier.of(dbms, schema, table);
-        this.field   = StringField.create(
-            new TempColumnIdentifier(dbms, schema, table, column),
-            e -> e, (e, s) -> {},
-            TypeMapper.identity(),
-            false
-        );
+        this.field = StringField.create(new TempColumnIdentifier(dbms, schema, table, column), e -> e, (e, s) -> {
+        }, TypeMapper.identity(), false);
     }
 
     @ExecuteBefore(State.INITIALIZED)
     public void configureManagerComponent(@WithState(State.INITIALIZED) ManagerComponent managerComponent) {
-        managerComponent.put(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TableIdentifier<String> getTableIdentifier() {
-        return tableId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<String> getEntityClass() {
-        return String.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Field<String>> fields() {
-        return SingletonStream.of(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Field<String>> primaryKeyFields() {
-        return SingletonStream.of(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<String> stream() {
-        return streamSupplierComponent.stream(
-            getTableIdentifier(),
-            ParallelStrategy.computeIntensityDefault()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String create() {
-        throw newUnsupportedOperationExceptionReadOnly();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String persist(String entity) {
-        throw newUnsupportedOperationExceptionReadOnly();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Persister<String> persister() {
-        throw newUnsupportedOperationExceptionReadOnly();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Persister<String> persister(HasLabelSet<String> fields) {
-        throw newUnsupportedOperationExceptionReadOnly();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String update(String entity) {
-        throw newUnsupportedOperationExceptionReadOnly();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Updater<String> updater() {
-        throw newUnsupportedOperationExceptionReadOnly();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Updater<String> updater(HasLabelSet<String> fields) {
-        throw newUnsupportedOperationExceptionReadOnly();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String remove(String entity) {
-        throw newUnsupportedOperationExceptionReadOnly();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Remover<String> remover() {
-        throw newUnsupportedOperationExceptionReadOnly();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getClass().getSimpleName() + "{tableId: " +
-            tableId.toString()
-            + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static UnsupportedOperationException newUnsupportedOperationExceptionReadOnly() {
         return new UnsupportedOperationException("This manager is read-only.");
     }
-
 }

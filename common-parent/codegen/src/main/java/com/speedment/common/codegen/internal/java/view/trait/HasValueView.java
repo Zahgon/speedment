@@ -19,30 +19,26 @@ package com.speedment.common.codegen.internal.java.view.trait;
 import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.trait.HasValue;
-
 import static com.speedment.common.codegen.util.Formatting.ifelse;
 
 /**
- * A trait with the functionality to render models with the trait 
+ * A trait with the functionality to render models with the trait
  * {@link HasValue}.
- * 
+ *
  * @author     Emil Forslund
  * @param <M>  The model type
  * @see        Transform
  */
 public interface HasValueView<M extends HasValue<M>> extends Transform<M, String> {
-    
+
     /**
      * Render the value of the model if it exists, else an empty string.
-     * 
+     *
      * @param gen    the generator
      * @param model  the model
      * @return       the generated code
      */
     default String renderValue(Generator gen, M model) {
-        return ifelse(model.getValue(), 
-			v -> " = " + gen.on(v).orElse(""), 
-            ""
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

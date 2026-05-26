@@ -23,23 +23,16 @@ import com.speedment.runtime.core.internal.stream.builder.pipeline.ReferencePipe
 import java.util.function.IntFunction;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 @FunctionalInterface
 public interface ToArrayGeneratorTerminator<ENTITY> extends ReferenceTerminator {
 
-    <T, A> A[] apply(
-        SqlStreamOptimizerInfo<ENTITY> info,
-        SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        ReferencePipeline<T> pipeline,
-        IntFunction<A[]> generator
-    );
+    <T, A> A[] apply(SqlStreamOptimizerInfo<ENTITY> info, SqlStreamTerminator<ENTITY> sqlStreamTerminator, ReferencePipeline<T> pipeline, IntFunction<A[]> generator);
 
     @SuppressWarnings("unchecked")
     static <ENTITY> ToArrayGeneratorTerminator<ENTITY> defaultTerminator() {
-        return (ToArrayGeneratorTerminator<ENTITY>) DEFAULT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

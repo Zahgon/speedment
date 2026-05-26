@@ -33,137 +33,87 @@ import static com.speedment.runtime.field.util.PredicateOperandUtil.getSecondOpe
 public class PostgresSpeedmentPredicateView extends AbstractFieldPredicateView implements FieldPredicateView {
 
     private static final String BYTEA_CAST = "::bytea";
+
     private static final String AND = " AND ";
 
     // Info from:
     // http://stackoverflow.com/questions/23320945/postgresql-select-if-string-contains
-    // We cannot use collation for PostgreSQL. See https://github.com/speedment/speedment/issues/401    
+    // We cannot use collation for PostgreSQL. See https://github.com/speedment/speedment/issues/401
     @Override
     protected SqlPredicateFragment equalIgnoreCaseHelper(String cn, FieldPredicate<?> model, boolean negated) {
-        return of("(LOWER(" + cn + ") = LOWER(?))", negated).add(getFirstOperandAsRaw(model));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected SqlPredicateFragment startsWithHelper(String cn, FieldPredicate<?> model, boolean negated) {
-        return of("(" + cn + " LIKE ? || '%')", negated).add(getFirstOperandAsRaw(model));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected SqlPredicateFragment startsWithIgnoreCaseHelper(String cn, FieldPredicate<?> model, boolean negated) {
-        return of("(" + cn + " ILIKE ? || '%')", negated).add(getFirstOperandAsRaw(model));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected SqlPredicateFragment endsWithHelper(String cn, FieldPredicate<?> model, boolean negated) {
-        return of("(" + cn + " LIKE '%' || ?)", negated).add(getFirstOperandAsRaw(model));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected SqlPredicateFragment endsWithIgnoreCaseHelper(String cn, FieldPredicate<?> model, boolean negated) {
-        return of("(" + cn + " ILIKE '%' || ?)", negated).add(getFirstOperandAsRaw(model));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected SqlPredicateFragment containsHelper(String cn, FieldPredicate<?> model, boolean negated) {
-        return of("(" + cn + " LIKE '%' || ? || '%')", negated).add(getFirstOperandAsRaw(model));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected SqlPredicateFragment containsIgnoreCaseHelper(String cn, FieldPredicate<?> model, boolean negated) {
-        return of("(" + cn + " ILIKE '%' || ? || '%')", negated).add(getFirstOperandAsRaw(model));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // PostgreSQL will use case sensitive string comparison by default for most operations
     // However, <, <=, > and >= is case insensitive and must be handled separately
     // Because of this, the operations 'in', 'notIn', 'equal' and 'notEqual' are not overridden
     //
-    
     @Override
-    protected SqlPredicateFragment lessOrEqual(
-        final String cn,
-        final Class<?> dbType,
-        final FieldPredicate<?> model
-    ) {
-        if (dbType.equals(String.class)) { // Override string behaviour
-            return of(lessOrEqualString(cn)).add(getFirstOperandAsRaw(model));
-        } else {
-            return super.lessOrEqual(cn, dbType, model);
-        }
+    protected SqlPredicateFragment lessOrEqual(final String cn, final Class<?> dbType, final FieldPredicate<?> model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected SqlPredicateFragment lessThan(
-        final String cn,
-        final Class<?> dbType,
-        final FieldPredicate<?> model
-    ) {
-        if (dbType.equals(String.class)) { // Override string behaviour
-            return of(lessThanString(cn)).add(getFirstOperandAsRaw(model));
-        } else {
-            return super.lessThan(cn, dbType, model);
-        }
+    protected SqlPredicateFragment lessThan(final String cn, final Class<?> dbType, final FieldPredicate<?> model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected SqlPredicateFragment greaterOrEqual(
-        final String cn,
-        final Class<?> dbType,
-        final FieldPredicate<?> model
-    ) {
-        if (dbType.equals(String.class)) { // Override string behaviour
-            return of(greaterOrEqualString(cn)).add(getFirstOperandAsRaw(model));
-        } else {
-            return super.greaterOrEqual(cn, dbType, model);
-        }
+    protected SqlPredicateFragment greaterOrEqual(final String cn, final Class<?> dbType, final FieldPredicate<?> model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected SqlPredicateFragment greaterThan(
-        final String cn, Class<?> dbType,
-        final FieldPredicate<?> model
-    ) {
-        if (dbType.equals(String.class)) { // Override string behaviour
-            return of(greaterThanString(cn)).add(getFirstOperandAsRaw(model));
-        } else {
-            return super.greaterThan(cn, dbType, model);
-        }
+    protected SqlPredicateFragment greaterThan(final String cn, Class<?> dbType, final FieldPredicate<?> model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected SqlPredicateFragment between(
-        final String cn, Class<?> dbType,
-        final FieldPredicate<?> model
-    ) {
-        if (dbType.equals(String.class)) {
-            return betweenStringHelper(cn, model, false);
-        } else {
-            return super.between(cn, dbType, model);
-        }
+    protected SqlPredicateFragment between(final String cn, Class<?> dbType, final FieldPredicate<?> model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected SqlPredicateFragment notBetween(
-        final String cn, Class<?> dbType,
-        final FieldPredicate<?> model
-    ) {
-        if (dbType.equals(String.class)) {
-            return betweenStringHelper(cn, model, true);
-        } else {
-            return super.notBetween(cn, dbType, model);
-        }
+    protected SqlPredicateFragment notBetween(final String cn, Class<?> dbType, final FieldPredicate<?> model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-//    ////////////////////////////////////////////////////////////////////////////
-//    //                          Private Helper Methods                        //
-//    ////////////////////////////////////////////////////////////////////////////
-
-    private SqlPredicateFragment betweenStringHelper(
-        final String cn,
-        final FieldPredicate<?> model,
-        final boolean negated
-    ) {
+    //    ////////////////////////////////////////////////////////////////////////////
+    //    //                          Private Helper Methods                        //
+    //    ////////////////////////////////////////////////////////////////////////////
+    private SqlPredicateFragment betweenStringHelper(final String cn, final FieldPredicate<?> model, final boolean negated) {
         final Inclusion inclusion = getInclusionOperand(model);
-        switch (inclusion) {
+        switch(inclusion) {
             case START_EXCLUSIVE_END_EXCLUSIVE:
                 return predicate(model, negated, greaterThanString(cn), lessThanString(cn));
             case START_INCLUSIVE_END_EXCLUSIVE:
@@ -177,10 +127,7 @@ public class PostgresSpeedmentPredicateView extends AbstractFieldPredicateView i
     }
 
     private SqlPredicateFragment predicate(FieldPredicate<?> model, boolean negated, String s, String s2) {
-        return of(
-            "(" + s + AND + s2 + ")",
-            negated
-        ).add(getFirstOperandAsRaw(model)).add(getSecondOperand(model));
+        return of("(" + s + AND + s2 + ")", negated).add(getFirstOperandAsRaw(model)).add(getSecondOperand(model));
     }
 
     private String lessOrEqualString(String cn) {
@@ -202,5 +149,4 @@ public class PostgresSpeedmentPredicateView extends AbstractFieldPredicateView i
     private String compare(String cn, String operator) {
         return "(" + cn + BYTEA_CAST + " " + operator + BYTEA_CAST + ")";
     }
-
 }

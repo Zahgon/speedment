@@ -17,47 +17,37 @@
 package com.speedment.generator.core.util;
 
 import com.speedment.generator.core.internal.util.InternalHashUtil;
-
 import java.nio.file.Path;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * A utility method for creating and comparing hashes of files.
- * 
+ *
  * @author  Emil Forslund
  * @since   3.0.0
  */
 public final class HashUtil {
 
-    private HashUtil() {}
+    private HashUtil() {
+    }
 
     public static boolean compare(Path contentPath, Path checksumPath) {
-        requireNonNull(contentPath);
-        requireNonNull(checksumPath);
-        return InternalHashUtil.compare(contentPath, checksumPath);
-    }
-    
-    public static boolean compare(Path path, String checksum) {
-        requireNonNull(path);
-        requireNonNull(checksum);
-        return InternalHashUtil.compare(path, checksum);
-    }
-    
-    public static boolean compare(String content, String checksum) {
-        requireNonNull(content);
-        requireNonNull(checksum);
-        return InternalHashUtil.compare(content, checksum);
-    }
-    
-    public static String md5(Path path) {
-        requireNonNull(path);
-        return InternalHashUtil.md5(path);
-    }
-    
-    public static String md5(String content) {
-        requireNonNull(content);
-        return InternalHashUtil.md5(content);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
+    public static boolean compare(Path path, String checksum) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static boolean compare(String content, String checksum) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static String md5(Path path) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static String md5(String content) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

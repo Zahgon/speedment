@@ -25,43 +25,25 @@ import com.speedment.tool.propertyeditor.PropertyEditor;
 import com.speedment.tool.propertyeditor.item.DefaultTextAreaItem;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.StringBinding;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @param <T>  the document type
- * 
+ *
  * @author  Simon Jonassons
  * @since   3.0.0
  */
 public class ConnectionUrlPropertyEditor<T extends DbmsProperty> implements PropertyEditor<T> {
 
-    public @Inject Injector injector;
-    
+    @Inject
+    public Injector injector;
+
     @Override
     public Stream<Item> fieldsFor(T document) {
-        final DbmsHandlerComponent dbmsHandler = injector.getOrThrow(DbmsHandlerComponent.class);
-        
-        return Stream.of(
-            new DefaultTextAreaItem(
-                "Connection URL", 
-                defaultConnectionUrlProperty(document, dbmsHandler), 
-                document.connectionUrlProperty(), 
-                "The connection URL that should be used when establishing " +
-                "connection with the database. If this is set to Auto, the " +
-                "DbmsType will generate one."
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     protected StringBinding defaultConnectionUrlProperty(T document, DbmsHandlerComponent dbmsHandlerComponent) {
-        return Bindings.createStringBinding(() -> 
-            DatabaseUtil.findDbmsType(dbmsHandlerComponent, document).getConnectionUrlGenerator().from(document), 
-                document.typeNameProperty(),
-                document.ipAddressProperty(),
-                document.portProperty(),
-                document.usernameProperty()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

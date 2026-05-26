@@ -25,9 +25,9 @@ import java.util.function.BiConsumer;
  * {@link BiConsumer} for {@code long}.  Unlike most other functional interfaces,
  * {@code LongBiConsumer} is expected to operate via side-effects.
  *
- * <p>This is a functional interface whose functional method is 
+ * <p>This is a functional interface whose functional method is
  * {@link #accept(long, long)}.
- * 
+ *
  * @author Per Minborg
  * @since  1.0.1
  */
@@ -36,27 +36,26 @@ public interface LongBiConsumer {
 
     /**
      * Performs this operation on the given argument.
-     * 
+     *
      * @param first   the first input argument
      * @param second  the second input argument
      */
     void accept(long first, long second);
 
     /**
-     * Returns a composed {@code LongBiConsumer} that performs, in sequence, 
-     * this operation followed by the {@code after} operation. If performing 
+     * Returns a composed {@code LongBiConsumer} that performs, in sequence,
+     * this operation followed by the {@code after} operation. If performing
      * either operation throws an exception, it is relayed to the caller of the
      * composed operation.  If performing this operation throws an exception,
      * the {@code after} operation will not be performed.
      *
      * @param after  the operation to perform after this operation
-     * @return       a composed {@code LongBiConsumer} that performs in sequence 
+     * @return       a composed {@code LongBiConsumer} that performs in sequence
      *               this operation followed by the {@code after} operation
-     * 
+     *
      * @throws NullPointerException  if {@code after} is null
      */
     default LongBiConsumer andThen(LongBiConsumer after) {
-        Objects.requireNonNull(after);
-        return (long a, long b) -> { accept(a, b); after.accept(a, b); };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,106 +23,92 @@ import com.speedment.runtime.field.method.ReferenceGetter;
 import com.speedment.runtime.field.method.ReferenceSetter;
 import com.speedment.runtime.field.predicate.FieldPredicate;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * @param <ENTITY> the entity type
  * @param <D>      the database type
  * @param <V>      the field value type
- * 
+ *
  * @author  Per Minborg
  * @author  Emil Forslund
  * @since   2.2.0
  */
-public final class ReferenceFieldImpl<ENTITY, D, V> 
-implements ReferenceField<ENTITY, D, V> {
+public final class ReferenceFieldImpl<ENTITY, D, V> implements ReferenceField<ENTITY, D, V> {
 
     private final ColumnIdentifier<ENTITY> identifier;
+
     private final ReferenceGetter<ENTITY, V> getter;
+
     private final ReferenceSetter<ENTITY, V> setter;
+
     private final TypeMapper<D, V> typeMapper;
+
     private final boolean unique;
+
     private final String tableAlias;
 
-    public ReferenceFieldImpl(
-        final ColumnIdentifier<ENTITY> identifier,
-        final ReferenceGetter<ENTITY, V> getter,
-        final ReferenceSetter<ENTITY, V> setter,
-        final TypeMapper<D, V> typeMapper,
-        final boolean unique
-    ) {
+    public ReferenceFieldImpl(final ColumnIdentifier<ENTITY> identifier, final ReferenceGetter<ENTITY, V> getter, final ReferenceSetter<ENTITY, V> setter, final TypeMapper<D, V> typeMapper, final boolean unique) {
         this.identifier = requireNonNull(identifier);
-        this.getter     = requireNonNull(getter);
-        this.setter     = requireNonNull(setter);
+        this.getter = requireNonNull(getter);
+        this.setter = requireNonNull(setter);
         this.typeMapper = requireNonNull(typeMapper);
-        this.unique     = unique;
+        this.unique = unique;
         this.tableAlias = identifier.getTableId();
     }
 
-    public ReferenceFieldImpl(
-        final ColumnIdentifier<ENTITY> identifier,
-        final ReferenceGetter<ENTITY, V> getter,
-        final ReferenceSetter<ENTITY, V> setter,
-        final TypeMapper<D, V> typeMapper,
-        final boolean unique,
-        final String tableAlias
-    ) {
+    public ReferenceFieldImpl(final ColumnIdentifier<ENTITY> identifier, final ReferenceGetter<ENTITY, V> getter, final ReferenceSetter<ENTITY, V> setter, final TypeMapper<D, V> typeMapper, final boolean unique, final String tableAlias) {
         this.identifier = requireNonNull(identifier);
-        this.getter     = requireNonNull(getter);
-        this.setter     = requireNonNull(setter);
+        this.getter = requireNonNull(getter);
+        this.setter = requireNonNull(setter);
         this.typeMapper = requireNonNull(typeMapper);
-        this.unique     = unique;
+        this.unique = unique;
         this.tableAlias = requireNonNull(tableAlias);
     }
-
 
     ////////////////////////////////////////////////////////////////////////////
     //                                Getters                                 //
     ////////////////////////////////////////////////////////////////////////////
-
     @Override
     public ColumnIdentifier<ENTITY> identifier() {
-        return identifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReferenceSetter<ENTITY, V> setter() {
-        return setter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReferenceGetter<ENTITY, V> getter() {
-        return getter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TypeMapper<D, V> typeMapper() {
-        return typeMapper;
-    }
-    
-    @Override
-    public boolean isUnique() {
-        return unique;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
+    @Override
+    public boolean isUnique() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public String tableAlias() {
-        return tableAlias;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReferenceField<ENTITY, D, V> tableAlias(String tableAlias) {
-        return new ReferenceFieldImpl<>(identifier, getter, setter, typeMapper, unique, tableAlias);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////
     //                               Operators                                //
     ////////////////////////////////////////////////////////////////////////////
-
     @Override
     public FieldPredicate<ENTITY> isNull() {
-        return new ReferenceIsNullPredicate<>(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

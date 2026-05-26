@@ -19,25 +19,18 @@ package com.speedment.common.codegen.internal.java.view.value;
 import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.value.EnumValue;
-
 import java.util.Optional;
-
 import static com.speedment.common.codegen.internal.util.NullUtil.requireNonNulls;
 
 /**
  * Transforms from an {@link EnumValue} to java code.
- * 
+ *
  * @author Emil Forslund
  */
 public final class EnumValueView implements Transform<EnumValue, String> {
 
-	@Override
-	public Optional<String> transform(Generator gen, EnumValue model) {
-        requireNonNulls(gen, model);
-        
-		return Optional.of(
-			gen.on(model.getType()).orElse("") + "." +
-			model.getValue()
-		);
-	}
+    @Override
+    public Optional<String> transform(Generator gen, EnumValue model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

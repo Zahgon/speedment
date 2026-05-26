@@ -16,44 +16,35 @@
  */
 package com.speedment.runtime.config.mutator;
 
-
 import com.speedment.runtime.config.ForeignKeyColumn;
 import com.speedment.runtime.config.ForeignKeyColumnUtil;
 import com.speedment.runtime.config.mutator.trait.HasNameMutator;
 import com.speedment.runtime.config.mutator.trait.HasOrdinalPositionMutator;
-
 import com.speedment.runtime.config.mutator.trait.HasIdMutator;
 
 /**
- *
  * @author       Per Minborg
  * @param <DOC>  document type
  */
-
-public class ForeignKeyColumnMutator<DOC extends ForeignKeyColumn> extends DocumentMutatorImpl<DOC> implements 
-        HasIdMutator<DOC>,    
-        HasNameMutator<DOC>, 
-        HasOrdinalPositionMutator<DOC> {
+public class ForeignKeyColumnMutator<DOC extends ForeignKeyColumn> extends DocumentMutatorImpl<DOC> implements HasIdMutator<DOC>, HasNameMutator<DOC>, HasOrdinalPositionMutator<DOC> {
 
     public ForeignKeyColumnMutator(DOC foreignKeyColumn) {
         super(foreignKeyColumn);
     }
-    
+
     public void setForeignTableName(String foreignTableName) {
-        put(ForeignKeyColumnUtil.FOREIGN_TABLE_NAME, foreignTableName);
-    }
-    
-    public void setForeignColumnName(String foreignColumnName) {
-        put(ForeignKeyColumnUtil.FOREIGN_COLUMN_NAME, foreignColumnName);
-    }
-    
-    public void setForeignDatabaseName(String foreignDatabaseName){
-    	put(ForeignKeyColumnUtil.FOREIGN_DATABASE_NAME, foreignDatabaseName);
-    }
-    
-    public void setForeignSchemaName(String foreignSchemaName) {
-    	put(ForeignKeyColumnUtil.FOREIGN_SCHEMA_NAME, foreignSchemaName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    
+    public void setForeignColumnName(String foreignColumnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setForeignDatabaseName(String foreignDatabaseName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setForeignSchemaName(String foreignSchemaName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

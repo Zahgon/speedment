@@ -23,23 +23,16 @@ import com.speedment.runtime.core.internal.stream.builder.pipeline.ReferencePipe
 import java.util.stream.Collector;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 @FunctionalInterface
 public interface CollectTerminator<ENTITY> extends ReferenceTerminator {
 
-    <T, R, A> R apply(
-        SqlStreamOptimizerInfo<ENTITY> info,
-        SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        ReferencePipeline<T> pipeline,
-        Collector<? super T, A, R> collector
-    );
+    <T, R, A> R apply(SqlStreamOptimizerInfo<ENTITY> info, SqlStreamTerminator<ENTITY> sqlStreamTerminator, ReferencePipeline<T> pipeline, Collector<? super T, A, R> collector);
 
     @SuppressWarnings("unchecked")
     static <ENTITY> CollectTerminator<ENTITY> defaultTerminator() {
-        return (CollectTerminator<ENTITY>) DEFAULT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -17,12 +17,11 @@
 package com.speedment.runtime.config.mutator;
 
 import com.speedment.runtime.config.Document;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * A package private implementation of the {@link DocumentMutator} interface.
- * 
+ *
  * @author       Per Minborg
  * @param <DOC>  the type of the document
  */
@@ -33,14 +32,14 @@ abstract class DocumentMutatorImpl<DOC extends Document> implements DocumentMuta
     protected DocumentMutatorImpl(DOC document) {
         this.document = requireNonNull(document);
     }
-    
+
     @Override
     public final DOC document() {
-        return document;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void put(String key, Object value) {
-        document.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

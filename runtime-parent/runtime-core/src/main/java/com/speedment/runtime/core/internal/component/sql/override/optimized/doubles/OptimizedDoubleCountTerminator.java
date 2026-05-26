@@ -20,41 +20,27 @@ import com.speedment.runtime.core.component.sql.SqlStreamOptimizerInfo;
 import com.speedment.runtime.core.component.sql.override.doubles.DoubleCountTerminator;
 import com.speedment.runtime.core.internal.manager.sql.SqlStreamTerminator;
 import com.speedment.runtime.core.internal.stream.builder.pipeline.DoublePipeline;
-
 import static com.speedment.runtime.core.internal.component.sql.override.optimized.util.CountUtil.countHelper;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 public final class OptimizedDoubleCountTerminator<ENTITY> implements DoubleCountTerminator<ENTITY> {
 
-    private OptimizedDoubleCountTerminator() {}
+    private OptimizedDoubleCountTerminator() {
+    }
 
     @Override
-    public long apply(
-        final SqlStreamOptimizerInfo<ENTITY> info,
-        final SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        final DoublePipeline pipeline
-    ) {
-        requireNonNull(info);
-        requireNonNull(sqlStreamTerminator);
-        requireNonNull(pipeline);
-        return countHelper(
-            info,
-            sqlStreamTerminator,
-            pipeline,
-            () -> DoubleCountTerminator.<ENTITY>defaultTerminator().apply(info, sqlStreamTerminator, pipeline)
-        );
+    public long apply(final SqlStreamOptimizerInfo<ENTITY> info, final SqlStreamTerminator<ENTITY> sqlStreamTerminator, final DoublePipeline pipeline) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final DoubleCountTerminator<?> INSTANCE = new OptimizedDoubleCountTerminator<>();
 
     @SuppressWarnings("unchecked")
     public static <ENTITY> DoubleCountTerminator<ENTITY> create() {
-        return (DoubleCountTerminator<ENTITY>) INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

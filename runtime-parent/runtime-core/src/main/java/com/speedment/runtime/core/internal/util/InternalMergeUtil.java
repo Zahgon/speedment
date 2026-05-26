@@ -20,11 +20,9 @@ import com.speedment.runtime.core.exception.SpeedmentException;
 import com.speedment.runtime.core.manager.Manager;
 import com.speedment.runtime.field.predicate.SpeedmentPredicate;
 import com.speedment.runtime.field.trait.HasComparableOperators;
-
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-
 import static java.util.Collections.emptySet;
 import static java.util.Collections.singletonList;
 import static java.util.Objects.requireNonNull;
@@ -35,66 +33,38 @@ public final class InternalMergeUtil {
 
     private static final int CHUNK_SIZE = 100;
 
-    private InternalMergeUtil() {}
+    private InternalMergeUtil() {
+    }
 
     public static <T> Set<T> merge(Manager<T> manager, Set<T> entities) {
-        return chunks(entities)
-            .stream()
-            .map(subSet -> mergeHelper(manager, subSet))
-            .reduce((a, b) -> { a.addAll(b); return a;})
-            .orElse(emptySet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <T, V extends Comparable<V>> Set<T> mergeHelper(Manager<T> manager, Set<T> entities) {
         requireNonNull(manager);
         requireNonNull(entities);
-
         @SuppressWarnings("unchecked")
-        final List<HasComparableOperators<T, V>> pks = manager.primaryKeyFields()
-            .map(pk -> (HasComparableOperators<T, V>)pk)
-            .collect(Collectors.toList());
-
+        final List<HasComparableOperators<T, V>> pks = manager.primaryKeyFields().map(pk -> (HasComparableOperators<T, V>) pk).collect(Collectors.toList());
         if (pks.size() != 1) {
-            throw new UnsupportedOperationException(
-                "Merge operations are only supported for entities with exactly one primary keys." +
-                " Operation failed because there are " + pks.size() +
-                " primary keys for " + manager.getEntityClass().getSimpleName() + "."
-            );
+            throw new UnsupportedOperationException("Merge operations are only supported for entities with exactly one primary keys." + " Operation failed because there are " + pks.size() + " primary keys for " + manager.getEntityClass().getSimpleName() + ".");
             // Multiple PKs are hard to support because in predicates cannot be composed
             // correctly by .and(). E.g. in (1, 2) and in (3 ,4) is not the same as
             // (1 and 3) or (2 and 4)
         }
-
-        final HasComparableOperators<T, V> co = pks
-            .iterator()
-            .next();
-
+        final HasComparableOperators<T, V> co = pks.iterator().next();
         @SuppressWarnings("unchecked")
-        final SpeedmentPredicate<T> pkPredicate =
-            co.in(entities.stream()
-                .map(pkExtractor(co))
-                .collect(toSet()));
-
-        final Set<V> existingPks = manager.stream()
-            .filter(pkPredicate)
-            .map(pkExtractor(co))
-            .collect(toSet());
-
-        final Set<T> existing = entities.stream()
-            .filter(e -> existingPks.contains(pkExtractor(co).apply(e)))
-            .collect(toCollection(LinkedHashSet::new)); // Retain order
-
-        final Set<T> missing = entities.stream()
-            .filter(e -> !existingPks.contains(pkExtractor(co).apply(e)))
-            .collect(toCollection(LinkedHashSet::new)); // Retain order
-
+        final SpeedmentPredicate<T> pkPredicate = co.in(entities.stream().map(pkExtractor(co)).collect(toSet()));
+        final Set<V> existingPks = manager.stream().filter(pkPredicate).map(pkExtractor(co)).collect(toSet());
+        final Set<T> existing = entities.stream().filter(e -> existingPks.contains(pkExtractor(co).apply(e))).collect(// Retain order
+        toCollection(LinkedHashSet::new));
+        final Set<T> missing = entities.stream().filter(e -> !existingPks.contains(pkExtractor(co).apply(e))).collect(// Retain order
+        toCollection(LinkedHashSet::new));
         System.out.println("entities = " + entities);
         System.out.println("existing = " + existing);
         System.out.println("missing = " + missing);
-
         final List<SpeedmentException> exceptions = new ArrayList<>();
         final Set<T> result = new HashSet<>();
-        for (T entity:existing) {
+        for (T entity : existing) {
             try {
                 final T updated = manager.update(entity);
                 result.add(updated);
@@ -102,7 +72,7 @@ public final class InternalMergeUtil {
                 exceptions.add(ex);
             }
         }
-        for (T entity:missing) {
+        for (T entity : missing) {
             try {
                 final T persisted = manager.persist(entity);
                 result.add(persisted);
@@ -113,9 +83,7 @@ public final class InternalMergeUtil {
         if (!exceptions.isEmpty()) {
             throw new SpeedmentException("Unable to merge because " + exceptions.size() + " operation(s) failed.", exceptions.iterator().next());
         }
-
         return result;
-
     }
 
     @SuppressWarnings("unchecked")
@@ -141,5 +109,4 @@ public final class InternalMergeUtil {
         }
         return result;
     }
-
 }

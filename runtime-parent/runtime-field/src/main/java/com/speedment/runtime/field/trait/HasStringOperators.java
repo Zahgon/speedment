@@ -58,7 +58,7 @@ public interface HasStringOperators<ENTITY> {
      * @see String#compareToIgnoreCase(java.lang.String)
      */
     default SpeedmentPredicate<ENTITY> notEqualIgnoreCase(String value) {
-        return equalIgnoreCase(value).negate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +86,7 @@ public interface HasStringOperators<ENTITY> {
      * @see String#startsWith(java.lang.String)
      */
     default SpeedmentPredicate<ENTITY> notStartsWith(String value) {
-        return startsWith(value).negate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,7 +114,7 @@ public interface HasStringOperators<ENTITY> {
      * @see String#endsWith(java.lang.String)
      */
     default SpeedmentPredicate<ENTITY> notEndsWith(String value) {
-        return endsWith(value).negate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,7 +142,7 @@ public interface HasStringOperators<ENTITY> {
      * @see String#contains(java.lang.CharSequence)
      */
     default SpeedmentPredicate<ENTITY> notContains(String value) {
-        return contains(value).negate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,7 +168,7 @@ public interface HasStringOperators<ENTITY> {
      * @see String#isEmpty()
      */
     default SpeedmentPredicate<ENTITY> isNotEmpty() {
-        return isEmpty().negate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,7 +198,7 @@ public interface HasStringOperators<ENTITY> {
      * @see String#startsWith(java.lang.String)
      */
     default SpeedmentPredicate<ENTITY> notStartsWithIgnoreCase(String value) {
-        return startsWithIgnoreCase(value).negate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,7 +228,7 @@ public interface HasStringOperators<ENTITY> {
      * @see String#startsWith(java.lang.String)
      */
     default SpeedmentPredicate<ENTITY> notEndsWithIgnoreCase(String value) {
-        return endsWithIgnoreCase(value).negate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -258,7 +258,6 @@ public interface HasStringOperators<ENTITY> {
      * @see String#contains(java.lang.CharSequence)
      */
     default SpeedmentPredicate<ENTITY> notContainsIgnoreCase(String value) {
-        return containsIgnoreCase(value).negate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

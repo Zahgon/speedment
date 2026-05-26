@@ -22,33 +22,21 @@ import com.speedment.common.codegen.model.trait.*;
 
 /**
  * A model that represents a method of an interface in code.
- * 
+ *
  * @author  Emil Forslund
  * @see     Interface
  * @since  2.0
  */
-public interface InterfaceMethod
-extends HasParent<Interface, InterfaceMethod>,
-        HasImports<InterfaceMethod>,
-        HasName<InterfaceMethod>,
-        HasThrows<InterfaceMethod>,
-        HasType<InterfaceMethod>,
-        HasGenerics<InterfaceMethod>,
-        HasFields<InterfaceMethod>,
-        HasJavadoc<InterfaceMethod>,
-        HasAnnotationUsage<InterfaceMethod>,
-        HasCode<InterfaceMethod>,
-        InterfaceMethodModifier<InterfaceMethod>,
-        HasCopy<InterfaceMethod> {
+public interface InterfaceMethod extends HasParent<Interface, InterfaceMethod>, HasImports<InterfaceMethod>, HasName<InterfaceMethod>, HasThrows<InterfaceMethod>, HasType<InterfaceMethod>, HasGenerics<InterfaceMethod>, HasFields<InterfaceMethod>, HasJavadoc<InterfaceMethod>, HasAnnotationUsage<InterfaceMethod>, HasCode<InterfaceMethod>, InterfaceMethodModifier<InterfaceMethod>, HasCopy<InterfaceMethod> {
 
     /**
      * Creates a new instance implementing this interface by wrapping an existing
      * {@link Method} in an {@link InterfaceMethodImpl}.
-     * 
+     *
      * @param wrapped  the wrapped method
      * @return         the new instance
      */
     static InterfaceMethod of(Method wrapped) {
-        return new InterfaceMethodImpl(wrapped);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

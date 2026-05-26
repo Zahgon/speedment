@@ -22,7 +22,6 @@ import com.speedment.runtime.field.method.BackwardFinder;
 import com.speedment.runtime.field.method.FindFrom;
 import com.speedment.runtime.field.trait.HasFinder;
 import com.speedment.runtime.field.trait.HasNullableFinder;
-
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Stream;
@@ -142,7 +141,6 @@ public interface Manager<ENTITY> extends PersistenceProvider<ENTITY>, Persistenc
      * </li>
      * </ul>
      *
-     *
      * @return a new stream over all entities in this table in unspecified order
      *
      * @throws SpeedmentException if an error occurs during a Terminal Operation
@@ -187,7 +185,7 @@ public interface Manager<ENTITY> extends PersistenceProvider<ENTITY>, Persistenc
      * (e.g. SQLException)
      */
     default ENTITY persist(ENTITY entity) {
-        return persister().apply(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,7 +213,7 @@ public interface Manager<ENTITY> extends PersistenceProvider<ENTITY>, Persistenc
      * (e.g. SQLException)
      */
     default ENTITY update(ENTITY entity) {
-        return updater().apply(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -232,7 +230,7 @@ public interface Manager<ENTITY> extends PersistenceProvider<ENTITY>, Persistenc
      * (e.g. SQLException)
      */
     default ENTITY remove(ENTITY entity) {
-        return remover().apply(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -267,7 +265,7 @@ public interface Manager<ENTITY> extends PersistenceProvider<ENTITY>, Persistenc
      * have exactly one primary key.
      */
     default ENTITY merge(ENTITY entity) {
-        return merger().apply(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -282,10 +280,8 @@ public interface Manager<ENTITY> extends PersistenceProvider<ENTITY>, Persistenc
      *
      * @see #finderByNullable(HasNullableFinder)
      */
-    default <FK_ENTITY> FindFrom<FK_ENTITY, ENTITY> finderBy(
-        HasFinder<FK_ENTITY, ENTITY> fkField) {
-
-        return fkField.finder(getTableIdentifier(), this::stream);
+    default <FK_ENTITY> FindFrom<FK_ENTITY, ENTITY> finderBy(HasFinder<FK_ENTITY, ENTITY> fkField) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -302,11 +298,8 @@ public interface Manager<ENTITY> extends PersistenceProvider<ENTITY>, Persistenc
      * @return an Entity (if any) that matches the given a foreign key relation
      * (foreign field and entity)
      */
-    default <FK_ENTITY> ENTITY findBy(
-        HasFinder<FK_ENTITY, ENTITY> fkField,
-        FK_ENTITY fkEntity) {
-
-        return finderBy(fkField).apply(fkEntity);
+    default <FK_ENTITY> ENTITY findBy(HasFinder<FK_ENTITY, ENTITY> fkField, FK_ENTITY fkEntity) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -322,10 +315,8 @@ public interface Manager<ENTITY> extends PersistenceProvider<ENTITY>, Persistenc
      *
      * @see #findByNullable(HasNullableFinder, Object)
      */
-    default <FK_ENTITY> Function<FK_ENTITY, Stream<ENTITY>> finderByNullable(
-        HasNullableFinder<FK_ENTITY, ENTITY> fkField) {
-
-        return fkField.nullableFinder(getTableIdentifier(), this::stream);
+    default <FK_ENTITY> Function<FK_ENTITY, Stream<ENTITY>> finderByNullable(HasNullableFinder<FK_ENTITY, ENTITY> fkField) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -344,11 +335,8 @@ public interface Manager<ENTITY> extends PersistenceProvider<ENTITY>, Persistenc
      * @return an Entity (if any) that matches the given a foreign key relation
      * (foreign field and entity)
      */
-    default <FK_ENTITY> Stream<ENTITY> findByNullable(
-        HasNullableFinder<FK_ENTITY, ENTITY> fkField,
-        FK_ENTITY fkEntity) {
-
-        return finderByNullable(fkField).apply(fkEntity);
+    default <FK_ENTITY> Stream<ENTITY> findByNullable(HasNullableFinder<FK_ENTITY, ENTITY> fkField, FK_ENTITY fkEntity) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -363,10 +351,8 @@ public interface Manager<ENTITY> extends PersistenceProvider<ENTITY>, Persistenc
      *
      * @see #findBackwardsBy(HasFinder, Object)
      */
-    default <FK_ENTITY> BackwardFinder<FK_ENTITY, ENTITY> finderBackwardsBy(
-        HasFinder<ENTITY, FK_ENTITY> fkField) {
-
-        return fkField.backwardFinder(getTableIdentifier(), this::stream);
+    default <FK_ENTITY> BackwardFinder<FK_ENTITY, ENTITY> finderBackwardsBy(HasFinder<ENTITY, FK_ENTITY> fkField) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -383,11 +369,7 @@ public interface Manager<ENTITY> extends PersistenceProvider<ENTITY>, Persistenc
      * @return an Entity (if any) that matches the given a foreign key relation
      * (foreign field and entity)
      */
-    default <FK_ENTITY> Stream<ENTITY> findBackwardsBy(
-        HasFinder<ENTITY, FK_ENTITY> fkField,
-        FK_ENTITY fkEntity) {
-
-        return finderBackwardsBy(fkField).apply(fkEntity);
+    default <FK_ENTITY> Stream<ENTITY> findBackwardsBy(HasFinder<ENTITY, FK_ENTITY> fkField, FK_ENTITY fkEntity) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

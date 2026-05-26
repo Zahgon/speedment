@@ -19,55 +19,41 @@ package com.speedment.plugins.enums.internal;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
-
 import static java.util.Collections.unmodifiableList;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author  Emil Forslund
  * @author  Simon Jonasson
  * @since   3.0.0
  */
 public final class GeneratedEnumType implements Type {
-    
+
     private final String typeName;
+
     private final List<String> constants;
 
     public GeneratedEnumType(String typeName, List<String> constants) {
-        this.typeName  = requireNonNull(typeName);
+        this.typeName = requireNonNull(typeName);
         this.constants = unmodifiableList(new ArrayList<>(constants));
     }
 
     public List<String> getEnumConstants() {
-        return constants;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTypeName() {
-        return typeName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Type)) {
-            return false;
-        }
-
-        if (o instanceof GeneratedEnumType) {
-            final GeneratedEnumType that = (GeneratedEnumType) o;
-            return typeName.equals(that.typeName)
-                && constants.equals(that.constants);
-        } else {
-            return typeName.equals(((Type) o).getTypeName());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = getTypeName().hashCode();
-        result = 31 * result + constants.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

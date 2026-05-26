@@ -33,11 +33,9 @@ import com.speedment.runtime.config.trait.HasAlias;
 import com.speedment.runtime.config.trait.HasEnabled;
 import com.speedment.runtime.config.trait.HasName;
 import com.speedment.runtime.core.manager.Manager;
-
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.stream.Stream;
-
 import static com.speedment.common.codegen.constant.DefaultAnnotationUsage.OVERRIDE;
 import static com.speedment.common.codegen.constant.DefaultType.classOf;
 import static com.speedment.common.codegen.constant.DefaultType.list;
@@ -45,7 +43,6 @@ import static java.util.Comparator.comparing;
 import static java.util.stream.Collectors.joining;
 
 /**
- *
  * @author Emil Forslund
  * @since 2.3.0
  */
@@ -57,61 +54,21 @@ public final class GeneratedManagerTranslator extends AbstractEntityAndManagerTr
 
     @Override
     protected Interface makeCodeGenModel(File file) {
-        return newBuilder(file, getSupport().generatedManagerName())
-            .forEveryTable((intf, table) -> {
-
-                file.add(Import.of(getSupport().entityType()));
-                file.add(Import.of(Collections.class).setStaticMember("unmodifiableList").static_());
-                file.add(Import.of(Arrays.class).setStaticMember("asList").static_());
-
-                intf.public_()
-                    .add(SimpleParameterizedType.create(Manager.class, getSupport().entityType()))
-                    .add(
-                        Field.of(
-                            "IDENTIFIER",
-                            SimpleParameterizedType.create(TableIdentifier.class, getSupport().entityType())
-                        ).set(Value.ofInvocation(TableIdentifier.class, "of",
-                            Stream.<HasAlias>of(
-                                table.getParentOrThrow().getParentOrThrow(),
-                                table.getParentOrThrow(),
-                                table
-                            ).map(HasName::getName)
-                                .map(Value::ofText)
-                                .toArray(Value[]::new)
-                        ))
-                    )
-                    .add(Field.of("FIELDS", list(SimpleParameterizedType.create(
-                        com.speedment.runtime.field.Field.class,
-                        getSupport().entityType())
-                    )).set(Value.ofReference("unmodifiableList(asList(" + Formatting.nl() + Formatting.indent(
-                        table.columns()
-                            .sorted(comparing(Column::getOrdinalPosition))
-                            .filter(HasEnabled::isEnabled)
-                            .map(Column::getJavaName)
-                            .map(getSupport().namer()::javaStaticFieldName)
-                            .map(field -> getSupport().typeName() + "." + field)
-                            .collect(joining("," + Formatting.nl()))
-                    ) + Formatting.nl() + "))")))
-                    .add(Method.of("getEntityClass", classOf(getSupport().entityType()))
-                        .default_().add(OVERRIDE)
-                        .add("return " + getSupport().entityName() + ".class;")
-                    );
-            }).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getJavadocRepresentText() {
-        return "The generated base interface for the manager of every {@link "
-            + getSupport().entityType().getTypeName() + "} entity.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getClassOrInterfaceName() {
-        return getSupport().generatedManagerName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isInGeneratedPackage() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

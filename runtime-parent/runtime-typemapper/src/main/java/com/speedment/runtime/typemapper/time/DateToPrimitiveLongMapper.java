@@ -16,16 +16,12 @@
  */
 package com.speedment.runtime.typemapper.time;
 
-
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.lang.reflect.Type;
 import java.sql.Date;
 
-
 /**
- *
  * @author Emil Forslund
  * @since  3.1.0
  */
@@ -33,27 +29,26 @@ public final class DateToPrimitiveLongMapper implements TypeMapper<Date, Long> {
 
     @Override
     public String getLabel() {
-        return "Date to long";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Type getJavaType(Column column) {
-        return long.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Long toJavaType(Column column, Class<?> entityType, Date value) {
-        return value == null ? null : value.getTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date toDatabaseType(Long value) {
-        return value == null ? null : new Date(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Ordering getOrdering() {
-        return Ordering.RETAIN;
-    }    
-    
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

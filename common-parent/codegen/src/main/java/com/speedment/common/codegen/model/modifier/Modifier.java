@@ -21,49 +21,48 @@ import com.speedment.common.codegen.model.trait.HasCopy;
 /**
  * A modifier is a keyword that the programmer can put before a declaration
  * to configure things like accessibility and lifespan.
- * 
+ *
  * @author Emil Forslund
  * @since  2.0
  */
 public enum Modifier implements HasCopy<Modifier> {
 
-	// Order according to https://stackoverflow.com/questions/10299067/modifier-keyword-order-in-java
+    // Order according to https://stackoverflow.com/questions/10299067/modifier-keyword-order-in-java
+    PUBLIC("public"),
+    PROTECTED("protected"),
+    PRIVATE("private"),
+    STATIC("static"),
+    ABSTRACT("abstract"),
+    SYNCHRONIZED("synchronized"),
+    TRANSIENT("transient"),
+    VOLATILE("volatile"),
+    FINAL("final"),
+    NATIVE("native"),
+    STRICTFP("strictfp"),
+    DEFAULT("default");
 
-	PUBLIC ("public"),
-	PROTECTED ("protected"),
-	PRIVATE ("private"),
-	STATIC ("static"),
-	ABSTRACT ("abstract"),
-	SYNCHRONIZED ("synchronized"),
-	TRANSIENT ("transient"),
-	VOLATILE ("volatile"),
-	FINAL ("final"),
-	NATIVE ("native"),
-    STRICTFP ("strictfp"),
-	DEFAULT ("default");
-	
-	private final String name;
-	
+    private final String name;
+
     /**
      * Modifier constructor.
-     * 
+     *
      * @param name the name in lowercase
      */
-	Modifier(String name) {
-		this.name = name;
-	}
-	
+    Modifier(String name) {
+        this.name = name;
+    }
+
     /**
      * Returns the name of the modifier.
-     * 
+     *
      * @return the name
      */
-	public String getName() {
-		return name;
-	}
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Modifier copy() {
-		return this;
-	}
+    @Override
+    public Modifier copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

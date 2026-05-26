@@ -17,11 +17,9 @@
 package com.speedment.common.codegen.model.trait;
 
 import com.speedment.common.codegen.util.Formatting;
-
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Stream;
-
 import static com.speedment.common.codegen.internal.util.NullUtil.requireNonNullElements;
 
 /**
@@ -33,35 +31,31 @@ import static com.speedment.common.codegen.internal.util.NullUtil.requireNonNull
  * @since  2.0
  */
 public interface HasCode<T extends HasCode<T>> {
-    
+
     /**
      * Adds the specified row of code to this model. If the row contains
      * new-line characters, the line will be broken apart on those characters
      * and added using the {@link #add(java.lang.String...)}-method.
-     * 
+     *
      * @param row  the row
      * @return     a reference to this
      */
     @SuppressWarnings("unchecked")
     default T add(String row) {
-        return add(row.split(Formatting.nl()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Adds all the specified rows to this model. If any of the specified rows
      * contains a new-line character it will be broken apart on that character
      * so that every row is in fact added as a separate string.
-     * 
+     *
      * @param rows  the rows
      * @return      a reference to this
      */
     @SuppressWarnings("unchecked")
     default T add(String... rows) {
-        requireNonNullElements(rows);
-        for (final String row : rows) {
-            Collections.addAll(getCode(), row.split(Formatting.nl()));
-        }
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,16 +68,14 @@ public interface HasCode<T extends HasCode<T>> {
      */
     @SuppressWarnings("unchecked")
     default T add(Stream<String> rows) {
-        rows.flatMap(row -> Stream.of(row.split(Formatting.nl())))
-            .forEachOrdered(this::add);
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a list of the code rows of this model.
      * <p>
      * The list returned must be mutable for changes!
-     * 
+     *
      * @return  the code rows
      */
     List<String> getCode();

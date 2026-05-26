@@ -20,13 +20,11 @@ import com.speedment.tool.config.DbmsProperty;
 import com.speedment.tool.propertyeditor.PropertyEditor;
 import com.speedment.tool.propertyeditor.item.DefaultTextFieldItem;
 import javafx.beans.property.SimpleStringProperty;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @param <T>  the document type
- * 
+ *
  * @author  Simon Jonasson
  * @since   3.0.0
  */
@@ -34,11 +32,6 @@ public class IpAdressPropertyEditor<T extends DbmsProperty> implements PropertyE
 
     @Override
     public Stream<Item> fieldsFor(T document) {
-        return Stream.of(new DefaultTextFieldItem(
-            "IP Adress", 
-            new SimpleStringProperty("127.0.0.1"), 
-            document.ipAddressProperty(), 
-            "The IP Address of the database host."
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

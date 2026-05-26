@@ -16,118 +16,108 @@
  */
 package com.speedment.tool.config.util;
 
-
 import javafx.beans.InvalidationListener;
 import javafx.beans.property.*;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class SimpleNumericProperty implements NumericProperty {
-    
+
     private final Property<Number> wrapped;
-    
+
     public SimpleNumericProperty() {
         this.wrapped = new SimpleObjectProperty<>();
     }
-    
+
     public SimpleNumericProperty(Number initialValue) {
         this.wrapped = new SimpleObjectProperty<>(initialValue);
     }
 
     @Override
     public IntegerProperty asIntegerProperty() {
-        final IntegerProperty property = new SimpleIntegerProperty();
-        property.bindBidirectional(this);
-        return property;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DoubleProperty asDoubleProperty() {
-        final DoubleProperty property = new SimpleDoubleProperty();
-        property.bindBidirectional(this);
-        return property;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongProperty asLongProperty() {
-        final LongProperty property = new SimpleLongProperty();
-        property.bindBidirectional(this);
-        return property;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FloatProperty asFloatProperty() {
-        final FloatProperty property = new SimpleFloatProperty();
-        property.bindBidirectional(this);
-        return property;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void bind(ObservableValue<? extends Number> observable) {
-        wrapped.bind(observable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unbind() {
-        wrapped.unbind();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isBound() {
-        return wrapped.isBound();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void bindBidirectional(Property<Number> other) {
-        wrapped.bindBidirectional(other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unbindBidirectional(Property<Number> other) {
-        wrapped.unbindBidirectional(other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getBean() {
-        return wrapped.getBean();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return wrapped.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addListener(ChangeListener<? super Number> listener) {
-        wrapped.addListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeListener(ChangeListener<? super Number> listener) {
-        wrapped.removeListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Number getValue() {
-        return wrapped.getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addListener(InvalidationListener listener) {
-        wrapped.addListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeListener(InvalidationListener listener) {
-        wrapped.removeListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setValue(Number value) {
-        wrapped.setValue(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

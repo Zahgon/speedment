@@ -28,7 +28,6 @@ import com.speedment.generator.translator.component.CodeGenerationComponent;
 import com.speedment.runtime.config.Project;
 import com.speedment.runtime.core.component.InfoComponent;
 import com.speedment.runtime.core.component.ProjectComponent;
-
 import java.nio.file.Path;
 
 /**
@@ -36,53 +35,46 @@ import java.nio.file.Path;
  * the implementation used by the injector system by default. The internal logic
  * is stored in the class {@link TranslatorManagerImpl}. To override it,
  * use the public class {@link AbstractTranslatorManager}.
- * 
+ *
  * @author Per Minborg
  * @author Emil Forslund
  * @since  3.0.2
  */
 public final class StandardTranslatorManager implements TranslatorManager {
-    
+
     private final TranslatorManagerImpl helper;
-    
-    public StandardTranslatorManager(
-        final InfoComponent info,
-        final PathComponent paths,
-        final EventComponent events,
-        final ProjectComponent projects,
-        final CodeGenerationComponent codeGenerationComponent,
-        final @Config(name="skipClear", value="false") boolean skipClear
-    ) {
+
+    public StandardTranslatorManager(final InfoComponent info, final PathComponent paths, final EventComponent events, final ProjectComponent projects, final CodeGenerationComponent codeGenerationComponent, @Config(name = "skipClear", value = "false") final boolean skipClear) {
         helper = new TranslatorManagerImpl(info, paths, events, projects, codeGenerationComponent, skipClear);
     }
-    
+
     @Override
     public void accept(Project project) {
-        helper.accept(this, project);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clearExistingFiles() {
-        helper.clearExistingFiles();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeToFile(Project project, Meta<File, String> meta, boolean overwriteExisting) {
-        helper.writeToFile(this, project, meta, overwriteExisting);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeToFile(Project project, String filename, String content, boolean overwriteExisting) {
-        helper.writeToFile(this, filename, content, overwriteExisting);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeToFile(Path location, String content, boolean overwriteExisting) {
-        helper.writeToFile(location, content, overwriteExisting);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getFilesCreated() {
-        return helper.getFilesCreated();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

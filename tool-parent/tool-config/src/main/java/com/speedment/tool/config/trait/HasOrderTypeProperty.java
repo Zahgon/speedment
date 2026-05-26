@@ -16,7 +16,6 @@
  */
 package com.speedment.tool.config.trait;
 
-
 import com.speedment.runtime.config.parameter.OrderType;
 import com.speedment.runtime.config.trait.HasOrderType;
 import com.speedment.runtime.config.trait.HasOrderTypeUtil;
@@ -28,33 +27,17 @@ import javafx.beans.property.StringProperty;
 import javafx.util.StringConverter;
 
 /**
- *
  * @author Emil Forslund
  * @since 2.3.0
  */
 public interface HasOrderTypeProperty extends DocumentProperty, HasOrderType {
 
     default ObjectProperty<OrderType> orderTypeProperty() {
-        final StringProperty orderType = stringPropertyOf(HasOrderTypeUtil.ORDER_TYPE, () -> null);
-        final StringConverter<OrderType> converter = new StringConverter<OrderType>() {
-            @Override
-            public String toString(OrderType object) {
-                return object == null ? null : object.name();
-            }
-
-            @Override
-            public OrderType fromString(String string) {
-                return string == null ? null : OrderType.valueOf(string);
-            }
-        };
-        final ObjectProperty<OrderType> object = new SimpleObjectProperty<>(converter.fromString(orderType.get()));       
-        Bindings.bindBidirectional(orderType, object, converter);
-        
-        return object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default OrderType getOrderType() {
-        return orderTypeProperty().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

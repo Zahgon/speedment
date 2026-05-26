@@ -27,26 +27,15 @@ import com.speedment.tool.config.trait.*;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.ObservableList;
-
 import java.util.List;
 import java.util.stream.Stream;
-
 import static com.speedment.tool.config.internal.util.ImmutableListUtil.concat;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-public final class SchemaProperty 
-extends AbstractChildDocumentProperty<Dbms, SchemaProperty>
-implements Schema,
-    HasEnabledProperty,
-    HasExpandedProperty,
-    HasIdProperty,
-    HasNameProperty,
-    HasAliasProperty,
-    HasNameProtectedProperty {
+public final class SchemaProperty extends AbstractChildDocumentProperty<Dbms, SchemaProperty> implements Schema, HasEnabledProperty, HasExpandedProperty, HasIdProperty, HasNameProperty, HasAliasProperty, HasNameProtectedProperty {
 
     public SchemaProperty(Dbms parent) {
         super(parent);
@@ -54,34 +43,34 @@ implements Schema,
 
     @Override
     public StringProperty nameProperty() {
-        return HasNameProtectedProperty.super.nameProperty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final BooleanProperty defaultSchemaProperty() {
-        return booleanPropertyOf(SchemaUtil.DEFAULT_SCHEMA, Schema.super::isDefaultSchema);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isDefaultSchema() {
-        return defaultSchemaProperty().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObservableList<TableProperty> tablesProperty() {
-        return observableListOf(SchemaUtil.TABLES);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Table> tables() {
-        return tablesProperty().stream().map(Table.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SchemaPropertyMutator mutator() {
-        return DocumentPropertyMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected List<String> keyPathEndingWith(String key) {
-        return concat(DocumentPropertyComponentUtil.SCHEMAS, key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,40 +23,23 @@ import com.speedment.tool.config.DbmsProperty;
 import com.speedment.tool.propertyeditor.PropertyEditor;
 import com.speedment.tool.propertyeditor.item.ChoiceBoxItem;
 import javafx.collections.ObservableList;
-
 import java.util.stream.Stream;
-
 import static java.util.stream.Collectors.toList;
 import static javafx.collections.FXCollections.observableList;
 
 /**
- *
  * @param <T>  the document type
- * 
+ *
  * @author  Simon Jonasson
  * @since   3.0.0
  */
 public class DbmsTypePropertyEditor<T extends DbmsProperty> implements PropertyEditor<T> {
 
-    public @Inject DbmsHandlerComponent dbmsHandler;
-    
+    @Inject
+    public DbmsHandlerComponent dbmsHandler;
+
     @Override
     public Stream<Item> fieldsFor(T document) {
-        final ObservableList<String> supportedTypes = observableList(
-            dbmsHandler
-                .supportedDbmsTypes()
-                .map(DbmsType::getName)
-                .collect(toList())
-        );
-        
-        return Stream.of(new ChoiceBoxItem<String>(
-                "Dbms Type",
-                document.typeNameProperty(),
-                supportedTypes,
-                "Which type of database this is. If the type you are looking " +
-                "for is missing, make sure it has been loaded properly in "    +
-                "the pom.xml-file."
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

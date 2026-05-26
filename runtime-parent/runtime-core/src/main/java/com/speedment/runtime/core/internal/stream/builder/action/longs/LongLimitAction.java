@@ -18,13 +18,10 @@ package com.speedment.runtime.core.internal.stream.builder.action.longs;
 
 import com.speedment.runtime.core.internal.stream.builder.action.trait.HasLimit;
 import com.speedment.runtime.core.stream.action.Action;
-
 import java.util.stream.LongStream;
-
 import static com.speedment.runtime.core.internal.stream.builder.action.StandardBasicAction.LIMIT;
 
 /**
- *
  * @author pemi
  */
 public final class LongLimitAction extends Action<LongStream, LongStream> implements HasLimit {
@@ -38,7 +35,6 @@ public final class LongLimitAction extends Action<LongStream, LongStream> implem
 
     @Override
     public long getLimit() {
-        return limit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

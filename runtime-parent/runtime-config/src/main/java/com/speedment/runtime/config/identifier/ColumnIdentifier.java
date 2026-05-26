@@ -22,7 +22,6 @@ import com.speedment.runtime.config.identifier.trait.HasSchemaId;
 import com.speedment.runtime.config.identifier.trait.HasTableId;
 import com.speedment.runtime.config.internal.identifier.ColumnIdentifierImpl;
 import com.speedment.runtime.config.util.DocumentDbUtil;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -44,22 +43,20 @@ import java.util.concurrent.ConcurrentHashMap;
  *
  * @author Emil Forslund
  * @since  2.3
- * 
+ *
  * @see DocumentDbUtil
  */
-public interface ColumnIdentifier<ENTITY>
-extends HasDbmsId,
-        HasSchemaId,
-        HasTableId,
-        HasColumnId {
+public interface ColumnIdentifier<ENTITY> extends HasDbmsId, HasSchemaId, HasTableId, HasColumnId {
 
     /**
      * Internal class only used to hide a map of interned instances.
      */
     class Hidden {
-        private Hidden() { }
-        private static final Map<ColumnIdentifier<?>, ColumnIdentifier<?>>
-            INTERNED = new ConcurrentHashMap<>();
+
+        private Hidden() {
+        }
+
+        private static final Map<ColumnIdentifier<?>, ColumnIdentifier<?>> INTERNED = new ConcurrentHashMap<>();
     }
 
     /**
@@ -82,22 +79,8 @@ extends HasDbmsId,
      *
      * @since 3.0.15
      */
-    static <ENTITY> ColumnIdentifier<ENTITY> of(
-            final String dbmsId,
-            final String schemaId,
-            final String tableId,
-            final String columnId) {
-
-        final ColumnIdentifier<ENTITY> newId = new ColumnIdentifierImpl<>(
-            dbmsId, schemaId, tableId, columnId);
-
-        ColumnIdentifier.Hidden.INTERNED.putIfAbsent(newId, newId);
-
-        @SuppressWarnings("unchecked")
-        final ColumnIdentifier<ENTITY> result = (ColumnIdentifier<ENTITY>)
-            ColumnIdentifier.Hidden.INTERNED.get(newId);
-
-        return result;
+    static <ENTITY> ColumnIdentifier<ENTITY> of(final String dbmsId, final String schemaId, final String tableId, final String columnId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +91,7 @@ extends HasDbmsId,
      * @return  the table identifier
      */
     default TableIdentifier<ENTITY> asTableIdentifier() {
-        return TableIdentifier.of(getDbmsId(), getSchemaId(), getTableId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,6 +105,6 @@ extends HasDbmsId,
      * @return a ColumnLabel that is unique for this particular ColumnIdentifier
      */
     default ColumnLabel label() {
-        return ColumnLabel.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,64 +21,38 @@ import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.internal.java.view.trait.*;
 import com.speedment.common.codegen.model.Method;
 import com.speedment.common.codegen.util.Formatting;
-
 import java.util.Optional;
-
 import static com.speedment.common.codegen.internal.util.NullUtil.requireNonNulls;
 import static com.speedment.common.codegen.model.modifier.Modifier.ABSTRACT;
 
 /**
  * Transforms from a {@link Method} to java code.
- * 
+ *
  * @author Emil Forslund
  */
-public final class MethodView implements Transform<Method, String>,
-        HasNameView<Method>, 
-        HasTypeView<Method>,
-        HasThrowsView<Method>,
-        HasGenericsView<Method>,
-        HasFieldsView<Method>,
-        HasJavadocView<Method>, 
-        HasAnnotationUsageView<Method>,
-        HasCodeView<Method>, 
-        HasModifiersView<Method> {
+public final class MethodView implements Transform<Method, String>, HasNameView<Method>, HasTypeView<Method>, HasThrowsView<Method>, HasGenericsView<Method>, HasFieldsView<Method>, HasJavadocView<Method>, HasAnnotationUsageView<Method>, HasCodeView<Method>, HasModifiersView<Method> {
 
-	@Override
-	public Optional<String> transform(Generator gen, Method model) {
-        requireNonNulls(gen, model);
-        
-        return Optional.of(
-            renderJavadoc(gen, model) +
-            renderAnnotations(gen, model) +
-            renderModifiers(gen, model) +
-            renderGenerics(gen, model) +
-            renderType(gen, model) +
-            renderName(gen, model) + 
-            ((splitFields(model)) ? "(" + Formatting.nl() + Formatting.tab() + Formatting.tab() : "(") +
-            renderFields(gen, model) + ") " +
-            renderThrows(gen, model) + 
-            renderCode(gen, model)
-        );
-	}
-    
+    @Override
+    public Optional<String> transform(Generator gen, Method model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     @Override
     public String fieldSeparator(Method model) {
-        if (splitFields(model)) return "," + Formatting.nl() + Formatting.tab() + Formatting.tab();
-        else return ", ";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String throwsSuffix(Method model) {
-        return model.getModifiers().contains(ABSTRACT) ? "" : " ";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean useTripleDot() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean splitFields(Method model) {
-	    return model.getFields().size() >= 3 || model.getFields().stream()
-            .anyMatch(f -> !f.getAnnotations().isEmpty());
+        return model.getFields().size() >= 3 || model.getFields().stream().anyMatch(f -> !f.getAnnotations().isEmpty());
     }
 }

@@ -20,10 +20,8 @@ import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.internal.java.view.trait.*;
 import com.speedment.common.codegen.model.EnumConstant;
-
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import static com.speedment.common.codegen.internal.util.NullUtil.requireNonNullElements;
 import static com.speedment.common.codegen.util.CollectorUtil.joinIfNotEmpty;
 import static com.speedment.common.codegen.internal.util.NullUtil.requireNonNulls;
@@ -32,73 +30,33 @@ import static java.util.stream.Collectors.joining;
 
 /**
  * Transforms from an {@link EnumConstant} to java code.
- * 
+ *
  * @author Emil Forslund
  */
-public final class EnumConstantView 
-implements Transform<EnumConstant, String>,
-        HasJavadocView<EnumConstant>,
-        HasClassesView<EnumConstant>,
-        HasInitializersView<EnumConstant>,
-        HasAnnotationUsageView<EnumConstant>,
-        HasMethodsView<EnumConstant>,
-        HasFieldsView<EnumConstant> {
+public final class EnumConstantView implements Transform<EnumConstant, String>, HasJavadocView<EnumConstant>, HasClassesView<EnumConstant>, HasInitializersView<EnumConstant>, HasAnnotationUsageView<EnumConstant>, HasMethodsView<EnumConstant>, HasFieldsView<EnumConstant> {
 
     @Override
     public String fieldSeparator(EnumConstant model) {
-        return nl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String fieldSuffix() {
-        return ";";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String annotationSeparator() {
-        return " ";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-	@Override
-	public Optional<String> transform(Generator gen, EnumConstant model) {
-        requireNonNulls(gen, model);
-        
-        final String inner;
-
-        if (model.getFields().isEmpty()
-                && model.getInitializers().isEmpty()
-                && model.getClasses().isEmpty()
-                && model.getMethods().isEmpty()
-        ) {
-            inner = "";
-        } else {
-            inner = " " + block(separate(
-                    renderFields(gen, model),
-                    renderInitalizers(gen, model),
-                    renderClasses(gen, model),
-                    renderMethods(gen, model)
-                    ));
-        }
-
-		return Optional.of(
-            renderJavadoc(gen, model) +
-            renderAnnotations(gen, model) +
-			model.getName() + 
-			(model.getValues().isEmpty() ? "" : " ") +
-			gen.onEach(model.getValues()).collect(
-				joinIfNotEmpty(", ", "\t(", ")")
-			) + inner
-		);
-	}
-
+    @Override
+    public Optional<String> transform(Generator gen, EnumConstant model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     private String separate(Object... strings) {
         requireNonNullElements(strings);
-
-        return Stream.of(strings)
-                .map(Object::toString)
-                .filter(s -> s.length() > 0)
-                .collect(joining(dnl()));
+        return Stream.of(strings).map(Object::toString).filter(s -> s.length() > 0).collect(joining(dnl()));
     }
-
 }

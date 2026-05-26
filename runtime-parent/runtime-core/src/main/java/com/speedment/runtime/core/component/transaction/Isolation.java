@@ -21,15 +21,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- *
  * @author Per Minborg
  */
 public enum Isolation {
 
-//    /**
-//     * An enum indicating that transactions are not supported.
-//     */
-//    NONE(Connection.TRANSACTION_NONE),
+    //    /**
+    //     * An enum indicating that transactions are not supported.
+    //     */
+    //    NONE(Connection.TRANSACTION_NONE),
     /**
      * An Enum indicating that the default level of isolation for the
      * transaction domain shall be used.
@@ -77,13 +76,11 @@ public enum Isolation {
     }
 
     public int getSqlIsolationLevel() {
-        if (DEFAULT == this) {
-            throw new IllegalArgumentException("The DEFAULT isolation level does not have a hard coded value.");
-        }
-        return sqlIsolationLevel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final Map<Integer, Isolation> LEVEL_TO_ISOLATION_MAP = new HashMap<>();
+
     static {
         LEVEL_TO_ISOLATION_MAP.put(Connection.TRANSACTION_READ_UNCOMMITTED, READ_UNCOMMITTED);
         LEVEL_TO_ISOLATION_MAP.put(Connection.TRANSACTION_READ_COMMITTED, READ_COMMITTED);
@@ -92,11 +89,6 @@ public enum Isolation {
     }
 
     public static Isolation fromSqlIsolationLevel(int level) {
-        final Isolation isolation= LEVEL_TO_ISOLATION_MAP.get(level);
-        if (isolation == null) {
-            throw new IllegalArgumentException("No Isolation exists for " + level);
-        }
-        return isolation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

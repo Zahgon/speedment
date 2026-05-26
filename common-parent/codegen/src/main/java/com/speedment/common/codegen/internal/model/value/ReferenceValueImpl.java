@@ -20,17 +20,16 @@ import com.speedment.common.codegen.internal.model.ValueImpl;
 import com.speedment.common.codegen.model.value.ReferenceValue;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class ReferenceValueImpl extends ValueImpl<String> implements ReferenceValue {
 
-	public ReferenceValueImpl(String value) {
-		super(value);
-	}
+    public ReferenceValueImpl(String value) {
+        super(value);
+    }
 
-	@Override
-	public ReferenceValueImpl copy() {
-		return new ReferenceValueImpl(getValue());
-	}
+    @Override
+    public ReferenceValueImpl copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -18,7 +18,6 @@ package com.speedment.runtime.application;
 
 import com.speedment.common.injector.InjectBundle;
 import com.speedment.runtime.core.provider.*;
-
 import java.util.stream.Stream;
 
 /**
@@ -31,26 +30,6 @@ public class RuntimeBundle implements InjectBundle {
 
     @Override
     public Stream<Class<?>> injectables() {
-        return InjectBundle.of(
-            DelegateInfoComponent.class,
-            DelegateConnectionPoolComponent.class,
-            DelegateDbmsHandlerComponent.class,
-            DelegateEntityManager.class,
-            DelegateManagerComponent.class,
-            DelegatePasswordComponent.class,
-            DelegateProjectComponent.class,
-            DelegateResultSetMapperComponent.class,
-            DelegateSqlStreamSupplierComponent.class,
-            DelegateSqlPersistenceComponent.class,
-            DelegateStatisticsReporterComponent.class,
-            DelegateStatisticsReporterSchedulerComponent.class,
-            DelegateSqlStreamOptimizerComponent.class,
-            DelegateSqlStreamTerminatorComponent.class,
-            DelegateTransactionComponent.class,
-            DelegateDriverComponent.class,
-            DefaultConnectionDecorator.class
-        )
-            .injectables();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

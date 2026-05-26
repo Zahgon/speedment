@@ -22,22 +22,16 @@ import com.speedment.runtime.core.internal.manager.sql.SqlStreamTerminator;
 import com.speedment.runtime.core.internal.stream.builder.pipeline.LongPipeline;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 @FunctionalInterface
 public interface LongCountTerminator<ENTITY> extends LongTerminator {
 
-    long apply(
-        SqlStreamOptimizerInfo<ENTITY> info,
-        SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        LongPipeline pipeline
-    );
+    long apply(SqlStreamOptimizerInfo<ENTITY> info, SqlStreamTerminator<ENTITY> sqlStreamTerminator, LongPipeline pipeline);
 
     @SuppressWarnings("unchecked")
     static <ENTITY> LongCountTerminator<ENTITY> defaultTerminator() {
-        return (LongCountTerminator<ENTITY>) DEFAULT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

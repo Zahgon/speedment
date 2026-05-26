@@ -17,22 +17,20 @@
 package com.speedment.runtime.core.stream.parallel;
 
 import com.speedment.runtime.core.internal.stream.parallel.ConfigurableIteratorSpliteratorImpl;
-
 import java.util.Iterator;
 import java.util.Spliterator;
 
 /**
- *
  * @author pemi
  * @param <T> type of {@link Spliterator} to implement
  */
 public interface ConfigurableIteratorSpliterator<T> extends Spliterator<T> {
 
     static <T> Spliterator<T> of(Iterator<? extends T> iterator, long size, int characteristics, int[] batchSizes) {
-        return new ConfigurableIteratorSpliteratorImpl<>(iterator, size, characteristics, batchSizes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static <T> Spliterator<T> of(Iterator<? extends T> iterator, int characteristics, int[] batchSizes) {
-        return new ConfigurableIteratorSpliteratorImpl<>(iterator, characteristics, batchSizes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

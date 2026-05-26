@@ -27,7 +27,6 @@ import com.speedment.runtime.compute.trait.HasCompare;
 import com.speedment.runtime.compute.trait.HasCompose;
 import com.speedment.runtime.compute.trait.HasHash;
 import com.speedment.runtime.compute.trait.ToNullable;
-
 import java.util.function.Function;
 
 /**
@@ -43,13 +42,7 @@ import java.util.function.Function;
  * @since 3.1.0
  */
 @FunctionalInterface
-public interface ToCharNullable<T>
-extends Expression<T>,
-        ToCharFunction<T>,
-        ToNullable<T, Character, ToChar<T>>,
-        HasHash<T>,
-        HasCompare<T>,
-        HasCompose<T> {
+public interface ToCharNullable<T> extends Expression<T>, ToCharFunction<T>, ToNullable<T, Character, ToChar<T>>, HasHash<T>, HasCompare<T>, HasCompose<T> {
 
     /**
      * Returns a typed {@code ToCharNullable<T>} using the provided
@@ -64,61 +57,46 @@ extends Expression<T>,
      * {@code null}
      */
     static <T> ToCharNullable<T> of(Function<T, Character> lambda) {
-        if (lambda instanceof ToCharNullable) {
-            return (ToCharNullable<T>) lambda;
-        } else {
-            return lambda::apply;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     default ExpressionType expressionType() {
-        return ExpressionType.CHAR_NULLABLE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default char applyAsChar(T object) {
-        return apply(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToChar<T> orThrow() {
-        return OrElseThrowUtil.charOrElseThrow(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToChar<T> orElseGet(ToChar<T> getter) {
-        return OrElseGetUtil.charOrElseGet(this, getter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToChar<T> orElse(Character value) {
-        return OrElseUtil.charOrElse(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default long hash(T object) {
-        return isNull(object) ? 0 : applyAsChar(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int compare(T first, T second) {
-        if (isNull(first)) {
-            return isNull(second) ? 0 : 1;
-        } else if (isNull(second)) {
-            return -1;
-        } else {
-            return Character.compare(
-                applyAsChar(first),
-                applyAsChar(second)
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <V> ToCharNullable<V> compose(Function<? super V, ? extends T> before) {
-        @SuppressWarnings("unchecked")
-        final Function<V, T> casted = (Function<V, T>) before;
-        return ComposedUtil.composeToCharNullable(casted, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

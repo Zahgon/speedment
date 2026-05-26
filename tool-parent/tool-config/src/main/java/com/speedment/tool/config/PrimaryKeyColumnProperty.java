@@ -22,26 +22,14 @@ import com.speedment.tool.config.component.DocumentPropertyComponentUtil;
 import com.speedment.tool.config.mutator.DocumentPropertyMutator;
 import com.speedment.tool.config.mutator.PrimaryKeyColumnPropertyMutator;
 import com.speedment.tool.config.trait.*;
-
 import java.util.List;
-
 import static com.speedment.tool.config.internal.util.ImmutableListUtil.concat;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-public final class PrimaryKeyColumnProperty
-extends AbstractChildDocumentProperty<Table, PrimaryKeyColumnProperty>
-implements PrimaryKeyColumn,
-        HasExpandedProperty,
-        HasIdProperty,        
-        HasNameProperty,
-        HasEnabledProperty,
-        HasOrdinalPositionProperty,
-        HasColumnProperty,
-        HasNameProtectedProperty {
+public final class PrimaryKeyColumnProperty extends AbstractChildDocumentProperty<Table, PrimaryKeyColumnProperty> implements PrimaryKeyColumn, HasExpandedProperty, HasIdProperty, HasNameProperty, HasEnabledProperty, HasOrdinalPositionProperty, HasColumnProperty, HasNameProtectedProperty {
 
     public PrimaryKeyColumnProperty(Table parent) {
         super(parent);
@@ -49,16 +37,16 @@ implements PrimaryKeyColumn,
 
     @Override
     public boolean isNameProtectedByDefault() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public PrimaryKeyColumnPropertyMutator mutator() {
-        return DocumentPropertyMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected List<String> keyPathEndingWith(String key) {
-        return concat(DocumentPropertyComponentUtil.PRIMARY_KEY_COLUMNS, key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

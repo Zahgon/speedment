@@ -24,41 +24,40 @@ package com.speedment.tool.propertyeditor.item;
 import javafx.beans.property.StringProperty;
 import javafx.scene.Node;
 import javafx.scene.control.TextField;
-
 import java.util.function.UnaryOperator;
 
 /**
  * A simple editor item which will let the user edit a StringProperty via a
  * TextField
- * 
+ *
  * @author Simon Jonasson
  * @since 3.0.0
  */
 public class SimpleTextFieldItem extends AbstractLabelTooltipItem {
-    
+
     private final StringProperty property;
-    
+
     /**
      * Creates a new SimpleTextFieldItem. The property will bind to the
      * editor node's TextField.textProperty()
-     * 
+     *
      * @param label     this editor's label text
      * @param property  the property to edit
      * @param tooltip   this editor's tooltip text
-     */    
+     */
     public SimpleTextFieldItem(String label, StringProperty property, String tooltip) {
         this(label, property, tooltip, NO_DECORATOR);
     }
-    
+
     /**
      * Creates a new SimpleTextFieldItem. The property will bind to the
      * editor node's TextField.textProperty()
-     * 
+     *
      * @param label      this editor's label text
      * @param property   the property to edit
      * @param tooltip    this editor's tooltip text
      * @param decorator  the editor decorator
-     */    
+     */
     public SimpleTextFieldItem(String label, StringProperty property, String tooltip, UnaryOperator<Node> decorator) {
         super(label, tooltip, decorator);
         this.property = property;
@@ -66,8 +65,6 @@ public class SimpleTextFieldItem extends AbstractLabelTooltipItem {
 
     @Override
     protected Node createUndecoratedEditor() {
-        final TextField box = new TextField( property.get() );
-        property.bindBidirectional(box.textProperty() );
-        return box;
-    }    
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

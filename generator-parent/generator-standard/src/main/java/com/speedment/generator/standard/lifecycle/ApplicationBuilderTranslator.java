@@ -23,11 +23,9 @@ import com.speedment.common.injector.Injector;
 import com.speedment.generator.translator.AbstractJavaClassTranslator;
 import com.speedment.runtime.config.Project;
 import com.speedment.runtime.core.ApplicationBuilder;
-
 import java.lang.reflect.Type;
 
 /**
- *
  * @author Emil Forslund
  * @since  2.4.0
  */
@@ -39,29 +37,20 @@ public final class ApplicationBuilderTranslator extends AbstractJavaClassTransla
 
     @Override
     protected String getClassOrInterfaceName() {
-        return getSupport().typeName(getSupport().projectOrThrow()) + "ApplicationBuilder";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Class makeCodeGenModel(File file) {
-        return newBuilder(file, getClassOrInterfaceName())
-            .forEveryProject((clazz, project) -> 
-                clazz.public_().final_()
-                    .setSupertype(generatedBuilderType())
-            ).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getJavadocRepresentText() {
-        return "The default {@link " + ApplicationBuilder.class.getName() + 
-            "} implementation class for the {@link " + Project.class.getName() + 
-            "} named " + getSupport().projectOrThrow().getId() + ".";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private Type generatedBuilderType() {
-        return SimpleType.create(
-            getSupport().basePackageName() + ".generated.Generated" + 
-            getSupport().typeName(getSupport().projectOrThrow()) + "ApplicationBuilder"
-        );
+        return SimpleType.create(getSupport().basePackageName() + ".generated.Generated" + getSupport().typeName(getSupport().projectOrThrow()) + "ApplicationBuilder");
     }
 }

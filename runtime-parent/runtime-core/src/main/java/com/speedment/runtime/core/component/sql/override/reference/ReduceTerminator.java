@@ -24,23 +24,16 @@ import java.util.Optional;
 import java.util.function.BinaryOperator;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 @FunctionalInterface
 public interface ReduceTerminator<ENTITY> extends ReferenceTerminator {
 
-    <T> Optional<T> apply(
-        SqlStreamOptimizerInfo<ENTITY> info,
-        SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        ReferencePipeline<T> pipeline,
-        BinaryOperator<T> accumulator
-    );
+    <T> Optional<T> apply(SqlStreamOptimizerInfo<ENTITY> info, SqlStreamTerminator<ENTITY> sqlStreamTerminator, ReferencePipeline<T> pipeline, BinaryOperator<T> accumulator);
 
     @SuppressWarnings("unchecked")
     static <ENTITY> ReduceTerminator<ENTITY> defaultTerminator() {
-        return (ReduceTerminator<ENTITY>) DEFAULT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

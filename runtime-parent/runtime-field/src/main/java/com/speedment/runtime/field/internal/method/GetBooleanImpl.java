@@ -23,30 +23,31 @@ import static java.util.Objects.requireNonNull;
 
 /**
  * Default implementation of the {@link GetBoolean}-interface.
- * 
+ *
  * @param <ENTITY> the entity type
  * @param <D>      the database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.2
  */
 public final class GetBooleanImpl<ENTITY, D> implements GetBoolean<ENTITY, D> {
-    
+
     private final HasBooleanValue<ENTITY, D> field;
+
     private final BooleanGetter<ENTITY> getter;
-    
+
     public GetBooleanImpl(HasBooleanValue<ENTITY, D> field, BooleanGetter<ENTITY> getter) {
-        this.field  = requireNonNull(field);
+        this.field = requireNonNull(field);
         this.getter = requireNonNull(getter);
     }
-    
+
     @Override
     public HasBooleanValue<ENTITY, D> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public boolean applyAsBoolean(ENTITY instance) {
-        return getter.applyAsBoolean(instance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -29,3 +29,8 @@ m\.sh
 webshop.db
 
 runtime-parent/runtime-core/src/main/java/com/speedment/runtime/core/internal/component/InfoComponentImpl.javatmp
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

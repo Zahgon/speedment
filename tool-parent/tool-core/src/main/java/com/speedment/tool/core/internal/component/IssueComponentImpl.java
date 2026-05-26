@@ -23,30 +23,29 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 /**
- *
  * @author  Simon Jonasson
  * @since   3.0.0
  */
 public class IssueComponentImpl implements IssueComponent {
-    
+
     private final ObservableList<Issue> issues;
-    
-    public IssueComponentImpl(){
+
+    public IssueComponentImpl() {
         this.issues = FXCollections.observableArrayList();
     }
 
     @Override
     public void post(Issue issue) {
-        Platform.runLater( () -> issues.add(issue));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
-    public void clear(){
-        Platform.runLater(issues::clear);
+    public void clear() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ObservableList<Issue> getIssues() {
-        return FXCollections.unmodifiableObservableList(issues);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

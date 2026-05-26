@@ -17,18 +17,17 @@
 package com.speedment.runtime.core.manager;
 
 import com.speedment.runtime.core.exception.SpeedmentException;
-
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 
 /**
  * An action that takes an entity and inserts it in a data store if it is
  * not already there, otherwise the entity is updated. This
- * interface extends the standard {@code UnaryOperator}- and 
+ * interface extends the standard {@code UnaryOperator}- and
  * {@code Consumer}-interfaces so that it can be used inside a {@code Stream}.
- * 
+ *
  * @param <ENTITY>  the entity type
- * 
+ *
  * @author  Per Minborg
  * @since   3.2.2
  */
@@ -70,14 +69,13 @@ public interface Merger<ENTITY> extends UnaryOperator<ENTITY>, Consumer<ENTITY> 
      * is present, updates the existing entity in the database.
      * If the update fails for any reason, an
      * unchecked {@link SpeedmentException} is thrown.
-     * 
+     *
      * @param entity  the entity to update
-     * 
+     *
      * @throws SpeedmentException  if updating the entity failed
      */
     @Override
     default void accept(ENTITY entity) {
-        apply(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

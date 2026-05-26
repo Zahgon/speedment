@@ -23,39 +23,38 @@ import static com.speedment.common.injector.State.STARTED;
 import static com.speedment.common.injector.State.STOPPED;
 
 /**
- *
  * @param <T>   the component to withExecute on
  * @param <P0>  the first parameter type
  * @param <P1>  the second parameter type
- * 
+ *
  * @author Emil Forslund
  * @since  1.2.0
  */
 public interface ExecutionTwoParamBuilder<T, P0, P1> extends ExecutionBuilder<T> {
-    
+
     @FunctionalInterface
     interface TriConsumer<T, P0, P1> {
+
         void accept(T component, P0 first, P1 second);
     }
 
     default <P2> ExecutionThreeParamBuilder<T, P0, P1, P2> withStateInitialized(Class<P2> component) {
-        return withState(INITIALIZED, component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     default <P2> ExecutionThreeParamBuilder<T, P0, P1, P2> withStateResolved(Class<P2> component) {
-        return withState(RESOLVED, component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     default <P2> ExecutionThreeParamBuilder<T, P0, P1, P2> withStateStarted(Class<P2> component) {
-        return withState(STARTED, component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     default <P2> ExecutionThreeParamBuilder<T, P0, P1, P2> withStateStopped(Class<P2> component) {
-        return withState(STOPPED, component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     <P2> ExecutionThreeParamBuilder<T, P0, P1, P2> withState(State state, Class<P2> component);
-    
+
     ExecutionBuilder<T> withExecute(TriConsumer<T, P0, P1> executeAction);
-    
 }

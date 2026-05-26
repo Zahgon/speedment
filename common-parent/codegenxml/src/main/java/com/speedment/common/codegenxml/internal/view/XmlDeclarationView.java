@@ -20,21 +20,15 @@ import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegenxml.XmlDeclaration;
 import com.speedment.common.codegenxml.internal.view.trait.HasAttributesView;
-
 import java.util.Optional;
 
 /**
- *
  * @author Per Minborg
  */
-public class XmlDeclarationView implements Transform<XmlDeclaration, String>,
-        HasAttributesView<XmlDeclaration> {
+public class XmlDeclarationView implements Transform<XmlDeclaration, String>, HasAttributesView<XmlDeclaration> {
 
     @Override
     public Optional<String> transform(Generator gen, XmlDeclaration model) {
-        return Optional.of("<?xml" +
-            transformAttributes(gen, model) +
-            "?>"
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

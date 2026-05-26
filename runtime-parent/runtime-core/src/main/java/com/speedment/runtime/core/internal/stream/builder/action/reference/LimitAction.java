@@ -18,13 +18,10 @@ package com.speedment.runtime.core.internal.stream.builder.action.reference;
 
 import com.speedment.runtime.core.internal.stream.builder.action.trait.HasLimit;
 import com.speedment.runtime.core.stream.action.Action;
-
 import java.util.stream.Stream;
-
 import static com.speedment.runtime.core.internal.stream.builder.action.StandardBasicAction.LIMIT;
 
 /**
- *
  * @author pemi
  * @param <T> the type of the stream elements
  */
@@ -39,7 +36,6 @@ public final class LimitAction<T> extends Action<Stream<T>, Stream<T>> implement
 
     @Override
     public long getLimit() {
-        return limit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

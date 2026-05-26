@@ -17,7 +17,6 @@
 package com.speedment.runtime.compute.internal.expression;
 
 import static java.util.Objects.requireNonNull;
-
 import com.speedment.runtime.compute.ToBigDecimal;
 import com.speedment.runtime.compute.ToBoolean;
 import com.speedment.runtime.compute.ToBooleanNullable;
@@ -42,7 +41,6 @@ import com.speedment.runtime.compute.internal.ToFloatNullableImpl;
 import com.speedment.runtime.compute.internal.ToIntNullableImpl;
 import com.speedment.runtime.compute.internal.ToLongNullableImpl;
 import com.speedment.runtime.compute.internal.ToShortNullableImpl;
-
 import java.math.BigDecimal;
 import java.util.Objects;
 
@@ -55,7 +53,8 @@ import java.util.Objects;
  */
 public final class NegateUtil {
 
-    private NegateUtil() {}
+    private NegateUtil() {
+    }
 
     /**
      * Creates and returns an expression that will compute the negative result
@@ -66,18 +65,7 @@ public final class NegateUtil {
      * @return            the new expression
      */
     public static <T> ToByte<T> negateByte(ToByte<T> expression) {
-        class NegateByte extends AbstractNegate<T, ToByte<T>> implements ToByte<T> {
-            private NegateByte(ToByte<T> inner) {
-                super(inner);
-            }
-
-            @Override
-            public byte applyAsByte(T object) {
-                return (byte) -inner.applyAsByte(object);
-            }
-        }
-
-        return new NegateByte(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,18 +77,7 @@ public final class NegateUtil {
      * @return            the new expression
      */
     public static <T> ToShort<T> negateShort(ToShort<T> expression) {
-        class NegateShort extends AbstractNegate<T, ToShort<T>> implements ToShort<T> {
-            private NegateShort(ToShort<T> inner) {
-                super(inner);
-            }
-
-            @Override
-            public short applyAsShort(T object) {
-                return (short) -inner.applyAsShort(object);
-            }
-        }
-
-        return new NegateShort(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,18 +89,7 @@ public final class NegateUtil {
      * @return            the new expression
      */
     public static <T> ToInt<T> negateInt(ToInt<T> expression) {
-        class NegateInt extends AbstractNegate<T, ToInt<T>> implements ToInt<T> {
-            private NegateInt(ToInt<T> inner) {
-                super(inner);
-            }
-
-            @Override
-            public int applyAsInt(T object) {
-                return -inner.applyAsInt(object);
-            }
-        }
-
-        return new NegateInt(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,18 +101,7 @@ public final class NegateUtil {
      * @return            the new expression
      */
     public static <T> ToLong<T> negateLong(ToLong<T> expression) {
-        class NegateLong extends AbstractNegate<T, ToLong<T>> implements ToLong<T> {
-            private NegateLong(ToLong<T> inner) {
-                super(inner);
-            }
-
-            @Override
-            public long applyAsLong(T object) {
-                return -inner.applyAsLong(object);
-            }
-        }
-
-        return new NegateLong(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,18 +113,7 @@ public final class NegateUtil {
      * @return            the new expression
      */
     public static <T> ToFloat<T> negateFloat(ToFloat<T> expression) {
-        class NegateFloat extends AbstractNegate<T, ToFloat<T>> implements ToFloat<T> {
-            private NegateFloat(ToFloat<T> inner) {
-                super(inner);
-            }
-
-            @Override
-            public float applyAsFloat(T object) {
-                return -inner.applyAsFloat(object);
-            }
-        }
-
-        return new NegateFloat(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,18 +125,7 @@ public final class NegateUtil {
      * @return            the new expression
      */
     public static <T> ToDouble<T> negateDouble(ToDouble<T> expression) {
-        class NegateDouble extends AbstractNegate<T, ToDouble<T>> implements ToDouble<T> {
-            private NegateDouble(ToDouble<T> inner) {
-                super(inner);
-            }
-
-            @Override
-            public double applyAsDouble(T object) {
-                return -inner.applyAsDouble(object);
-            }
-        }
-
-        return new NegateDouble(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -204,20 +137,8 @@ public final class NegateUtil {
      * @return            the new expression
      */
     public static <T> ToBigDecimal<T> negateBigDecimal(ToBigDecimal<T> expression) {
-        class NegateBigDecimal extends AbstractNegate<T, ToBigDecimal<T>> implements ToBigDecimal<T> {
-            private NegateBigDecimal(ToBigDecimal<T> inner) {
-                super(inner);
-            }
-
-            @Override
-            public BigDecimal apply(T object) {
-                return inner.apply(object).negate();
-            }
-        }
-
-        return new NegateBigDecimal(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Creates and returns an expression that will compute the negative result
@@ -228,18 +149,7 @@ public final class NegateUtil {
      * @return            the new expression
      */
     public static <T> ToBoolean<T> negateBoolean(ToBoolean<T> expression) {
-        class NegateBoolean extends AbstractNegate<T, ToBoolean<T>> implements ToBoolean<T> {
-            private NegateBoolean(ToBoolean<T> inner) {
-                super(inner);
-            }
-
-            @Override
-            public boolean applyAsBoolean(T object) {
-                return !inner.applyAsBoolean(object);
-            }
-        }
-
-        return new NegateBoolean(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -253,10 +163,7 @@ public final class NegateUtil {
      * @return            the new expression
      */
     public static <T> ToByteNullable<T> negateByteOrNull(ToByteNullable<T> expression) {
-        return new ToByteNullableImpl<>(
-            negateByte(expression.orThrow()),
-            expression.isNull()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -270,10 +177,7 @@ public final class NegateUtil {
      * @return            the new expression
      */
     public static <T> ToShortNullable<T> negateShortOrNull(ToShortNullable<T> expression) {
-        return new ToShortNullableImpl<>(
-            negateShort(expression.orThrow()),
-            expression.isNull()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -287,10 +191,7 @@ public final class NegateUtil {
      * @return            the new expression
      */
     public static <T> ToIntNullable<T> negateIntOrNull(ToIntNullable<T> expression) {
-        return new ToIntNullableImpl<>(
-            negateInt(expression.orThrow()),
-            expression.isNull()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -304,10 +205,7 @@ public final class NegateUtil {
      * @return            the new expression
      */
     public static <T> ToLongNullable<T> negateLongOrNull(ToLongNullable<T> expression) {
-        return new ToLongNullableImpl<>(
-            negateLong(expression.orThrow()),
-            expression.isNull()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -321,10 +219,7 @@ public final class NegateUtil {
      * @return            the new expression
      */
     public static <T> ToFloatNullable<T> negateFloatOrNull(ToFloatNullable<T> expression) {
-        return new ToFloatNullableImpl<>(
-            negateFloat(expression.orThrow()),
-            expression.isNull()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -338,10 +233,7 @@ public final class NegateUtil {
      * @return            the new expression
      */
     public static <T> ToDoubleNullable<T> negateDoubleOrNull(ToDoubleNullable<T> expression) {
-        return new ToDoubleNullableImpl<>(
-            negateDouble(expression.orThrow()),
-            expression.isNull()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -355,10 +247,7 @@ public final class NegateUtil {
      * @return            the new expression
      */
     public static <T> ToBooleanNullable<T> negateBooleanOrNull(ToBooleanNullable<T> expression) {
-        return new ToBooleanNullableImpl<>(
-            negateBoolean(expression.orThrow()),
-            expression.isNull()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -367,8 +256,7 @@ public final class NegateUtil {
      * @param <T>      the input type
      * @param <INNER>  the inner expression type
      */
-    abstract static class AbstractNegate<T, INNER extends Expression<T>>
-    implements UnaryExpression<T, INNER> {
+    abstract static class AbstractNegate<T, INNER extends Expression<T>> implements UnaryExpression<T, INNER> {
 
         final INNER inner;
 
@@ -378,27 +266,22 @@ public final class NegateUtil {
 
         @Override
         public final INNER inner() {
-            return inner;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public final Operator operator() {
-            return Operator.NEGATE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public final boolean equals(Object o) {
-            if (this == o) return true;
-            else if (!(o instanceof UnaryExpression)) return false;
-            final UnaryExpression<?, ?> that = (UnaryExpression<?, ?>) o;
-            return Objects.equals(inner(), that.inner())
-                && operator() == that.operator();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public final int hashCode() {
-            return Objects.hash(inner(), operator());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

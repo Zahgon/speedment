@@ -24,18 +24,15 @@ import org.apache.maven.plugins.annotations.ResolutionScope;
 /**
  * A maven goal that clears the tables in the JSON configuration file,
  * overwriting all manual changes.
- * 
+ *
  * @author  Mark Schrijver
  * @since   3.0.13
  */
-@Mojo(name = "clearTables",
-        defaultPhase = LifecyclePhase.INITIALIZE,
-        requiresDependencyResolution = ResolutionScope.COMPILE_PLUS_RUNTIME
-)
+@Mojo(name = "clearTables", defaultPhase = LifecyclePhase.INITIALIZE, requiresDependencyResolution = ResolutionScope.COMPILE_PLUS_RUNTIME)
 public class ClearTablesMojo extends AbstractClearTablesMojo {
-    
+
     @Override
     protected String launchMessage() {
-        return "Starting speedment:clearTables";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

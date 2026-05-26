@@ -20,7 +20,6 @@ import com.speedment.common.codegen.internal.model.ValueImpl;
 import com.speedment.common.codegen.model.value.TextValue;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class TextValueImpl extends ValueImpl<String> implements TextValue {
@@ -31,6 +30,6 @@ public final class TextValueImpl extends ValueImpl<String> implements TextValue 
 
     @Override
     public TextValueImpl copy() {
-        return new TextValueImpl(getValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

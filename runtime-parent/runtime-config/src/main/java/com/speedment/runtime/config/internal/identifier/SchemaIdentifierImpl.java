@@ -21,14 +21,15 @@ import java.util.Objects;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  * @param <ENTITY>  the entity type
  */
 public final class SchemaIdentifierImpl<ENTITY> implements SchemaIdentifier<ENTITY> {
 
     private final String dbmsName;
+
     private final String schemaName;
+
     private final int hashCode;
 
     public SchemaIdentifierImpl(String dbmsName, String schemaName) {
@@ -39,31 +40,22 @@ public final class SchemaIdentifierImpl<ENTITY> implements SchemaIdentifier<ENTI
 
     @Override
     public String getDbmsId() {
-        return dbmsName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSchemaId() {
-        return schemaName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return hashCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof SchemaIdentifier) {
-            final SchemaIdentifier<?> that = (SchemaIdentifier<?>) obj;
-            return 
-                Objects.equals(dbmsName, that.getDbmsId()) &&
-                Objects.equals(schemaName, that.getSchemaId());
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int privateHashCode() {
@@ -75,6 +67,6 @@ public final class SchemaIdentifierImpl<ENTITY> implements SchemaIdentifier<ENTI
 
     @Override
     public String toString() {
-        return dbmsName + "." + schemaName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

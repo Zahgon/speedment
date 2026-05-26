@@ -21,12 +21,10 @@ import com.speedment.common.codegen.model.Import;
 import com.speedment.common.codegen.model.Javadoc;
 import com.speedment.common.codegen.model.JavadocTag;
 import com.speedment.common.codegen.model.trait.HasJavadoc;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -34,26 +32,29 @@ import static java.util.Objects.requireNonNull;
  * This class should not be instantiated directly. Instead you should call the
  * {@link Javadoc#of()} method to get an instance. In that way, you can later
  * change the implementing class without modifying the using code.
- * 
+ *
  * @author Emil Forslund
  * @see    Javadoc
  */
 public final class JavadocImpl implements Javadoc {
 
     private HasJavadoc<?> parent;
+
     private String text;
+
     private final List<Import> imports;
+
     private final List<JavadocTag> tags;
 
     /**
      * Initializes this javadoc block.
      * <p>
-     * <b>Warning!</b> This class should not be instantiated directly but using 
+     * <b>Warning!</b> This class should not be instantiated directly but using
      * the {@link Javadoc#of()} method!
      */
     public JavadocImpl() {
-        text    = "";
-        tags    = new ArrayList<>();
+        text = "";
+        tags = new ArrayList<>();
         imports = new ArrayList<>();
     }
 
@@ -61,98 +62,70 @@ public final class JavadocImpl implements Javadoc {
      * Initializes this javadoc block using a text. The text may have multiple
      * lines separated by new-line characters.
      * <p>
-     * <b>Warning!</b> This class should not be instantiated directly but using 
+     * <b>Warning!</b> This class should not be instantiated directly but using
      * the {@link Javadoc#of(java.lang.String)} method!
-     * 
+     *
      * @param text  the text
      */
     public JavadocImpl(final String text) {
-        this.text    = requireNonNull(text);
-        this.tags    = new ArrayList<>();
+        this.text = requireNonNull(text);
+        this.tags = new ArrayList<>();
         this.imports = new ArrayList<>();
     }
 
     /**
      * Copy constructor.
-     * 
+     *
      * @param prototype the prototype
      */
     protected JavadocImpl(final Javadoc prototype) {
-        text    = requireNonNull(prototype).getText();
-        tags    = Copier.copy(prototype.getTags());
+        text = requireNonNull(prototype).getText();
+        tags = Copier.copy(prototype.getTags());
         imports = Copier.copy(prototype.getImports());
     }
 
     @Override
     public Javadoc setParent(HasJavadoc<?> parent) {
-        this.parent = parent;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<HasJavadoc<?>> getParent() {
-        return Optional.ofNullable(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Import> getImports() {
-        return imports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Javadoc setText(String text) {
-        this.text = text;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<JavadocTag> getTags() {
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JavadocImpl copy() {
-        return new JavadocImpl(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 29 * hash + HashUtil.identityHashForParent(this);
-        hash = 29 * hash + Objects.hashCode(this.text);
-        hash = 29 * hash + Objects.hashCode(this.imports);
-        hash = 29 * hash + Objects.hashCode(this.tags);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final JavadocImpl other = (JavadocImpl) obj;
-        if (!Objects.equals(this.parent, other.parent)) {
-            return false;
-        }
-        if (!Objects.equals(this.text, other.text)) {
-            return false;
-        }
-        if (!Objects.equals(this.imports, other.imports)) {
-            return false;
-        }
-        return Objects.equals(this.tags, other.tags);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

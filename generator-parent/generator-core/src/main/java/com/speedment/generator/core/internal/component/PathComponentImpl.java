@@ -19,15 +19,13 @@ package com.speedment.generator.core.internal.component;
 import com.speedment.generator.core.component.PathComponent;
 import com.speedment.runtime.config.Project;
 import com.speedment.runtime.core.component.ProjectComponent;
-
 import java.nio.file.Path;
 import java.nio.file.Paths;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * The default implementation of the {@link PathComponent} interface.
- * 
+ *
  * @author  Emil Forslund
  * @since   3.0.0
  */
@@ -41,12 +39,11 @@ public final class PathComponentImpl implements PathComponent {
 
     @Override
     public Path baseDir() {
-        return Paths.get("");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Path packageLocation() {
-        final Project project = projectComponent.getProject();
-        return Paths.get("", project.getPackageLocation().split("/"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

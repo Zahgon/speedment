@@ -24,7 +24,6 @@ import com.speedment.runtime.core.component.sql.override.reference.*;
 import com.speedment.runtime.core.internal.component.sql.override.SqlStreamTerminatorComponentImpl;
 
 /**
- *
  * @author Per Minborg
  */
 public final class DelegateSqlStreamTerminatorComponent implements SqlStreamTerminatorComponent {
@@ -37,221 +36,221 @@ public final class DelegateSqlStreamTerminatorComponent implements SqlStreamTerm
 
     @Override
     public <ENTITY> DoubleCountTerminator<ENTITY> getDoubleCountTerminator() {
-        return inner.getDoubleCountTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setDoubleCountTerminator(DoubleCountTerminator<ENTITY> count) {
-        inner.setDoubleCountTerminator(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> IntCountTerminator<ENTITY> getIntCountTerminator() {
-        return inner.getIntCountTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setIntCountTerminator(IntCountTerminator<ENTITY> count) {
-        inner.setIntCountTerminator(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> LongCountTerminator<ENTITY> getLongCountTerminator() {
-        return inner.getLongCountTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setLongCountTerminator(LongCountTerminator<ENTITY> count) {
-        inner.setLongCountTerminator(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> ForEachTerminator<ENTITY> getForEachTerminator() {
-        return inner.getForEachTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setForEachTerminator(ForEachTerminator<ENTITY> forEach) {
-        inner.setForEachTerminator(forEach);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> ForEachOrderedTerminator<ENTITY> getForEachOrderedTerminator() {
-        return inner.getForEachOrderedTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setForEachOrderedTerminator(ForEachOrderedTerminator<ENTITY> forEachOrdered) {
-        inner.setForEachOrderedTerminator(forEachOrdered);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> ToArrayTerminator<ENTITY> getToArrayTerminator() {
-        return inner.getToArrayTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setToArrayTerminator(ToArrayTerminator<ENTITY> toArray) {
-        inner.setToArrayTerminator(toArray);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> ToArrayGeneratorTerminator<ENTITY> getToArrayGeneratorTerminator() {
-        return inner.getToArrayGeneratorTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setToArrayGeneratorTerminator(ToArrayGeneratorTerminator<ENTITY> toArray) {
-        inner.setToArrayGeneratorTerminator(toArray);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> ReduceTerminator<ENTITY> getReduceTerminator() {
-        return inner.getReduceTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setReduceTerminator(ReduceTerminator<ENTITY> reduce) {
-        inner.setReduceTerminator(reduce);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> ReduceIdentityTerminator<ENTITY> getReduceIdentityTerminator() {
-        return inner.getReduceIdentityTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setReduceIdentityTerminator(ReduceIdentityTerminator<ENTITY> reduce) {
-        inner.setReduceIdentityTerminator(reduce);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> ReduceIdentityCombinerTerminator<ENTITY> getReduceIdentityCombinerTerminator() {
-        return inner.getReduceIdentityCombinerTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setReduceIdentityCombinerTerminator(ReduceIdentityCombinerTerminator<ENTITY> reduce) {
-        inner.setReduceIdentityCombinerTerminator(reduce);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> CollectTerminator<ENTITY> getCollectTerminator() {
-        return inner.getCollectTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setCollectTerminator(CollectTerminator<ENTITY> collect) {
-        inner.setCollectTerminator(collect);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> CollectSupplierAccumulatorCombinerTerminator<ENTITY> getCollectSupplierAccumulatorCombinerTerminator() {
-        return inner.getCollectSupplierAccumulatorCombinerTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setCollectSupplierAccumulatorCombinerTerminator(CollectSupplierAccumulatorCombinerTerminator<ENTITY> collect) {
-        inner.setCollectSupplierAccumulatorCombinerTerminator(collect);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> MinTerminator<ENTITY> getMinTerminator() {
-        return inner.getMinTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setMinTerminator(MinTerminator<ENTITY> min) {
-        inner.setMinTerminator(min);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> MaxTerminator<ENTITY> getMaxTerminator() {
-        return inner.getMaxTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setMaxTerminator(MaxTerminator<ENTITY> max) {
-        inner.setMaxTerminator(max);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> AnyMatchTerminator<ENTITY> getAnyMatchTerminator() {
-        return inner.getAnyMatchTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setAnyMatchTerminator(AnyMatchTerminator<ENTITY> anyMatch) {
-        inner.setAnyMatchTerminator(anyMatch);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> AllMatchTerminator<ENTITY> getAllMatchTerminator() {
-        return inner.getAllMatchTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setAllMatchTerminator(AllMatchTerminator<ENTITY> allMatch) {
-        inner.setAllMatchTerminator(allMatch);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> NoneMatchTerminator<ENTITY> getNoneMatchTerminator() {
-        return inner.getNoneMatchTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setNoneMatchTerminator(NoneMatchTerminator<ENTITY> allMatch) {
-        inner.setNoneMatchTerminator(allMatch);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> FindFirstTerminator<ENTITY> getFindFirstTerminator() {
-        return inner.getFindFirstTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setFindFirstTerminator(FindFirstTerminator<ENTITY> findFirst) {
-        inner.setFindFirstTerminator(findFirst);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> FindAnyTerminator<ENTITY> getFindAnyTerminator() {
-        return inner.getFindAnyTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setFindAnyTerminator(FindAnyTerminator<ENTITY> findAny) {
-        inner.setFindAnyTerminator(findAny);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> CountTerminator<ENTITY> getCountTerminator() {
-        return inner.getCountTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setCountTerminator(CountTerminator<ENTITY> count) {
-        inner.setCountTerminator(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> SpliteratorTerminator<ENTITY> getSpliteratorTerminator() {
-        return inner.getSpliteratorTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setSpliteratorTerminator(SpliteratorTerminator<ENTITY> spliterator) {
-        inner.setSpliteratorTerminator(spliterator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> IteratorTerminator<ENTITY> getIteratorTerminator() {
-        return inner.getIteratorTerminator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void setIteratorTerminator(IteratorTerminator<ENTITY> iterator) {
-        inner.setIteratorTerminator(iterator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

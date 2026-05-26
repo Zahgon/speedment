@@ -21,120 +21,94 @@ import com.speedment.common.codegen.model.Import;
 import com.speedment.common.codegen.model.Initializer;
 import com.speedment.common.codegen.model.modifier.Modifier;
 import com.speedment.common.codegen.model.trait.HasInitializers;
-
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * This is the default implementation of the {@link Initializer} interface.
  * This class should not be instantiated directly. Instead you should call the
- * {@link Initializer#of()} method to get an instance. In that way, 
+ * {@link Initializer#of()} method to get an instance. In that way,
  * you can later change the implementing class without modifying the using code.
- * 
+ *
  * @author Emil Forslund
  * @see    Initializer
  */
 public final class InitializerImpl implements Initializer {
 
     private HasInitializers<?> parent;
+
     private final List<Import> imports;
+
     private final List<String> code;
+
     private final Set<Modifier> modifiers;
-    
+
     /**
      * Initializes this initializer.
      * <p>
-     * <b>Warning!</b> This class should not be instantiated directly but using 
+     * <b>Warning!</b> This class should not be instantiated directly but using
      * the {@link Initializer#of()} method!
      */
     public InitializerImpl() {
-        code      = new ArrayList<>();
-        imports   = new ArrayList<>();
+        code = new ArrayList<>();
+        imports = new ArrayList<>();
         modifiers = EnumSet.noneOf(Modifier.class);
     }
-    
+
     /**
      * Copy constructor.
-     * 
+     *
      * @param prototype  the prototype
      */
     protected InitializerImpl(Initializer prototype) {
         requireNonNull(prototype);
-        code      = Copier.copy(prototype.getCode(), c -> c);
-        imports   = Copier.copy(prototype.getImports());
+        code = Copier.copy(prototype.getCode(), c -> c);
+        imports = Copier.copy(prototype.getImports());
         modifiers = Copier.copy(prototype.getModifiers(), c -> c);
     }
 
     @Override
     public Initializer setParent(HasInitializers<?> parent) {
-        this.parent = parent;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<HasInitializers<?>> getParent() {
-        return Optional.ofNullable(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Import> getImports() {
-        return imports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Modifier> getModifiers() {
-        return modifiers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InitializerImpl copy() {
-        return new InitializerImpl(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 67 * hash + HashUtil.identityHashForParent(this);
-        hash = 67 * hash + Objects.hashCode(this.imports);
-        hash = 67 * hash + Objects.hashCode(this.code);
-        hash = 67 * hash + Objects.hashCode(this.modifiers);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final InitializerImpl other = (InitializerImpl) obj;
-        if (!Objects.equals(this.parent, other.parent)) {
-            return false;
-        }
-        if (!Objects.equals(this.imports, other.imports)) {
-            return false;
-        }
-        if (!Objects.equals(this.code, other.code)) {
-            return false;
-        }
-        return Objects.equals(this.modifiers, other.modifiers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

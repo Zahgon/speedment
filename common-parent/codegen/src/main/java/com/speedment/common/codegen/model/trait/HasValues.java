@@ -17,7 +17,6 @@
 package com.speedment.common.codegen.model.trait;
 
 import com.speedment.common.codegen.model.Value;
-
 import java.util.List;
 
 /**
@@ -38,8 +37,7 @@ public interface HasValues<T extends HasValues<T>> {
      */
     @SuppressWarnings("unchecked")
     default <E> T add(final Value<E> generic) {
-        getValues().add(generic);
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,5 +48,4 @@ public interface HasValues<T extends HasValues<T>> {
      * @return  the values
      */
     List<Value<?>> getValues();
-
 }

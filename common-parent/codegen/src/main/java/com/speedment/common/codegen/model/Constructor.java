@@ -23,63 +23,52 @@ import com.speedment.common.codegen.model.trait.*;
 
 /**
  * A model that represents a constructor in code.
- * 
+ *
  * @author Emil Forslund
  * @since  2.0
  */
-public interface Constructor
-extends HasParent<HasConstructors<?>, Constructor>,
-        HasImports<Constructor>,
-        HasCopy<Constructor>,
-        HasCall<Constructor>,
-        HasGenerics<Constructor>,
-        HasThrows<Constructor>,
-        HasJavadoc<Constructor>,
-        HasAnnotationUsage<Constructor>,
-        HasFields<Constructor>,
-        HasCode<Constructor>,
-        ConstructorModifier<Constructor> {
+public interface Constructor extends HasParent<HasConstructors<?>, Constructor>, HasImports<Constructor>, HasCopy<Constructor>, HasCall<Constructor>, HasGenerics<Constructor>, HasThrows<Constructor>, HasJavadoc<Constructor>, HasAnnotationUsage<Constructor>, HasFields<Constructor>, HasCode<Constructor>, ConstructorModifier<Constructor> {
 
     /**
      * Creates a new instance implementing this interface by using the default
      * implementation.
-
+     *
      * @return  the new instance
      */
     static Constructor of() {
-        return new ConstructorImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new instance implementing this interface by using the default
      * implementation and setting the {@link Modifier#PUBLIC}-modifier.
-
+     *
      * @return  the new instance
      * @since   2.5
      */
     static Constructor newPublic() {
-        return new ConstructorImpl().public_();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new instance implementing this interface by using the default
      * implementation and setting the {@link Modifier#PRIVATE}-modifier.
-
+     *
      * @return  the new instance
      * @since   2.5
      */
     static Constructor newPrivate() {
-        return new ConstructorImpl().private_();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new instance implementing this interface by using the default
      * implementation and setting the {@link Modifier#PROTECTED}-modifier.
-
+     *
      * @return  the new instance
      * @since   2.5
      */
     static Constructor newProtected() {
-        return new ConstructorImpl().protected_();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

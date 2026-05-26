@@ -31,7 +31,6 @@ import static java.util.stream.Collectors.toList;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Emil Forslund
  */
 public class ImmutableDocument extends BaseDocument {
@@ -50,45 +49,25 @@ public class ImmutableDocument extends BaseDocument {
 
     @Override
     public final Map<String, Object> getData() {
-        return super.getData();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void put(String key, Object value) {
-        throw new UnsupportedOperationException("Attempted to modify an immutable class.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <P extends Document, T extends Document> Stream<T> children(String key, BiFunction<P, Map<String, Object>, T> constructor) {
-
-        @SuppressWarnings("unchecked")
-        final Function<Document, T> typeMapper = d -> (T) d;
-
-        return children.computeIfAbsent(key, k -> {
-            final List<Map<String, Object>> list = get(k)
-                .map(DocumentUtil::castToDocumentList)
-                .orElse(null);
-
-            if (list == null) {
-                return new ArrayList<>();
-            } else {
-                @SuppressWarnings("unchecked")
-                final P thizz = (P) this;
-                return list.stream()
-                        .map(Collections::unmodifiableMap)
-                        .map(data -> constructor.apply(thizz, data))
-                        .map(Document.class::cast)
-                        .collect(toList());
-            }
-        }).stream().map(typeMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public String toString() {
-        return toStringHelper(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ImmutableDocument wrap(Document document) {
-        return new ImmutableDocument(document.getData());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

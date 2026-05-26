@@ -14,7 +14,6 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-
 package com.speedment.runtime.core.internal.component.sql;
 
 import com.speedment.runtime.core.component.sql.SqlTraceComponent;
@@ -34,20 +33,6 @@ public final class SqlTracerImpl implements SqlTracer {
 
     @Override
     public String attachTraceData(final String sql) {
-        if (sqlTraceComponent == null
-            || sqlTraceComponent.getComment() == null
-            || sqlTraceComponent.getCommentStyle() == null) {
-            return sql;
-        }
-
-        final String comment = sqlTraceComponent.getComment();
-        final DatabaseCommentStyle commentStyle = sqlTraceComponent.getCommentStyle();
-
-        final StringBuilder sb = new StringBuilder(sql);
-
-        sb.append(" ").append(commentStyle.getPrefix()).append(" ").append(comment).append(" ");
-        commentStyle.getSuffix().ifPresent(sb::append);
-
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

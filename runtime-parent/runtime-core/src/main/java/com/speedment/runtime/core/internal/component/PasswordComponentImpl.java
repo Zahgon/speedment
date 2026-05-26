@@ -17,15 +17,12 @@
 package com.speedment.runtime.core.internal.component;
 
 import com.speedment.runtime.core.component.PasswordComponent;
-
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Emil Forslund
  * @since 2.3.0
  */
@@ -39,22 +36,11 @@ public final class PasswordComponentImpl implements PasswordComponent {
 
     @Override
     public void put(String dbmsName, char[] password) {
-        requireNonNull(dbmsName);
-        if (password == null) {
-            passwords.remove(dbmsName);
-        } else {
-            passwords.put(dbmsName, password);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<char[]> get(String dbmsName) {
-        requireNonNull(dbmsName);
-        final char[] value = passwords.get(dbmsName);
-        if (value == null) {
-            return Optional.empty();
-        } else {
-            return Optional.of(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

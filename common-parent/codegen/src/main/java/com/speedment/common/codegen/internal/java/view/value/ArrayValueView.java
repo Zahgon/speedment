@@ -19,27 +19,19 @@ package com.speedment.common.codegen.internal.java.view.value;
 import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.value.ArrayValue;
-
 import java.util.Optional;
 import java.util.stream.Collectors;
-
 import static com.speedment.common.codegen.internal.util.NullUtil.requireNonNulls;
 
 /**
  * Transforms from an {@link ArrayValue} to java code.
- * 
+ *
  * @author Emil Forslund
  */
 public final class ArrayValueView implements Transform<ArrayValue, String> {
 
-	@Override
-	public Optional<String> transform(Generator gen, ArrayValue model) {
-        requireNonNulls(gen, model);
-        
-		return Optional.of(
-			gen.onEach(model.getValue()).collect(
-				Collectors.joining(", ", "{", "}")
-			)
-		);
-	}
+    @Override
+    public Optional<String> transform(Generator gen, ArrayValue model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

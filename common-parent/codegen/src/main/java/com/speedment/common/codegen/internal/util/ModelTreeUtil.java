@@ -25,7 +25,6 @@ import com.speedment.common.codegen.model.trait.HasImports;
 import com.speedment.common.codegen.model.trait.HasInitializers;
 import com.speedment.common.codegen.model.trait.HasJavadoc;
 import com.speedment.common.codegen.model.trait.HasMethods;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -45,43 +44,12 @@ public final class ModelTreeUtil {
      * @return      the list of imports
      */
     public static List<Import> importsOf(HasImports<?> root) {
-        final List<Import> found = new ArrayList<>(root.getImports());
-
-        if (root instanceof HasClasses) {
-            final HasClasses<?> classes = (HasClasses<?>) root;
-            classes.getClasses().forEach(clazz -> found.addAll(importsOf(clazz)));
-        }
-
-        if (root instanceof HasFields) {
-            final HasFields<?> classes = (HasFields<?>) root;
-            classes.getFields().forEach(field -> found.addAll(importsOf(field)));
-        }
-
-        if (root instanceof HasMethods) {
-            final HasMethods<?> classes = (HasMethods<?>) root;
-            classes.getMethods().forEach(field -> found.addAll(importsOf(field)));
-        }
-
-        if (root instanceof HasConstructors) {
-            final HasConstructors<?> classes = (HasConstructors<?>) root;
-            classes.getConstructors().forEach(constr -> found.addAll(importsOf(constr)));
-        }
-
-        if (root instanceof HasInitializers) {
-            final HasInitializers<?> classes = (HasInitializers<?>) root;
-            classes.getInitializers().forEach(init -> found.addAll(importsOf(init)));
-        }
-
-        if (root instanceof HasJavadoc) {
-            final HasJavadoc<?> classes = (HasJavadoc<?>) root;
-            classes.getJavadoc().ifPresent(doc -> found.addAll(importsOf(doc)));
-        }
-
-        return found;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Utility classes should not be instantiated.
      */
-    private ModelTreeUtil() {}
+    private ModelTreeUtil() {
+    }
 }

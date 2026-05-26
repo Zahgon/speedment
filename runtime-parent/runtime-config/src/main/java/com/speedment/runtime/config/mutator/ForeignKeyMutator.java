@@ -16,33 +16,26 @@
  */
 package com.speedment.runtime.config.mutator;
 
-
 import com.speedment.runtime.config.ForeignKey;
 import com.speedment.runtime.config.ForeignKeyColumn;
 import com.speedment.runtime.config.internal.ForeignKeyColumnImpl;
 import com.speedment.runtime.config.mutator.trait.HasEnabledMutator;
 import com.speedment.runtime.config.mutator.trait.HasNameMutator;
-
 import static com.speedment.runtime.config.ForeignKeyUtil.FOREIGN_KEY_COLUMNS;
 import com.speedment.runtime.config.mutator.trait.HasIdMutator;
 import static com.speedment.runtime.config.util.DocumentUtil.newDocument;
 
 /**
- *
  * @author       Per Minborg
  * @param <DOC>  document type
  */
-
-public class ForeignKeyMutator<DOC extends ForeignKey> extends DocumentMutatorImpl<DOC> implements 
-        HasIdMutator<DOC>,    
-        HasEnabledMutator<DOC>, 
-        HasNameMutator<DOC> {
+public class ForeignKeyMutator<DOC extends ForeignKey> extends DocumentMutatorImpl<DOC> implements HasIdMutator<DOC>, HasEnabledMutator<DOC>, HasNameMutator<DOC> {
 
     public ForeignKeyMutator(DOC foreignKey) {
         super(foreignKey);
     }
 
     public ForeignKeyColumn addNewForeignKeyColumn() {
-        return new ForeignKeyColumnImpl(document(), newDocument(document(), FOREIGN_KEY_COLUMNS));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

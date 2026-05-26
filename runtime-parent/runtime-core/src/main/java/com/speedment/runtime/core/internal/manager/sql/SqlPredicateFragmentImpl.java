@@ -17,21 +17,19 @@
 package com.speedment.runtime.core.internal.manager.sql;
 
 import com.speedment.runtime.core.db.SqlPredicateFragment;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Stream;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author pemi
  */
 public class SqlPredicateFragmentImpl implements SqlPredicateFragment {
 
     private String sql;
+
     private final List<Object> objects;
 
     public SqlPredicateFragmentImpl() {
@@ -41,30 +39,26 @@ public class SqlPredicateFragmentImpl implements SqlPredicateFragment {
 
     @Override
     public String getSql() {
-        return sql;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SqlPredicateFragmentImpl setSql(String sql) {
-        this.sql = requireNonNull(sql);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SqlPredicateFragmentImpl add(Object o) {
-        objects.add(o);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SqlPredicateFragmentImpl addAll(Collection<?> extra) {
-        objects.addAll(extra);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Object> objects() {
-        return objects.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

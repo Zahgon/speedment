@@ -17,7 +17,6 @@
 package com.speedment.common.codegen.model.modifier;
 
 import com.speedment.common.codegen.model.trait.HasModifiers;
-
 import static com.speedment.common.codegen.model.modifier.Modifier.*;
 
 /**
@@ -29,7 +28,8 @@ import static com.speedment.common.codegen.model.modifier.Modifier.*;
  */
 public final class Keyword {
 
-    private Keyword() {}
+    private Keyword() {
+    }
 
     /**
      * Specialization of the {@link HasModifiers}-trait that adds methods for
@@ -46,8 +46,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T public_() {
-            getModifiers().add(PUBLIC);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -57,8 +56,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T notPublic() {
-            getModifiers().remove(PUBLIC);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -77,8 +75,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T protected_() {
-            getModifiers().add(PROTECTED);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -88,8 +85,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T notProtected() {
-            getModifiers().remove(PROTECTED);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -108,8 +104,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T private_() {
-            getModifiers().add(PRIVATE);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -119,8 +114,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T notPrivate() {
-            getModifiers().remove(PRIVATE);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -139,8 +133,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T static_() {
-            getModifiers().add(STATIC);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -150,8 +143,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T notStatic() {
-            getModifiers().remove(STATIC);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -170,8 +162,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T final_() {
-            getModifiers().add(FINAL);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -181,8 +172,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T notFinal() {
-            getModifiers().remove(FINAL);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -201,8 +191,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T abstract_() {
-            getModifiers().add(ABSTRACT);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -212,8 +201,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T notAbstract() {
-            getModifiers().remove(ABSTRACT);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -232,8 +220,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T strictfp_() {
-            getModifiers().add(STRICTFP);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -243,8 +230,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T notStrictfp() {
-            getModifiers().remove(STRICTFP);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -263,8 +249,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T synchronized_() {
-            getModifiers().add(SYNCHRONIZED);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -274,8 +259,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T notSynchronized() {
-            getModifiers().remove(SYNCHRONIZED);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -294,8 +278,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T transient_() {
-            getModifiers().add(TRANSIENT);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -305,8 +288,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T notTransient() {
-            getModifiers().remove(TRANSIENT);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -325,8 +307,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T volatile_() {
-            getModifiers().add(VOLATILE);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -336,8 +317,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T notVolatile() {
-            getModifiers().remove(VOLATILE);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -356,8 +336,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T native_() {
-            getModifiers().add(NATIVE);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -367,8 +346,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T notNative() {
-            getModifiers().remove(NATIVE);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -379,6 +357,7 @@ public final class Keyword {
      * @param <T>  the extending type
      */
     interface Default<T extends Default<T>> extends HasModifiers<T> {
+
         /**
          * Adds the {@code default} keyword to this model.
          *
@@ -386,8 +365,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T default_() {
-            getModifiers().add(DEFAULT);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -397,9 +375,7 @@ public final class Keyword {
          */
         @SuppressWarnings("unchecked")
         default T notDefault() {
-            getModifiers().remove(DEFAULT);
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

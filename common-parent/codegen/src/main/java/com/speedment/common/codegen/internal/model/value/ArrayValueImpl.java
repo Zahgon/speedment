@@ -21,12 +21,10 @@ import com.speedment.common.codegen.internal.util.Copier;
 import com.speedment.common.codegen.model.Value;
 import com.speedment.common.codegen.model.trait.HasCopy;
 import com.speedment.common.codegen.model.value.ArrayValue;
-
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class ArrayValueImpl extends ValueImpl<List<Value<?>>> implements ArrayValue {
@@ -41,6 +39,6 @@ public final class ArrayValueImpl extends ValueImpl<List<Value<?>>> implements A
 
     @Override
     public ArrayValueImpl copy() {
-        return new ArrayValueImpl(Copier.copy(getValue(), HasCopy::copy));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

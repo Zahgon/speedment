@@ -43,10 +43,7 @@ import com.speedment.runtime.join.trait.HasWhere;
  * @author Emil Forslund
  * @since  3.1.1
  */
-public interface JoinBuilder7<T0, T1, T2, T3, T4, T5, T6>
-    extends HasJoins<JoinBuilder7.AfterJoin<T0, T1, T2, T3, T4, T5, T6, ?>, JoinBuilder8<T0, T1, T2, T3, T4, T5, T6, ?>>,
-            HasWhere<T6, JoinBuilder7<T0, T1, T2, T3, T4, T5, T6>>,
-            HasDefaultBuild<Tuple7OfNullables<T0, T1, T2, T3, T4, T5, T6>> {
+public interface JoinBuilder7<T0, T1, T2, T3, T4, T5, T6> extends HasJoins<JoinBuilder7.AfterJoin<T0, T1, T2, T3, T4, T5, T6, ?>, JoinBuilder8<T0, T1, T2, T3, T4, T5, T6, ?>>, HasWhere<T6, JoinBuilder7<T0, T1, T2, T3, T4, T5, T6>>, HasDefaultBuild<Tuple7OfNullables<T0, T1, T2, T3, T4, T5, T6>> {
 
     @Override
     <T7> AfterJoin<T0, T1, T2, T3, T4, T5, T6, T7> innerJoinOn(HasComparableOperators<T7, ?> joinedField);
@@ -62,7 +59,7 @@ public interface JoinBuilder7<T0, T1, T2, T3, T4, T5, T6>
 
     @Override
     default Join<Tuple7OfNullables<T0, T1, T2, T3, T4, T5, T6>> build() {
-        return build(TuplesOfNullables::ofNullables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,6 +81,6 @@ public interface JoinBuilder7<T0, T1, T2, T3, T4, T5, T6>
      */
     <T> Join<T> build(Function7<T0, T1, T2, T3, T4, T5, T6, T> constructor);
 
-    interface AfterJoin<T0, T1, T2, T3, T4, T5, T6, T7>
-    extends HasOnPredicates<JoinBuilder8<T0, T1, T2, T3, T4, T5, T6, T7>> {}
+    interface AfterJoin<T0, T1, T2, T3, T4, T5, T6, T7> extends HasOnPredicates<JoinBuilder8<T0, T1, T2, T3, T4, T5, T6, T7>> {
+    }
 }

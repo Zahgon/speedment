@@ -20,13 +20,11 @@ import com.speedment.common.codegen.internal.util.Copier;
 import com.speedment.common.codegen.model.Import;
 import com.speedment.common.codegen.model.modifier.Modifier;
 import com.speedment.common.codegen.model.trait.HasImports;
-
 import java.lang.reflect.Type;
 import java.util.EnumSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -41,22 +39,25 @@ import static java.util.Objects.requireNonNull;
 public final class ImportImpl implements Import {
 
     private HasImports<?> parent;
+
     private Type type;
+
     private String staticMember;
+
     private final Set<Modifier> modifiers;
 
     /**
      * Initializes this import using a type.
      * <p>
-     * <em>Warning!</em> This class should not be instantiated directly but 
+     * <em>Warning!</em> This class should not be instantiated directly but
      * using the {@link Import#of(Type)} method!
      *
      * @param type the type
      */
     public ImportImpl(Type type) {
-        this.type         = requireNonNull(type);
+        this.type = requireNonNull(type);
         this.staticMember = null;
-        this.modifiers    = EnumSet.noneOf(Modifier.class);
+        this.modifiers = EnumSet.noneOf(Modifier.class);
     }
 
     /**
@@ -65,85 +66,57 @@ public final class ImportImpl implements Import {
      * @param prototype the prototype
      */
     protected ImportImpl(Import prototype) {
-        type      = prototype.getType();
+        type = prototype.getType();
         modifiers = Copier.copy(prototype.getModifiers(), Modifier::copy, EnumSet.noneOf(Modifier.class));
     }
 
     @Override
     public Import setParent(HasImports<?> parent) {
-        this.parent = parent;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<HasImports<?>> getParent() {
-        return Optional.ofNullable(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Import set(Type type) {
-        this.type = requireNonNull(type);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Modifier> getModifiers() {
-        return this.modifiers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getStaticMember() {
-        return Optional.ofNullable(staticMember);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Import setStaticMember(String member) {
-        staticMember = member;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImportImpl copy() {
-        return new ImportImpl(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 5;
-        hash = 29 * hash + HashUtil.identityHashForParent(this);
-        hash = 29 * hash + Objects.hashCode(this.type);
-        hash = 29 * hash + Objects.hashCode(this.staticMember);
-        hash = 29 * hash + Objects.hashCode(this.modifiers);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final ImportImpl other = (ImportImpl) obj;
-        if (!Objects.equals(this.parent, other.parent)) {
-            return false;
-        }
-        if (!Objects.equals(this.staticMember, other.staticMember)) {
-            return false;
-        }
-        if (!Objects.equals(this.type, other.type)) {
-            return false;
-        }
-        return Objects.equals(this.modifiers, other.modifiers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

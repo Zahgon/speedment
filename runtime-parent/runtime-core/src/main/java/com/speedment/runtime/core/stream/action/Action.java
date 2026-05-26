@@ -21,23 +21,23 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.BaseStream;
 import java.util.stream.Stream;
-
 import static com.speedment.common.invariant.NullUtil.requireNonNullElements;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @param <T>  input {@code BaseStream} type
  * @param <R>  output (return) {@code BaseStream} type
- * 
+ *
  * @author  Per Minborg
  * @since   2.1.0
  */
 public abstract class Action<T extends BaseStream<?, T>, R extends BaseStream<?, R>> implements Supplier<Function<T, R>> {
 
     private final Function<T, R> mapper;
+
     @SuppressWarnings("rawtypes")
     private final Class<? extends BaseStream> resultStreamClass;
+
     private final Map<Verb, Set<Property>> streamImpacts;
 
     protected Action(Function<T, R> mapper, @SuppressWarnings("rawtypes") Class<? extends BaseStream> resultStreamClass, BasicAction basicAction) {
@@ -49,70 +49,48 @@ public abstract class Action<T extends BaseStream<?, T>, R extends BaseStream<?,
 
     @Override
     public Function<T, R> get() {
-        return mapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("rawtypes")
     public Class<? extends BaseStream> resultStreamClass() {
-        return resultStreamClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected final void set(BasicAction basicAction) {
-        requireNonNull(basicAction);
-        basicAction.statements().forEach(this::set);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected final void set(Verb verb, Property property) {
-        requireNonNull(verb);
-        requireNonNull(property);
-        aquireSet(verb).add(property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected final void set(Statement statement) {
-        requireNonNull(statement);
-        set(statement.getVerb(), statement.getProperty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected final void set(Statement firstStatement, Statement... otherStatements) {
-        requireNonNull(firstStatement);
-        requireNonNullElements(otherStatements);
-        set(firstStatement);
-        Stream.of(otherStatements).forEach(this::set);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean is(Verb verb, Property property) {
-        requireNonNull(verb);
-        requireNonNull(property);
-        return aquireSet(verb).contains(property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean is(Statement statement) {
-        requireNonNull(statement);
-        return aquireSet(statement.getVerb()).contains(statement.getProperty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean is(Statement firstStatement, Statement... otherStatements) {
-        requireNonNull(firstStatement);
-        requireNonNullElements(otherStatements);
-        if (!is(firstStatement)) {
-            return false;
-        }
-        return Stream.of(otherStatements).allMatch(this::is);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected final Set<Property> aquireSet(Verb verb) {
-        requireNonNull(verb);
-        return streamImpacts.computeIfAbsent(verb, v -> EnumSet.noneOf(Property.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        final String className = getClass().getSimpleName();
-        final int index = className.lastIndexOf(Action.class.getSimpleName());
-        if (index > 0) {
-            return className.substring(0, index);
-        }
-        return className;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

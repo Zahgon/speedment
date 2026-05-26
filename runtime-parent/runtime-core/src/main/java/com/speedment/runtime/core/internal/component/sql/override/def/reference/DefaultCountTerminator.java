@@ -17,16 +17,14 @@
 package com.speedment.runtime.core.internal.component.sql.override.def.reference;
 
 import static java.util.Objects.requireNonNull;
-
 import com.speedment.runtime.core.component.sql.SqlStreamOptimizerInfo;
 import com.speedment.runtime.core.component.sql.override.reference.CountTerminator;
 import com.speedment.runtime.core.internal.manager.sql.SqlStreamTerminator;
 import com.speedment.runtime.core.internal.stream.builder.pipeline.ReferencePipeline;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 public final class DefaultCountTerminator<ENTITY> implements CountTerminator<ENTITY> {
 
@@ -34,21 +32,9 @@ public final class DefaultCountTerminator<ENTITY> implements CountTerminator<ENT
     }
 
     @Override
-    public <T> long apply(
-        final SqlStreamOptimizerInfo<ENTITY> info,        
-        final SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        final ReferencePipeline<T> pipeline
-    ) {
-        requireNonNull(info);
-        requireNonNull(sqlStreamTerminator);
-        requireNonNull(pipeline);
-
-        final ReferencePipeline<T> optimizedPipeline = sqlStreamTerminator.optimize(pipeline);
-        return sqlStreamTerminator
-            .attachTraceData(optimizedPipeline)
-            .getAsReferenceStream().count();
+    public <T> long apply(final SqlStreamOptimizerInfo<ENTITY> info, final SqlStreamTerminator<ENTITY> sqlStreamTerminator, final ReferencePipeline<T> pipeline) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final CountTerminator<?> DEFAULT = new DefaultCountTerminator<>();
-
 }

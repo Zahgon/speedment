@@ -26,7 +26,6 @@ import com.speedment.runtime.join.trait.HasDefaultBuild;
 import com.speedment.runtime.join.trait.HasJoins;
 import com.speedment.runtime.join.trait.HasOnPredicates;
 import com.speedment.runtime.join.trait.HasWhere;
-
 import java.util.function.BiFunction;
 
 /**
@@ -39,10 +38,7 @@ import java.util.function.BiFunction;
  * @author Emil Forslund
  * @since  3.1.1
  */
-public interface JoinBuilder2<T0, T1>
-    extends HasJoins<JoinBuilder2.AfterJoin<T0, T1, ?>, JoinBuilder3<T0, T1, ?>>,
-            HasWhere<T1, JoinBuilder2<T0, T1>>,
-            HasDefaultBuild<Tuple2OfNullables<T0, T1>> {
+public interface JoinBuilder2<T0, T1> extends HasJoins<JoinBuilder2.AfterJoin<T0, T1, ?>, JoinBuilder3<T0, T1, ?>>, HasWhere<T1, JoinBuilder2<T0, T1>>, HasDefaultBuild<Tuple2OfNullables<T0, T1>> {
 
     @Override
     <T2> AfterJoin<T0, T1, T2> innerJoinOn(HasComparableOperators<T2, ?> joinedField);
@@ -58,7 +54,7 @@ public interface JoinBuilder2<T0, T1>
 
     @Override
     default Join<Tuple2OfNullables<T0, T1>> build() {
-        return build(TuplesOfNullables::ofNullables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,6 +73,6 @@ public interface JoinBuilder2<T0, T1>
      */
     <T> Join<T> build(BiFunction<T0, T1, T> constructor);
 
-    interface AfterJoin<T0, T1, T2>
-    extends HasOnPredicates<JoinBuilder3<T0, T1, T2>> {}
+    interface AfterJoin<T0, T1, T2> extends HasOnPredicates<JoinBuilder3<T0, T1, T2>> {
+    }
 }

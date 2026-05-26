@@ -20,36 +20,35 @@ import com.speedment.common.injector.MissingArgumentStrategy;
 import com.speedment.common.injector.State;
 import com.speedment.common.injector.dependency.Dependency;
 import com.speedment.common.injector.exception.NotInjectableException;
-
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Set;
 
 /**
  * Something that should be executed as part of the configuration process.
- * 
+ *
  * @param <T> the type to execute on
- * 
+ *
  * @author  Emil Forslund
  * @since   1.2.0
  */
 public interface Execution<T> {
-    
+
     /**
      * A mapper that can resolve a particular type into an object of that type.
      */
     @FunctionalInterface
     interface ClassMapper {
-        
+
         /**
          * Resolves the specified type into an instance, throwing an exception
          * if it could not be resolved.
-         * 
+         *
          * @param <T>  the type to resolve
-         * 
+         *
          * @param type  the type to resolve
          * @return      the instance resolved
-         * 
+         *
          * @throws NotInjectableException  if it can't be resolved
          */
         <T> T apply(Class<T> type);
@@ -64,13 +63,8 @@ public interface Execution<T> {
          * @return      the instance resolved or null
          */
         default <T> T applyOrNull(Class<T> type) {
-            try {
-                return apply(type);
-            } catch (Exception t) {
-                return null;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -80,25 +74,25 @@ public interface Execution<T> {
      * @return  the name
      */
     String getName();
-    
+
     /**
      * Returns the type of the class executed on.
-     * 
+     *
      * @return  the type
      */
     Class<T> getType();
-    
+
     /**
      * The state that this action will execute in.
-     * 
+     *
      * @return  the state
      */
     State getState();
-    
+
     /**
      * Set of requirements that must be fulfilled before this execution may
      * proceed.
-     * 
+     *
      * @return  set of dependencies
      */
     Set<Dependency> getDependencies();
@@ -110,25 +104,22 @@ public interface Execution<T> {
      * @return  the strategy used for non-injectable arguments
      */
     MissingArgumentStrategy getMissingArgumentStrategy();
-    
+
     /**
      * Invokes this {@code Execution}, resolving the required dependencies by
      * passing them to the specified {@code classMapper}. If at least one
      * dependency is missing, this method will either throw an exception or
      * return {@code false}, depending on the implementation.
-     * 
+     *
      * @param component    the component executed on
      * @param classMapper  the class mapper to use to resolve dependencies
      * @return  {@code true} if the method was executed, otherwise {@code false}
-     * 
+     *
      * @throws IllegalAccessException     passed on from {@link Method}
      * @throws IllegalArgumentException   passed on from {@link Method}
      * @throws InvocationTargetException  passed on from {@link Method}
      * @throws NotInjectableException     if the {@code ClassMapper} could not
      *                                    resolve a particular type
      */
-    boolean invoke(T component, ClassMapper classMapper)
-    throws IllegalAccessException,
-           InvocationTargetException;
-    
+    boolean invoke(T component, ClassMapper classMapper) throws IllegalAccessException, InvocationTargetException;
 }

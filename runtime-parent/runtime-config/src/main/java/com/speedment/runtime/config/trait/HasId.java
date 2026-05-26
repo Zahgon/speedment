@@ -42,7 +42,7 @@ public interface HasId extends Document, HasName {
      * available
      */
     default String getId() {
-        return getAsString(HasIdUtil.ID).orElse(getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,7 +54,7 @@ public interface HasId extends Document, HasName {
      * @return the wrapper
      */
     static HasId of(Document document) {
-        return viewOf(document, HasId.class, HasIdView::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
 

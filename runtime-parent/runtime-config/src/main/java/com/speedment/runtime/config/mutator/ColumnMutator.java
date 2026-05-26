@@ -16,7 +16,6 @@
  */
 package com.speedment.runtime.config.mutator;
 
-
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.config.mutator.trait.HasAliasMutator;
 import com.speedment.runtime.config.mutator.trait.HasColumnSizeMutator;
@@ -28,46 +27,36 @@ import com.speedment.runtime.config.mutator.trait.HasOrdinalPositionMutator;
 import com.speedment.runtime.config.trait.HasEnumConstantsUtil;
 import com.speedment.runtime.config.trait.HasTypeMapperUtil;
 import com.speedment.runtime.config.util.ClassUtil;
-
 import static com.speedment.runtime.config.ColumnUtil.AUTO_INCREMENT;
 import static com.speedment.runtime.config.trait.HasNullableUtil.NULLABLE;
 
 /**
- *
  * @author       Per Minborg
  * @param <DOC>  document type
  */
-
-public class ColumnMutator<DOC extends Column> extends DocumentMutatorImpl<DOC> implements 
-        HasEnabledMutator<DOC>, 
-        HasIdMutator<DOC>,
-        HasNameMutator<DOC>, 
-        HasAliasMutator<DOC>,
-        HasColumnSizeMutator<DOC>,
-        HasDecimalDigitsMutator<DOC>,
-        HasOrdinalPositionMutator<DOC> {
+public class ColumnMutator<DOC extends Column> extends DocumentMutatorImpl<DOC> implements HasEnabledMutator<DOC>, HasIdMutator<DOC>, HasNameMutator<DOC>, HasAliasMutator<DOC>, HasColumnSizeMutator<DOC>, HasDecimalDigitsMutator<DOC>, HasOrdinalPositionMutator<DOC> {
 
     public ColumnMutator(DOC column) {
         super(column);
     }
 
     public void setNullable(Boolean nullable) {
-        put(NULLABLE, nullable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAutoIncrement(Boolean autoIncrement) {
-        put(AUTO_INCREMENT, autoIncrement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTypeMapper(Class<?> typeMapperClass) {
-        put(HasTypeMapperUtil.TYPE_MAPPER, ClassUtil.classToString(typeMapperClass));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDatabaseType(Class<?> databaseType) {
-        put(HasTypeMapperUtil.DATABASE_TYPE, ClassUtil.classToString(databaseType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setEnumConstants(String enumConstants) {
-        put(HasEnumConstantsUtil.ENUM_CONSTANTS, enumConstants);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

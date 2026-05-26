@@ -17,7 +17,6 @@
 package com.speedment.common.tuple;
 
 import com.speedment.common.tuple.getter.TupleGetter;
-
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
@@ -38,15 +37,12 @@ public interface Tuple extends BasicTuple<Object> {
      * @return a {@link Stream} of all values for this Tuple
      */
     default Stream<Object> stream() {
-        return IntStream.range(0, degree())
-            .mapToObj(this::get);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <T> Stream<T> streamOf(Class<T> clazz) {
-        return stream()
-            .filter(clazz::isInstance)
-            .map(clazz::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,17 +54,6 @@ public interface Tuple extends BasicTuple<Object> {
      * @return         the created getter
      */
     static <TUPLE extends Tuple, R> TupleGetter<TUPLE, R> getter(int index) {
-        return new TupleGetter<TUPLE, R>() {
-            @Override
-            public int index() {
-                return index;
-            }
-
-            @Override
-            @SuppressWarnings("unchecked")
-            public R apply(TUPLE tuple) {
-                return (R) tuple.get(index);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,7 +18,6 @@ package com.speedment.runtime.core.db.metadata;
 
 import com.speedment.runtime.core.exception.SpeedmentException;
 import com.speedment.runtime.core.internal.db.metadata.TypeInfoMetaDataImpl;
-
 import java.lang.reflect.Field;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -27,7 +26,6 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- *
  * @author  Per Minborg
  */
 public interface TypeInfoMetaData {
@@ -36,8 +34,9 @@ public interface TypeInfoMetaData {
 
         private static final Map<Integer, String> JAVA_SQL_TYPE_INT_TO_STRING_MAP = new HashMap<>();
 
-        private Hidden() {}
-        
+        private Hidden() {
+        }
+
         static {
             // Get all field in java.sql.Types using reflection
             final Field[] fields = java.sql.Types.class.getFields();
@@ -63,25 +62,20 @@ public interface TypeInfoMetaData {
      * {@link java.sql.Types}
      */
     static Optional<String> lookupJavaSqlType(int javaSqlTypeInt) {
-        return Optional.ofNullable(Hidden.JAVA_SQL_TYPE_INT_TO_STRING_MAP.get(javaSqlTypeInt));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //http://docs.oracle.com/javase/7/docs/api/java/sql/DatabaseMetaData.html#getTypeInfo()
     static TypeInfoMetaData of(ResultSet rs) throws SQLException {
-        final String sqlTypeName = rs.getString("TYPE_NAME");
-        final int javaSqlTypeInt = rs.getInt("DATA_TYPE");
-        final int precision = rs.getInt("PRECISION");
-        final short nullable = rs.getShort("NULLABLE");
-        final boolean unsigned = rs.getBoolean("UNSIGNED_ATTRIBUTE");
-        return of(sqlTypeName, javaSqlTypeInt, precision, precision, nullable, unsigned);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static TypeInfoMetaData of(String sqlTypeName, int javaSqlTypeInt, int precision, int decimals, short nullable, boolean unsigned) {
-        return new TypeInfoMetaDataImpl(sqlTypeName, javaSqlTypeInt, precision, decimals, nullable, unsigned);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default Optional<String> javaSqlTypeName() {
-        return lookupJavaSqlType(getJavaSqlTypeInt());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     String getSqlTypeName();

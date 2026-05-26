@@ -16,53 +16,45 @@
  */
 package com.speedment.tool.config.mutator;
 
-
 import com.speedment.runtime.config.mutator.ProjectMutator;
 import com.speedment.tool.config.DbmsProperty;
 import com.speedment.tool.config.ProjectProperty;
 import com.speedment.tool.config.mutator.trait.HasEnabledPropertyMutator;
 import com.speedment.tool.config.mutator.trait.HasNamePropertyMutator;
-
 import java.nio.file.Paths;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-
-public final class ProjectPropertyMutator extends ProjectMutator<ProjectProperty> implements 
-        HasEnabledPropertyMutator<ProjectProperty>,
-        HasNamePropertyMutator<ProjectProperty> {
+public final class ProjectPropertyMutator extends ProjectMutator<ProjectProperty> implements HasEnabledPropertyMutator<ProjectProperty>, HasNamePropertyMutator<ProjectProperty> {
 
     ProjectPropertyMutator(ProjectProperty project) {
         super(project);
     }
-    
+
     @Override
     public void setPackageName(String packageName) {
-        document().packageNameProperty().setValue(packageName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setPackageLocation(String packageLocation) {
-        document().packageLocationProperty().setValue(packageLocation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setConfigPath(String configPath) {
-        document().configPathProperty().setValue(Paths.get(configPath));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setCompanyName(String companyName) {
-        document().companyNameProperty().setValue(companyName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public DbmsProperty addNewDbms() {
-        final DbmsProperty child = new DbmsProperty(document());
-        document().dbmsesProperty().add(child);
-        return child;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

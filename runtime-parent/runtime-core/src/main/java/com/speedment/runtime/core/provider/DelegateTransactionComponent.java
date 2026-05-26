@@ -25,14 +25,11 @@ import com.speedment.runtime.core.component.transaction.DataSourceHandler;
 import com.speedment.runtime.core.component.transaction.TransactionComponent;
 import com.speedment.runtime.core.component.transaction.TransactionHandler;
 import com.speedment.runtime.core.internal.component.transaction.TransactionComponentImpl;
-
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import static com.speedment.common.injector.State.STARTED;
 
 /**
- *
  * @author Per Minborg
  * @since 3.2.0
  */
@@ -46,46 +43,46 @@ public final class DelegateTransactionComponent implements TransactionComponent 
 
     @ExecuteBefore(STARTED)
     public void setupSingleDbms(@WithState(State.RESOLVED) ProjectComponent projectComponent) {
-        inner.setupSingleDbms(projectComponent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @ExecuteBefore(State.STARTED)
     public void addDbmsDataSourceHandler(ConnectionPoolComponent connectionPoolComponent) {
-        inner.addDbmsDataSourceHandler(connectionPoolComponent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TransactionHandler createTransactionHandler() {
-        return inner.createTransactionHandler();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> TransactionHandler createTransactionHandler(T dataSource) {
-        return inner.createTransactionHandler(dataSource);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <D, T> void putDataSourceHandler(Class<D> dataSourceClass, DataSourceHandler<D, T> dataSourceHandler) {
-        inner.putDataSourceHandler(dataSourceClass, dataSourceHandler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void put(Thread thread, Object txObject) {
-        inner.put(thread, txObject);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Object> get(Thread thread) {
-        return inner.get(thread);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove(Thread thread) {
-        inner.remove(thread);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Thread> threads(Object txObject) {
-        return inner.threads(txObject);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

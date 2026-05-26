@@ -17,17 +17,16 @@
 package com.speedment.runtime.core.manager;
 
 import com.speedment.runtime.core.exception.SpeedmentException;
-
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 
 /**
- * An action that takes an entity and removes it from a data store. This 
- * interface extends the standard {@code UnaryOperator}- and 
+ * An action that takes an entity and removes it from a data store. This
+ * interface extends the standard {@code UnaryOperator}- and
  * {@code Consumer}-interfaces so that it can be used inside a {@code Stream}.
- * 
+ *
  * @param <ENTITY>  the entity type
- * 
+ *
  * @author  Per Minborg
  * @since   3.0.1
  */
@@ -53,13 +52,13 @@ public interface Remover<ENTITY> extends UnaryOperator<ENTITY>, Consumer<ENTITY>
     /**
      * Removes the entity from the data store. The specified instance might be
      * modified by this method in some implementations.
-     * 
+     *
      * @param entity  the entity to remove
-     * 
+     *
      * @throws SpeedmentException  if removing the entity failed
      */
     @Override
     default void accept(ENTITY entity) {
-        apply(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

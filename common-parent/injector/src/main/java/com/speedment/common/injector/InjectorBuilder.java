@@ -21,16 +21,14 @@ import com.speedment.common.injector.exception.NoDefaultConstructorException;
 import com.speedment.common.injector.execution.ExecutionBuilder;
 import com.speedment.common.injector.internal.InjectorBuilderImpl;
 import com.speedment.common.logger.Logger;
-
 import java.nio.file.Path;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
-
 import static com.speedment.common.injector.execution.ExecutionBuilder.*;
 
 /**
  * Builder pattern for the {@link Injector} interface.
- * 
+ *
  * @author Emil Forslund
  * @since  1.2.0
  */
@@ -97,7 +95,7 @@ public interface InjectorBuilder {
     /**
      * Overrides a particular configuration parameter in the config file
      * with the specified value.
-     * 
+     *
      * @param name   the key to override
      * @param value  the new value
      * @return       a reference to this builder
@@ -106,7 +104,7 @@ public interface InjectorBuilder {
 
     /**
      * Sets the location of the configuration file.
-     * 
+     *
      * @param configFile  the new config file location
      * @return            a reference to this builder
      */
@@ -124,11 +122,11 @@ public interface InjectorBuilder {
     InjectorBuilder withInjectorProxy(InjectorProxy injectorProxy);
 
     /**
-     * Appends an action that must be executed sometime during the configuration 
-     * phase. The action will have access to the instance as it is configured. 
-     * This is equivalent to using the {@link ExecuteBefore}-annotation on a 
+     * Appends an action that must be executed sometime during the configuration
+     * phase. The action will have access to the instance as it is configured.
+     * This is equivalent to using the {@link ExecuteBefore}-annotation on a
      * method in the class.
-     * 
+     *
      * @param <T>               the injectable type
      * @param executionBuilder  builder for the execution to create
      * @return                  a reference to this builder
@@ -136,84 +134,76 @@ public interface InjectorBuilder {
     <T> InjectorBuilder before(ExecutionBuilder<T> executionBuilder);
 
     /**
-     * Appends an action that must be executed sometime before specified 
+     * Appends an action that must be executed sometime before specified
      * type reaches the {@link State#INITIALIZED} state. The action will
-     * have access to the instance as it is configured. This is equivalent 
-     * to using the {@link ExecuteBefore}-annotation on a method in the 
+     * have access to the instance as it is configured. This is equivalent
+     * to using the {@link ExecuteBefore}-annotation on a method in the
      * class.
-     * 
+     *
      * @param <T>             the injectable type
      * @param injectableType  the injectable type
      * @param action          action to be applied before state is reached
      * @return                a reference to this builder
      */
-    default <T> InjectorBuilder beforeInitialized(
-            Class<T> injectableType, Consumer<T> action) {
-        
-        return before(initialized(injectableType).withExecute(action));
+    default <T> InjectorBuilder beforeInitialized(Class<T> injectableType, Consumer<T> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Appends an action that must be executed sometime before specified 
+     * Appends an action that must be executed sometime before specified
      * type reaches the {@link State#RESOLVED} state. The action will
-     * have access to the instance as it is configured. This is equivalent 
-     * to using the {@link ExecuteBefore}-annotation on a method in the 
+     * have access to the instance as it is configured. This is equivalent
+     * to using the {@link ExecuteBefore}-annotation on a method in the
      * class.
-     * 
+     *
      * @param <T>             the injectable type
      * @param injectableType  the injectable type
      * @param action          action to be applied before state is reached
      * @return                a reference to this builder
      */
-    default <T> InjectorBuilder beforeResolved(
-            Class<T> injectableType, Consumer<T> action) {
-        
-        return before(resolved(injectableType).withExecute(action));
+    default <T> InjectorBuilder beforeResolved(Class<T> injectableType, Consumer<T> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Appends an action that must be executed sometime before specified 
+     * Appends an action that must be executed sometime before specified
      * type reaches the {@link State#STARTED} state. The action will
-     * have access to the instance as it is configured. This is equivalent 
-     * to using the {@link ExecuteBefore}-annotation on a method in the 
+     * have access to the instance as it is configured. This is equivalent
+     * to using the {@link ExecuteBefore}-annotation on a method in the
      * class.
-     * 
+     *
      * @param <T>             the injectable type
      * @param injectableType  the injectable type
      * @param action          action to be applied before state is reached
      * @return                a reference to this builder
      */
-    default <T> InjectorBuilder beforeStarted(
-            Class<T> injectableType, Consumer<T> action) {
-        
-        return before(started(injectableType).withExecute(action));
+    default <T> InjectorBuilder beforeStarted(Class<T> injectableType, Consumer<T> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Appends an action that must be executed sometime before specified 
+     * Appends an action that must be executed sometime before specified
      * type reaches the {@link State#STOPPED} state. The action will
-     * have access to the instance as it is configured. This is equivalent 
-     * to using the {@link ExecuteBefore}-annotation on a method in the 
+     * have access to the instance as it is configured. This is equivalent
+     * to using the {@link ExecuteBefore}-annotation on a method in the
      * class.
-     * 
+     *
      * @param <T>             the injectable type
      * @param injectableType  the injectable type
      * @param action          action to be applied before state is reached
      * @return                a reference to this builder
      */
-    default <T> InjectorBuilder beforeStopped(
-            Class<T> injectableType, Consumer<T> action) {
-        
-        return before(stopped(injectableType).withExecute(action));
+    default <T> InjectorBuilder beforeStopped(Class<T> injectableType, Consumer<T> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Builds the {@link Injector} instance, organizing the 
+     * Builds the {@link Injector} instance, organizing the
      * injectable instances based on their internal dependencies.
-     * 
+     *
      * @return  the built instance
-     * 
-     * @throws InstantiationException  if one of the injectables can not 
+     *
+     * @throws InstantiationException  if one of the injectables can not
      *                                 be instantiated.
      */
     Injector build() throws InstantiationException;
@@ -225,15 +215,14 @@ public interface InjectorBuilder {
      * @return the InjectorProxy for the provided class
      */
     InjectorProxy proxyFor(Class<?> clazz);
-    
+
     /**
      * Returns the {@link Logger} object used by the default implementation of
      * the {@code InjectorBuilder}.
-     * 
+     *
      * @return  the default logger
      */
     static Logger logger() {
-        return InjectorBuilderImpl.INTERNAL_LOGGER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

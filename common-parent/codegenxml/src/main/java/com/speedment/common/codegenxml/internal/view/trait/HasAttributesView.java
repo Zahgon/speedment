@@ -18,18 +18,15 @@ package com.speedment.common.codegenxml.internal.view.trait;
 
 import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegenxml.trait.HasAttributes;
-
 import static com.speedment.common.codegen.util.CollectorUtil.joinIfNotEmpty;
 
 /**
- *
  * @author Per Minborg
  * @param <T>  the type of the main view
  */
 public interface HasAttributesView<T extends HasAttributes<T>> {
-    
+
     default String transformAttributes(Generator gen, T model) {
-        return gen.onEach(model.attributes()).collect(joinIfNotEmpty(" ", " ", ""));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

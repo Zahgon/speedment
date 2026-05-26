@@ -16,7 +16,6 @@
  */
 package com.speedment.tool.propertyeditor.item;
 
-
 import javafx.beans.property.StringProperty;
 import javafx.beans.value.ObservableStringValue;
 import javafx.scene.control.TextArea;
@@ -32,36 +31,29 @@ import javafx.scene.control.TextInputControl;
  */
 public class DefaultTextAreaItem extends AbstractTextItem {
 
-        /**
-     * Creates a new DefaultTextFieldItem. 
+    /**
+     * Creates a new DefaultTextFieldItem.
      * <p>
-     * While the CheckBox is checked, the TextArea will be disabled, 
+     * While the CheckBox is checked, the TextArea will be disabled,
      * and the property will always have the default value. <br>
-     * While the CheckBox is un-checked, the TextArea will be enabled, 
+     * While the CheckBox is un-checked, the TextArea will be enabled,
      * and the property will always have the TextArea's current value.
      * <p>
      * Upon construction, the editor decides whether to check the default box
      * by comparing the property value to the default value. If they match, or
      * the property value is {@code null}, the CheckBox will be checked.
-     * 
+     *
      * @param label         the label text
-     * @param defaultValue  the default value 
+     * @param defaultValue  the default value
      * @param value         the property to be edited
      * @param tooltip       the tooltip
      */
-    public DefaultTextAreaItem(
-            String label, 
-            ObservableStringValue defaultValue, 
-            StringProperty value, 
-            String tooltip) {
+    public DefaultTextAreaItem(String label, ObservableStringValue defaultValue, StringProperty value, String tooltip) {
         super(label, defaultValue, value, tooltip);
     }
 
     @Override
     protected TextInputControl getInputControl() {
-        TextArea area = new TextArea();
-        area.setWrapText(true);
-        return area;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

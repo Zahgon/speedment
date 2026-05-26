@@ -43,11 +43,10 @@ public final class HolderDouble {
     }
 
     public void set(double value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public double get() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -16,8 +16,6 @@
  */
 package com.speedment.runtime.field.predicate;
 
-
-
 /**
  * The predicate types that exists in Speedment. A predicate type must always
  * have a negated {@code PredicateType} that is the exact negation of itself.
@@ -25,17 +23,14 @@ package com.speedment.runtime.field.predicate;
  * @author  Per Minborg
  * @since   2.1.0
  */
-
 public enum PredicateType {
 
     // Constants
     ALWAYS_TRUE,
     ALWAYS_FALSE,
-    
     // Reference
     IS_NULL,
     IS_NOT_NULL,
-    
     // Comparable
     EQUAL,
     NOT_EQUAL,
@@ -47,7 +42,6 @@ public enum PredicateType {
     NOT_BETWEEN,
     IN,
     NOT_IN,
-    
     // String
     EQUAL_IGNORE_CASE,
     NOT_EQUAL_IGNORE_CASE,
@@ -69,13 +63,13 @@ public enum PredicateType {
     private PredicateType negatedType;
 
     public PredicateType negate() {
-        return negatedType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PredicateType effectiveType(boolean negate) {
-        return negate ? negatedType : this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     static {
         associateNegations(ALWAYS_TRUE, ALWAYS_FALSE);
         associateNegations(IS_NULL, IS_NOT_NULL);

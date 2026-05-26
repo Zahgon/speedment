@@ -27,7 +27,6 @@ import com.speedment.runtime.join.Join;
 import com.speedment.runtime.join.JoinStreamSupplierComponent;
 import com.speedment.runtime.join.internal.component.stream.SqlJoinStreamSupplierComponent;
 import com.speedment.runtime.join.stage.Stage;
-
 import java.util.List;
 import java.util.function.BiFunction;
 
@@ -35,59 +34,57 @@ public class DelegateSqlJoinStreamSupplierComponent implements JoinStreamSupplie
 
     private final SqlJoinStreamSupplierComponent inner;
 
-    public DelegateSqlJoinStreamSupplierComponent(
-        @Config(name = "allowStreamIteratorAndSpliterator", value = "false") final boolean allowStreamIteratorAndSpliterator
-    ) {
+    public DelegateSqlJoinStreamSupplierComponent(@Config(name = "allowStreamIteratorAndSpliterator", value = "false") final boolean allowStreamIteratorAndSpliterator) {
         this.inner = new SqlJoinStreamSupplierComponent(allowStreamIteratorAndSpliterator);
     }
 
     @Execute
     public void init(Injector injector, ProjectComponent projectComponent, DbmsHandlerComponent dbmsHandlerComponent) {
-        inner.init(injector, projectComponent, dbmsHandlerComponent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T0, T1, T> Join<T> createJoin(List<Stage<?>> stages, BiFunction<T0, T1, T> constructor, TableIdentifier<T0> t0, TableIdentifier<T1> t1) {
-        return inner.createJoin(stages, constructor, t0, t1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T0, T1, T2, T> Join<T> createJoin(List<Stage<?>> stages, TriFunction<T0, T1, T2, T> constructor, TableIdentifier<T0> t0, TableIdentifier<T1> t1, TableIdentifier<T2> t2) {
-        return inner.createJoin(stages, constructor, t0, t1, t2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T0, T1, T2, T3, T> Join<T> createJoin(List<Stage<?>> stages, QuadFunction<T0, T1, T2, T3, T> constructor, TableIdentifier<T0> t0, TableIdentifier<T1> t1, TableIdentifier<T2> t2, TableIdentifier<T3> t3) {
-        return inner.createJoin(stages, constructor, t0, t1, t2, t3);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T0, T1, T2, T3, T4, T> Join<T> createJoin(List<Stage<?>> stages, Function5<T0, T1, T2, T3, T4, T> constructor, TableIdentifier<T0> t0, TableIdentifier<T1> t1, TableIdentifier<T2> t2, TableIdentifier<T3> t3, TableIdentifier<T4> t4) {
-        return inner.createJoin(stages, constructor, t0, t1, t2, t3, t4);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T0, T1, T2, T3, T4, T5, T> Join<T> createJoin(List<Stage<?>> stages, Function6<T0, T1, T2, T3, T4, T5, T> constructor, TableIdentifier<T0> t0, TableIdentifier<T1> t1, TableIdentifier<T2> t2, TableIdentifier<T3> t3, TableIdentifier<T4> t4, TableIdentifier<T5> t5) {
-        return inner.createJoin(stages, constructor, t0, t1, t2, t3, t4, t5);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T0, T1, T2, T3, T4, T5, T6, T> Join<T> createJoin(List<Stage<?>> stages, Function7<T0, T1, T2, T3, T4, T5, T6, T> constructor, TableIdentifier<T0> t0, TableIdentifier<T1> t1, TableIdentifier<T2> t2, TableIdentifier<T3> t3, TableIdentifier<T4> t4, TableIdentifier<T5> t5, TableIdentifier<T6> t6) {
-        return inner.createJoin(stages, constructor, t0, t1, t2, t3, t4, t5, t6);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T0, T1, T2, T3, T4, T5, T6, T7, T> Join<T> createJoin(List<Stage<?>> stages, Function8<T0, T1, T2, T3, T4, T5, T6, T7, T> constructor, TableIdentifier<T0> t0, TableIdentifier<T1> t1, TableIdentifier<T2> t2, TableIdentifier<T3> t3, TableIdentifier<T4> t4, TableIdentifier<T5> t5, TableIdentifier<T6> t6, TableIdentifier<T7> t7) {
-        return inner.createJoin(stages, constructor, t0, t1, t2, t3, t4, t5, t6, t7);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T0, T1, T2, T3, T4, T5, T6, T7, T8, T> Join<T> createJoin(List<Stage<?>> stages, Function9<T0, T1, T2, T3, T4, T5, T6, T7, T8, T> constructor, TableIdentifier<T0> t0, TableIdentifier<T1> t1, TableIdentifier<T2> t2, TableIdentifier<T3> t3, TableIdentifier<T4> t4, TableIdentifier<T5> t5, TableIdentifier<T6> t6, TableIdentifier<T7> t7, TableIdentifier<T8> t8) {
-        return inner.createJoin(stages, constructor, t0, t1, t2, t3, t4, t5, t6, t7, t8);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T> Join<T> createJoin(List<Stage<?>> stages, Function10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T> constructor, TableIdentifier<T0> t0, TableIdentifier<T1> t1, TableIdentifier<T2> t2, TableIdentifier<T3> t3, TableIdentifier<T4> t4, TableIdentifier<T5> t5, TableIdentifier<T6> t6, TableIdentifier<T7> t7, TableIdentifier<T8> t8, TableIdentifier<T9> t9) {
-        return inner.createJoin(stages, constructor, t0, t1, t2, t3, t4, t5, t6, t7, t8, t9);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

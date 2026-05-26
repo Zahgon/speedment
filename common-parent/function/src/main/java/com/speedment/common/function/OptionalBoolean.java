@@ -18,79 +18,79 @@ package com.speedment.common.function;
 
 import java.util.NoSuchElementException;
 import java.util.function.Supplier;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * An {@code Optional} specialized for primitive boolean values.
- * 
+ *
  * @author  Emil Forslund
  * @since   1.0.0
  */
 public enum OptionalBoolean {
-    
+
     FALSE {
+
         @Override
         public <T extends Throwable> boolean orElseThrow(Supplier<T> thrower) throws T {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isPresent() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void ifPresent(BooleanConsumer consumer) {
-            consumer.accept(false);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    }, TRUE {
+    }
+    , TRUE {
 
         @Override
         public <T extends Throwable> boolean orElseThrow(Supplier<T> thrower) throws T {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isPresent() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void ifPresent(BooleanConsumer consumer) {
-            consumer.accept(true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    }, EMPTY{
+    }
+    , EMPTY {
+
         @Override
         public <T extends Throwable> boolean orElseThrow(Supplier<T> thrower) throws T {
-            throw thrower.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isPresent() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void ifPresent(BooleanConsumer consumer) {
-            // Do nothing
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    };
-    
+    }
+    ;
+
     public static OptionalBoolean empty() {
-        return EMPTY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public static OptionalBoolean of(boolean bool) {
-        return bool ? TRUE : FALSE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public static OptionalBoolean ofNullable(Boolean bool) {
-        if (bool == null) {
-            return empty();
-        } else {
-            return of(bool);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,36 +105,20 @@ public enum OptionalBoolean {
      * @throws NullPointerException if the predicate is null
      */
     public OptionalBoolean filter(BooleanPredicate predicate) {
-        requireNonNull(predicate);
-        if (!isPresent())
-            return this;
-        else
-            return predicate.test(this == TRUE) ? this : empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public boolean getAsBoolean() {
-        switch (this) {
-            case FALSE : return false;
-            case TRUE  : return true;
-            default :
-                throw new NoSuchElementException(
-                    "Attempted to get value from empty OptionalBoolean."
-                );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public boolean orElse(boolean ifEmpty) {
-        switch (this) {
-            case FALSE : return false;
-            case TRUE  : return true;
-            default    : return ifEmpty;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public abstract <T extends Throwable> boolean orElseThrow(Supplier<T> thrower) throws T;
 
     public abstract boolean isPresent();
 
     public abstract void ifPresent(BooleanConsumer consumer);
-
 }

@@ -24,13 +24,13 @@ import com.speedment.runtime.core.manager.Manager;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  * @param <ENTITY> type
  */
 public abstract class AbstractOperationBuilder<ENTITY> implements Builder {
 
     private final BulkOperationBuilder parent;
+
     private final Manager<ENTITY> manager;
 
     protected AbstractOperationBuilder(Manager<ENTITY> manager, BulkOperationBuilder parent) {
@@ -39,40 +39,32 @@ public abstract class AbstractOperationBuilder<ENTITY> implements Builder {
     }
 
     Manager<ENTITY> manager() {
-        return manager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     BulkOperationBuilder parent() {
-        return parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <NEXT_ENTITY> Persist<NEXT_ENTITY> persist(Manager<NEXT_ENTITY> manager) {
-        requireNonNull(manager);
-        parent().add(buildCurrent());
-        return new PersistOperationBuilderImpl<>(manager, parent());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <NEXT_ENTITY> Update<NEXT_ENTITY> update(Manager<NEXT_ENTITY> manager) {
-        requireNonNull(manager);
-        parent().add(buildCurrent());
-        return new UpdateOperationBuilderImpl<>(manager, parent());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <NEXT_ENTITY> Remove<NEXT_ENTITY> remove(Manager<NEXT_ENTITY> manager) {
-        requireNonNull(manager);
-        parent().add(buildCurrent());
-        return new RemoveOperationBuilderImpl<>(manager, parent());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BulkOperation build() {
-        parent().add(buildCurrent());
-        return parent().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     abstract Operation<ENTITY> buildCurrent();
-
 }

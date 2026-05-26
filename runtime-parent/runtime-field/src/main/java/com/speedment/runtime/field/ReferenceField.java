@@ -32,39 +32,33 @@ import com.speedment.runtime.field.method.ReferenceSetter;
 import com.speedment.runtime.field.trait.HasReferenceOperators;
 import com.speedment.runtime.field.trait.HasReferenceValue;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.math.BigDecimal;
 import java.util.function.Function;
 import java.util.function.ToDoubleFunction;
 import java.util.function.ToIntFunction;
 import java.util.function.ToLongFunction;
-
 import static java.lang.String.format;
 
 /**
  * A field that represents an object value.
- * 
+ *
  * @param <ENTITY>  the entity type
  * @param <D>       the database type
  * @param <V>       the field value type
- * 
+ *
  * @author  Per Minborg
  * @author  Emil Forslund
  * @since   2.2.0
- * 
+ *
  * @see  Field
  * @see  HasReferenceOperators
  * @see  HasReferenceValue
  */
-public interface ReferenceField<ENTITY, D, V> 
-extends Field<ENTITY>, 
-        HasReferenceOperators<ENTITY>,
-        HasReferenceValue<ENTITY, D, V>,
-        HasMapToDoubleIfPresent<ENTITY, ToDoubleFunction<V>> {
-    
+public interface ReferenceField<ENTITY, D, V> extends Field<ENTITY>, HasReferenceOperators<ENTITY>, HasReferenceValue<ENTITY, D, V>, HasMapToDoubleIfPresent<ENTITY, ToDoubleFunction<V>> {
+
     /**
-     * Creates a new {@link ReferenceField} using the default implementation. 
-     * 
+     * Creates a new {@link ReferenceField} using the default implementation.
+     *
      * @param <ENTITY>    the entity type
      * @param <D>         the database type
      * @param <V>         the field value type
@@ -73,19 +67,11 @@ extends Field<ENTITY>,
      * @param setter      method reference to the setter in the entity
      * @param typeMapper  the type mapper that is applied
      * @param unique      represented column only contains unique values
-     * 
+     *
      * @return the created field
      */
-    static <ENTITY, D, V> ReferenceField<ENTITY, D, V> create(
-            ColumnIdentifier<ENTITY> identifier,
-            ReferenceGetter<ENTITY, V> getter,
-            ReferenceSetter<ENTITY, V> setter,
-            TypeMapper<D, V> typeMapper,
-            boolean unique) {
-        
-        return new ReferenceFieldImpl<>(
-            identifier, getter, setter, typeMapper, unique
-        );
+    static <ENTITY, D, V> ReferenceField<ENTITY, D, V> create(ColumnIdentifier<ENTITY> identifier, ReferenceGetter<ENTITY, V> getter, ReferenceSetter<ENTITY, V> setter, TypeMapper<D, V> typeMapper, boolean unique) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -101,9 +87,8 @@ extends Field<ENTITY>,
      *
      * @since 3.1.0
      */
-    default ToByteNullable<ENTITY>
-    mapToByteIfPresent(ToByteFunction<V> mapper) {
-        return new FieldToByteImpl<>(this, mapper);
+    default ToByteNullable<ENTITY> mapToByteIfPresent(ToByteFunction<V> mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,15 +101,7 @@ extends Field<ENTITY>,
      * @since 3.1.0
      */
     default ToByteNullable<ENTITY> asByte() {
-        return mapToByteIfPresent(val -> {
-            if (val instanceof Number) {
-                final Number number = (Number) val;
-                return number.byteValue();
-            } else throw new SpeedmentFieldException(format(
-                "Expected field %s to be of type byte, but it was not.",
-                identifier()
-            ));
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,9 +114,8 @@ extends Field<ENTITY>,
      *
      * @since 3.1.0
      */
-    default ToShortNullable<ENTITY>
-    mapToShortIfPresent(ToShortFunction<V> mapper) {
-        return new FieldToShortImpl<>(this, mapper);
+    default ToShortNullable<ENTITY> mapToShortIfPresent(ToShortFunction<V> mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,15 +128,7 @@ extends Field<ENTITY>,
      * @since 3.1.0
      */
     default ToShortNullable<ENTITY> asShort() {
-        return mapToShortIfPresent(val -> {
-            if (val instanceof Number) {
-                final Number number = (Number) val;
-                return number.shortValue();
-            } else throw new SpeedmentFieldException(format(
-                "Expected field %s to be of type short, but it was not.",
-                identifier()
-            ));
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,9 +141,8 @@ extends Field<ENTITY>,
      *
      * @since 3.1.0
      */
-    default ToIntNullable<ENTITY>
-    mapToIntIfPresent(ToIntFunction<V> mapper) {
-        return new FieldToIntImpl<>(this, mapper);
+    default ToIntNullable<ENTITY> mapToIntIfPresent(ToIntFunction<V> mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,15 +155,7 @@ extends Field<ENTITY>,
      * @since 3.1.0
      */
     default ToIntNullable<ENTITY> asInt() {
-        return mapToIntIfPresent(val -> {
-            if (val instanceof Number) {
-                final Number number = (Number) val;
-                return number.intValue();
-            } else throw new SpeedmentFieldException(format(
-                "Expected field %s to be of type int, but it was not.",
-                identifier()
-            ));
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -209,9 +168,8 @@ extends Field<ENTITY>,
      *
      * @since 3.1.0
      */
-    default ToLongNullable<ENTITY>
-    mapToLongIfPresent(ToLongFunction<V> mapper) {
-        return new FieldToLongImpl<>(this, mapper);
+    default ToLongNullable<ENTITY> mapToLongIfPresent(ToLongFunction<V> mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,15 +182,7 @@ extends Field<ENTITY>,
      * @since 3.1.0
      */
     default ToLongNullable<ENTITY> asLong() {
-        return mapToLongIfPresent(val -> {
-            if (val instanceof Number) {
-                final Number number = (Number) val;
-                return number.longValue();
-            } else throw new SpeedmentFieldException(format(
-                "Expected field %s to be of type long, but it was not.",
-                identifier()
-            ));
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -245,9 +195,8 @@ extends Field<ENTITY>,
      *
      * @since 3.1.0
      */
-    default ToFloatNullable<ENTITY>
-    mapToFloatIfPresent(ToFloatFunction<V> mapper) {
-        return new FieldToFloatImpl<>(this, mapper);
+    default ToFloatNullable<ENTITY> mapToFloatIfPresent(ToFloatFunction<V> mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -260,15 +209,7 @@ extends Field<ENTITY>,
      * @since 3.1.0
      */
     default ToFloatNullable<ENTITY> asFloat() {
-        return mapToFloatIfPresent(val -> {
-            if (val instanceof Number) {
-                final Number number = (Number) val;
-                return number.floatValue();
-            } else throw new SpeedmentFieldException(format(
-                "Expected field %s to be of type float, but it was not.",
-                identifier()
-            ));
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -282,9 +223,8 @@ extends Field<ENTITY>,
      * @since 3.1.0
      */
     @Override
-    default ToDoubleNullable<ENTITY>
-    mapToDoubleIfPresent(ToDoubleFunction<V> mapper) {
-        return new FieldToDoubleImpl<>(this, mapper);
+    default ToDoubleNullable<ENTITY> mapToDoubleIfPresent(ToDoubleFunction<V> mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -297,15 +237,7 @@ extends Field<ENTITY>,
      * @since 3.1.0
      */
     default ToDoubleNullable<ENTITY> asDouble() {
-        return mapToDoubleIfPresent(val -> {
-            if (val instanceof Number) {
-                final Number number = (Number) val;
-                return number.doubleValue();
-            } else throw new SpeedmentFieldException(format(
-                "Expected field %s to be of type double, but it was not.",
-                identifier()
-            ));
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -318,9 +250,8 @@ extends Field<ENTITY>,
      *
      * @since 3.1.0
      */
-    default ToCharNullable<ENTITY>
-    mapToCharIfPresent(ToCharFunction<V> mapper) {
-        return new FieldToCharImpl<>(this, mapper);
+    default ToCharNullable<ENTITY> mapToCharIfPresent(ToCharFunction<V> mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -333,15 +264,7 @@ extends Field<ENTITY>,
      * @since 3.1.0
      */
     default ToCharNullable<ENTITY> asChar() {
-        return mapToCharIfPresent(val -> {
-            if (val instanceof Number) {
-                final Number number = (Number) val;
-                return (char) number.intValue();
-            } else throw new SpeedmentFieldException(format(
-                "Expected field %s to be of type char, but it was not.",
-                identifier()
-            ));
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -354,9 +277,8 @@ extends Field<ENTITY>,
      *
      * @since 3.1.0
      */
-    default ToBooleanNullable<ENTITY>
-    mapToBooleanIfPresent(ToBooleanFunction<V> mapper) {
-        return new FieldToBooleanImpl<>(this, mapper);
+    default ToBooleanNullable<ENTITY> mapToBooleanIfPresent(ToBooleanFunction<V> mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -369,14 +291,7 @@ extends Field<ENTITY>,
      * @since 3.1.0
      */
     default ToBooleanNullable<ENTITY> asBoolean() {
-        return mapToBooleanIfPresent(val -> {
-            if (val instanceof Boolean) {
-                return (Boolean) val;
-            } else throw new SpeedmentFieldException(format(
-                "Expected field %s to be of type boolean, but it was not.",
-                identifier()
-            ));
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -389,9 +304,8 @@ extends Field<ENTITY>,
      *
      * @since 3.1.0
      */
-    default ToStringNullable<ENTITY>
-    mapToStringIfPresent(Function<V, String> mapper) {
-        return new FieldToStringImpl<>(this, mapper);
+    default ToStringNullable<ENTITY> mapToStringIfPresent(Function<V, String> mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -404,14 +318,7 @@ extends Field<ENTITY>,
      * @since 3.1.0
      */
     default ToStringNullable<ENTITY> asString() {
-        return mapToStringIfPresent(val -> {
-            if (val instanceof String) {
-                return (String) val;
-            } else throw new SpeedmentFieldException(format(
-                "Expected field %s to be of type String, but it was not.",
-                identifier()
-            ));
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -424,9 +331,8 @@ extends Field<ENTITY>,
      *
      * @since 3.1.0
      */
-    default ToBigDecimalNullable<ENTITY>
-    mapToBigDecimalIfPresent(Function<V, BigDecimal> mapper) {
-        return new FieldToBigDecimalImpl<>(this, mapper);
+    default ToBigDecimalNullable<ENTITY> mapToBigDecimalIfPresent(Function<V, BigDecimal> mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -438,14 +344,7 @@ extends Field<ENTITY>,
      * @since 3.1.0
      */
     default ToBigDecimalNullable<ENTITY> asBigDecimal() {
-        return mapToBigDecimalIfPresent(val -> {
-            if (val instanceof BigDecimal) {
-                return (BigDecimal) val;
-            } else throw new SpeedmentFieldException(format(
-                "Expected field %s to be of type BigDecimal, but it was not.",
-                identifier()
-            ));
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -461,9 +360,8 @@ extends Field<ENTITY>,
      *
      * @since 3.1.0
      */
-    default <E extends Enum<E>> ToEnumNullable<ENTITY, E>
-    mapToEnumIfPresent(Function<V, E> mapper, Class<E> enumClass) {
-        return new FieldToEnumImpl<>(this, mapper, enumClass);
+    default <E extends Enum<E>> ToEnumNullable<ENTITY, E> mapToEnumIfPresent(Function<V, E> mapper, Class<E> enumClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -478,13 +376,6 @@ extends Field<ENTITY>,
      * @since 3.1.0
      */
     default <E extends Enum<E>> ToEnumNullable<ENTITY, E> asEnum(Class<E> enumClass) {
-        return mapToEnumIfPresent(val -> {
-            if (enumClass.isInstance(val)) {
-                return enumClass.cast(val);
-            } else throw new SpeedmentFieldException(format(
-                "Expected field %s to be of type %s, but it was not.",
-                enumClass.getName(), identifier()
-            ));
-        }, enumClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@ import com.speedment.tool.core.internal.rule.ProtectedNameRule;
 import com.speedment.tool.core.internal.rule.ReferencesEnabledRule;
 import com.speedment.tool.core.internal.util.CompletableFutureUtil;
 import com.speedment.tool.core.rule.Rule;
-
 import java.util.LinkedList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -36,10 +35,7 @@ public final class RuleComponentImpl implements RuleComponent {
 
     private final List<Rule> rules;
 
-    public RuleComponentImpl(
-        final ProjectComponent projectComponent,
-        final IssueComponent issues
-    ) {
+    public RuleComponentImpl(final ProjectComponent projectComponent, final IssueComponent issues) {
         this.rules = new LinkedList<>();
         install(new ProtectedNameRule(projectComponent, issues));
         install(new ReferencesEnabledRule(projectComponent, issues));
@@ -47,17 +43,12 @@ public final class RuleComponentImpl implements RuleComponent {
 
     @Override
     public void install(Rule rule) {
-        rules.add(rule);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public CompletableFuture<Boolean> verify() {
-        final CompletableFuture<Boolean>[] futures;
-        futures = rules.stream().parallel()
-            .map(Rule::verify)
-            .toArray(CompletableFuture[]::new);
-
-        return CompletableFutureUtil.allOf(Boolean.TRUE, Boolean::logicalAnd, futures);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

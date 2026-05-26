@@ -42,13 +42,11 @@ import com.speedment.runtime.join.trait.HasWhere;
  * @author Emil Forslund
  * @since  3.1.1
  */
-public interface JoinBuilder10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>
-    extends HasWhere<T9, JoinBuilder10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>>,
-            HasDefaultBuild<Tuple10OfNullables<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>> {
+public interface JoinBuilder10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> extends HasWhere<T9, JoinBuilder10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>>, HasDefaultBuild<Tuple10OfNullables<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>> {
 
     @Override
     default Join<Tuple10OfNullables<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>> build() {
-        return build(TuplesOfNullables::ofNullables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,5 +67,4 @@ public interface JoinBuilder10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>
      *                               not a part of the join.
      */
     <T> Join<T> build(Function10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T> constructor);
-
 }

@@ -19,7 +19,6 @@ package com.speedment.runtime.compute.expression.orelse;
 import com.speedment.runtime.compute.ToBigDecimal;
 import com.speedment.runtime.compute.ToBigDecimalNullable;
 import com.speedment.runtime.compute.expression.NonNullableExpression;
-
 import java.math.BigDecimal;
 
 /**
@@ -31,8 +30,7 @@ import java.math.BigDecimal;
  * @author Emil Forslund
  * @since  3.1.0
  */
-public interface ToBigDecimalOrElse<T>
-extends NonNullableExpression<T, ToBigDecimalNullable<T>>, ToBigDecimal<T> {
+public interface ToBigDecimalOrElse<T> extends NonNullableExpression<T, ToBigDecimalNullable<T>>, ToBigDecimal<T> {
 
     /**
      * Returns the default value used when {@link #innerNullable()} would
@@ -44,6 +42,6 @@ extends NonNullableExpression<T, ToBigDecimalNullable<T>>, ToBigDecimal<T> {
 
     @Override
     default NullStrategy nullStrategy() {
-        return NullStrategy.USE_DEFAULT_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

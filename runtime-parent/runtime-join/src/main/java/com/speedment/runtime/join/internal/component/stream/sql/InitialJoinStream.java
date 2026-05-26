@@ -20,31 +20,34 @@ import com.speedment.runtime.core.db.AsynchronousQueryResult;
 import com.speedment.runtime.core.db.DbmsType;
 import com.speedment.runtime.core.stream.AutoClosingStream;
 import com.speedment.runtime.core.stream.ComposeRunnableUtil;
-
 import java.util.*;
 import java.util.function.*;
 import java.util.stream.*;
-
 import static com.speedment.common.invariant.LongRangeUtil.requireNonNegative;
 import static java.util.Objects.requireNonNull;
 
-final class InitialJoinStream<T> implements Stream<T>/*, Java9StreamAdditions<T>*/ {
+final class InitialJoinStream<T> implements Stream<T> {
 
+    /*, Java9StreamAdditions<T>*/
     private final AsynchronousQueryResult<T> asynchronousQueryResult;
+
     private final SqlInfo sqlInfo;
+
     private final boolean allowStreamIteratorAndSpliterator;
+
     private boolean parallel;
+
     private boolean unordered;
+
     private boolean consumed;
+
     private List<Runnable> closeHandlers;
+
     private long skip;
+
     private long limit;
 
-    InitialJoinStream(
-        final AsynchronousQueryResult<T> asynchronousQueryResult,
-        final SqlInfo sqlInfo,
-        final boolean allowStreamIteratorAndSpliterator
-    ) {
+    InitialJoinStream(final AsynchronousQueryResult<T> asynchronousQueryResult, final SqlInfo sqlInfo, final boolean allowStreamIteratorAndSpliterator) {
         this.asynchronousQueryResult = requireNonNull(asynchronousQueryResult);
         this.sqlInfo = requireNonNull(sqlInfo);
         this.allowStreamIteratorAndSpliterator = allowStreamIteratorAndSpliterator;
@@ -53,7 +56,7 @@ final class InitialJoinStream<T> implements Stream<T>/*, Java9StreamAdditions<T>
         this.limit = Long.MAX_VALUE;
     }
 
-/*    @Override
+    /*    @Override
     public Stream<T> takeWhile(Predicate<? super T> predicate) {
         requireNonNull(predicate)
         return materialize().takeWhile(predicate);
@@ -64,264 +67,214 @@ final class InitialJoinStream<T> implements Stream<T>/*, Java9StreamAdditions<T>
         requireNonNull(predicate);
         return materialize().dropWhile(predicate);
     }*/
-
     @Override
     public Stream<T> filter(Predicate<? super T> predicate) {
-        requireNonNull(predicate);
-        return materialize().filter(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <R> Stream<R> map(Function<? super T, ? extends R> mapper) {
-        requireNonNull(mapper);
-        return materialize().map(mapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream mapToInt(ToIntFunction<? super T> mapper) {
-        requireNonNull(mapper);
-        return materialize().mapToInt(mapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream mapToLong(ToLongFunction<? super T> mapper) {
-        requireNonNull(mapper);
-        return materialize().mapToLong(mapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DoubleStream mapToDouble(ToDoubleFunction<? super T> mapper) {
-        requireNonNull(mapper);
-        return materialize().mapToDouble(mapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <R> Stream<R> flatMap(Function<? super T, ? extends Stream<? extends R>> mapper) {
-        requireNonNull(mapper);
-        return materialize().flatMap(mapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream flatMapToInt(Function<? super T, ? extends IntStream> mapper) {
-        requireNonNull(mapper);
-        return materialize().flatMapToInt(mapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream flatMapToLong(Function<? super T, ? extends LongStream> mapper) {
-        requireNonNull(mapper);
-        return materialize().flatMapToLong(mapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DoubleStream flatMapToDouble(Function<? super T, ? extends DoubleStream> mapper) {
-        requireNonNull(mapper);
-        return materialize().flatMapToDouble(mapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<T> distinct() {
-        return materialize().distinct();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Is this really applicable for a Tuple stream?
     @Override
     public Stream<T> sorted() {
-        return materialize().sorted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Todo: Render ORDER BY if possible
     @Override
     public Stream<T> sorted(Comparator<? super T> comparator) {
-        requireNonNull(comparator);
-        return materialize().sorted(comparator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<T> peek(Consumer<? super T> action) {
-        requireNonNull(action);
-        return materialize().peek(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<T> limit(long maxSize) {
-        requireNonNegative(maxSize);
-        limit = Math.min(limit, maxSize);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<T> skip(long n) {
-        requireNonNegative(n);
-        if (n == 0) {
-            return this; // Noop
-        }
-        skip += n;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forEach(Consumer<? super T> action) {
-        requireNonNull(action);
-        materialize().forEach(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forEachOrdered(Consumer<? super T> action) {
-        requireNonNull(action);
-        materialize().forEachOrdered(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] toArray() {
-        return materialize().toArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A> A[] toArray(IntFunction<A[]> generator) {
-        requireNonNull(generator);
-        return materialize().toArray(generator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T reduce(T identity, BinaryOperator<T> accumulator) {
-        requireNonNull(accumulator);
-        return materialize().reduce(identity, accumulator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<T> reduce(BinaryOperator<T> accumulator) {
-        requireNonNull(accumulator);
-        return materialize().reduce(accumulator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> U reduce(U identity, BiFunction<U, ? super T, U> accumulator, BinaryOperator<U> combiner) {
-        requireNonNull(identity);
-        requireNonNull(accumulator);
-        requireNonNull(combiner);
-        return materialize().reduce(identity, accumulator, combiner);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <R> R collect(Supplier<R> supplier, BiConsumer<R, ? super T> accumulator, BiConsumer<R, R> combiner) {
-        requireNonNull(supplier);
-        requireNonNull(accumulator);
-        requireNonNull(combiner);
-        return materialize().collect(supplier, accumulator, combiner);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <R, A> R collect(Collector<? super T, A, R> collector) {
-        requireNonNull(collector);
-        return materialize().collect(collector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<T> min(Comparator<? super T> comparator) {
-        requireNonNull(comparator);
-        return materialize().min(comparator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<T> max(Comparator<? super T> comparator) {
-        requireNonNull(comparator);
-        return materialize().max(comparator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Todo: Optimize this by doing a select count(*) from (sub select)
     @Override
     public long count() {
-        return materialize().count();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean anyMatch(Predicate<? super T> predicate) {
-        requireNonNull(predicate);
-        return materialize().anyMatch(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean allMatch(Predicate<? super T> predicate) {
-        requireNonNull(predicate);
-        return materialize().allMatch(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean noneMatch(Predicate<? super T> predicate) {
-        requireNonNull(predicate);
-        return materialize().noneMatch(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Todo
     @Override
     public Optional<T> findFirst() {
-        limit(1); // This will optimize SQL
-        return materialize().findFirst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Todo
     @Override
     public Optional<T> findAny() {
-        limit(1); // This will optimize SQL
-        return materialize().findAny();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<T> iterator() {
-        return materialize().iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Spliterator<T> spliterator() {
-        return materialize().spliterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isParallel() {
-        return parallel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<T> sequential() {
-        parallel = false;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<T> parallel() {
-        parallel = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<T> unordered() {
-        unordered = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<T> onClose(Runnable closeHandler) {
-        requireNonNull(closeHandler);
-        closeHandlers.add(closeHandler);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        consumed = true;
-        try {
-            ComposeRunnableUtil.composedRunnable(closeHandlers);
-        } finally {
-            asynchronousQueryResult.close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private Stream<T> materialize() {
         assertNotConsumed();
         consumed = true;
-
         final boolean skipLimitInSql = sqlInfo.dbmsType().getSkipLimitSupport() == DbmsType.SkipLimitSupport.STANDARD;
         if (skipLimitInSql) {
             // Render SKIP and LIMIT to SQL
@@ -330,10 +283,7 @@ final class InitialJoinStream<T> implements Stream<T>/*, Java9StreamAdditions<T>
             final String newSql = sqlInfo.dbmsType().applySkipLimit(asynchronousQueryResult.getSql(), values, skip, limit);
             asynchronousQueryResult.setSql(newSql);
         }
-
-        Stream<T> result = AutoClosingStream.of(asynchronousQueryResult.stream(), allowStreamIteratorAndSpliterator)
-            .onClose(this::close);
-
+        Stream<T> result = AutoClosingStream.of(asynchronousQueryResult.stream(), allowStreamIteratorAndSpliterator).onClose(this::close);
         if (parallel) {
             result = result.parallel();
         }
@@ -350,7 +300,6 @@ final class InitialJoinStream<T> implements Stream<T>/*, Java9StreamAdditions<T>
                 result = result.limit(limit);
             }
         }
-
         return result;
     }
 
@@ -359,5 +308,4 @@ final class InitialJoinStream<T> implements Stream<T>/*, Java9StreamAdditions<T>
             throw new IllegalStateException("This stream has already been consumed");
         }
     }
-
 }

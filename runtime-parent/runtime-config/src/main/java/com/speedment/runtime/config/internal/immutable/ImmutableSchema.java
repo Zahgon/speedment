@@ -21,72 +21,73 @@ import com.speedment.runtime.config.Schema;
 import com.speedment.runtime.config.SchemaUtil;
 import com.speedment.runtime.config.Table;
 import com.speedment.runtime.config.internal.SchemaImpl;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import static java.util.Collections.unmodifiableList;
 import static java.util.stream.Collectors.toList;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class ImmutableSchema extends ImmutableDocument implements Schema {
 
     private final boolean enabled;
+
     private final String id;
+
     private final String name;
+
     private final String alias;
+
     private final boolean defaultSchema;
-    
+
     private final List<Table> tables;
 
     ImmutableSchema(ImmutableDbms parent, Map<String, Object> schema) {
         super(parent, schema);
         final Schema prototype = new SchemaImpl(parent, schema);
-        this.enabled       = prototype.isEnabled();
-        this.id            = prototype.getId();
-        this.name          = prototype.getName();
-        this.alias         = prototype.getAlias().orElse(null);
+        this.enabled = prototype.isEnabled();
+        this.id = prototype.getId();
+        this.name = prototype.getName();
+        this.alias = prototype.getAlias().orElse(null);
         this.defaultSchema = prototype.isDefaultSchema();
         this.tables = unmodifiableList(super.children(SchemaUtil.TABLES, ImmutableTable::new).collect(toList()));
     }
 
     @Override
     public boolean isEnabled() {
-        return enabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getAlias() {
-        return Optional.ofNullable(alias);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isDefaultSchema() {
-        return defaultSchema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Dbms> getParent() {
-        return super.getParent().map(Dbms.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Table> tables() {
-        return tables.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

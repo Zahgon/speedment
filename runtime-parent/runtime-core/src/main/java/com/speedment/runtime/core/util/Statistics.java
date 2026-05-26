@@ -18,7 +18,6 @@ package com.speedment.runtime.core.util;
 
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.toList;
-
 import com.speedment.common.json.Json;
 import com.speedment.common.logger.Logger;
 import com.speedment.common.logger.LoggerManager;
@@ -28,7 +27,6 @@ import com.speedment.runtime.core.component.InfoComponent;
 import com.speedment.runtime.core.component.ProjectComponent;
 import com.speedment.runtime.core.internal.util.InternalEmailUtil;
 import com.speedment.runtime.core.internal.util.testing.TestSettings;
-
 import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -54,18 +52,20 @@ import java.util.concurrent.CompletableFuture;
 public final class Statistics {
 
     private static final String HOST_NAME = computerName();
+
     private static final long STARTED = Instant.now(Clock.system(ZoneId.of("UTC"))).getEpochSecond();
 
-    private Statistics() {}
+    private Statistics() {
+    }
 
     public enum Event {
 
-        GUI_STARTED        ("gui-started"),
-        GUI_PROJECT_LOADED ("gui-project-loaded"),
-        GENERATE           ("generate"),
-        NODE_STARTED       ("node-started"),
-        NODE_ALIVE         ("node-alive"),
-        NODE_STOPPED       ("node-stopped");
+        GUI_STARTED("gui-started"),
+        GUI_PROJECT_LOADED("gui-project-loaded"),
+        GENERATE("generate"),
+        NODE_STARTED("node-started"),
+        NODE_ALIVE("node-alive"),
+        NODE_STOPPED("node-stopped");
 
         private final String eventName;
 
@@ -74,77 +74,38 @@ public final class Statistics {
         }
     }
 
-    private static final Logger LOGGER   = LoggerManager.getLogger(Statistics.class);
+    private static final Logger LOGGER = LoggerManager.getLogger(Statistics.class);
+
     private static final String PING_URL = "https://service.speedment.com/stats";
 
-    public static void report(final InfoComponent info,
-                              final ProjectComponent projects,
-                              final Event event) {
-
-        requireNonNull(info);
-        requireNonNull(projects);
-        requireNonNull(event);
-
-        if (TestSettings.isTestMode()) {
-            return;
-        }
-
-        final Project project = projects.getProject();
-        final Map<String, Object> ping = new HashMap<>();
-
-        ping.put("userId", InternalEmailUtil.getUserId().toString());
-        ping.put("appId", project.getAppId());
-        ping.put("eventType", event.eventName);
-        ping.put("productName", info.getTitle());
-        ping.put("productVersion", info.getImplementationVersion());
-        ping.put("databases", project.dbmses()
-            .map(Dbms::getTypeName)
-            .distinct()
-            .collect(toList())
-        );
-        ping.put("emailAddress", InternalEmailUtil.getEmail());
-        ping.put("computerName", HOST_NAME);
-        ping.put("dateStarted", STARTED);
-
-        sendPostRequest(PING_URL, Json.toJson(ping));
+    public static void report(final InfoComponent info, final ProjectComponent projects, final Event event) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void sendPostRequest(final String url, String data) {
         CompletableFuture.runAsync(() -> {
             try {
-                final HttpURLConnection con = (HttpURLConnection)
-                    new URL(url).openConnection();
-
+                final HttpURLConnection con = (HttpURLConnection) new URL(url).openConnection();
                 con.setRequestMethod("POST");
                 con.setRequestProperty("Content-Type", "application/json;charset=UTF-8");
-
                 con.setUseCaches(false);
                 con.setAllowUserInteraction(false);
                 con.setDoOutput(true);
-
                 con.connect();
                 try (final OutputStream out = con.getOutputStream()) {
                     out.write(data.getBytes(StandardCharsets.UTF_8));
                     out.flush();
                 }
-
                 int status = getResponseCodeFrom(con);
                 final String text;
-
-                try (final BufferedReader rd = new BufferedReader(
-                    new InputStreamReader(status >= 400
-                        ? con.getErrorStream()
-                        : con.getInputStream()))) {
-
+                try (final BufferedReader rd = new BufferedReader(new InputStreamReader(status >= 400 ? con.getErrorStream() : con.getInputStream()))) {
                     final StringBuilder sb = new StringBuilder();
                     String line;
                     while ((line = rd.readLine()) != null) {
                         sb.append(line);
                     }
-
                     text = sb.toString();
                 }
-
                 LOGGER.debug("Statistics response %d: %s", status, text);
             } catch (final IOException ex) {
                 LOGGER.debug(ex);
@@ -154,7 +115,6 @@ public final class Statistics {
 
     private static String computerName() {
         final String hostName;
-
         try {
             hostName = InetAddress.getLocalHost().getHostName();
             if (hostName != null && !hostName.isEmpty()) {
@@ -163,21 +123,14 @@ public final class Statistics {
         } catch (final Exception ex) {
             // Ignore exception.
         }
-
-        return Optional.ofNullable(System.getenv("COMPUTERNAME"))
-            .orElseGet(() -> Optional.ofNullable(System.getenv("HOSTNAME"))
-                .orElse("unknown")
-            );
+        return Optional.ofNullable(System.getenv("COMPUTERNAME")).orElseGet(() -> Optional.ofNullable(System.getenv("HOSTNAME")).orElse("unknown"));
     }
 
-    private static int getResponseCodeFrom(final HttpURLConnection conn)
-    throws IOException {
+    private static int getResponseCodeFrom(final HttpURLConnection conn) throws IOException {
         try {
             return conn.getResponseCode();
         } catch (final FileNotFoundException ex) {
             return 404;
         }
     }
-
-
 }

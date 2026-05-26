@@ -24,18 +24,15 @@ import org.apache.maven.plugins.annotations.ResolutionScope;
 /**
  * A maven goal that reloads the JSON configuration file
  * from the database, overwriting all manual changes.
- * 
+ *
  * @author  Emil Forslund
  * @since   3.0.0
  */
-@Mojo(name = "reload", 
-    defaultPhase = LifecyclePhase.INITIALIZE,
-    requiresDependencyResolution = ResolutionScope.COMPILE_PLUS_RUNTIME
-)
+@Mojo(name = "reload", defaultPhase = LifecyclePhase.INITIALIZE, requiresDependencyResolution = ResolutionScope.COMPILE_PLUS_RUNTIME)
 public class ReloadMojo extends AbstractReloadMojo {
 
     @Override
     protected String launchMessage() {
-        return "Starting speedment:reload";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

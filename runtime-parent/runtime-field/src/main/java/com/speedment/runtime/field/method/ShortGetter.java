@@ -17,7 +17,6 @@
 package com.speedment.runtime.field.method;
 
 import com.speedment.common.annotation.GeneratedCode;
-
 import java.util.function.Function;
 
 /**
@@ -30,31 +29,31 @@ import java.util.function.Function;
  *         short getXXX();
  *     }
  * }
- * 
+ *
  * @param <ENTITY> the entity
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
 @FunctionalInterface
 public interface ShortGetter<ENTITY> extends Getter<ENTITY> {
-    
+
     /**
      * Returns the member represented by this getter in the specified instance.
-     * 
+     *
      * @param instance the instance to get from
      * @return         the value
      */
     short applyAsShort(ENTITY instance);
-    
+
     @Override
     default Short apply(ENTITY instance) {
-        return applyAsShort(instance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     default Function<ENTITY, Short> asFunction() {
-        return this::apply;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

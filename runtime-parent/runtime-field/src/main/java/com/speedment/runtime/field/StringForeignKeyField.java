@@ -16,7 +16,6 @@
  */
 package com.speedment.runtime.field;
 
-
 import com.speedment.runtime.config.identifier.ColumnIdentifier;
 import com.speedment.runtime.field.internal.StringForeignKeyFieldImpl;
 import com.speedment.runtime.field.method.ReferenceGetter;
@@ -26,28 +25,26 @@ import com.speedment.runtime.field.trait.HasNullableFinder;
 import com.speedment.runtime.typemapper.TypeMapper;
 
 /**
- * A field that represents a string column with a foreign key to 
+ * A field that represents a string column with a foreign key to
  * another column.
- * 
+ *
  * @param <ENTITY>     the entity type
  * @param <D>          the database type
  * @param <FK_ENTITY>  the foreign entity type
- * 
+ *
  * @author  Per Minborg
  * @author  Emil Forslund
  * @since   2.2.0
- * 
+ *
  * @see  StringField
  * @see  HasFinder
  */
-public interface StringForeignKeyField<ENTITY, D, FK_ENTITY> 
-extends StringField<ENTITY, D>,
-        HasNullableFinder<ENTITY, FK_ENTITY> {
+public interface StringForeignKeyField<ENTITY, D, FK_ENTITY> extends StringField<ENTITY, D>, HasNullableFinder<ENTITY, FK_ENTITY> {
 
     /**
-     * Creates a new {@link StringForeignKeyField} using the default 
-     * implementation. 
-     * 
+     * Creates a new {@link StringForeignKeyField} using the default
+     * implementation.
+     *
      * @param <ENTITY>    entity type
      * @param <D>         database type
      * @param <FK>        foreign entity type
@@ -57,23 +54,13 @@ extends StringField<ENTITY, D>,
      * @param referenced  field in the foreign entity that is referenced
      * @param typeMapper  type mapper that is applied
      * @param unique      represented column only contains unique values
-     * 
+     *
      * @return            the created field
      */
-    static <ENTITY, D, FK> StringForeignKeyField<ENTITY, D, FK> create(
-            ColumnIdentifier<ENTITY> identifier,
-            ReferenceGetter<ENTITY, String> getter,
-            ReferenceSetter<ENTITY, String> setter,
-            StringField<FK, D> referenced,
-            TypeMapper<D, String> typeMapper,
-            boolean unique) {
-        
-        return new StringForeignKeyFieldImpl<>(
-            identifier, getter, setter, referenced, typeMapper, unique
-        );
+    static <ENTITY, D, FK> StringForeignKeyField<ENTITY, D, FK> create(ColumnIdentifier<ENTITY> identifier, ReferenceGetter<ENTITY, String> getter, ReferenceSetter<ENTITY, String> setter, StringField<FK, D> referenced, TypeMapper<D, String> typeMapper, boolean unique) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     StringForeignKeyField<ENTITY, D, FK_ENTITY> tableAlias(String tableAlias);
-
 }

@@ -19,40 +19,37 @@ package com.speedment.common.codegen.internal.java.view.trait;
 import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.trait.HasGenerics;
-
 import static com.speedment.common.codegen.util.CollectorUtil.joinIfNotEmpty;
 
 /**
- * A trait with the functionality to render models with the trait 
+ * A trait with the functionality to render models with the trait
  * {@link HasGenerics}.
- * 
+ *
  * @author     Emil Forslund
  * @param <M>  The model type
  * @see        Transform
  */
-public interface HasGenericsView<M extends HasGenerics<M>> extends 
-    Transform<M, String> {
-    
+public interface HasGenericsView<M extends HasGenerics<M>> extends Transform<M, String> {
+
     /**
      * A trailing suffix that is to be appended to the generics if it is rendered.
      * <p>
      * The default value is a single space (" ").
-     * 
+     *
      * @return  the suffix
      */
     default String genericsSuffix() {
-        return " ";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Render the generics-part of the model followed by a space character.
-     * 
+     *
      * @param gen    the generator
      * @param model  the model
      * @return       the generated code
      */
     default String renderGenerics(Generator gen, M model) {
-        return gen.onEach(model.getGenerics())
-            .collect(joinIfNotEmpty(", ", "<", ">" + genericsSuffix()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,13 +18,10 @@ package com.speedment.runtime.core.internal.stream.builder.action.doubles;
 
 import com.speedment.runtime.core.internal.stream.builder.action.trait.HasLimit;
 import com.speedment.runtime.core.stream.action.Action;
-
 import java.util.stream.DoubleStream;
-
 import static com.speedment.runtime.core.internal.stream.builder.action.StandardBasicAction.LIMIT;
 
 /**
- *
  * @author pemi
  */
 public final class DoubleLimitAction extends Action<DoubleStream, DoubleStream> implements HasLimit {
@@ -38,7 +35,6 @@ public final class DoubleLimitAction extends Action<DoubleStream, DoubleStream> 
 
     @Override
     public long getLimit() {
-        return limit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

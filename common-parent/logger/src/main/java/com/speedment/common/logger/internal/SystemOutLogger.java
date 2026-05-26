@@ -19,18 +19,16 @@ package com.speedment.common.logger.internal;
 import com.speedment.common.logger.LoggerFormatter;
 
 /**
- *
  * @author pemi
  */
 public final class SystemOutLogger extends AbstractLogger {
 
     @Override
     protected void output(String message) {
-        System.out.println(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SystemOutLogger(String name, LoggerFormatter formatter) {
         super(name, formatter);
     }
-
 }

@@ -17,23 +17,24 @@
 package com.speedment.common.codegenxml.internal;
 
 import com.speedment.common.codegenxml.*;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
 public final class DocumentImpl implements Document {
 
     private final List<Element> preamble;
+
     private final List<Element> elements;
+
     private XmlDeclaration declaration;
+
     private DocType docType;
+
     private TagElement root;
 
     public DocumentImpl() {
@@ -43,44 +44,41 @@ public final class DocumentImpl implements Document {
 
     @Override
     public List<Element> preamble() {
-        return preamble;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Element> elements() {
-        return elements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Document setRoot(TagElement root) {
-        this.root = requireNonNull(root);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TagElement getRoot() {
-        return root;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Document setXmlDeclaration(XmlDeclaration declaration) {
-        this.declaration = declaration;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<XmlDeclaration> getXmlDeclaration() {
-        return Optional.ofNullable(declaration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Document setDocType(DocType docType) {
-        this.docType = docType;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<DocType> getDocType() {
-        return Optional.ofNullable(docType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -30,10 +30,8 @@ import com.speedment.runtime.core.component.sql.override.SqlStreamTerminatorComp
 import com.speedment.runtime.core.internal.component.sql.SqlStreamSupplierComponentImpl;
 import com.speedment.runtime.core.stream.parallel.ParallelStrategy;
 import com.speedment.runtime.field.trait.HasComparableOperators;
-
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import static com.speedment.common.injector.State.STARTED;
 import static com.speedment.common.injector.State.STOPPED;
 
@@ -48,50 +46,48 @@ public final class DelegateSqlStreamSupplierComponent implements SqlStreamSuppli
 
     private final SqlStreamSupplierComponentImpl inner;
 
-    public DelegateSqlStreamSupplierComponent(
-        @Config(name = "allowStreamIteratorAndSpliterator", value = "false") final boolean allowStreamIteratorAndSpliterator
-    ) {
+    public DelegateSqlStreamSupplierComponent(@Config(name = "allowStreamIteratorAndSpliterator", value = "false") final boolean allowStreamIteratorAndSpliterator) {
         this.inner = new SqlStreamSupplierComponentImpl(allowStreamIteratorAndSpliterator);
     }
 
     @ExecuteBefore(STARTED)
     public void startStreamSuppliers(Injector injector, ProjectComponent projectComponent, DbmsHandlerComponent dbmsHandlerComponent, ManagerComponent managerComponent, SqlStreamOptimizerComponent sqlStreamOptimizerComponent, SqlStreamTerminatorComponent sqlStreamTerminatorComponent) {
-        inner.startStreamSuppliers(injector, projectComponent, dbmsHandlerComponent, managerComponent, sqlStreamOptimizerComponent, sqlStreamTerminatorComponent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @ExecuteBefore(STOPPED)
     @Override
     public void stop() {
-        inner.stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> Stream<ENTITY> stream(TableIdentifier<ENTITY> tableIdentifier, ParallelStrategy parallelStrategy) {
-        return inner.stream(tableIdentifier, parallelStrategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> Stream<ENTITY> stream(TableIdentifier<ENTITY> tableId) {
-        return inner.stream(tableId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY, V extends Comparable<? super V>> Optional<ENTITY> findAny(TableIdentifier<ENTITY> tableIdentifier, HasComparableOperators<ENTITY, V> field, V value) {
-        return inner.findAny(tableIdentifier, field, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isImmutable() {
-        return inner.isImmutable();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void start() {
-        inner.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<StreamSupplierComponent> sourceStreamSupplierComponents() {
-        return inner.sourceStreamSupplierComponents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

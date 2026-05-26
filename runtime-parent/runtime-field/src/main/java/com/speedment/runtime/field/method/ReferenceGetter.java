@@ -16,8 +16,6 @@
  */
 package com.speedment.runtime.field.method;
 
-
-
 import java.util.function.Function;
 
 /**
@@ -30,21 +28,18 @@ import java.util.function.Function;
  *          V getXXX();
  *      }
  * }
- * 
+ *
  * @param <ENTITY>  the entity
  * @param <V>       the type of the value to return
- * 
+ *
  * @author  Emil Forslund
  * @since   2.2.0
  */
-
 @FunctionalInterface
-public interface ReferenceGetter<ENTITY, V> 
-extends Getter<ENTITY>, Function<ENTITY, V> {
-    
+public interface ReferenceGetter<ENTITY, V> extends Getter<ENTITY>, Function<ENTITY, V> {
+
     @Override
     default Function<ENTITY, V> asFunction() {
-        return this;
-    }    
-
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -23,7 +23,7 @@ import java.lang.reflect.Type;
 /**
  * Maps between {@code Integer} and {@code Short} values by simply casting to
  * lower precision.
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.2
  */
@@ -31,27 +31,26 @@ public final class IntegerToShortMapper implements TypeMapper<Integer, Short> {
 
     @Override
     public String getLabel() {
-        return "Integer to Short";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getJavaType(Column column) {
-        return Short.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Short toJavaType(Column column, Class<?> entityType, Integer value) {
-        return value == null ? null : ((short) (int) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer toDatabaseType(Short value) {
-        return value == null ? null : ((int) (short) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Ordering getOrdering() {
-        return Ordering.RETAIN;
-    }    
-
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

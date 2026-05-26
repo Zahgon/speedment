@@ -20,12 +20,10 @@ import static com.speedment.common.invariant.NullUtil.requireKeys;
 import static com.speedment.runtime.config.util.DocumentUtil.toStringHelper;
 import static java.util.Collections.unmodifiableList;
 import static java.util.stream.Collectors.toList;
-
 import com.speedment.runtime.config.Dbms;
 import com.speedment.runtime.config.DbmsUtil;
 import com.speedment.runtime.config.Project;
 import com.speedment.runtime.config.Schema;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -33,94 +31,102 @@ import java.util.OptionalInt;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class ImmutableDbms extends ImmutableDocument implements Dbms {
 
     private final boolean enabled;
+
     private final String id;
+
     private final String name;
+
     private final String alias;
+
     private final String typeName;
+
     private final String ipAddress;
+
     private final OptionalInt port;
+
     private final String username;
+
     private final String serverName;
+
     private final List<Schema> schemas;
 
     ImmutableDbms(Project parent, Map<String, Object> dbms) {
         super(parent, requireKeys(dbms, DbmsUtil.TYPE_NAME));
         final Dbms prototype = Dbms.create(parent, dbms);
-        this.enabled    = prototype.isEnabled();
-        this.id         = prototype.getId();
-        this.name       = prototype.getName();
-        this.alias      = prototype.getAlias().orElse(null);
-        this.typeName   = prototype.getTypeName();
-        this.ipAddress  = prototype.getIpAddress().orElse(null);
-        this.port       = prototype.getPort();
-        this.username   = prototype.getUsername().orElse(null);
+        this.enabled = prototype.isEnabled();
+        this.id = prototype.getId();
+        this.name = prototype.getName();
+        this.alias = prototype.getAlias().orElse(null);
+        this.typeName = prototype.getTypeName();
+        this.ipAddress = prototype.getIpAddress().orElse(null);
+        this.port = prototype.getPort();
+        this.username = prototype.getUsername().orElse(null);
         this.serverName = prototype.getServerName().orElse(null);
-        this.schemas    = unmodifiableList(super.children(DbmsUtil.SCHEMAS, ImmutableSchema::new).collect(toList()));
+        this.schemas = unmodifiableList(super.children(DbmsUtil.SCHEMAS, ImmutableSchema::new).collect(toList()));
     }
 
     @Override
     public boolean isEnabled() {
-        return enabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getAlias() {
-        return Optional.ofNullable(alias);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTypeName() {
-        return typeName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getIpAddress() {
-        return Optional.ofNullable(ipAddress);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OptionalInt getPort() {
-        return port;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getUsername() {
-        return Optional.ofNullable(username);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getServerName() {
-        return Optional.ofNullable(serverName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Schema> schemas() {
-        return schemas.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Project> getParent() {
-        return super.getParent().map(Project.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public String toString() {
-        return toStringHelper(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

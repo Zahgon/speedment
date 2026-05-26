@@ -26,54 +26,53 @@ import com.speedment.runtime.typemapper.TypeMapper;
 
 /**
  * A representation of an Entity field that is a primitive {@code float} type.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
 public interface HasFloatValue<ENTITY, D> extends Field<ENTITY> {
-    
+
     @Override
     FloatSetter<ENTITY> setter();
-    
+
     @Override
     GetFloat<ENTITY, D> getter();
-    
+
     @Override
     TypeMapper<D, Float> typeMapper();
-    
+
     /**
      * Gets the value from the Entity field.
-     * 
+     *
      * @param entity the entity
      * @return       the value of the field
      */
     default float getAsFloat(ENTITY entity) {
-        return getter().applyAsFloat(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Sets the value in the given Entity.
-     * 
+     *
      * @param entity the entity
      * @param value  to set
      * @return       the entity itself
      */
     default ENTITY set(ENTITY entity, float value) {
-        setter().setAsFloat(entity, value);
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Creates and returns a setter handler with a given value.
-     * 
+     *
      * @param value to set
      * @return      a set-operation with a given value
      */
     default SetToFloat<ENTITY, D> setTo(float value) {
-        return new SetToFloatImpl<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

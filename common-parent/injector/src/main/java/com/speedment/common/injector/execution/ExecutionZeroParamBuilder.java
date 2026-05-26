@@ -24,34 +24,33 @@ import static com.speedment.common.injector.State.STOPPED;
 import java.util.function.Consumer;
 
 /**
- * Builder for a {@link Execution} that can be applied for a particular 
+ * Builder for a {@link Execution} that can be applied for a particular
  * injectable component in a specific {@link State}.
- * 
+ *
  * @param <T>  the component to execute on
- * 
+ *
  * @author Emil Forslund
  * @since  1.2.0
  */
 public interface ExecutionZeroParamBuilder<T> extends ExecutionBuilder<T> {
 
     default <P0> ExecutionOneParamBuilder<T, P0> withStateInitialized(Class<P0> component) {
-        return withState(INITIALIZED, component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     default <P0> ExecutionOneParamBuilder<T, P0> withStateResolved(Class<P0> component) {
-        return withState(RESOLVED, component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     default <P0> ExecutionOneParamBuilder<T, P0> withStateStarted(Class<P0> component) {
-        return withState(STARTED, component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     default <P0> ExecutionOneParamBuilder<T, P0> withStateStopped(Class<P0> component) {
-        return withState(STOPPED, component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     <P0> ExecutionOneParamBuilder<T, P0> withState(State state, Class<P0> component);
-    
+
     ExecutionBuilder<T> withExecute(Consumer<T> executeAction);
-    
 }

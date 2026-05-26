@@ -18,7 +18,6 @@ package com.speedment.runtime.core.db;
 
 import java.sql.SQLException;
 import java.util.function.BiConsumer;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -43,6 +42,6 @@ public interface SqlBiConsumer<T, U> {
     void accept(T t, U u) throws SQLException;
 
     static <T, U> SqlBiConsumer<T, U> wrap(BiConsumer<T, U> inner) {
-        return requireNonNull(inner)::accept;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,7 +17,6 @@
 package com.speedment.runtime.core.stream.java9;
 
 import com.speedment.runtime.core.exception.SpeedmentException;
-
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
@@ -32,51 +31,54 @@ import java.util.stream.LongStream;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  */
 public final class Java9StreamUtil {
 
-    private Java9StreamUtil() {}
+    private Java9StreamUtil() {
+    }
 
     private static final String TAKE_WHILE = "takeWhile";
+
     private static final String DROP_WHILE = "dropWhile";
+
     private static final String FILTER = "filter";
 
     private static final MethodType DOUBLE_METHOD_TYPE = MethodType.methodType(DoubleStream.class, DoublePredicate.class);
-    private static final MethodHandle DOUBLE_TAKE_WHILE_METHOD_HANDLE
-        = createMethodHandle(TAKE_WHILE, DoubleStream.class, DOUBLE_METHOD_TYPE);
 
-    private static final MethodHandle DOUBLE_DROP_WHILE_METHOD_HANDLE
-        = createMethodHandle(DROP_WHILE, DoubleStream.class, DOUBLE_METHOD_TYPE);
+    private static final MethodHandle DOUBLE_TAKE_WHILE_METHOD_HANDLE = createMethodHandle(TAKE_WHILE, DoubleStream.class, DOUBLE_METHOD_TYPE);
 
-    static final MethodHandle DOUBLE_FILTER_METHOD_HANDLE
-        = createMethodHandle(FILTER, DoubleStream.class, DOUBLE_METHOD_TYPE); // Just for Java 8 testing
+    private static final MethodHandle DOUBLE_DROP_WHILE_METHOD_HANDLE = createMethodHandle(DROP_WHILE, DoubleStream.class, DOUBLE_METHOD_TYPE);
+
+    static final MethodHandle DOUBLE_FILTER_METHOD_HANDLE = // Just for Java 8 testing
+    createMethodHandle(FILTER, DoubleStream.class, DOUBLE_METHOD_TYPE);
 
     private static final MethodType INT_METHOD_TYPE = MethodType.methodType(IntStream.class, IntPredicate.class);
-    private static final MethodHandle INT_TAKE_WHILE_METHOD_HANDLE
-        = createMethodHandle(TAKE_WHILE, IntStream.class, INT_METHOD_TYPE);
-    private static final MethodHandle INT_DROP_WHILE_METHOD_HANDLE
-        = createMethodHandle(DROP_WHILE, IntStream.class, INT_METHOD_TYPE);
-    static final MethodHandle INT_FILTER_METHOD_HANDLE
-        = createMethodHandle(FILTER, IntStream.class, INT_METHOD_TYPE); // Just for Java 8 testing
+
+    private static final MethodHandle INT_TAKE_WHILE_METHOD_HANDLE = createMethodHandle(TAKE_WHILE, IntStream.class, INT_METHOD_TYPE);
+
+    private static final MethodHandle INT_DROP_WHILE_METHOD_HANDLE = createMethodHandle(DROP_WHILE, IntStream.class, INT_METHOD_TYPE);
+
+    static final MethodHandle INT_FILTER_METHOD_HANDLE = // Just for Java 8 testing
+    createMethodHandle(FILTER, IntStream.class, INT_METHOD_TYPE);
 
     private static final MethodType LONG_METHOD_TYPE = MethodType.methodType(LongStream.class, LongPredicate.class);
-    private static final MethodHandle LONG_TAKE_WHILE_METHOD_HANDLE
-        = createMethodHandle(TAKE_WHILE, LongStream.class, LONG_METHOD_TYPE);
-    private static final MethodHandle LONG_DROP_WHILE_METHOD_HANDLE
-        = createMethodHandle(DROP_WHILE, LongStream.class, LONG_METHOD_TYPE);
-    static final MethodHandle LONG_FILTER_METHOD_HANDLE
-        = createMethodHandle(FILTER, LongStream.class, LONG_METHOD_TYPE); // Just for Java 8 testing
 
-    private static final MethodType METHOD_TYPE
-        = MethodType.methodType(Stream.class, Predicate.class);
-    private static final MethodHandle TAKE_WHILE_METHOD_HANDLE
-        = createMethodHandle(TAKE_WHILE, Stream.class, METHOD_TYPE);
-    private static final MethodHandle DROP_WHILE_METHOD_HANDLE
-        = createMethodHandle(DROP_WHILE, Stream.class, METHOD_TYPE);
-    static final MethodHandle FILTER_METHOD_HANDLE
-        = createMethodHandle(FILTER, Stream.class, METHOD_TYPE); // Just for Java 8 testing
+    private static final MethodHandle LONG_TAKE_WHILE_METHOD_HANDLE = createMethodHandle(TAKE_WHILE, LongStream.class, LONG_METHOD_TYPE);
+
+    private static final MethodHandle LONG_DROP_WHILE_METHOD_HANDLE = createMethodHandle(DROP_WHILE, LongStream.class, LONG_METHOD_TYPE);
+
+    static final MethodHandle LONG_FILTER_METHOD_HANDLE = // Just for Java 8 testing
+    createMethodHandle(FILTER, LongStream.class, LONG_METHOD_TYPE);
+
+    private static final MethodType METHOD_TYPE = MethodType.methodType(Stream.class, Predicate.class);
+
+    private static final MethodHandle TAKE_WHILE_METHOD_HANDLE = createMethodHandle(TAKE_WHILE, Stream.class, METHOD_TYPE);
+
+    private static final MethodHandle DROP_WHILE_METHOD_HANDLE = createMethodHandle(DROP_WHILE, Stream.class, METHOD_TYPE);
+
+    static final MethodHandle FILTER_METHOD_HANDLE = // Just for Java 8 testing
+    createMethodHandle(FILTER, Stream.class, METHOD_TYPE);
 
     /**
      * Delegates a DoubleStream::takeWhile operation to the Java platforms
@@ -90,17 +92,7 @@ public final class Java9StreamUtil {
      */
     @SuppressWarnings("unchecked")
     public static DoubleStream takeWhile(DoubleStream stream, DoublePredicate predicate) {
-        requireNonNull(stream);
-        requireNonNull(predicate);
-        if (DOUBLE_TAKE_WHILE_METHOD_HANDLE == null) {
-            throw newUnsupportedOperationException(TAKE_WHILE);
-        }
-        try {
-            final Object obj = DOUBLE_TAKE_WHILE_METHOD_HANDLE.invoke(stream, predicate);
-            return (DoubleStream) obj;
-        } catch (Throwable t) {
-            throw new SpeedmentException(t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,28 +107,12 @@ public final class Java9StreamUtil {
      */
     @SuppressWarnings("unchecked")
     public static DoubleStream dropWhile(DoubleStream stream, DoublePredicate predicate) {
-        requireNonNull(stream);
-        requireNonNull(predicate);
-        if (DOUBLE_DROP_WHILE_METHOD_HANDLE == null) {
-            throw newUnsupportedOperationException(DROP_WHILE);
-        }
-        try {
-            final Object obj = DOUBLE_DROP_WHILE_METHOD_HANDLE.invoke(stream, predicate);
-            return (DoubleStream) obj;
-        } catch (Throwable t) {
-            throw new SpeedmentException(t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // just for Java 8 testing
     static DoubleStream filter(DoubleStream stream, DoublePredicate predicate) {
-        requireNonNull(stream);
-        requireNonNull(predicate);
-        try {
-            return (DoubleStream) DOUBLE_FILTER_METHOD_HANDLE.invoke(stream, predicate);
-        } catch (Throwable t) {
-            throw new SpeedmentException(t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,17 +127,7 @@ public final class Java9StreamUtil {
      */
     @SuppressWarnings("unchecked")
     public static IntStream takeWhile(IntStream stream, IntPredicate predicate) {
-        requireNonNull(stream);
-        requireNonNull(predicate);
-        if (INT_TAKE_WHILE_METHOD_HANDLE == null) {
-            throw newUnsupportedOperationException(TAKE_WHILE);
-        }
-        try {
-            final Object obj = INT_TAKE_WHILE_METHOD_HANDLE.invoke(stream, predicate);
-            return (IntStream) obj;
-        } catch (Throwable t) {
-            throw new SpeedmentException(t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,28 +142,12 @@ public final class Java9StreamUtil {
      */
     @SuppressWarnings("unchecked")
     public static IntStream dropWhile(IntStream stream, IntPredicate predicate) {
-        requireNonNull(stream);
-        requireNonNull(predicate);
-        if (INT_DROP_WHILE_METHOD_HANDLE == null) {
-            throw newUnsupportedOperationException(DROP_WHILE);
-        }
-        try {
-            final Object obj = INT_DROP_WHILE_METHOD_HANDLE.invoke(stream, predicate);
-            return (IntStream) obj;
-        } catch (Throwable t) {
-            throw new SpeedmentException(t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // just for Java 8 testing
     static IntStream filter(IntStream stream, IntPredicate predicate) {
-        requireNonNull(stream);
-        requireNonNull(predicate);
-        try {
-            return (IntStream) INT_FILTER_METHOD_HANDLE.invoke(stream, predicate);
-        } catch (Throwable t) {
-            throw new SpeedmentException(t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -212,17 +162,7 @@ public final class Java9StreamUtil {
      */
     @SuppressWarnings("unchecked")
     public static LongStream takeWhile(LongStream stream, LongPredicate predicate) {
-        requireNonNull(stream);
-        requireNonNull(predicate);
-        if (LONG_TAKE_WHILE_METHOD_HANDLE == null) {
-            throw newUnsupportedOperationException(TAKE_WHILE);
-        }
-        try {
-            final Object obj = LONG_TAKE_WHILE_METHOD_HANDLE.invoke(stream, predicate);
-            return (LongStream) obj;
-        } catch (Throwable t) {
-            throw new SpeedmentException(t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -237,28 +177,12 @@ public final class Java9StreamUtil {
      */
     @SuppressWarnings("unchecked")
     public static LongStream dropWhile(LongStream stream, LongPredicate predicate) {
-        requireNonNull(stream);
-        requireNonNull(predicate);
-        if (LONG_DROP_WHILE_METHOD_HANDLE == null) {
-            throw newUnsupportedOperationException(DROP_WHILE);
-        }
-        try {
-            final Object obj = LONG_DROP_WHILE_METHOD_HANDLE.invoke(stream, predicate);
-            return (LongStream) obj;
-        } catch (Throwable t) {
-            throw new SpeedmentException(t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // just for Java 8 testing
     static LongStream filter(LongStream stream, LongPredicate predicate) {
-        requireNonNull(stream);
-        requireNonNull(predicate);
-        try {
-            return (LongStream) LONG_FILTER_METHOD_HANDLE.invoke(stream, predicate);
-        } catch (Throwable t) {
-            throw new SpeedmentException(t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -274,17 +198,7 @@ public final class Java9StreamUtil {
      */
     @SuppressWarnings("unchecked")
     public static <T> Stream<T> takeWhile(Stream<T> stream, Predicate<? super T> predicate) {
-        requireNonNull(stream);
-        requireNonNull(predicate);
-        if (TAKE_WHILE_METHOD_HANDLE == null) {
-            throw newUnsupportedOperationException(TAKE_WHILE);
-        }
-        try {
-            final Object obj = TAKE_WHILE_METHOD_HANDLE.invoke(stream, predicate);
-            return (Stream<T>) obj;
-        } catch (Throwable t) {
-            throw new SpeedmentException(t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -300,30 +214,12 @@ public final class Java9StreamUtil {
      */
     @SuppressWarnings("unchecked")
     public static <T> Stream<T> dropWhile(Stream<T> stream, Predicate<? super T> predicate) {
-        requireNonNull(stream);
-        requireNonNull(predicate);
-        if (DROP_WHILE_METHOD_HANDLE == null) {
-            throw newUnsupportedOperationException(DROP_WHILE);
-        }
-        try {
-            final Object obj = DROP_WHILE_METHOD_HANDLE.invoke(stream, predicate);
-            return (Stream<T>) obj;
-        } catch (Throwable t) {
-            throw new SpeedmentException(t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // just for Java 8 testing
     static <T> Stream<T> filter(Stream<T> stream, Predicate<? super T> predicate) {
-        requireNonNull(stream);
-        requireNonNull(predicate);
-        try {
-            @SuppressWarnings("unchecked")
-            final Stream<T> s = (Stream<T>) FILTER_METHOD_HANDLE.invoke(stream, predicate);
-            return s;
-        } catch (Throwable t) {
-            throw new SpeedmentException(t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static MethodHandle createMethodHandle(String methodName, Class<?> refc, MethodType methodType) {
@@ -339,5 +235,4 @@ public final class Java9StreamUtil {
     private static UnsupportedOperationException newUnsupportedOperationException(String methodName) {
         return new UnsupportedOperationException("Stream::" + methodName + " is not supported by this Java version. Use Java 9 or greater.");
     }
-
 }

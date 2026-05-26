@@ -19,7 +19,6 @@ package com.speedment.tool.config.provider;
 import com.speedment.tool.config.DocumentProperty;
 import com.speedment.tool.config.component.DocumentPropertyComponent;
 import com.speedment.tool.config.internal.component.DocumentPropertyComponentImpl;
-
 import java.util.List;
 
 public class DelegateDocumentPropertyComponent implements DocumentPropertyComponent {
@@ -31,16 +30,12 @@ public class DelegateDocumentPropertyComponent implements DocumentPropertyCompon
     }
 
     @Override
-    public <PARENT extends DocumentProperty> void setConstructor(
-            Constructor<PARENT> constructor, List<String> keyPath) {
-        documentPropertyComponent.setConstructor(constructor, keyPath);
+    public <PARENT extends DocumentProperty> void setConstructor(Constructor<PARENT> constructor, List<String> keyPath) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <PARENT extends DocumentProperty> Constructor<PARENT> getConstructor(
-            List<String> keyPath) {
-        return documentPropertyComponent.getConstructor(keyPath);
+    public <PARENT extends DocumentProperty> Constructor<PARENT> getConstructor(List<String> keyPath) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

@@ -25,69 +25,44 @@ import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
 public final class BrandUtil {
 
-    private BrandUtil() {}
+    private BrandUtil() {
+    }
 
     public static void applyBrand(Injector injector, Stage stage) {
-        applyBrand(injector, stage, stage.getScene());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public static void applyBrand(Injector injector, Stage stage, Scene scene) {
-        applyBrandToStage(injector, stage);
-        
-        final Brand brand        = injector.getOrThrow(Brand.class);
-        final InfoComponent info = injector.getOrThrow(InfoComponent.class);
-        
-        apply(brand, info, stage, scene);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public static void applyBrandToStage(Injector injector, Stage stage) {
-        final InfoComponent info = injector.getOrThrow(InfoComponent.class);
-        final Brand brand = injector.getOrThrow(Brand.class);
-        
-        stage.setTitle(info.getTitle());
-        brand.logoSmall()
-            .map(Image::new)
-            .ifPresent(stage.getIcons()::add);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public static void applyBrandToScene(Injector injector, Scene scene) {
-        final Brand brand               = injector.getOrThrow(Brand.class);
-        final UserInterfaceComponent ui = injector.getOrThrow(UserInterfaceComponent.class);
-        final InfoComponent info        = injector.getOrThrow(InfoComponent.class);
-        
-        final Stage stage = scene.getWindow() == null 
-            ? ui.getStage() 
-            : (Stage) scene.getWindow();
-        
-        apply(brand, info, stage, scene);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private static void apply(Brand brand, InfoComponent info, Stage stage, Scene scene) {
         if (stage != null) {
             stage.setTitle(info.getTitle());
         }
-        
-        brand.logoSmall()
-            .map(Image::new)
-            .ifPresent(icon -> {
-                if (stage != null) {
-                    stage.getIcons().add(icon);
-                }
-
-                @SuppressWarnings("unchecked")
-                final Stage dialogStage = (Stage) scene.getWindow();
-                if (dialogStage != null) {
-                    dialogStage.getIcons().add(icon);
-                }
-            });
-
+        brand.logoSmall().map(Image::new).ifPresent(icon -> {
+            if (stage != null) {
+                stage.getIcons().add(icon);
+            }
+            @SuppressWarnings("unchecked")
+            final Stage dialogStage = (Stage) scene.getWindow();
+            if (dialogStage != null) {
+                dialogStage.getIcons().add(icon);
+            }
+        });
         brand.stylesheets().forEachOrdered(scene.getStylesheets()::add);
     }
-
 }

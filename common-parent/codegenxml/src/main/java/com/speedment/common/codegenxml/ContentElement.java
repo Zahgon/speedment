@@ -21,17 +21,15 @@ import com.speedment.common.codegenxml.trait.HasIsEscape;
 import com.speedment.common.codegenxml.trait.HasValue;
 
 /**
- *
  * @author Per Minborg
  */
 public interface ContentElement extends Element, HasValue<ContentElement>, HasIsEscape<ContentElement> {
-    
+
     static ContentElement of(String row) {
-        return new ContentElementImpl(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     static ContentElement ofUnescaped(String row) {
-        return new ContentElementImpl(row).setEscape(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

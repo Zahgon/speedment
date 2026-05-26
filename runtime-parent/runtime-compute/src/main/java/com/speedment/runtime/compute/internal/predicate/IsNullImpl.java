@@ -19,7 +19,6 @@ package com.speedment.runtime.compute.internal.predicate;
 import com.speedment.runtime.compute.expression.predicate.IsNotNull;
 import com.speedment.runtime.compute.expression.predicate.IsNull;
 import com.speedment.runtime.compute.trait.ToNullable;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -38,11 +37,11 @@ public final class IsNullImpl<T, R> implements IsNull<T, R> {
 
     @Override
     public IsNotNull<T, R> negate() {
-        return new IsNotNullImpl<>(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ToNullable<T, R, ?> expression() {
-        return expression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

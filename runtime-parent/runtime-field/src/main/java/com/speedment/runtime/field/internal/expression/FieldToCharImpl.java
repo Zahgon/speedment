@@ -27,24 +27,19 @@ import com.speedment.runtime.field.expression.FieldToChar;
  * @author Emil Forslund
  * @since  3.1.0
  */
-public final class FieldToCharImpl<ENTITY, V>
-extends AbstractFieldMapper<ENTITY, V, Character, ToChar<ENTITY>, ToCharFunction<V>>
-implements FieldToChar<ENTITY, V> {
+public final class FieldToCharImpl<ENTITY, V> extends AbstractFieldMapper<ENTITY, V, Character, ToChar<ENTITY>, ToCharFunction<V>> implements FieldToChar<ENTITY, V> {
 
-    public FieldToCharImpl(ReferenceField<ENTITY, ?, V> field,
-                           ToCharFunction<V> mapper) {
+    public FieldToCharImpl(ReferenceField<ENTITY, ?, V> field, ToCharFunction<V> mapper) {
         super(field, mapper);
     }
 
     @Override
     public Character apply(ENTITY entity) {
-        final V value = field.get(entity);
-        if (value == null) return null;
-        else return mapper.applyAsChar(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public char applyAsChar(ENTITY object) {
-        return mapper.applyAsChar(field.get(object));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

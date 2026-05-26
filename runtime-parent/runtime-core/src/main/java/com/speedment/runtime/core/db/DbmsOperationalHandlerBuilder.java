@@ -21,7 +21,6 @@ import com.speedment.runtime.core.component.connectionpool.ConnectionPoolCompone
 import com.speedment.runtime.core.component.transaction.TransactionComponent;
 import com.speedment.runtime.core.internal.db.DbmsOperationalHandlerBuilderImpl;
 import com.speedment.runtime.core.manager.sql.HasGeneratedKeys;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -53,11 +52,7 @@ public interface DbmsOperationalHandlerBuilder {
      * @throws NullPointerException if any of the provided
      *         parameters are {@code null}
      */
-    static  DbmsOperationalHandlerBuilder create(
-        final ConnectionPoolComponent connectionPoolComponent,
-        final TransactionComponent transactionComponent
-    ) {
-        return new DbmsOperationalHandlerBuilderImpl(connectionPoolComponent, transactionComponent);
+    static DbmsOperationalHandlerBuilder create(final ConnectionPoolComponent connectionPoolComponent, final TransactionComponent transactionComponent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

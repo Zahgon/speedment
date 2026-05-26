@@ -18,7 +18,6 @@ package com.speedment.runtime.core.manager;
 
 import com.speedment.runtime.core.internal.manager.FieldSetImpl;
 import com.speedment.runtime.field.Field;
-
 import java.util.Arrays;
 import java.util.Collection;
 
@@ -40,7 +39,6 @@ public interface FieldSet<ENTITY> extends HasLabelSet<ENTITY> {
      */
     FieldSet<ENTITY> and(Field<ENTITY> field);
 
-
     /**
      * Creates a new FieldSet that represents the set of all fields of an entity except for the given ones
      *
@@ -51,7 +49,7 @@ public interface FieldSet<ENTITY> extends HasLabelSet<ENTITY> {
     @SafeVarargs
     @SuppressWarnings("varargs")
     static <ENTITY> FieldSet<ENTITY> allExcept(Field<ENTITY>... fields) {
-        return new FieldSetImpl<>(Arrays.stream(fields)).negate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,7 +62,7 @@ public interface FieldSet<ENTITY> extends HasLabelSet<ENTITY> {
     @SafeVarargs
     @SuppressWarnings("varargs")
     static <ENTITY> FieldSet<ENTITY> of(Field<ENTITY>... fields) {
-        return new FieldSetImpl<>(Arrays.stream(fields));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,7 +73,7 @@ public interface FieldSet<ENTITY> extends HasLabelSet<ENTITY> {
      * @return a new FieldSet that represents the set of all fields of an entity except for the given ones
      */
     static <ENTITY> FieldSet<ENTITY> allExcept(Collection<Field<ENTITY>> fields) {
-        return new FieldSetImpl<>(fields.stream()).negate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +84,7 @@ public interface FieldSet<ENTITY> extends HasLabelSet<ENTITY> {
      * @return a new FieldSet that represents the set of the given fields
      */
     static <ENTITY> FieldSet<ENTITY> of(Collection<Field<ENTITY>> fields) {
-        return new FieldSetImpl<>(fields.stream());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,7 +95,7 @@ public interface FieldSet<ENTITY> extends HasLabelSet<ENTITY> {
      */
     @SuppressWarnings("unchecked")
     static <ENTITY> FieldSet<ENTITY> allOf(Class<ENTITY> classToken) {
-        return (FieldSet<ENTITY>) FieldSetImpl.ALL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +106,6 @@ public interface FieldSet<ENTITY> extends HasLabelSet<ENTITY> {
      */
     @SuppressWarnings("unchecked")
     static <ENTITY> FieldSet<ENTITY> noneOf(Class<ENTITY> classToken) {
-        return (FieldSet<ENTITY>) FieldSetImpl.NONE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

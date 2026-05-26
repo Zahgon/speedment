@@ -23,27 +23,17 @@ import java.util.OptionalInt;
 import javafx.beans.property.IntegerProperty;
 
 /**
- *
  * @author  Emil Forslund
  * @since   3.0.2
  */
 public interface HasColumnSizeProperty extends HasColumnSize, DocumentProperty {
 
     default IntegerProperty columnSizeProperty() {
-        return integerPropertyOf(
-            HasColumnSizeUtil.COLUMN_SIZE,
-            () -> HasColumnSize.super.getColumnSize()
-                .orElse(ConstantUtil.DEFAULT_COLUMN_SIZE)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default OptionalInt getColumnSize() {
-        final Integer value = columnSizeProperty().getValue();
-        if (value == null) {
-            return OptionalInt.empty();
-        } else {
-            return OptionalInt.of(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

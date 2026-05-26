@@ -24,32 +24,30 @@ import com.speedment.runtime.field.trait.HasLongValue;
 
 /**
  * A predicate that evaluates if a value is {@code <} a specified {@code long}.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
-public final class LongLessThanPredicate<ENTITY, D> 
-extends AbstractFieldPredicate<ENTITY, HasLongValue<ENTITY, D>> 
-implements Tuple1<Long> {
-    
+public final class LongLessThanPredicate<ENTITY, D> extends AbstractFieldPredicate<ENTITY, HasLongValue<ENTITY, D>> implements Tuple1<Long> {
+
     private final long value;
-    
+
     public LongLessThanPredicate(HasLongValue<ENTITY, D> field, long value) {
         super(PredicateType.LESS_THAN, field, entity -> field.getAsLong(entity) < value);
         this.value = value;
     }
-    
+
     @Override
     public Long get0() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public LongGreaterOrEqualPredicate<ENTITY, D> negate() {
-        return new LongGreaterOrEqualPredicate<>(getField(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

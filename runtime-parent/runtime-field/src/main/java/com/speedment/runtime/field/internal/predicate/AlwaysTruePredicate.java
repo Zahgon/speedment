@@ -29,8 +29,7 @@ import com.speedment.runtime.field.predicate.PredicateType;
  * @author Per Minborg
  * @since 2.2.0
  */
-public final class AlwaysTruePredicate<ENTITY, FIELD extends Field<ENTITY>>
-    extends AbstractFieldPredicate<ENTITY, FIELD> {
+public final class AlwaysTruePredicate<ENTITY, FIELD extends Field<ENTITY>> extends AbstractFieldPredicate<ENTITY, FIELD> {
 
     public AlwaysTruePredicate(FIELD field) {
         super(PredicateType.ALWAYS_TRUE, field, entity -> true);
@@ -38,7 +37,6 @@ public final class AlwaysTruePredicate<ENTITY, FIELD extends Field<ENTITY>>
 
     @Override
     public FieldPredicate<ENTITY> negate() {
-        return new AlwaysFalsePredicate<>(getField());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

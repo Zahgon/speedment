@@ -18,31 +18,26 @@ package com.speedment.tool.config;
 
 import com.speedment.runtime.config.Document;
 import com.speedment.runtime.config.trait.HasParent;
-
 import java.util.Optional;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @param <PARENT>  the parent type
  * @param <THIS>    the type of this class
- * 
+ *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-public abstract class AbstractChildDocumentProperty
-    <PARENT extends Document, THIS extends AbstractChildDocumentProperty<? super PARENT, ? super THIS>> 
-    extends AbstractDocumentProperty<THIS> implements HasParent<PARENT> {
-    
+public abstract class AbstractChildDocumentProperty<PARENT extends Document, THIS extends AbstractChildDocumentProperty<? super PARENT, ? super THIS>> extends AbstractDocumentProperty<THIS> implements HasParent<PARENT> {
+
     private final PARENT parent;
-    
+
     public AbstractChildDocumentProperty(PARENT parent) {
         this.parent = requireNonNull(parent);
     }
 
     @Override
     public final Optional<PARENT> getParent() {
-        return Optional.of(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,11 +19,9 @@ package com.speedment.common.codegen.internal.model;
 import com.speedment.common.codegen.internal.util.Copier;
 import com.speedment.common.codegen.model.AnnotationUsage;
 import com.speedment.common.codegen.model.Value;
-
 import java.lang.reflect.Type;
 import java.util.*;
 import java.util.Map.Entry;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -57,13 +55,14 @@ public final class AnnotationUsageImpl extends AnnotationUsageBase {
     protected AnnotationUsageImpl(AnnotationUsage prototype) {
         super(requireNonNull(prototype));
     }
-
 }
 
 abstract class AnnotationUsageBase implements AnnotationUsage {
 
     private Type type;
+
     private Value<?> value;
+
     private final List<Entry<String, Value<?>>> values;
 
     AnnotationUsageBase(Type type) {
@@ -75,79 +74,51 @@ abstract class AnnotationUsageBase implements AnnotationUsage {
     AnnotationUsageBase(AnnotationUsage prototype) {
         type = prototype.getType();
         value = prototype.getValue().map(Copier::copy).orElse(null);
-        values = Copier.copy(prototype.getValues(),
-            e -> new AbstractMap.SimpleEntry<>(
-                e.getKey(), e.getValue().copy()
-            )
-        );
+        values = Copier.copy(prototype.getValues(), e -> new AbstractMap.SimpleEntry<>(e.getKey(), e.getValue().copy()));
     }
 
     @Override
     public AnnotationUsage set(Value<?> val) {
-        value = val;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AnnotationUsage put(String key, Value<?> val) {
-        values.add(new AbstractMap.SimpleEntry<>(key, val));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Value<?>> getValue() {
-        return Optional.ofNullable(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Entry<String, Value<?>>> getValues() {
-        return values;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AnnotationUsage set(Type type) {
-        this.type = type;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AnnotationUsageImpl copy() {
-        return new AnnotationUsageImpl(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 5;
-        hash = 67 * hash + Objects.hashCode(this.type);
-        hash = 67 * hash + Objects.hashCode(this.value);
-        hash = 67 * hash + Objects.hashCode(this.values);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final AnnotationUsageBase other = (AnnotationUsageBase) obj;
-        if (!Objects.equals(this.type, other.type)) {
-            return false;
-        }
-        if (!Objects.equals(this.value, other.value)) {
-            return false;
-        }
-        return Objects.equals(this.values, other.values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

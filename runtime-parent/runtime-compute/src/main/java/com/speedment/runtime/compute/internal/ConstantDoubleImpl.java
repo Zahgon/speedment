@@ -26,8 +26,7 @@ import com.speedment.runtime.compute.expression.ConstantExpression;
  * @author Emil Forslund
  * @since  3.1.0
  */
-public final class ConstantDoubleImpl<T>
-implements ToDouble<T>, ConstantExpression<T, Double> {
+public final class ConstantDoubleImpl<T> implements ToDouble<T>, ConstantExpression<T, Double> {
 
     private final double constant;
 
@@ -37,11 +36,11 @@ implements ToDouble<T>, ConstantExpression<T, Double> {
 
     @Override
     public double applyAsDouble(T object) {
-        return constant;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Double value() {
-        return constant;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

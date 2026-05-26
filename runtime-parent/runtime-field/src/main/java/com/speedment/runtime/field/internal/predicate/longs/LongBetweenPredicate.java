@@ -27,70 +27,60 @@ import static java.util.Objects.requireNonNull;
 
 /**
  * A predicate that evaluates if a value is between two longs.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
-public final class LongBetweenPredicate<ENTITY, D> 
-extends AbstractFieldPredicate<ENTITY, HasLongValue<ENTITY, D>> 
-implements HasInclusion,
-          Tuple2<Long, Long> {
-    
+public final class LongBetweenPredicate<ENTITY, D> extends AbstractFieldPredicate<ENTITY, HasLongValue<ENTITY, D>> implements HasInclusion, Tuple2<Long, Long> {
+
     private final long start;
+
     private final long end;
+
     private final Inclusion inclusion;
-    
-    public LongBetweenPredicate(
-            HasLongValue<ENTITY, D> field,
-            long start,
-            long end,
-            Inclusion inclusion) {
+
+    public LongBetweenPredicate(HasLongValue<ENTITY, D> field, long start, long end, Inclusion inclusion) {
         super(PredicateType.BETWEEN, field, entity -> {
             final long fieldValue = field.getAsLong(entity);
-            
-            switch (inclusion) {
-                case START_EXCLUSIVE_END_EXCLUSIVE :
+            switch(inclusion) {
+                case START_EXCLUSIVE_END_EXCLUSIVE:
                     return (start < fieldValue && end > fieldValue);
-                
-                case START_EXCLUSIVE_END_INCLUSIVE :
+                case START_EXCLUSIVE_END_INCLUSIVE:
                     return (start < fieldValue && end >= fieldValue);
-                
-                case START_INCLUSIVE_END_EXCLUSIVE :
+                case START_INCLUSIVE_END_EXCLUSIVE:
                     return (start <= fieldValue && end > fieldValue);
-                
-                case START_INCLUSIVE_END_INCLUSIVE :
+                case START_INCLUSIVE_END_INCLUSIVE:
                     return (start <= fieldValue && end >= fieldValue);
-                
-                default : throw new IllegalStateException("Inclusion unknown: " + inclusion);
+                default:
+                    throw new IllegalStateException("Inclusion unknown: " + inclusion);
             }
         });
-        
-        this.start     = start;
-        this.end       = end;
+        this.start = start;
+        this.end = end;
         this.inclusion = requireNonNull(inclusion);
     }
-    
+
     @Override
     public Long get0() {
-        return start;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Long get1() {
-        return end;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Inclusion getInclusion() {
-        return inclusion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public LongNotBetweenPredicate<ENTITY, D> negate() {
-        return new LongNotBetweenPredicate<>(getField(), start, end, inclusion);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

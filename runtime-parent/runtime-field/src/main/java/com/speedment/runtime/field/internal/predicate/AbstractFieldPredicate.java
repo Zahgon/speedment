@@ -22,9 +22,7 @@ import com.speedment.runtime.field.Field;
 import com.speedment.runtime.field.internal.util.Cast;
 import com.speedment.runtime.field.predicate.FieldPredicate;
 import com.speedment.runtime.field.predicate.PredicateType;
-
 import java.util.function.Predicate;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -37,65 +35,41 @@ import static java.util.Objects.requireNonNull;
  * @author Emil Forslund
  * @since 3.0.0
  */
-public abstract class AbstractFieldPredicate<ENTITY, FIELD extends Field<ENTITY>>
-extends AbstractPredicate<ENTITY>
-implements FieldPredicate<ENTITY> {
+public abstract class AbstractFieldPredicate<ENTITY, FIELD extends Field<ENTITY>> extends AbstractPredicate<ENTITY> implements FieldPredicate<ENTITY> {
 
     private final PredicateType predicateType;
+
     private final FIELD field;
+
     private final Predicate<ENTITY> tester;
 
-    protected AbstractFieldPredicate(
-            final PredicateType predicateType,
-            final FIELD field,
-            final Predicate<ENTITY> tester) {
-
+    protected AbstractFieldPredicate(final PredicateType predicateType, final FIELD field, final Predicate<ENTITY> tester) {
         this.predicateType = requireNonNull(predicateType);
-        this.field         = requireNonNull(field);
-        this.tester        = requireNonNull(tester);
+        this.field = requireNonNull(field);
+        this.tester = requireNonNull(tester);
     }
 
     protected final Predicate<ENTITY> getTester() {
-        return tester;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean applyAsBoolean(ENTITY instance) {
-        return tester.test(instance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final PredicateType getPredicateType() {
-        return predicateType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final FIELD getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public String toString() {
-        final ColumnIdentifier<ENTITY> cId = field.identifier();
-        final StringBuilder sb = new StringBuilder();
-
-        sb.append(getClass().getSimpleName())
-            .append(" {")
-            .append("field: ")
-            .append(cId.getDbmsId()).append('.')
-            .append(cId.getSchemaId()).append('.')
-            .append(cId.getTableId()).append('.')
-            .append(cId.getColumnId())
-            .append(", type: '").append(predicateType).append("'");
-
-        Cast.cast(this, Tuple.class).ifPresent(tuple -> {
-            for (int i = 0; i < tuple.degree(); i++) {
-                sb.append(", operand ").append(i)
-                    .append(": ").append(tuple.get(i));
-            }
-        });
-
-        return sb.append("}").toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

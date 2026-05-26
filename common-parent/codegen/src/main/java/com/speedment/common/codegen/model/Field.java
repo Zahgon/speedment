@@ -19,7 +19,6 @@ package com.speedment.common.codegen.model;
 import com.speedment.common.codegen.internal.model.FieldImpl;
 import com.speedment.common.codegen.model.modifier.FieldModifier;
 import com.speedment.common.codegen.model.trait.*;
-
 import java.lang.reflect.Type;
 
 /**
@@ -29,17 +28,7 @@ import java.lang.reflect.Type;
  * @author Emil Forslund
  * @since  2.0
  */
-public interface Field
-extends HasParent<HasFields<?>, Field>,
-        HasImports<Field>,
-        HasCopy<Field>, 
-        HasCall<Field>, 
-        HasName<Field>,
-        HasType<Field>, 
-        HasJavadoc<Field>, 
-        HasValue<Field>, 
-        HasAnnotationUsage<Field>,
-        FieldModifier<Field> {
+public interface Field extends HasParent<HasFields<?>, Field>, HasImports<Field>, HasCopy<Field>, HasCall<Field>, HasName<Field>, HasType<Field>, HasJavadoc<Field>, HasValue<Field>, HasAnnotationUsage<Field>, FieldModifier<Field> {
 
     /**
      * Creates a new instance implementing this interface by using the default
@@ -50,6 +39,6 @@ extends HasParent<HasFields<?>, Field>,
      * @return the new instance
      */
     static Field of(String name, Type type) {
-        return new FieldImpl(name, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

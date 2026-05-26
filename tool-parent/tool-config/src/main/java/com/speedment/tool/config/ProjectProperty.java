@@ -30,120 +30,90 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.ObservableList;
 import javafx.util.StringConverter;
-
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import static java.util.Collections.singletonList;
 import static com.speedment.runtime.config.ProjectUtil.*;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-public final class ProjectProperty 
-extends AbstractRootDocumentProperty<ProjectProperty>
-implements Project,
-    HasEnabledProperty,
-    HasExpandedProperty,
-    HasIdProperty,
-    HasNameProperty,
-    HasPackageNameProperty,
-    HasNameProtectedProperty {
+public final class ProjectProperty extends AbstractRootDocumentProperty<ProjectProperty> implements Project, HasEnabledProperty, HasExpandedProperty, HasIdProperty, HasNameProperty, HasPackageNameProperty, HasNameProtectedProperty {
 
     public void merge(DocumentPropertyComponent documentPropertyComponent, Project project) {
-        DocumentMerger.merge(this, project, (parent, key)
-            -> ((AbstractDocumentProperty<?>) parent).createChild(documentPropertyComponent, key)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        // Must implement getName because Project does not have any parent.
-        return getAsString(HasNameUtil.NAME)
-            .orElse(DEFAULT_PROJECT_NAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNameProtectedByDefault() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StringProperty companyNameProperty() {
-        return stringPropertyOf(COMPANY_NAME, Project.super::getCompanyName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getCompanyName() {
-        return getAsString(COMPANY_NAME).orElse(DEFAULT_COMPANY_NAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StringProperty packageLocationProperty() {
-        return stringPropertyOf(PACKAGE_LOCATION, Project.super::getPackageLocation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPackageLocation() {
-        return packageLocationProperty().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObjectProperty<Path> configPathProperty() {
-        final ObjectProperty<Path> pathProperty = new SimpleObjectProperty<>();
-
-        Bindings.bindBidirectional(
-            stringPropertyOf(CONFIG_PATH, () -> null),
-            pathProperty,
-            PATH_CONVERTER
-        );
-
-        return pathProperty;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Path> getConfigPath() {
-        return Optional.ofNullable(configPathProperty().get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObservableList<DbmsProperty> dbmsesProperty() {
-        return observableListOf(DBMSES);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Dbms> dbmses() {
-        return dbmsesProperty().stream().map(Dbms.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProjectPropertyMutator mutator() {
-        return DocumentPropertyMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected List<String> keyPathEndingWith(String key) {
-        return singletonList(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final StringConverter<Path> PATH_CONVERTER = new StringConverter<Path>() {
+
         @Override
         public String toString(Path p) {
-            if (p == null) {
-                return null;
-            } else {
-                return p.toString();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Path fromString(String string) {
-            if (string == null) {
-                return null;
-            } else {
-                return Paths.get(string);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 }

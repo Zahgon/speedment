@@ -17,54 +17,52 @@
 package com.speedment.runtime.core.internal.db;
 
 import com.speedment.runtime.core.abstracts.AbstractDatabaseNamingConvention;
-
 import java.util.Collections;
 import java.util.Set;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class DefaultDatabaseNamingConvention extends AbstractDatabaseNamingConvention {
 
     private static final String DEFAULT_ENCLOSER = "`";
+
     private static final String DEFAULT_QUOTE = "'";
+
     private static final String DEFAULT_DELIMITER = ".";
 
     @Override
     public String fullNameOf(String schemaName, String tableName, String columnName) {
-        return fullNameOf(schemaName, tableName) + DEFAULT_DELIMITER
-                + encloseField(columnName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String fullNameOf(String schemaName, String tableName) {
-        return encloseField(schemaName) + DEFAULT_DELIMITER
-                + encloseField(tableName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<String> getSchemaExcludeSet() {
-        return Collections.emptySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getFieldQuoteStart() {
-        return DEFAULT_QUOTE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getFieldQuoteEnd() {
-        return DEFAULT_QUOTE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getFieldEncloserStart() {
-        return DEFAULT_ENCLOSER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getFieldEncloserEnd() {
-        return DEFAULT_ENCLOSER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

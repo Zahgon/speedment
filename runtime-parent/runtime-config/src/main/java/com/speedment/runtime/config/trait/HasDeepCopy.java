@@ -37,7 +37,6 @@ public interface HasDeepCopy extends Document {
      * @return  a mutable deep copy of the document
      */
     default Document deepCopy() {
-        return DocumentUtil.deepCopy(this,
-            data -> new BaseDocument(getParent().orElse(null), data));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

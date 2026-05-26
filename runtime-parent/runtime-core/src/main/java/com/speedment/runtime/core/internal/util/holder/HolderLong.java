@@ -43,11 +43,10 @@ public final class HolderLong {
     }
 
     public void set(long value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long get() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

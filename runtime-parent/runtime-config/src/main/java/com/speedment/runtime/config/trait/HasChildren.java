@@ -16,44 +16,31 @@
  */
 package com.speedment.runtime.config.trait;
 
-
 import com.speedment.runtime.config.Document;
-
 import static com.speedment.runtime.config.trait.HasNameUtil.NAME;
 
 /**
- * Trait for {@link Document} implementations that has named children and 
+ * Trait for {@link Document} implementations that has named children and
  * therefore implements the {@code defaultNameFor(Document)} method.
- * 
+ *
  * @author  Per Minborg
  * @since   2.3.0
  */
-
 public interface HasChildren extends Document {
 
     /**
-     * Generates a new default name for the specified child by appending an 
+     * Generates a new default name for the specified child by appending an
      * unique number to the {@link HasMainInterface#mainInterface()} of that
      * document.
      * <p>
      * This method will only suggest a new name for the specified child, not set
      * it.
-     * 
+     *
      * @param <C>            the child type
      * @param childDocument  the child to name
      * @return               the suggested name for that child
      */
     default <C extends Document & HasName & HasMainInterface> String defaultNameFor(C childDocument) {
-        int counter = 1;
-        String nameCandidate;
-        do {
-            nameCandidate = childDocument.mainInterface().getSimpleName() + counter++;
-        } while (
-            children()
-                .map(child -> child.getAsString(NAME))
-                .anyMatch(nameCandidate::equals)
-        );
-        
-        return nameCandidate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

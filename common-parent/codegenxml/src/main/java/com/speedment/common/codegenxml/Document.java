@@ -18,19 +18,16 @@ package com.speedment.common.codegenxml;
 
 import com.speedment.common.codegenxml.internal.DocumentImpl;
 import com.speedment.common.codegenxml.trait.HasElements;
-
 import java.util.List;
 import java.util.Optional;
 
 /**
- *
  * @author Per Minborg
  */
 public interface Document extends HasElements<Document> {
 
     default Document preambleAdd(Element e) {
-        preamble().add(e);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     List<Element> preamble();
@@ -48,18 +45,18 @@ public interface Document extends HasElements<Document> {
     TagElement getRoot();
 
     static Document of() {
-        return new DocumentImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Document html(TagElement root) {
-        return of().setDocType(DocType.of("html")).add(root);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     static Document xmlWithDocType(TagElement root) {
-        return of().setXmlDeclaration(XmlDeclaration.of("1.0", "UTF-8")).setDocType(DocType.of(root.getName())).add(root);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Document xml(TagElement root) {
-        return of().setXmlDeclaration(XmlDeclaration.of("1.0", "UTF-8")).add(root);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

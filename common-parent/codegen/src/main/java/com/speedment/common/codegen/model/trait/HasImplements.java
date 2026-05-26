@@ -18,7 +18,6 @@ package com.speedment.common.codegen.model.trait;
 
 import java.lang.reflect.Type;
 import java.util.List;
-
 import static com.speedment.common.codegen.constant.DefaultType.genericType;
 
 /**
@@ -30,18 +29,17 @@ import static com.speedment.common.codegen.constant.DefaultType.genericType;
  * @since  2.0
  */
 public interface HasImplements<T extends HasImplements<T>> {
-    
+
     /**
      * Adds the specified interface to the list of implemented interfaces of
      * this model. The type should represent an interface.
-     * 
+     *
      * @param interf  the implemented interface
      * @return        a reference to this
      */
     @SuppressWarnings("unchecked")
     default T add(final Type interf) {
-        getInterfaces().add(interf);
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,7 +53,7 @@ public interface HasImplements<T extends HasImplements<T>> {
      * @since 2.5
      */
     default T implement(final Type interf) {
-        return add(interf);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,7 +69,7 @@ public interface HasImplements<T extends HasImplements<T>> {
      * @since 2.5
      */
     default T implement(final Type interf, final Type... params) {
-        return add(genericType(interf, params));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,14 +85,14 @@ public interface HasImplements<T extends HasImplements<T>> {
      * @since 2.5
      */
     default T implement(final Type interf, final String... params) {
-        return add(genericType(interf, params));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a list of all the interfaces implemented by this model.
      * <p>
      * The list returned must be mutable for changes!
-     * 
+     *
      * @return  the interfaces
      */
     List<Type> getInterfaces();

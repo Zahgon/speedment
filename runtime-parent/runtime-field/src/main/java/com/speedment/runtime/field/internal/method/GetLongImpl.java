@@ -23,30 +23,31 @@ import static java.util.Objects.requireNonNull;
 
 /**
  * Default implementation of the {@link GetLong}-interface.
- * 
+ *
  * @param <ENTITY> the entity type
  * @param <D>      the database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.2
  */
 public final class GetLongImpl<ENTITY, D> implements GetLong<ENTITY, D> {
-    
+
     private final HasLongValue<ENTITY, D> field;
+
     private final LongGetter<ENTITY> getter;
-    
+
     public GetLongImpl(HasLongValue<ENTITY, D> field, LongGetter<ENTITY> getter) {
-        this.field  = requireNonNull(field);
+        this.field = requireNonNull(field);
         this.getter = requireNonNull(getter);
     }
-    
+
     @Override
     public HasLongValue<ENTITY, D> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public long applyAsLong(ENTITY instance) {
-        return getter.applyAsLong(instance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

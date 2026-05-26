@@ -36,7 +36,6 @@ import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
-
 import java.util.*;
 import java.util.function.Consumer;
 
@@ -51,23 +50,53 @@ public abstract class AbstractInitMojo extends AbstractSpeedmentMojo {
     @Parameter(defaultValue = "${project}", required = true, readonly = true)
     private MavenProject mavenProject;
 
-    private @Parameter(defaultValue = "${debug}") Boolean debug;
-    private @Parameter(defaultValue = "${companyName}") String companyName;
-    private @Parameter(defaultValue = "${appName}") String appName;
-    private @Parameter(defaultValue = "${package.location}") String packageLocation;
-    private @Parameter(defaultValue = "${package.name}") String packageName;
-    private @Parameter(defaultValue = "${dbms.type}") String dbmsType;
-    private @Parameter(defaultValue = "${dbms.host}") String dbmsHost;
-    private @Parameter(defaultValue = "${dbms.port}") Integer dbmsPort;
-    private @Parameter(defaultValue = "${dbms.schemas}") String dbmsSchemas;
-    private @Parameter(defaultValue = "${dbms.username}") String dbmsUsername;
-    private @Parameter(defaultValue = "${dbms.password}") String dbmsPassword;
-    private @Parameter(defaultValue = "${parameters}") ConfigParam[] parameters;
-    private @Parameter(defaultValue = "${components}") String[] components;
-    private @Parameter(defaultValue = "${typeMappers}") Mapping[] typeMappers;
-    private @Parameter(defaultValue = "${configFile}") String configFile;
+    @Parameter(defaultValue = "${debug}")
+    private Boolean debug;
 
-    protected AbstractInitMojo() {}
+    @Parameter(defaultValue = "${companyName}")
+    private String companyName;
+
+    @Parameter(defaultValue = "${appName}")
+    private String appName;
+
+    @Parameter(defaultValue = "${package.location}")
+    private String packageLocation;
+
+    @Parameter(defaultValue = "${package.name}")
+    private String packageName;
+
+    @Parameter(defaultValue = "${dbms.type}")
+    private String dbmsType;
+
+    @Parameter(defaultValue = "${dbms.host}")
+    private String dbmsHost;
+
+    @Parameter(defaultValue = "${dbms.port}")
+    private Integer dbmsPort;
+
+    @Parameter(defaultValue = "${dbms.schemas}")
+    private String dbmsSchemas;
+
+    @Parameter(defaultValue = "${dbms.username}")
+    private String dbmsUsername;
+
+    @Parameter(defaultValue = "${dbms.password}")
+    private String dbmsPassword;
+
+    @Parameter(defaultValue = "${parameters}")
+    private ConfigParam[] parameters;
+
+    @Parameter(defaultValue = "${components}")
+    private String[] components;
+
+    @Parameter(defaultValue = "${typeMappers}")
+    private Mapping[] typeMappers;
+
+    @Parameter(defaultValue = "${configFile}")
+    private String configFile;
+
+    protected AbstractInitMojo() {
+    }
 
     protected AbstractInitMojo(Consumer<ApplicationBuilder<?, ?>> configurer) {
         super(configurer);
@@ -75,81 +104,65 @@ public abstract class AbstractInitMojo extends AbstractSpeedmentMojo {
 
     @Override
     protected void execute(Speedment speedment) throws MojoExecutionException, MojoFailureException {
-        getLog().info("Saving default configuration from database to '" + configLocation().toAbsolutePath() + "'.");
-
-        final ConfigFileHelper helper = speedment.getOrThrow(ConfigFileHelper.class);
-
-        ProjectProperty project = createProject();
-
-        helper.saveProjectToCurrentlyOpenFile(project);
-
-        try {
-            helper.setCurrentlyOpenFile(configLocation().toFile());
-        } catch (final Exception ex) {
-            final String err = "An error occurred while reloading.";
-            getLog().error(err);
-            throw new MojoExecutionException(err, ex);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void configureBuilder(ApplicationBuilder<?, ?> builder) {
-        // https://github.com/speedment/speedment/issues/866
-        builder.withBundle(ToolBundle.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected MavenProject project() {
-        return mavenProject;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean debug() {
-        return (debug != null) && debug;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getConfigFile() {
-        return configFile;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String[] components() {
-        return components;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Mapping[] typeMappers() {
-        return typeMappers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ConfigParam[] parameters() {
-        return parameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String dbmsHost() {
-        return dbmsHost;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected int dbmsPort() {
-        return (dbmsPort == null) ? 0 : dbmsPort;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String dbmsUsername() {
-        return dbmsUsername;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String dbmsPassword() {
-        return dbmsPassword;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ProjectProperty createProject() {
         ProjectProperty projectProperty = new ProjectProperty();
-
         Map<String, Object> projectData = new HashMap<>();
         addStringToMap(ProjectUtil.COMPANY_NAME, companyName, getCompanyNameFromMavenProject(), projectData);
         addStringToMap(HasNameUtil.NAME, appName, mavenProject.getArtifactId(), projectData);
@@ -159,9 +172,7 @@ public abstract class AbstractInitMojo extends AbstractSpeedmentMojo {
         addStringToMap(HasIdUtil.ID, appName, mavenProject.getArtifactId(), projectData);
         addBooleanToMap(HasEnableUtil.ENABLED, Boolean.TRUE, projectData);
         addListToMap(ProjectUtil.DBMSES, createDbmses(), projectData);
-
         projectProperty.merge(new DocumentPropertyComponentImpl(), Project.create(projectData));
-
         return projectProperty;
     }
 
@@ -196,9 +207,7 @@ public abstract class AbstractInitMojo extends AbstractSpeedmentMojo {
     private List<Map<String, Object>> createSchemas() {
         List<Map<String, Object>> schemas = new ArrayList<>();
         if (StringUtils.isNotBlank(dbmsSchemas)) {
-            Arrays.stream(dbmsSchemas.split(",")).forEach(schema ->
-                schemas.add(createSchema(schema))
-            );
+            Arrays.stream(dbmsSchemas.split(",")).forEach(schema -> schemas.add(createSchema(schema)));
         } else {
             if (StringUtils.isNotBlank(appName)) {
                 schemas.add(createSchema(appName));

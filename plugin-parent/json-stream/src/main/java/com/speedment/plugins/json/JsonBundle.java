@@ -18,11 +18,9 @@ package com.speedment.plugins.json;
 
 import com.speedment.common.injector.InjectBundle;
 import com.speedment.plugins.json.provider.DelegateJsonComponent;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @author  Emil Forslund
  * @since   3.0.1
  */
@@ -30,6 +28,6 @@ public final class JsonBundle implements InjectBundle {
 
     @Override
     public Stream<Class<?>> injectables() {
-        return Stream.of(DelegateJsonComponent.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

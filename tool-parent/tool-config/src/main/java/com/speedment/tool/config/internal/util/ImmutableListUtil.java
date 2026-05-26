@@ -21,50 +21,46 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collector;
 import java.util.stream.Stream;
-
 import static java.util.stream.Collectors.collectingAndThen;
 import static java.util.stream.Collectors.toList;
 
 /**
- *
  * @author Per Minborg
  * @since  3.0.0
  */
 public final class ImmutableListUtil {
 
-    private ImmutableListUtil() {}
+    private ImmutableListUtil() {
+    }
 
     public static <E> List<E> of() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <E> List<E> of(E element) {
-        return Collections.singletonList(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SafeVarargs // Creating a Stream of an array is safe.
-    @SuppressWarnings({"unchecked", "varargs"})
+    // Creating a Stream of an array is safe.
+    @SafeVarargs
+    @SuppressWarnings({ "unchecked", "varargs" })
     public static <E> List<E> of(E... elements) {
-        return Stream.of(elements).collect(toImmutableList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <E> List<E> of(Collection<E> elements) {
-        return elements.stream().collect(toImmutableList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <E> List<E> concat(Collection<E> elements, E additionalElement) {
-        return concat(elements, of(additionalElement));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <E> List<E> concat(Collection<E> left, Collection<E> right) {
-        return Stream.concat(
-            left.stream(),
-            right.stream()
-        ).collect(toImmutableList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <T> Collector<T, ?, List<T>> toImmutableList() {
         return collectingAndThen(toList(), Collections::unmodifiableList);
     }
-
 }

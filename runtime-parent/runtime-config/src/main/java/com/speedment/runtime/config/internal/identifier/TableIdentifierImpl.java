@@ -21,15 +21,17 @@ import java.util.Objects;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  * @param <ENTITY> the entity type
  */
 public final class TableIdentifierImpl<ENTITY> implements TableIdentifier<ENTITY> {
 
     private final String dbmsName;
+
     private final String schemaName;
+
     private final String tableName;
+
     private final int hashCode;
 
     public TableIdentifierImpl(String dbmsName, String schemaName, String tableName) {
@@ -41,36 +43,27 @@ public final class TableIdentifierImpl<ENTITY> implements TableIdentifier<ENTITY
 
     @Override
     public String getDbmsId() {
-        return dbmsName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSchemaId() {
-        return schemaName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTableId() {
-        return tableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return hashCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof TableIdentifier) {
-            final TableIdentifier<?> that = (TableIdentifier<?>) obj;
-            return Objects.equals(dbmsName, that.getDbmsId())
-                && Objects.equals(schemaName, that.getSchemaId())
-                && Objects.equals(tableName, that.getTableId());
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int privateHashCode() {
@@ -83,6 +76,6 @@ public final class TableIdentifierImpl<ENTITY> implements TableIdentifier<ENTITY
 
     @Override
     public String toString() {
-        return dbmsName + "." + schemaName + "." + tableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

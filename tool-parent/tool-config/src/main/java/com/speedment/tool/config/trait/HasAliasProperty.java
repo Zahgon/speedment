@@ -16,30 +16,26 @@
  */
 package com.speedment.tool.config.trait;
 
-
 import com.speedment.runtime.config.trait.HasAlias;
 import com.speedment.runtime.config.trait.HasAliasUtil;
 import com.speedment.tool.config.DocumentProperty;
 import javafx.beans.property.StringProperty;
-
 import java.util.Optional;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-
 public interface HasAliasProperty extends DocumentProperty, HasAlias {
 
     StringProperty nameProperty();
-    
+
     default StringProperty aliasProperty() {
-        return stringPropertyOf(HasAliasUtil.ALIAS, () -> null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     default Optional<String> getAlias() {
-        return Optional.ofNullable(aliasProperty().get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,7 +21,6 @@ import com.speedment.tool.actions.ProjectTreeComponent;
 import com.speedment.tool.actions.internal.menues.ToggleColumnsEnabledActionImpl;
 import com.speedment.tool.actions.menues.ToggleColumnsEnabledAction;
 import com.speedment.tool.actions.menues.ToggleTablesEnabledAction;
-
 import static com.speedment.common.injector.State.RESOLVED;
 
 /**
@@ -30,7 +29,7 @@ import static com.speedment.common.injector.State.RESOLVED;
  * @author Per
  * @since  3.2.0
  */
-public final class DelegateColumnsEnabledAction  implements ToggleColumnsEnabledAction {
+public final class DelegateColumnsEnabledAction implements ToggleColumnsEnabledAction {
 
     private final ToggleColumnsEnabledActionImpl inner;
 
@@ -40,6 +39,6 @@ public final class DelegateColumnsEnabledAction  implements ToggleColumnsEnabled
 
     @ExecuteBefore(RESOLVED)
     public void installMenuItems(ProjectTreeComponent projectTree) {
-        inner.installMenuItems(projectTree);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

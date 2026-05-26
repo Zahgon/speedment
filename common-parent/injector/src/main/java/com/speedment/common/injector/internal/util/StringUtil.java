@@ -26,7 +26,8 @@ import java.util.StringJoiner;
  */
 public final class StringUtil {
 
-    private StringUtil() {}
+    private StringUtil() {
+    }
 
     /**
      * Returns the specified words separated with commas and the word 'and' as
@@ -36,13 +37,7 @@ public final class StringUtil {
      * @return       the human-readable joined string
      */
     public static String commaAnd(String... words) {
-        switch (words.length) {
-            case 0: return "";
-            case 1: return words[0];
-            case 2: return words[0] + " and " + words[1];
-            default:
-                return joinWordsWithAnd(words);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String joinWordsWithAnd(String[] words) {
@@ -52,5 +47,4 @@ public final class StringUtil {
         }
         return join.toString() + words[words.length - 1];
     }
-
 }

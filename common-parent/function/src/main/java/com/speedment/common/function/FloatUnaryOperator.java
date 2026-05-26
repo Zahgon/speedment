@@ -47,7 +47,7 @@ public interface FloatUnaryOperator {
      * @return        the combined function
      */
     default FloatUnaryOperator compose(FloatUnaryOperator before) {
-        return input -> applyAsFloat(before.applyAsFloat(input));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,6 +58,6 @@ public interface FloatUnaryOperator {
      * @return       the combined function
      */
     default FloatUnaryOperator andThen(FloatUnaryOperator after) {
-        return input -> after.applyAsFloat(applyAsFloat(input));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

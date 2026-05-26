@@ -17,22 +17,15 @@
 package com.speedment.common.codegenxml.internal.view.trait;
 
 import com.speedment.common.codegenxml.trait.HasValue;
-
 import java.util.Optional;
 
 /**
- *
  * @author Per Minborg
  * @param <T>  the type of the main view
  */
 public interface HasValueView<T extends HasValue<T>> {
 
     default Optional<String> transformValue(T model) {
-        return model.getValue().map(s -> s
-            .replace("&", "&amp;")
-            .replace(">", "&gt;")
-            .replace("<", "&lt;")
-            .replace("\"", "&quot;"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

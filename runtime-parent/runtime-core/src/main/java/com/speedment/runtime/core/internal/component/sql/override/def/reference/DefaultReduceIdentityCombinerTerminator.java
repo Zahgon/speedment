@@ -17,19 +17,16 @@
 package com.speedment.runtime.core.internal.component.sql.override.def.reference;
 
 import static java.util.Objects.requireNonNull;
-
 import com.speedment.runtime.core.component.sql.SqlStreamOptimizerInfo;
 import com.speedment.runtime.core.component.sql.override.reference.ReduceIdentityCombinerTerminator;
 import com.speedment.runtime.core.internal.manager.sql.SqlStreamTerminator;
 import com.speedment.runtime.core.internal.stream.builder.pipeline.ReferencePipeline;
-
 import java.util.function.BiFunction;
 import java.util.function.BinaryOperator;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 public final class DefaultReduceIdentityCombinerTerminator<ENTITY> implements ReduceIdentityCombinerTerminator<ENTITY> {
 
@@ -37,27 +34,9 @@ public final class DefaultReduceIdentityCombinerTerminator<ENTITY> implements Re
     }
 
     @Override
-    public <T, U> U apply(
-        final SqlStreamOptimizerInfo<ENTITY> info,
-        final SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        final ReferencePipeline<T> pipeline,
-        final U identity,
-        final BiFunction<U, ? super T, U> accumulator,
-        final BinaryOperator<U> combiner
-    ) {
-        requireNonNull(info);
-        requireNonNull(sqlStreamTerminator);
-        requireNonNull(pipeline);
-        // identity nullable
-        requireNonNull(accumulator);
-        requireNonNull(combiner);
-
-        final ReferencePipeline<T> optimizedPipeline = sqlStreamTerminator.optimize(pipeline);
-        return sqlStreamTerminator
-            .attachTraceData(optimizedPipeline)
-            .getAsReferenceStream().reduce(identity, accumulator, combiner);
+    public <T, U> U apply(final SqlStreamOptimizerInfo<ENTITY> info, final SqlStreamTerminator<ENTITY> sqlStreamTerminator, final ReferencePipeline<T> pipeline, final U identity, final BiFunction<U, ? super T, U> accumulator, final BinaryOperator<U> combiner) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final ReduceIdentityCombinerTerminator<?> DEFAULT = new DefaultReduceIdentityCombinerTerminator<>();
-
 }

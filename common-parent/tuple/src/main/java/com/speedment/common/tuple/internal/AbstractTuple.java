@@ -17,11 +17,9 @@
 package com.speedment.common.tuple.internal;
 
 import com.speedment.common.tuple.Tuple;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @author pemi
  */
 public abstract class AbstractTuple extends BasicAbstractTuple<AbstractTuple, Object> implements Tuple {
@@ -32,16 +30,16 @@ public abstract class AbstractTuple extends BasicAbstractTuple<AbstractTuple, Ob
 
     @Override
     protected boolean isNullable() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object get(int index) {
-        return values[assertIndexBounds(index)];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Object> stream() {
-        return Stream.of(values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

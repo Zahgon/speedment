@@ -16,69 +16,69 @@
  */
 package com.speedment.runtime.config.parameter;
 
-
-
 import java.util.function.Supplier;
 
 /**
- *
  * @author  Per Minborg
  */
-
 public enum OrderType {
+
     ASC {
+
         @Override
         public <T> T selectLazily(Supplier<T> ascAternative, Supplier<T> descAternative) {
-            return ascAternative.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public <T> T select(T ascAternative, T descAternative) {
-            return ascAternative;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void selectRunnable(Runnable ascAternative, Runnable descAternative) {
-            ascAternative.run();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
+    }
+    , DESC {
 
-    }, DESC {
         @Override
         public <T> T selectLazily(Supplier<T> ascAternative, Supplier<T> descAternative) {
-            return descAternative.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public <T> T select(T ascAternative, T descAternative) {
-            return descAternative;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void selectRunnable(Runnable ascAternative, Runnable descAternative) {
-            descAternative.run();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
+    }
+    , NONE {
 
-    }, NONE {
         @Override
         public <T> T selectLazily(Supplier<T> ascAternative, Supplier<T> descAternative) {
-            return ascAternative.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public <T> T select(T ascAternative, T descAternative) {
-            return ascAternative;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void selectRunnable(Runnable ascAternative, Runnable descAternative) {
-            ascAternative.run();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    };
+    }
+    ;
 
     public abstract <T> T selectLazily(Supplier<T> ascAternative, Supplier<T> descAternative);
 
     public abstract <T> T select(T ascAternative, T descAternative);
 
     public abstract void selectRunnable(Runnable ascAternative, Runnable descAternative);
-
 }

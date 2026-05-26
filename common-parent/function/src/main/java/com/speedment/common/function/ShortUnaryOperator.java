@@ -47,7 +47,7 @@ public interface ShortUnaryOperator {
      * @return        the combined function
      */
     default ShortUnaryOperator compose(ShortUnaryOperator before) {
-        return input -> applyAsShort(before.applyAsShort(input));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,6 +58,6 @@ public interface ShortUnaryOperator {
      * @return       the combined function
      */
     default ShortUnaryOperator andThen(ShortUnaryOperator after) {
-        return input -> after.applyAsShort(applyAsShort(input));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

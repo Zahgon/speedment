@@ -17,121 +17,88 @@
 package com.speedment.runtime.core.internal.stream.builder.streamterminator;
 
 import com.speedment.runtime.core.internal.stream.builder.pipeline.IntPipeline;
-
 import java.util.*;
 import java.util.function.*;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author pemi
  */
 public interface IntStreamTerminator extends BaseStreamTerminator {
 
     default void forEach(IntPipeline pipeline, IntConsumer action) {
-        requireNonNull(pipeline);
-        requireNonNull(action);
-        optimize(pipeline).getAsIntStream().forEach(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default void forEachOrdered(IntPipeline pipeline, IntConsumer action) {
-        requireNonNull(pipeline);
-        requireNonNull(action);
-        optimize(pipeline).getAsIntStream().forEachOrdered(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default int[] toArray(IntPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsIntStream().toArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default int reduce(IntPipeline pipeline, int identity, IntBinaryOperator op) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsIntStream().reduce(identity, op);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalInt reduce(IntPipeline pipeline, IntBinaryOperator op) {
-        requireNonNull(pipeline);
-        requireNonNull(op);
-        return optimize(pipeline).getAsIntStream().reduce(op);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default <R> R collect(IntPipeline pipeline, Supplier<R> supplier,
-        ObjIntConsumer<R> accumulator,
-        BiConsumer<R, R> combiner) {
-        requireNonNull(pipeline);
-        requireNonNull(accumulator);
-        requireNonNull(combiner);
-        return optimize(pipeline).getAsIntStream().collect(supplier, accumulator, combiner);
+    default <R> R collect(IntPipeline pipeline, Supplier<R> supplier, ObjIntConsumer<R> accumulator, BiConsumer<R, R> combiner) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default int sum(IntPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsIntStream().sum();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalInt min(IntPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsIntStream().min();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalInt max(IntPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsIntStream().max();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default long count(IntPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsIntStream().count();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalDouble average(IntPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsIntStream().average();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default IntSummaryStatistics summaryStatistics(IntPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsIntStream().summaryStatistics();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean anyMatch(IntPipeline pipeline, IntPredicate predicate) {
-        requireNonNull(pipeline);
-        requireNonNull(predicate);
-        return optimize(pipeline).getAsIntStream().anyMatch(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean allMatch(IntPipeline pipeline, IntPredicate predicate) {
-        requireNonNull(pipeline);
-        requireNonNull(predicate);
-        return optimize(pipeline).getAsIntStream().allMatch(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean noneMatch(IntPipeline pipeline, IntPredicate predicate) {
-        requireNonNull(pipeline);
-        requireNonNull(predicate);
-        return optimize(pipeline).getAsIntStream().noneMatch(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalInt findFirst(IntPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsIntStream().findFirst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalInt findAny(IntPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsIntStream().findAny();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default PrimitiveIterator.OfInt iterator(IntPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsIntStream().iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default Spliterator.OfInt spliterator(IntPipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsIntStream().spliterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

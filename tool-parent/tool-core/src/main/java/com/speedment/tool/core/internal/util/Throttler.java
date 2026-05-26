@@ -38,14 +38,15 @@ public final class Throttler {
      * @return        the created throttler
      */
     public static Throttler limitToOnceEvery(long millis) {
-        return new Throttler(millis);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final ConcurrentHashMap<String, AtomicLong> timers;
+
     private final long millis;
 
     private Throttler(long millis) {
-        this.millis   = millis;
+        this.millis = millis;
         this.timers = new ConcurrentHashMap<>();
     }
 
@@ -58,12 +59,7 @@ public final class Throttler {
      * @param runnable  the callable action to invoke
      */
     public void call(String action, Runnable runnable) {
-        final long now = now();
-        final AtomicLong timer = timers.computeIfAbsent(action, a -> new AtomicLong(0));
-        if (now == timer.updateAndGet(
-            lastCall -> lastCall + millis < now
-                ? now : lastCall
-        )) runnable.run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static long now() {

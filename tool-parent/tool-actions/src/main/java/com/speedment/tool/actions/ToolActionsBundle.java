@@ -21,7 +21,6 @@ import com.speedment.tool.actions.provider.DelegateColumnsEnabledAction;
 import com.speedment.tool.actions.provider.DelegateExpandedAction;
 import com.speedment.tool.actions.provider.DelegateProjectTreeComponent;
 import com.speedment.tool.actions.provider.DelegateTablesEnabledAction;
-
 import java.util.stream.Stream;
 
 /**
@@ -35,11 +34,6 @@ public final class ToolActionsBundle implements InjectBundle {
 
     @Override
     public Stream<Class<?>> injectables() {
-        return Stream.of(
-            DelegateProjectTreeComponent.class,
-            DelegateExpandedAction.class,
-            DelegateColumnsEnabledAction.class,
-            DelegateTablesEnabledAction.class
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,49 +20,42 @@ import com.speedment.runtime.config.Dbms;
 import com.speedment.runtime.config.Project;
 import com.speedment.runtime.config.mutator.trait.HasEnabledMutator;
 import com.speedment.runtime.config.mutator.trait.HasNameMutator;
-
 import static com.speedment.runtime.config.ProjectUtil.*;
 import com.speedment.runtime.config.mutator.trait.HasIdMutator;
 import com.speedment.runtime.config.trait.HasPackageNameUtil;
-
 import static com.speedment.runtime.config.util.DocumentUtil.newDocument;
 
 /**
- *
  * @author       Per Minborg
  * @param <DOC>  document type
  */
-
-public class ProjectMutator<DOC extends Project> extends DocumentMutatorImpl<DOC> implements 
-        HasEnabledMutator<DOC>, 
-        HasIdMutator<DOC>,    
-        HasNameMutator<DOC> {
+public class ProjectMutator<DOC extends Project> extends DocumentMutatorImpl<DOC> implements HasEnabledMutator<DOC>, HasIdMutator<DOC>, HasNameMutator<DOC> {
 
     public ProjectMutator(DOC project) {
         super(project);
     }
 
     public void setSpeedmentVersion(String speedmentVersion) {
-        put(SPEEDMENT_VERSION, speedmentVersion);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCompanyName(String companyName) {
-        put(COMPANY_NAME, companyName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setPackageName(String packageName) {
-        put(HasPackageNameUtil.PACKAGE_NAME, packageName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPackageLocation(String packageLocation) {
-        put(PACKAGE_LOCATION, packageLocation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConfigPath(String configPath) {
-        put(CONFIG_PATH, configPath);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public Dbms addNewDbms() {
-        return Dbms.create(document(), newDocument(document(), DBMSES));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

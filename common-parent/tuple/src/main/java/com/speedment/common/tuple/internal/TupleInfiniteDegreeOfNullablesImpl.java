@@ -24,8 +24,7 @@ import com.speedment.common.tuple.TupleOfNullables;
  *
  * @author Per Minborg
  */
-public final class TupleInfiniteDegreeOfNullablesImpl
-extends AbstractTupleOfNullables implements TupleOfNullables {
+public final class TupleInfiniteDegreeOfNullablesImpl extends AbstractTupleOfNullables implements TupleOfNullables {
 
     public TupleInfiniteDegreeOfNullablesImpl(Object... elements) {
         super(TupleInfiniteDegreeOfNullablesImpl.class, elements);
@@ -33,7 +32,6 @@ extends AbstractTupleOfNullables implements TupleOfNullables {
 
     @Override
     public int degree() {
-        return values.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

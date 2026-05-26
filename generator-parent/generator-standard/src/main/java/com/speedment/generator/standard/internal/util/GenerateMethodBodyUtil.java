@@ -26,67 +26,38 @@ import com.speedment.generator.translator.TranslatorSupport;
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.config.Table;
 import com.speedment.runtime.config.trait.HasEnabled;
-
 import java.sql.SQLException;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
-
 import static com.speedment.common.codegen.constant.DefaultAnnotationUsage.OVERRIDE;
 import static java.util.stream.Collectors.joining;
 
 /**
- *
  * @author Emil Forslund
  * @since 3.0.0
  */
 public final class GenerateMethodBodyUtil {
 
-    private GenerateMethodBodyUtil() {}
-
-    public static Method generateFields(
-        TranslatorSupport<Table> support,
-        File file,
-        String methodName,
-        Supplier<Stream<? extends Column>> columnsSupplier) {
-
-        return Method.of(methodName,
-            DefaultType.stream(
-                SimpleParameterizedType.create(
-                    com.speedment.runtime.field.Field.class,
-                    support.entityType()
-                )
-            )
-        )
-            .public_().add(OVERRIDE)
-            .add(generateFieldsBody(support, file, columnsSupplier));
+    private GenerateMethodBodyUtil() {
     }
 
-    private static String[] generateFieldsBody(
-        TranslatorSupport<Table> support,
-        File file,
-        Supplier<Stream<? extends Column>> columnsSupplier) {
+    public static Method generateFields(TranslatorSupport<Table> support, File file, String methodName, Supplier<Stream<? extends Column>> columnsSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    private static String[] generateFieldsBody(TranslatorSupport<Table> support, File file, Supplier<Stream<? extends Column>> columnsSupplier) {
         file.add(Import.of(Stream.class));
-
         // If there are no matching columns:
         if (columnsSupplier.get().noneMatch(unused -> true)) {
-            return new String[]{"return Stream.empty();"};
+            return new String[] { "return Stream.empty();" };
         } else {
             final List<String> rows = new LinkedList<>();
-
             rows.add("return Stream.of(");
-            rows.add(Formatting.indent(columnsSupplier.get()
-                .filter(HasEnabled::isEnabled)
-                .map(Column::getJavaName)
-                .map(support.namer()::javaStaticFieldName)
-                .map(field -> support.typeName() + "." + field)
-                .collect(joining("," + Formatting.nl()))
-            ));
+            rows.add(Formatting.indent(columnsSupplier.get().filter(HasEnabled::isEnabled).map(Column::getJavaName).map(support.namer()::javaStaticFieldName).map(field -> support.typeName() + "." + field).collect(joining("," + Formatting.nl()))));
             rows.add(");");
-
             return rows.toArray(new String[rows.size()]);
         }
     }
@@ -97,31 +68,7 @@ public final class GenerateMethodBodyUtil {
         String readFromResultSet(File file, Column c, AtomicInteger position);
     }
 
-    public static String[] generateApplyResultSetBody(
-        ReadFromResultSet readFromResultSet,
-        TranslatorSupport<Table> support,
-        File file,
-        Supplier<Stream<? extends Column>> columnsSupplier) {
-
-        file.add(Import.of(SQLException.class));
-
-        final List<String> rows = new LinkedList<>();
-        rows.add("return createEntity()");
-
-        final Stream.Builder<String> streamBuilder = Stream.builder();
-
-        final AtomicInteger position = new AtomicInteger(1);
-        columnsSupplier.get()
-            .filter(HasEnabled::isEnabled)
-            .forEachOrdered(c
-                -> streamBuilder.add(Formatting.indent(".set"
-                + support.namer().javaTypeName(c.getJavaName()) + "(\t "
-                + readFromResultSet.readFromResultSet(file, c, position)
-                + ")"))
-            );
-        streamBuilder.add(Formatting.indent(";"));
-        streamBuilder.build().forEachOrdered(rows::add);
-        return rows.toArray(new String[rows.size()]);
+    public static String[] generateApplyResultSetBody(ReadFromResultSet readFromResultSet, TranslatorSupport<Table> support, File file, Supplier<Stream<? extends Column>> columnsSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

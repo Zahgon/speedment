@@ -22,18 +22,14 @@ import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.ResolutionScope;
 
 /**
- *
  * @author  Emil Forslund
  * @since   3.0.0
  */
-@Mojo(name = "clear",
-    defaultPhase = LifecyclePhase.CLEAN,
-    requiresDependencyResolution = ResolutionScope.COMPILE_PLUS_RUNTIME
-)
+@Mojo(name = "clear", defaultPhase = LifecyclePhase.CLEAN, requiresDependencyResolution = ResolutionScope.COMPILE_PLUS_RUNTIME)
 public class ClearMojo extends AbstractClearMojo {
 
     @Override
     protected String launchMessage() {
-        return "Starting speedment:clear";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

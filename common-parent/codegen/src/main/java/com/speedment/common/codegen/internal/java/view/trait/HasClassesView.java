@@ -20,29 +20,26 @@ import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.trait.HasClasses;
 import com.speedment.common.codegen.util.Formatting;
-
 import static java.util.stream.Collectors.joining;
 
 /**
- * A trait with the functionality to render models with the trait 
+ * A trait with the functionality to render models with the trait
  * {@link HasClasses}.
- * 
+ *
  * @author     Emil Forslund
  * @param <M>  The model type
  * @see        Transform
  */
 public interface HasClassesView<M extends HasClasses<M>> extends Transform<M, String> {
-    
+
     /**
      * Render the classes-part of the model separated by two new-line characters.
-     * 
+     *
      * @param gen    the generator
      * @param model  the model
      * @return       the generated code
      */
     default String renderClasses(Generator gen, M model) {
-        return gen.onEach(model.getClasses())
-            .collect(joining(Formatting.dnl()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

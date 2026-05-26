@@ -19,26 +19,19 @@ package com.speedment.runtime.core.component.sql.override.doubles;
 import com.speedment.runtime.core.component.sql.SqlStreamOptimizerInfo;
 import com.speedment.runtime.core.internal.manager.sql.SqlStreamTerminator;
 import com.speedment.runtime.core.internal.stream.builder.pipeline.DoublePipeline;
-
 import static com.speedment.runtime.core.internal.component.sql.override.def.doubles.DefaultDoubleCountTerminator.DEFAULT;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 @FunctionalInterface
 public interface DoubleCountTerminator<ENTITY> extends DoubleTerminator {
 
-    long apply(
-        SqlStreamOptimizerInfo<ENTITY> info,        
-        SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        DoublePipeline pipeline
-    );
+    long apply(SqlStreamOptimizerInfo<ENTITY> info, SqlStreamTerminator<ENTITY> sqlStreamTerminator, DoublePipeline pipeline);
 
     @SuppressWarnings("unchecked")
     static <ENTITY> DoubleCountTerminator<ENTITY> defaultTerminator() {
-        return (DoubleCountTerminator<ENTITY>) DEFAULT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -21,22 +21,21 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.Node;
 import javafx.scene.control.ChoiceBox;
-
 import java.util.function.UnaryOperator;
 
 /**
- * An editor for editing a property via a ChoiceBox. 
+ * An editor for editing a property via a ChoiceBox.
  * The property will bind to the ChoiceBox.valueProperty().
  *
  * @param <T>  the type of the property to edit
- * 
+ *
  * @author Simon Jonasson
  * @since 3.0.0
  */
-
 public class ChoiceBoxItem<T> extends AbstractLabelTooltipItem {
 
     private final Property<T> currentValue;
+
     private final ObservableList<T> alternatives;
 
     /**
@@ -54,14 +53,10 @@ public class ChoiceBoxItem<T> extends AbstractLabelTooltipItem {
      * @param alternatives  list of alternatives in the choice box
      * @param tooltip       the tooltip
      */
-    public ChoiceBoxItem(
-            String label, 
-            Property<T> value, 
-            ObservableList<T> alternatives, 
-            String tooltip) {
+    public ChoiceBoxItem(String label, Property<T> value, ObservableList<T> alternatives, String tooltip) {
         this(label, value, alternatives, tooltip, NO_DECORATOR);
     }
-    
+
     /**
      * Creates a new ChoiceBoxItem.
      * <p>
@@ -78,13 +73,7 @@ public class ChoiceBoxItem<T> extends AbstractLabelTooltipItem {
      * @param tooltip       the tooltip
      * @param decorator     the editor decorator
      */
-    public ChoiceBoxItem(
-            String label, 
-            Property<T> value, 
-            ObservableList<T> alternatives, 
-            String tooltip,
-            UnaryOperator<Node> decorator) {
-        
+    public ChoiceBoxItem(String label, Property<T> value, ObservableList<T> alternatives, String tooltip, UnaryOperator<Node> decorator) {
         super(label, tooltip, decorator);
         this.currentValue = value;
         this.alternatives = FXCollections.unmodifiableObservableList(alternatives);
@@ -92,16 +81,6 @@ public class ChoiceBoxItem<T> extends AbstractLabelTooltipItem {
 
     @Override
     protected Node createUndecoratedEditor() {
-        final ChoiceBox<T> box = new ChoiceBox<>(alternatives);
-        final T val = currentValue.getValue();
-
-        if (alternatives.contains(val)) {
-            box.setValue(val);
-        } else {
-            box.setValue(alternatives.get(0));
-        }
-
-        currentValue.bindBidirectional(box.valueProperty());
-        return box;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

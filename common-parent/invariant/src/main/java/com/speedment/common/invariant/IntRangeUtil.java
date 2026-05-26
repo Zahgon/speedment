@@ -17,7 +17,6 @@
 package com.speedment.common.invariant;
 
 import java.util.function.Function;
-
 import static com.speedment.common.invariant.ConstantUtil.*;
 
 /**
@@ -27,7 +26,8 @@ import static com.speedment.common.invariant.ConstantUtil.*;
  */
 public final class IntRangeUtil {
 
-    private IntRangeUtil() {}
+    private IntRangeUtil() {
+    }
 
     /**
      * Returns the given value if it is positive.
@@ -37,73 +37,43 @@ public final class IntRangeUtil {
      * @throws IllegalArgumentException if the given value is not positive
      */
     public static int requirePositive(int val) {
-        if (val < 1) {
-            throw new IllegalArgumentException(val + IS_NOT_POSITIVE);
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int requireNegative(int val) {
-        if (val > -1) {
-            throw new IllegalArgumentException(val + IS_NOT_NEGATIVE);
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int requireZero(int val) {
-        if (val != 0) {
-            throw new IllegalArgumentException(val + IS_NOT_ZERO);
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int requireNonPositive(int val) {
-        if (val > 0) {
-            throw new IllegalArgumentException(val + IS_POSITIVE);
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int requireNonNegative(int val) {
-        if (val < 0) {
-            throw new IllegalArgumentException(val + IS_NEGATIVE);
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int requireNonZero(int val) {
-        if (val == 0) {
-            throw new IllegalArgumentException(val + IS_ZERO);
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int requireEquals(int val, int otherVal) {
-        if (val != otherVal) {
-            throw new IllegalArgumentException(val + IS_NOT_EQUAL_TO + otherVal);
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int requireNotEquals(int val, int otherVal) {
-        if (val == otherVal) {
-            throw new IllegalArgumentException(val + IS_EQUAL_TO + otherVal);
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int requireInRange(int val, int first, int lastExclusive) {
-        if (val < first || val >= lastExclusive) {
-            throw new IllegalArgumentException(val + IS_NOT_IN_THE_RANGE + first + ", " + lastExclusive + ")");
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int requireInRangeClosed(int val, int first, int lastInclusive) {
-        if (val < first || val > lastInclusive) {
-            throw new IllegalArgumentException(val + IS_NOT_IN_THE_RANGE + first + ", " + lastInclusive + "]");
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,73 +86,42 @@ public final class IntRangeUtil {
      * @throws RuntimeException if the given value is not positive
      */
     public static <E extends RuntimeException> int requirePositive(int val, Function<String, E> exceptionConstructor) {
-        if (val < 1) {
-            throw exceptionConstructor.apply(val + IS_NOT_POSITIVE);
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <E extends RuntimeException> int requireNegative(int val, Function<String, E> exceptionConstructor) {
-        if (val > -1) {
-            throw exceptionConstructor.apply(val + IS_NOT_NEGATIVE);
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <E extends RuntimeException> int requireZero(int val, Function<String, E> exceptionConstructor) {
-        if (val != 0) {
-            throw exceptionConstructor.apply(val + IS_NOT_ZERO);
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <E extends RuntimeException> int requireNonPositive(int val, Function<String, E> exceptionConstructor) {
-        if (val > 0) {
-            throw exceptionConstructor.apply(val + IS_POSITIVE);
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <E extends RuntimeException> int requireNonNegative(int val, Function<String, E> exceptionConstructor) {
-        if (val < 0) {
-            throw exceptionConstructor.apply(val + IS_NEGATIVE);
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <E extends RuntimeException> int requireNonZero(int val, Function<String, E> exceptionConstructor) {
-        if (val == 0) {
-            throw exceptionConstructor.apply(val + IS_ZERO);
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <E extends RuntimeException> int requireEquals(int val, int otherVal, Function<String, E> exceptionConstructor) {
-        if (val != otherVal) {
-            throw exceptionConstructor.apply(val + IS_NOT_EQUAL_TO + otherVal);
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <E extends RuntimeException> int requireNotEquals(int val, int otherVal, Function<String, E> exceptionConstructor) {
-        if (val == otherVal) {
-            throw exceptionConstructor.apply(val + IS_EQUAL_TO + otherVal);
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <E extends RuntimeException> int requireInRange(int val, int first, int lastExclusive, Function<String, E> exceptionConstructor) {
-        if (val < first || val >= lastExclusive) {
-            throw exceptionConstructor.apply(val + IS_NOT_IN_THE_RANGE + first + ", " + lastExclusive + ")");
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <E extends RuntimeException> int requireInRangeClosed(int val, int first, int lastInclusive, Function<String, E> exceptionConstructor) {
-        if (val < first || val > lastInclusive) {
-            throw exceptionConstructor.apply(val + IS_NOT_IN_THE_RANGE + first + ", " + lastInclusive + "]");
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

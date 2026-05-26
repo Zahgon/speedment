@@ -26,9 +26,7 @@ import com.speedment.runtime.core.component.StreamSupplierComponent;
 import com.speedment.runtime.core.exception.SpeedmentException;
 import com.speedment.runtime.core.manager.Manager;
 import com.speedment.runtime.core.manager.ManagerConfigurator;
-
 import java.util.Optional;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -43,53 +41,38 @@ public abstract class AbstractSpeedment implements Speedment {
 
     private Injector injector;
 
-    protected AbstractSpeedment() {}
+    protected AbstractSpeedment() {
+    }
 
     @ExecuteBefore(State.INITIALIZED)
     public final void setInjector(Injector injector) {
-        this.injector = requireNonNull(injector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Optional<T> get(Class<T> type) {
-        return injector.get(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T getOrThrow(Class<T> componentClass) {
-        try {
-            return injector.getOrThrow(componentClass);
-        } catch (final Exception ex) {
-            logTypicalError(componentClass);
-            throw new SpeedmentException(
-                "Specified component '" + componentClass.getSimpleName()
-                + "' is not installed in the platform.", ex
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> ManagerConfigurator<ENTITY> configure(Class<? extends Manager<ENTITY>> managerClass) {
-        requireNonNull(managerClass);
-        return ManagerConfigurator.create(getOrThrow(StreamSupplierComponent.class), getOrThrow(managerClass));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() {
-        injector.stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T> void logTypicalError(Class<T> componentClass) {
         final String componentSimpleName = componentClass.getSimpleName();
-
         if ("JoinComponent".equals(componentSimpleName)) {
-            LOGGER.error(
-                "Since 3.2.0, The JoinBundle (that contains the JoinComponent) is optional. " +
-                "Make sure that you have installed the JoinBundle by invoking .withBundle(JoinBundle.class) in your application builder " +
-                "and add 'requires com.speedment.runtime.join;' in your module-info.java file (if any)."
-            );
+            LOGGER.error("Since 3.2.0, The JoinBundle (that contains the JoinComponent) is optional. " + "Make sure that you have installed the JoinBundle by invoking .withBundle(JoinBundle.class) in your application builder " + "and add 'requires com.speedment.runtime.join;' in your module-info.java file (if any).");
         }
     }
-
-
 }

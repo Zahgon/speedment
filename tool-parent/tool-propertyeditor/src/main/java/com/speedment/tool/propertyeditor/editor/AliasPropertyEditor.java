@@ -30,15 +30,12 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.TextInputControl;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-
 import java.util.NoSuchElementException;
 import java.util.stream.Stream;
-
 import static com.speedment.common.codegen.util.Formatting.shortName;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @param <T>  the document type
  *
  * @author Simon Jonassons
@@ -46,39 +43,26 @@ import static java.util.Objects.requireNonNull;
  */
 public class AliasPropertyEditor<T extends HasAliasProperty> implements PropertyEditor<T> {
 
-    @Inject public JavaLanguageNamer namer;
-    @Inject public TypeMapperComponent typeMapperComponent;
+    @Inject
+    public JavaLanguageNamer namer;
+
+    @Inject
+    public TypeMapperComponent typeMapperComponent;
 
     @Override
     public Stream<PropertyEditor.Item> fieldsFor(T document) {
-        return Stream.of(new CodeDefaultTextFileItem(
-                "Java Alias",
-                document.nameProperty(),
-                document.aliasProperty(),
-                "The name that will be used for this in generated code.",
-                document,
-                namer,
-                typeMapperComponent
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final class CodeDefaultTextFileItem extends DefaultTextFieldItem {
 
         private final JavaLanguageNamer namer;
+
         private final TypeMapperComponent typeMapperComponent;
+
         private final T document;
 
-        CodeDefaultTextFileItem(
-            String label,
-            ObservableStringValue defaultValue,
-            StringProperty value,
-            String tooltip,
-            T document,
-            JavaLanguageNamer namer,
-            TypeMapperComponent typeMapperComponent
-
-        ) {
+        CodeDefaultTextFileItem(String label, ObservableStringValue defaultValue, StringProperty value, String tooltip, T document, JavaLanguageNamer namer, TypeMapperComponent typeMapperComponent) {
             super(label, defaultValue, value, tooltip, NO_DECORATOR);
             this.document = requireNonNull(document);
             this.namer = requireNonNull(namer);
@@ -87,33 +71,7 @@ public class AliasPropertyEditor<T extends HasAliasProperty> implements Property
 
         @Override
         protected HBox createUndecoratedEditor() {
-            final HBox hBox = super.createUndecoratedEditor();
-            if (document instanceof ColumnProperty || document instanceof TableProperty) {
-                final TextInputControl inputControl = hBox.getChildren().stream()
-                    .filter(TextInputControl.class::isInstance)
-                    .map(TextInputControl.class::cast)
-                    .findFirst()
-                    .orElseThrow(() -> new NoSuchElementException("No TextInputControl found for the children of " + hBox));
-
-                final TextField code = new TextField(toCode(inputControl.getText()));
-
-                code.setDisable(true);
-                code.setStyle("-fx-font-family: 'monospaced';");
-
-                attachListener(inputControl.textProperty(), (ov, o, n) ->
-                    code.textProperty().set(toCode(n))
-                );
-
-                if (document instanceof ColumnProperty) {
-                    final ColumnProperty columnProperty = (ColumnProperty) document;
-                    attachListener(columnProperty.typeMapperProperty(), (ov, o, n) ->
-                        code.textProperty().set(toCode(inputControl.getText()))
-                    );
-                }
-                hBox.getChildren().add(code);
-                HBox.setHgrow(code, Priority.ALWAYS);
-            }
-            return hBox;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private String toCode(String name) {
@@ -128,5 +86,4 @@ public class AliasPropertyEditor<T extends HasAliasProperty> implements Property
             return "";
         }
     }
-
 }

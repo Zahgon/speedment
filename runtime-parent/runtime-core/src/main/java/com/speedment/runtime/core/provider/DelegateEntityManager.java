@@ -20,11 +20,9 @@ import com.speedment.common.injector.annotation.ExecuteBefore;
 import com.speedment.runtime.core.component.EntityManager;
 import com.speedment.runtime.core.component.ManagerComponent;
 import com.speedment.runtime.core.internal.component.EntityManagerImpl;
-
 import static com.speedment.common.injector.State.RESOLVED;
 
 /**
- *
  * @author Per Minborg
  * @since 3.2.0
  */
@@ -38,22 +36,21 @@ public final class DelegateEntityManager implements EntityManager {
 
     @ExecuteBefore(RESOLVED)
     public void installManagers(ManagerComponent managerComponent) {
-        inner.installManagers(managerComponent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void persist(ENTITY entity) {
-        inner.persist(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void update(ENTITY entity) {
-        inner.update(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void remove(ENTITY entity) {
-        inner.remove(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

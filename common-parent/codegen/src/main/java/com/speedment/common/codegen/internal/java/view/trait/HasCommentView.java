@@ -20,33 +20,27 @@ import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.trait.HasComment;
 import com.speedment.common.codegen.util.Formatting;
-
 import java.util.stream.Stream;
-
 import static java.util.stream.Collectors.joining;
 
 /**
- * A trait with the functionality to render models with the trait 
+ * A trait with the functionality to render models with the trait
  * {@link HasComment}.
- * 
+ *
  * @author     Emil Forslund
  * @param <M>  The model type
  * @see        Transform
  */
 public interface HasCommentView<M extends HasComment<M>> extends Transform<M, String> {
-    
+
     /**
      * Render the comment-part of the model, prepending each row with '//'.
-     * 
+     *
      * @param gen    the generator
      * @param model  the model
      * @return       the generated code
      */
     default String renderComment(Generator gen, M model) {
-        return model.getComment().map(comment -> 
-            Stream.of(comment.split(Formatting.nl()))
-                .map(row -> "// " + row)
-                .collect(joining(Formatting.nl()))
-        ).orElse("");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

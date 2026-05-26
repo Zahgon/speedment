@@ -23,22 +23,16 @@ import com.speedment.runtime.core.ApplicationMetadata;
 import com.speedment.runtime.core.Speedment;
 
 /**
- *
  * @author Emil Forslund
  * @since  3.0.0
  */
 public final class DefaultApplicationBuilder extends AbstractApplicationBuilder<Speedment, DefaultApplicationBuilder> {
 
-    public DefaultApplicationBuilder(
-        final ClassLoader classLoader,
-        final Class<? extends ApplicationMetadata> metadataClass
-    ) {
+    public DefaultApplicationBuilder(final ClassLoader classLoader, final Class<? extends ApplicationMetadata> metadataClass) {
         super(classLoader, StandardSpeedment.class, metadataClass);
     }
-    
-    public DefaultApplicationBuilder(
-        final Class<? extends ApplicationMetadata> metadataClass
-    ) {
+
+    public DefaultApplicationBuilder(final Class<? extends ApplicationMetadata> metadataClass) {
         super(StandardSpeedment.class, metadataClass);
     }
 
@@ -48,9 +42,11 @@ public final class DefaultApplicationBuilder extends AbstractApplicationBuilder<
 
     @Override
     protected Speedment build(Injector injector) {
-        return injector.getOrThrow(Speedment.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void printWelcomeMessage(Injector injector) { /* Do Nothing */}
+    protected void printWelcomeMessage(Injector injector) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

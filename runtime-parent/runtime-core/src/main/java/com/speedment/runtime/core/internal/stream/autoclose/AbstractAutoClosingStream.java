@@ -19,114 +19,87 @@ package com.speedment.runtime.core.internal.stream.autoclose;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.*;
 import java.util.stream.*;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author pemi
  */
 abstract class AbstractAutoClosingStream<T, S extends BaseStream<T, S>> implements AutoCloseable {
 
     private final S stream;
+
     private final boolean allowStreamIteratorAndSpliterator;
+
     private final AtomicBoolean closed;
 
-    AbstractAutoClosingStream(
-        final S stream,
-        final boolean allowStreamIteratorAndSpliterator
-    ) {
+    AbstractAutoClosingStream(final S stream, final boolean allowStreamIteratorAndSpliterator) {
         this.stream = requireNonNull(stream);
         this.allowStreamIteratorAndSpliterator = allowStreamIteratorAndSpliterator;
         this.closed = new AtomicBoolean();
     }
 
-    protected S stream(){ return stream; }
+    protected S stream() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public void close() {
-        if (closed.compareAndSet(false,true)) {
-            stream().close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isAllowStreamIteratorAndSpliterator() {
-        return allowStreamIteratorAndSpliterator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean finallyClose(BooleanSupplier bs) {
-        try {
-            return bs.getAsBoolean();
-        } finally {
-            close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     long finallyClose(LongSupplier lp) {
-        try {
-            return lp.getAsLong();
-        } finally {
-            close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     int finallyClose(IntSupplier is) {
-        try {
-            return is.getAsInt();
-        } finally {
-            close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     double finallyClose(DoubleSupplier ds) {
-        try {
-            return ds.getAsDouble();
-        } finally {
-            close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void finallyClose(Runnable r) {
-        try {
-            r.run();
-        } finally {
-            close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     <U> U finallyClose(Supplier<U> s) {
-        try {
-            return s.get();
-        } finally {
-            close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     <U> Stream<U> wrap(Stream<U> stream) {
-        return wrap(stream, /*getStreamSet(),*/ AutoClosingReferenceStream::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     IntStream wrap(IntStream stream) {
-        return wrap(stream, /*getStreamSet(),*/ AutoClosingIntStream::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     LongStream wrap(LongStream stream) {
-        return wrap(stream, /*getStreamSet(),*/ AutoClosingLongStream::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     DoubleStream wrap(DoubleStream stream) {
-        return wrap(stream, /*getStreamSet(),*/ AutoClosingDoubleStream::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <U> U wrap(U stream, BiFunction<U, Boolean, U> wrapper) {
         if (stream instanceof AbstractAutoClosingStream) {
-            return stream; // If we already are wrapped, then do not wrap again
+            // If we already are wrapped, then do not wrap again
+            return stream;
         }
         return wrapper.apply(stream, allowStreamIteratorAndSpliterator);
     }
 
     static UnsupportedOperationException newUnsupportedException(String methodName) {
-        return new UnsupportedOperationException("The " + methodName + "() method is unsupported because otherwise the AutoClose property cannot be guaranteed");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

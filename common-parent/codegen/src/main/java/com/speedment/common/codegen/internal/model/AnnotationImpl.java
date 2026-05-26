@@ -28,140 +28,108 @@ import static java.util.Objects.requireNonNull;
  * {@link Annotation#of(java.lang.String)} method to get an instance. In that
  * way, you can later change the implementing class without modifying the using
  * code.
- * 
+ *
  * @author Emil Forslund
  * @see    Annotation
  */
 public final class AnnotationImpl implements Annotation {
-	
-	private String name;
-	private Javadoc javadoc;
-	private final List<AnnotationUsage> annotations;
-	private final List<Field> fields;
-	private final List<Import> imports;
-	private final Set<Modifier> modifiers;
+
+    private String name;
+
+    private Javadoc javadoc;
+
+    private final List<AnnotationUsage> annotations;
+
+    private final List<Field> fields;
+
+    private final List<Import> imports;
+
+    private final Set<Modifier> modifiers;
 
     /**
      * Initializes this annotation using a name.
      * <p>
-     * <b>Warning!</b> This class should not be instantiated directly but using 
+     * <b>Warning!</b> This class should not be instantiated directly but using
      * the {@link Annotation#of(java.lang.String)} method!
-     * 
+     *
      * @param name  the name
      */
-	public
-	AnnotationImpl(String name) {
-		this.name        = requireNonNull(name);
-		this.javadoc     = null;
-		this.annotations = new ArrayList<>();
-		this.fields      = new ArrayList<>();
-		this.imports	 = new ArrayList<>();
-		this.modifiers   = EnumSet.noneOf(Modifier.class);
-	}
-	
+    public AnnotationImpl(String name) {
+        this.name = requireNonNull(name);
+        this.javadoc = null;
+        this.annotations = new ArrayList<>();
+        this.fields = new ArrayList<>();
+        this.imports = new ArrayList<>();
+        this.modifiers = EnumSet.noneOf(Modifier.class);
+    }
+
     /**
      * Copy constructor.
-     * 
+     *
      * @param prototype  the prototype
      */
-	protected AnnotationImpl(Annotation prototype) {
+    protected AnnotationImpl(Annotation prototype) {
         requireNonNull(prototype);
-		name        = prototype.getName();
-		javadoc     = prototype.getJavadoc().map(Copier::copy).orElse(null);
-		annotations = Copier.copy(prototype.getAnnotations());
-		fields      = Copier.copy(prototype.getFields());
-		imports     = Copier.copy(prototype.getImports());
-		modifiers   = Copier.copy(prototype.getModifiers(), Modifier::copy, EnumSet.noneOf(Modifier.class));
-	}
-
-	@Override
-	public Annotation setName(String name) {
-		this.name = requireNonNull(name);
-		return this;
-	}
-
-	@Override
-	public String getName() {
-		return name;
-	}
-
-	@Override
-	public List<Field> getFields() {
-		return fields;
-	}
-
-	@Override
-	public Annotation set(Javadoc doc) {
-		this.javadoc = doc.setParent(this);
-		return this;
-	}
-
-	@Override
-	public Optional<Javadoc> getJavadoc() {
-		return Optional.ofNullable(javadoc);
-	}
-
-	@Override
-	public List<Import> getImports() {
-		return imports;
-	}
-
-	@Override
-	public Set<Modifier> getModifiers() {
-		return modifiers;
-	}
-
-	@Override
-	public List<AnnotationUsage> getAnnotations() {
-		return annotations;
-	}
+        name = prototype.getName();
+        javadoc = prototype.getJavadoc().map(Copier::copy).orElse(null);
+        annotations = Copier.copy(prototype.getAnnotations());
+        fields = Copier.copy(prototype.getFields());
+        imports = Copier.copy(prototype.getImports());
+        modifiers = Copier.copy(prototype.getModifiers(), Modifier::copy, EnumSet.noneOf(Modifier.class));
+    }
 
     @Override
-	public AnnotationImpl copy() {
-		return new AnnotationImpl(this);
-	}
+    public Annotation setName(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public List<Field> getFields() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Annotation set(Javadoc doc) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Optional<Javadoc> getJavadoc() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public List<Import> getImports() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Set<Modifier> getModifiers() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public List<AnnotationUsage> getAnnotations() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public AnnotationImpl copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 41 * hash + Objects.hashCode(this.name);
-        hash = 41 * hash + Objects.hashCode(this.javadoc);
-        hash = 41 * hash + Objects.hashCode(this.annotations);
-        hash = 41 * hash + Objects.hashCode(this.fields);
-        hash = 41 * hash + Objects.hashCode(this.imports);
-        hash = 41 * hash + Objects.hashCode(this.modifiers);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final AnnotationImpl other = (AnnotationImpl) obj;
-        if (!Objects.equals(this.name, other.name)) {
-            return false;
-        }
-        if (!Objects.equals(this.javadoc, other.javadoc)) {
-            return false;
-        }
-        if (!Objects.equals(this.annotations, other.annotations)) {
-            return false;
-        }
-        if (!Objects.equals(this.fields, other.fields)) {
-            return false;
-        }
-        if (!Objects.equals(this.imports, other.imports)) {
-            return false;
-        }
-		return Objects.equals(this.modifiers, other.modifiers);
-	}
-
-
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

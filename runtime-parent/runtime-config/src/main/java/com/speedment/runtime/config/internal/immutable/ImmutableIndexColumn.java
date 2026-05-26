@@ -20,67 +20,68 @@ import com.speedment.runtime.config.Index;
 import com.speedment.runtime.config.IndexColumn;
 import com.speedment.runtime.config.internal.IndexColumnImpl;
 import com.speedment.runtime.config.parameter.OrderType;
-
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
-
 import static com.speedment.runtime.config.util.DocumentUtil.toStringHelper;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class ImmutableIndexColumn extends ImmutableDocument implements IndexColumn {
 
     private final String id;
+
     private final String name;
+
     private final int ordinalPosition;
+
     private final OrderType orderType;
+
     private final AtomicReference<ImmutableColumn> column;
 
     ImmutableIndexColumn(ImmutableIndex parent, Map<String, Object> ic) {
         super(parent, ic);
         final IndexColumn prototype = new IndexColumnImpl(parent, ic);
-        this.id              = prototype.getId();
-        this.name            = prototype.getName();
+        this.id = prototype.getId();
+        this.name = prototype.getName();
         this.ordinalPosition = prototype.getOrdinalPosition();
-        this.orderType       = prototype.getOrderType();
-        this.column          = new AtomicReference<>();
+        this.orderType = prototype.getOrderType();
+        this.column = new AtomicReference<>();
     }
 
     @Override
-    public String getId() { return id; }
-    
+    public String getId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     @Override
-    public String getName() { return name; }
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public int getOrdinalPosition() {
-        return ordinalPosition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OrderType getOrderType() {
-        return orderType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ImmutableColumn> findColumn() {
-        if (column.get() == null) {
-            column.set(IndexColumn.super.findColumn().map(ImmutableColumn.class::cast).orElse(null));
-        }
-        return Optional.ofNullable(column.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Index> getParent() {
-        return super.getParent().map(Index.class::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public String toString() {
-        return toStringHelper(this);
-    } 
-    
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

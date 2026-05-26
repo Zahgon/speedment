@@ -27,7 +27,6 @@ import com.speedment.runtime.field.predicate.FieldIsNullPredicate;
 import com.speedment.runtime.field.predicate.Inclusion;
 import com.speedment.runtime.field.trait.HasStringOperators;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.util.EnumSet;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -41,11 +40,7 @@ import java.util.function.ToDoubleFunction;
  *
  * @see  ComparableField
  */
-public interface EnumField<ENTITY, D, E extends Enum<E>>
-extends ComparableField<ENTITY, D, E>,
-        HasStringOperators<ENTITY>,
-        ToEnumNullable<ENTITY, E> {
-
+public interface EnumField<ENTITY, D, E extends Enum<E>> extends ComparableField<ENTITY, D, E>, HasStringOperators<ENTITY>, ToEnumNullable<ENTITY, E> {
 
     @Override
     EnumField<ENTITY, D, E> tableAlias(String tableAlias);
@@ -166,7 +161,7 @@ extends ComparableField<ENTITY, D, E>,
      * @return       the predicate
      */
     default Predicate<ENTITY> between(String start, String end) {
-        return between(start, end, Inclusion.START_INCLUSIVE_END_EXCLUSIVE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,7 +188,7 @@ extends ComparableField<ENTITY, D, E>,
      * @return       the predicate
      */
     default Predicate<ENTITY> notBetween(String start, String end) {
-        return notBetween(start, end, Inclusion.START_INCLUSIVE_END_EXCLUSIVE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,17 +209,17 @@ extends ComparableField<ENTITY, D, E>,
 
     @Override
     default FieldIsNotNullPredicate<ENTITY, E> isNotNull() {
-        return isNull().negate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default E apply(ENTITY entity) {
-        return get(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ToDoubleNullable<ENTITY> mapToDoubleIfPresent(ToDoubleFunction<E> mapper) {
-        return ComparableField.super.mapToDoubleIfPresent(mapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,18 +238,7 @@ extends ComparableField<ENTITY, D, E>,
      *
      * @return            the created field
      */
-    static <ENTITY, D, E extends Enum<E>> EnumField<ENTITY, D, E> create(
-            ColumnIdentifier<ENTITY> identifier,
-            ReferenceGetter<ENTITY, E> getter,
-            ReferenceSetter<ENTITY, E> setter,
-            TypeMapper<D, E> typeMapper,
-            Function<E, String> enumToString,
-            Function<String, E> stringToEnum,
-            Class<E> enumClass) {
-
-        return new EnumFieldImpl<>(
-            identifier, getter, setter, typeMapper,
-            enumToString, stringToEnum, enumClass
-        );
+    static <ENTITY, D, E extends Enum<E>> EnumField<ENTITY, D, E> create(ColumnIdentifier<ENTITY> identifier, ReferenceGetter<ENTITY, E> getter, ReferenceSetter<ENTITY, E> setter, TypeMapper<D, E> typeMapper, Function<E, String> enumToString, Function<String, E> stringToEnum, Class<E> enumClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

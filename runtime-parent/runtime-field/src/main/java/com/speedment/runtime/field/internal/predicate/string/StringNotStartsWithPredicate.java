@@ -20,29 +20,23 @@ import com.speedment.runtime.field.predicate.PredicateType;
 import com.speedment.runtime.field.trait.HasReferenceValue;
 
 /**
- *
  * @param <ENTITY> the entity type
  * @param <D> the database type
  *
  * @author Emil Forslund
  * @since  3.0.11
  */
-public final class StringNotStartsWithPredicate<ENTITY, D>
-extends AbstractStringPredicate<ENTITY, D> {
+public final class StringNotStartsWithPredicate<ENTITY, D> extends AbstractStringPredicate<ENTITY, D> {
 
-    public StringNotStartsWithPredicate(
-            final HasReferenceValue<ENTITY, D, String> field,
-            final String str) {
-
+    public StringNotStartsWithPredicate(final HasReferenceValue<ENTITY, D, String> field, final String str) {
         super(PredicateType.NOT_STARTS_WITH, field, str, entity -> {
             final String fieldValue = field.get(entity);
-            return fieldValue != null
-                && !fieldValue.startsWith(str);
+            return fieldValue != null && !fieldValue.startsWith(str);
         });
     }
 
     @Override
     public StringStartsWithPredicate<ENTITY, D> negate() {
-        return new StringStartsWithPredicate<>(getField(), get0());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

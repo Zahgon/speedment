@@ -19,7 +19,6 @@ package com.speedment.runtime.config.identifier;
 import com.speedment.runtime.config.identifier.trait.HasDbmsId;
 import com.speedment.runtime.config.internal.identifier.DbmsIdentifierImpl;
 import com.speedment.runtime.config.util.DocumentDbUtil;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -45,18 +44,14 @@ import java.util.concurrent.ConcurrentHashMap;
 public interface DbmsIdentifier<ENTITY> extends HasDbmsId {
 
     class Hidden {
-        private Hidden() {}
+
+        private Hidden() {
+        }
 
         private static final Map<DbmsIdentifier<?>, DbmsIdentifier<?>> INTERNED = new ConcurrentHashMap<>();
-
     }
 
     static <ENTITY> DbmsIdentifier<ENTITY> of(String dbmsName) {
-        final DbmsIdentifier<ENTITY> newId = new DbmsIdentifierImpl<>(dbmsName);
-        Hidden.INTERNED.putIfAbsent(newId, newId);
-
-        @SuppressWarnings("unchecked")
-        final DbmsIdentifier<ENTITY> result = (DbmsIdentifier<ENTITY>) Hidden.INTERNED.get(newId);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

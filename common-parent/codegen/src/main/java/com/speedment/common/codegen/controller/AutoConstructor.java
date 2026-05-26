@@ -19,10 +19,8 @@ package com.speedment.common.codegen.controller;
 import com.speedment.common.codegen.model.Class;
 import com.speedment.common.codegen.model.Constructor;
 import com.speedment.common.codegen.model.Field;
-
 import java.util.Objects;
 import java.util.function.Consumer;
-
 import static com.speedment.common.codegen.constant.DefaultType.isPrimitive;
 import static com.speedment.common.codegen.model.modifier.Modifier.FINAL;
 import static java.lang.String.format;
@@ -38,21 +36,6 @@ public final class AutoConstructor implements Consumer<Class> {
 
     @Override
     public void accept(Class aClass) {
-        aClass.add(Constructor.newPublic()
-            .call(constr -> aClass.getFields().stream()
-                .filter(f -> f.getModifiers().contains(FINAL))
-                .map(Field::copy)
-                .forEachOrdered(f -> {
-                    f.getModifiers().clear();
-                    f.final_();
-                    constr.add(f).imports(Objects.class, "requireNonNull");
-                    if (isPrimitive(f.getType())) {
-                        constr.add(format("this.%1$s = %1$s;", f.getName()));
-                    } else {
-                        constr.add(format("this.%1$s = requireNonNull(%1$s);", f.getName()));
-                    }
-                })
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

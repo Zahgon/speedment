@@ -31,11 +31,10 @@ import com.speedment.runtime.compute.expression.NonNullableExpression;
  * @author Emil Forslund
  * @since  3.1.0
  */
-public interface ToEnumOrThrow<T, E extends Enum<E>>
-extends OrElseThrowExpression<T, ToEnumNullable<T, E>>, ToEnum<T, E> {
+public interface ToEnumOrThrow<T, E extends Enum<E>> extends OrElseThrowExpression<T, ToEnumNullable<T, E>>, ToEnum<T, E> {
 
     @Override
     default Class<E> enumClass() {
-        return innerNullable().enumClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

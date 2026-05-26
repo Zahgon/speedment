@@ -17,121 +17,67 @@
 package com.speedment.generator.translator.internal.namer;
 
 import static java.util.Objects.requireNonNull;
-
 import com.speedment.common.codegen.util.Formatting;
 import com.speedment.common.function.CharUnaryOperator;
 import com.speedment.generator.translator.namer.JavaLanguageNamer;
 
 /**
- *
  * @author Per Minborg
  */
 public final class JavaLanguageNamerImpl implements JavaLanguageNamer {
 
     @Override
     public String javaTypeName(final String externalName) {
-        requireNonNull(externalName);
-        return javaName(externalName, Character::toUpperCase);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String javaVariableName(final String externalName) {
-        requireNonNull(externalName);
-        return javaName(externalName, Character::toLowerCase);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String javaStaticFieldName(final String externalName) {
-        requireNonNull(externalName);
-        return Formatting.staticField(externalName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String javaPackageName(final String externalName) {
-        requireNonNull(externalName);
-        return replaceIfIllegalJavaIdentifierCharacter(
-            replaceIfJavaUsedWord(
-                externalName.replace(" ", "") // For package name, just remove all spaces (see #167)
-            )
-        ).toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String javaName(final String externalName, CharUnaryOperator mutator) {
-
-        final StringBuilder sb = new StringBuilder(javaNameFromExternal(externalName));
-
-        int startIndex = 0;
-        for (int i = 0; i < externalName.length(); i++) {
-            if (Character.isAlphabetic(sb.charAt(i))) {
-                // Skip over any non alphabetic characers like "_"
-                startIndex = i;
-                break;
-            }
-        }
-
-        if (sb.length() > startIndex) {
-            sb.replace(startIndex, startIndex + 1, String.valueOf(mutator.applyAsChar(sb.charAt(startIndex))));
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String nameFromExternal(final String externalName) {
-        requireNonNull(externalName);
-        return Formatting.nameFromExternal(externalName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String javaNameFromExternal(final String externalName) {
-        requireNonNull(externalName);
-        return Formatting.javaNameFromExternal(externalName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String replaceIfJavaUsedWord(final String word) {
-        requireNonNull(word);
-        return Formatting.replaceIfJavaUsedWord(word);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String replaceIfIllegalJavaIdentifierCharacter(final String word) {
-        requireNonNull(word);
-        return Formatting.replaceIfIllegalJavaIdentifierCharacter(word);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String javaObjectName(final String javaTypeName) {
-        requireNonNull(javaTypeName);
-        String result = null;
-        if (javaTypeName.startsWith("int")) {
-            result = Integer.class.getSimpleName();
-        } else if (javaTypeName.startsWith("long")) {
-            result = Long.class.getSimpleName();
-        } else if (javaTypeName.startsWith("double")) {
-            result = Double.class.getSimpleName();
-        } else if (javaTypeName.startsWith("float")) {
-            result = Float.class.getSimpleName();
-        } else if (javaTypeName.startsWith("boolean")) {
-            result = Boolean.class.getSimpleName();
-        } else if (javaTypeName.startsWith("byte")) {
-            result = Byte.class.getSimpleName();
-        }
-
-        if (result != null) {
-            if (javaTypeName.endsWith("[]")) {
-                result += "[]";
-            }
-        } else {
-            result = javaTypeName;
-        }
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toUnderscoreSeparated(final String javaName) {
-        requireNonNull(javaName);
-        return Formatting.toUnderscoreSeparated(javaName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

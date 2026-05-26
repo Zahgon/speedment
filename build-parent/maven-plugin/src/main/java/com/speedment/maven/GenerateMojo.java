@@ -22,17 +22,13 @@ import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.ResolutionScope;
 
 /**
- *
  * @author Emil Forslund
  */
-@Mojo(name = "generate", 
-    defaultPhase = LifecyclePhase.GENERATE_SOURCES,
-    requiresDependencyResolution = ResolutionScope.COMPILE_PLUS_RUNTIME
-)
+@Mojo(name = "generate", defaultPhase = LifecyclePhase.GENERATE_SOURCES, requiresDependencyResolution = ResolutionScope.COMPILE_PLUS_RUNTIME)
 public class GenerateMojo extends AbstractGenerateMojo {
 
     @Override
     protected String launchMessage() {
-        return "Starting speedment:generate";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

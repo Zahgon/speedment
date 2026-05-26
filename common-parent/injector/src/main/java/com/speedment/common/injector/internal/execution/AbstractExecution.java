@@ -20,71 +20,61 @@ import com.speedment.common.injector.MissingArgumentStrategy;
 import com.speedment.common.injector.State;
 import com.speedment.common.injector.dependency.Dependency;
 import com.speedment.common.injector.execution.Execution;
-
 import java.util.Set;
-
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.joining;
 
 /**
  * An abstract base implementation of the {@link Execution} interface.
- * 
+ *
  * @param <T> the type to execute on
- * 
+ *
  * @author Emil Forslund
  * @since  1.2.0
  */
 abstract class AbstractExecution<T> implements Execution<T> {
 
     private final Class<T> type;
+
     private final State state;
+
     private final Set<Dependency> dependencies;
+
     private final MissingArgumentStrategy missingArgumentStrategy;
 
-    AbstractExecution(
-            Class<T> type, 
-            State state, 
-            Set<Dependency> dependencies,
-            MissingArgumentStrategy missingArgumentStrategy) {
-        
-        this.type         = requireNonNull(type);
-        this.state        = requireNonNull(state);
+    AbstractExecution(Class<T> type, State state, Set<Dependency> dependencies, MissingArgumentStrategy missingArgumentStrategy) {
+        this.type = requireNonNull(type);
+        this.state = requireNonNull(state);
         this.dependencies = requireNonNull(dependencies);
         this.missingArgumentStrategy = requireNonNull(missingArgumentStrategy);
     }
 
     public String getName() {
-        return "abstractExecution" + dependencies.stream()
-            .map(dep -> dep.getNode().getRepresentedType().getSimpleName())
-            .collect(joining(", ", "(", ")"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Class<T> getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public final State getState() {
-        return state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Set<Dependency> getDependencies() {
-        return dependencies;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MissingArgumentStrategy getMissingArgumentStrategy() {
-        return missingArgumentStrategy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "<execute>(" +
-            dependencies.stream().map(d -> 
-                d.getNode().getRepresentedType().getSimpleName() + "[" +
-                d.getRequiredState().name().toLowerCase() + "]"
-            ).collect(joining(", ")) + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

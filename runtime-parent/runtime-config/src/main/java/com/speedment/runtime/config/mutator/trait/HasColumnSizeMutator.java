@@ -30,8 +30,7 @@ import com.speedment.runtime.config.trait.HasColumnSizeUtil;
  * @author Emil Forslund
  * @since  3.1.10
  */
-public interface HasColumnSizeMutator<DOC extends Document>
-    extends DocumentMutator<DOC>{
+public interface HasColumnSizeMutator<DOC extends Document> extends DocumentMutator<DOC> {
 
     /**
      * Mutates the {@link HasColumnSize#getColumnSize() column size} of the
@@ -40,6 +39,6 @@ public interface HasColumnSizeMutator<DOC extends Document>
      * @param columnSize  the new column size (or {@code null}).
      */
     default void setColumnSize(Integer columnSize) {
-        put(HasColumnSizeUtil.COLUMN_SIZE, columnSize);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

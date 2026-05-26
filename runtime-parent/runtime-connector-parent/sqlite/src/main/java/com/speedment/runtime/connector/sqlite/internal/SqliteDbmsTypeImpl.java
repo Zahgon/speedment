@@ -26,11 +26,9 @@ import com.speedment.runtime.core.component.connectionpool.ConnectionPoolCompone
 import com.speedment.runtime.core.component.transaction.TransactionComponent;
 import com.speedment.runtime.core.db.*;
 import com.speedment.runtime.core.db.metadata.TypeInfoMetaData;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-
 import static java.util.Collections.emptySet;
 import static java.util.Objects.requireNonNull;
 
@@ -44,181 +42,156 @@ public final class SqliteDbmsTypeImpl implements DbmsType {
 
     static final String SQLITE = "SQLite";
 
-    private final DriverComponent drivers; // Nullable
+    // Nullable
+    private final DriverComponent drivers;
+
     private final SqliteMetadataHandler metadataHandler;
+
     private final SqliteOperationHandler operationHandler;
 
     @Inject
     @OnlyIfMissing(DriverComponent.class)
-    public SqliteDbmsTypeImpl(
-        final SqliteMetadataHandler metadataHandler,
-        final ConnectionPoolComponent connectionPoolComponent,
-        final TransactionComponent transactionComponent
-    ) {
-        this.drivers          = null; // Nullable
-        this.metadataHandler  = requireNonNull(metadataHandler);
+    public SqliteDbmsTypeImpl(final SqliteMetadataHandler metadataHandler, final ConnectionPoolComponent connectionPoolComponent, final TransactionComponent transactionComponent) {
+        // Nullable
+        this.drivers = null;
+        this.metadataHandler = requireNonNull(metadataHandler);
         this.operationHandler = new SqliteOperationHandlerImpl(connectionPoolComponent, transactionComponent);
     }
 
     @Inject
-    public SqliteDbmsTypeImpl(
-        final DriverComponent drivers,
-        final SqliteMetadataHandler metadataHandler,
-        final ConnectionPoolComponent connectionPoolComponent,
-        final TransactionComponent transactionComponent
-    ) {
-        this.drivers          = requireNonNull(drivers);
-        this.metadataHandler  = requireNonNull(metadataHandler);
+    public SqliteDbmsTypeImpl(final DriverComponent drivers, final SqliteMetadataHandler metadataHandler, final ConnectionPoolComponent connectionPoolComponent, final TransactionComponent transactionComponent) {
+        this.drivers = requireNonNull(drivers);
+        this.metadataHandler = requireNonNull(metadataHandler);
         this.operationHandler = new SqliteOperationHandlerImpl(connectionPoolComponent, transactionComponent);
     }
 
     @ExecuteBefore(State.STOPPED)
     public void close() {
-        operationHandler.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasSchemaNames() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasDatabaseNames() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasDatabaseUsers() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return SQLITE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDriverManagerName() {
-        return "SQLite JDBC Driver";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConnectionType getConnectionType() {
-        return ConnectionType.DBMS_AS_FILE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getDefaultPort() {
-        return 0; // In SQLite, you connect to a file directly.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSchemaTableDelimiter() {
-        return "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDbmsNameMeaning() {
-        return "The name of the file where data is persisted.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getDefaultDbmsName() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSupported() {
-        return drivers != null && drivers.driver(getDriverName()).isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDriverName() {
-        return "org.sqlite.JDBC";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DatabaseNamingConvention getDatabaseNamingConvention() {
-        return new SqliteNamingConvention();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DbmsMetadataHandler getMetadataHandler() {
-        return metadataHandler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DbmsOperationHandler getOperationHandler() {
-        return operationHandler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DbmsColumnHandler getColumnHandler() {
-        return new SqliteColumnHandler();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getResultSetTableSchema() {
-        throw new UnsupportedOperationException(
-            "SQLite does not have concept of 'schemas', so this method " +
-            "should not be invoked."
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConnectionUrlGenerator getConnectionUrlGenerator() {
-        return new SqliteConnectionUrlGenerator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldPredicateView getFieldPredicateView() {
-        return new SqliteFieldPredicateView();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<TypeInfoMetaData> getDataTypes() {
-        return emptySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getInitialQuery() {
-        return "SELECT 1";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SkipLimitSupport getSkipLimitSupport() {
-        return SkipLimitSupport.STANDARD;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String applySkipLimit(String originalSql, List<Object> params, long skip, long limit) {
-        if (skip == 0 && limit == Long.MAX_VALUE) {
-            return originalSql;
-        }
-
-        final StringBuilder sb = new StringBuilder(originalSql);
-        if (limit == Long.MAX_VALUE) {
-            sb.append(" LIMIT 223372036854775807"); // Some big number that does not overflow
-        } else {
-            sb.append(" LIMIT ?");
-            params.add(limit);
-        }
-
-        if (skip > 0) {
-            sb.append(" OFFSET ?");
-            params.add(skip);
-        }
-
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SubSelectAlias getSubSelectAlias() {
-        return SubSelectAlias.PROHIBITED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SortByNullOrderInsertion getSortByNullOrderInsertion() {
-        return SortByNullOrderInsertion.PRE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

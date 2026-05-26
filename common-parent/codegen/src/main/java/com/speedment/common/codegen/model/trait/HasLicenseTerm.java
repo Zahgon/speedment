@@ -17,7 +17,6 @@
 package com.speedment.common.codegen.model.trait;
 
 import com.speedment.common.codegen.model.LicenseTerm;
-
 import java.util.Optional;
 
 /**
@@ -48,7 +47,7 @@ public interface HasLicenseTerm<T extends HasLicenseTerm<T>> {
      * @since 3.1.18
      */
     default T licenseTerm(final String text) {
-        return set(LicenseTerm.of(text));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,5 +57,4 @@ public interface HasLicenseTerm<T extends HasLicenseTerm<T>> {
      * @return  the documentation or <code>empty</code>
      */
     Optional<LicenseTerm> getLicenseTerm();
-
 }

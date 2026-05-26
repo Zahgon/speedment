@@ -27,7 +27,6 @@ import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  * @param <ENTITY> type
  */
@@ -42,13 +41,11 @@ public final class PersistOperationBuilderImpl<ENTITY> extends AbstractOperation
 
     @Override
     public Builder values(Supplier<Stream<? extends ENTITY>> generatorSupplier) {
-        generatorSuppliers.add(generatorSupplier);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     Operation<ENTITY> buildCurrent() {
-        return new PersistOperationImpl<>(manager(), generatorSuppliers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

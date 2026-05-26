@@ -19,28 +19,19 @@ package com.speedment.common.codegen.internal.java.view;
 import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.JavadocTag;
-
 import java.util.Optional;
-
 import static com.speedment.common.codegen.util.Formatting.ifelse;
 import static java.util.Objects.requireNonNull;
 
 /**
  * Transforms from a {@link JavadocTag} to java code.
- * 
+ *
  * @author Emil Forslund
  */
 public final class JavadocTagView implements Transform<JavadocTag, String> {
 
-	@Override
-	public Optional<String> transform(Generator gen, JavadocTag model) {
-        requireNonNull(gen);
-        requireNonNull(model);
-        
-		return Optional.of(
-			"@" + model.getName() + 
-			ifelse(model.getValue(), s -> " " + s, "") + " " +
-			model.getText().orElse("")
-		);
-	}
+    @Override
+    public Optional<String> transform(Generator gen, JavadocTag model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

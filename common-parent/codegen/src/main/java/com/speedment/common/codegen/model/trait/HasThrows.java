@@ -28,18 +28,17 @@ import java.util.Set;
  * @since  2.0
  */
 public interface HasThrows<T extends HasThrows<T>> {
-    
+
     /**
      * Adds the specified exception reference to the {@code throws}-clause of
      * this model.
-     * 
+     *
      * @param exception  the new exception
      * @return           a reference to this
      */
     @SuppressWarnings("unchecked")
     default T add(final Type exception) {
-        getExceptions().add(exception);
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,15 +49,15 @@ public interface HasThrows<T extends HasThrows<T>> {
      * @return           a reference to this
      */
     default T throwing(final Type exception) {
-        return add(exception);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a {@code Set} with all the exceptions that can be thrown by this
      * model.
      * <p>
      * The set returned must be mutable for changes!
-     * 
+     *
      * @return  all exceptions
      */
     Set<Type> getExceptions();

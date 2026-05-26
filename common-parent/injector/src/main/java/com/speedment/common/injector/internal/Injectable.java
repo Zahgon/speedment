@@ -19,52 +19,40 @@ package com.speedment.common.injector.internal;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Supplier;
-
 import static java.lang.String.format;
 import static java.util.Objects.requireNonNull;
 
 final class Injectable<T> {
+
     private final Class<T> cls;
+
     private final Supplier<T> supplier;
 
     Injectable(Class<T> cls, Supplier<T> supplier) {
         this.cls = requireNonNull(cls);
-        this.supplier = supplier; // Nullable
+        // Nullable
+        this.supplier = supplier;
     }
 
     public Class<T> get() {
-        return cls;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean hasSupplier() {
-        return supplier != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Supplier<T> supplier() {
-        return Optional.ofNullable(supplier).orElseThrow(
-            () -> new UnsupportedOperationException(format(
-                "Injectable %s does not have a supplier.",
-                cls.getName()
-            ))
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null) {
-            return false;
-        }
-        if (getClass() != o.getClass()) {
-            return false;
-        }
-        final Injectable<?> that = (Injectable<?>) o;
-        return cls.equals(that.cls) &&
-            Objects.equals(supplier, that.supplier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(cls, supplier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

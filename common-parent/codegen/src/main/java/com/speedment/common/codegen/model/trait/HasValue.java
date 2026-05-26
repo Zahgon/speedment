@@ -20,9 +20,7 @@ import com.speedment.common.codegen.model.Value;
 import com.speedment.common.codegen.model.value.BooleanValue;
 import com.speedment.common.codegen.model.value.NumberValue;
 import com.speedment.common.codegen.model.value.TextValue;
-
 import java.util.Optional;
-
 import static com.speedment.common.codegen.model.Value.ofBoolean;
 import static com.speedment.common.codegen.model.Value.ofNumber;
 import static com.speedment.common.codegen.model.Value.ofText;
@@ -36,14 +34,14 @@ import static com.speedment.common.codegen.model.Value.ofText;
  * @since  2.0.0
  */
 public interface HasValue<T extends HasValue<T>> {
-    
+
     /**
      * Sets the value of this model.
-     * 
+     *
      * @param val  the new value
      * @return     a reference to this
      */
-	T set(final Value<?> val);
+    T set(final Value<?> val);
 
     /**
      * Sets the value of this model to a new {@link TextValue} holding the
@@ -52,8 +50,8 @@ public interface HasValue<T extends HasValue<T>> {
      * @param val  the new value
      * @return     a reference to this
      */
-	default T set(final String val) {
-        return set(ofText(val));
+    default T set(final String val) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,7 +62,7 @@ public interface HasValue<T extends HasValue<T>> {
      * @return     a reference to this
      */
     default T set(final Number val) {
-        return set(ofNumber(val));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,13 +73,13 @@ public interface HasValue<T extends HasValue<T>> {
      * @return     a reference to this
      */
     default T set(final Boolean val) {
-        return set(ofBoolean(val));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the value of this model.
-     * 
+     *
      * @return  the value
      */
-	Optional<Value<?>> getValue();
+    Optional<Value<?>> getValue();
 }

@@ -19,11 +19,9 @@ package com.speedment.runtime.connector.mariadb;
 import com.speedment.common.injector.InjectBundle;
 import com.speedment.runtime.connector.mariadb.provider.DelegateMariaDbDbmsType;
 import com.speedment.runtime.connector.mariadb.provider.StandardMariaDbComponent;
-
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  * @since 3.0.0
  */
@@ -31,9 +29,6 @@ public class MariaDbBundle implements InjectBundle {
 
     @Override
     public Stream<Class<?>> injectables() {
-        return Stream.of(
-            StandardMariaDbComponent.class,
-            DelegateMariaDbDbmsType.class
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

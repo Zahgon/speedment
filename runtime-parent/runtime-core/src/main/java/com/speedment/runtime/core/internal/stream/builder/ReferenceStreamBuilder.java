@@ -21,24 +21,21 @@ import com.speedment.runtime.core.internal.stream.builder.pipeline.PipelineImpl;
 import com.speedment.runtime.core.internal.stream.builder.pipeline.ReferencePipeline;
 import com.speedment.runtime.core.internal.stream.builder.streamterminator.StreamTerminator;
 import com.speedment.runtime.core.stream.java9.Java9StreamAdditions;
-
 import java.util.*;
 import java.util.function.*;
 import java.util.stream.*;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author pemi
  * @param <T> steam type
  */
-public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<ReferenceStreamBuilder<T>, ReferencePipeline<T>>
-    implements Stream<T>, Java9StreamAdditions<T> {
+public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<ReferenceStreamBuilder<T>, ReferencePipeline<T>> implements Stream<T>, Java9StreamAdditions<T> {
 
     ReferenceStreamBuilder(PipelineImpl<?> pipeline, final StreamTerminator streamTerminator, Set<BaseStream<?, ?>> streamSet) {
         super(pipeline, streamTerminator, streamSet);
-        streamSet.add(this); // Add this new stream to the streamSet so it may be closed later
+        // Add this new stream to the streamSet so it may be closed later
+        streamSet.add(this);
     }
 
     public ReferenceStreamBuilder(PipelineImpl<?> pipeline, final StreamTerminator streamTerminator) {
@@ -47,108 +44,87 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
 
     @Override
     public Stream<T> filter(Predicate<? super T> predicate) {
-        requireNonNull(predicate);
-        return append(new FilterAction<>(predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <R> Stream<R> map(Function<? super T, ? extends R> mapper) {
-        requireNonNull(mapper);
-        assertNotLinkedOrConsumedAndSet();
-        return new ReferenceStreamBuilder<R>(pipeline, streamTerminator, streamSet).append(new MapAction<>(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream mapToInt(ToIntFunction<? super T> mapper) {
-        requireNonNull(mapper);
-        assertNotLinkedOrConsumedAndSet();
-        return new IntStreamBuilder(pipeline, streamTerminator, streamSet).append(new MapToIntAction<>(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream mapToLong(ToLongFunction<? super T> mapper) {
-        requireNonNull(mapper);
-        assertNotLinkedOrConsumedAndSet();
-        return new LongStreamBuilder(pipeline, streamTerminator, streamSet).append(new MapToLongAction<>(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DoubleStream mapToDouble(ToDoubleFunction<? super T> mapper) {
-        requireNonNull(mapper);
-        assertNotLinkedOrConsumedAndSet();
-        return new DoubleStreamBuilder(pipeline, streamTerminator, streamSet).append(new MapToDoubleAction<>(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <R> Stream<R> flatMap(Function<? super T, ? extends Stream<? extends R>> mapper) {
-        requireNonNull(mapper);
-        assertNotLinkedOrConsumedAndSet();
-        return new ReferenceStreamBuilder<R>(pipeline, streamTerminator, streamSet).append(new FlatMapAction<>(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream flatMapToInt(Function<? super T, ? extends IntStream> mapper) {
-        requireNonNull(mapper);
-        assertNotLinkedOrConsumedAndSet();
-        return new IntStreamBuilder(pipeline, streamTerminator, streamSet).append(new FlatMapToIntAction<>(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongStream flatMapToLong(Function<? super T, ? extends LongStream> mapper) {
-        requireNonNull(mapper);
-        assertNotLinkedOrConsumedAndSet();
-        return new LongStreamBuilder(pipeline, streamTerminator, streamSet).append(new FlatMapToLongAction<>(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DoubleStream flatMapToDouble(Function<? super T, ? extends DoubleStream> mapper) {
-        requireNonNull(mapper);
-        assertNotLinkedOrConsumedAndSet();
-        return new DoubleStreamBuilder(pipeline, streamTerminator, streamSet).append(new FlatMapToDoubleAction<>(mapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<T> distinct() {
-        return append(new DistinctAction<>());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<T> sorted() {
-        return append(new SortedAction<>());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<T> sorted(Comparator<? super T> comparator) {
-        requireNonNull(comparator);
-        return append(new SortedComparatorAction<>(comparator));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<T> peek(Consumer<? super T> action) {
-        requireNonNull(action);
-        return append(new PeekAction<>(action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<T> limit(long maxSize) {
-        return append(new LimitAction<>(maxSize));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<T> skip(long n) {
-        return append(new SkipAction<>(n));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<T> takeWhile(Predicate<? super T> predicate) {
-        requireNonNull(predicate);
-        return append(new TakeWhileAction<>(predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<T> dropWhile(Predicate<? super T> predicate) {
-        requireNonNull(predicate);
-        return append(new DropWhileAction<>(predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Terminal operations
@@ -158,13 +134,10 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline and
      * closes the stream automatically when a terminal operation is performed.
-     *
      */
     @Override
     public void forEach(Consumer<? super T> action) {
-        requireNonNull(action);
-        assertNotLinkedOrConsumedAndSet();
-        finallyClose(() -> streamTerminator.forEach(pipeline(), action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,13 +146,10 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline and
      * closes the stream automatically when a terminal operation is performed.
-     *
      */
     @Override
     public void forEachOrdered(Consumer<? super T> action) {
-        requireNonNull(action);
-        assertNotLinkedOrConsumedAndSet();
-        finallyClose(() -> streamTerminator.forEachOrdered(pipeline(), action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,12 +158,10 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline and
      * closes the stream automatically when a terminal operation is performed.
-     *
      */
     @Override
     public Object[] toArray() {
-        assertNotLinkedOrConsumedAndSet();
-        return finallyCloseReference(() -> streamTerminator.toArray(pipeline()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,13 +170,10 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline and
      * closes the stream automatically when a terminal operation is performed.
-     *
      */
     @Override
     public <A> A[] toArray(IntFunction<A[]> generator) {
-        requireNonNull(generator);
-        assertNotLinkedOrConsumedAndSet();
-        return finallyCloseReference(() -> streamTerminator.toArray(pipeline(), generator));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -217,14 +182,10 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline and
      * closes the stream automatically when a terminal operation is performed.
-     *
      */
     @Override
     public T reduce(T identity, BinaryOperator<T> accumulator) {
-        requireNonNull(identity);
-        requireNonNull(accumulator);
-        assertNotLinkedOrConsumedAndSet();
-        return finallyCloseReference(() -> streamTerminator.reduce(pipeline(), identity, accumulator));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -233,13 +194,10 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline and
      * closes the stream automatically when a terminal operation is performed.
-     *
      */
     @Override
     public Optional<T> reduce(BinaryOperator<T> accumulator) {
-        requireNonNull(accumulator);
-        assertNotLinkedOrConsumedAndSet();
-        return finallyCloseReference(() -> streamTerminator.reduce(pipeline(), accumulator));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,15 +206,10 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline and
      * closes the stream automatically when a terminal operation is performed.
-     *
      */
     @Override
     public <U> U reduce(U identity, BiFunction<U, ? super T, U> accumulator, BinaryOperator<U> combiner) {
-        requireNonNull(identity);
-        requireNonNull(accumulator);
-        requireNonNull(combiner);
-        assertNotLinkedOrConsumedAndSet();
-        return finallyCloseReference(() -> streamTerminator.reduce(pipeline(), identity, accumulator, combiner));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -265,15 +218,10 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline and
      * closes the stream automatically when a terminal operation is performed.
-     *
      */
     @Override
     public <R> R collect(Supplier<R> supplier, BiConsumer<R, ? super T> accumulator, BiConsumer<R, R> combiner) {
-        requireNonNull(supplier);
-        requireNonNull(accumulator);
-        requireNonNull(combiner);
-        assertNotLinkedOrConsumedAndSet();
-        return finallyCloseReference(() -> streamTerminator.collect(pipeline(), supplier, accumulator, combiner));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -282,13 +230,10 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline and
      * closes the stream automatically when a terminal operation is performed.
-     *
      */
     @Override
     public <R, A> R collect(Collector<? super T, A, R> collector) {
-        requireNonNull(collector);
-        assertNotLinkedOrConsumedAndSet();
-        return finallyCloseReference(() -> streamTerminator.collect(pipeline(), collector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -297,13 +242,10 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline and
      * closes the stream automatically when a terminal operation is performed.
-     *
      */
     @Override
     public Optional<T> min(Comparator<? super T> comparator) {
-        requireNonNull(comparator);
-        assertNotLinkedOrConsumedAndSet();
-        return finallyCloseReference(() -> streamTerminator.min(pipeline(), comparator));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -312,13 +254,10 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline and
      * closes the stream automatically when a terminal operation is performed.
-     *
      */
     @Override
     public Optional<T> max(Comparator<? super T> comparator) {
-        requireNonNull(comparator);
-        assertNotLinkedOrConsumedAndSet();        
-        return finallyCloseReference(() -> streamTerminator.max(pipeline(), comparator));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -327,12 +266,10 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline and
      * closes the stream automatically when a terminal operation is performed.
-     *
      */
     @Override
     public long count() {
-        assertNotLinkedOrConsumedAndSet();        
-        return finallyCloseLong(() -> streamTerminator.count(pipeline()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -341,13 +278,10 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline and
      * closes the stream automatically when a terminal operation is performed.
-     *
      */
     @Override
     public boolean anyMatch(Predicate<? super T> predicate) {
-        requireNonNull(predicate);
-        assertNotLinkedOrConsumedAndSet();        
-        return finallyCloseBoolean(() -> streamTerminator.anyMatch(pipeline(), predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -356,13 +290,10 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline and
      * closes the stream automatically when a terminal operation is performed.
-     *
      */
     @Override
     public boolean allMatch(Predicate<? super T> predicate) {
-        requireNonNull(predicate);
-        assertNotLinkedOrConsumedAndSet();        
-        return finallyCloseBoolean(() -> streamTerminator.allMatch(pipeline(), predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -371,13 +302,10 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline and
      * closes the stream automatically when a terminal operation is performed.
-     *
      */
     @Override
     public boolean noneMatch(Predicate<? super T> predicate) {
-        requireNonNull(predicate);
-        assertNotLinkedOrConsumedAndSet();        
-        return finallyCloseBoolean(() -> streamTerminator.noneMatch(pipeline(), predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -386,12 +314,10 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline and
      * closes the stream automatically when a terminal operation is performed.
-     *
      */
     @Override
     public Optional<T> findFirst() {
-        assertNotLinkedOrConsumedAndSet();        
-        return finallyCloseReference(() -> streamTerminator.findFirst(pipeline()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -400,12 +326,10 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline and
      * closes the stream automatically when a terminal operation is performed.
-     *
      */
     @Override
     public Optional<T> findAny() {
-        assertNotLinkedOrConsumedAndSet();        
-        return finallyCloseReference(() -> streamTerminator.findAny(pipeline()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -414,14 +338,12 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline.
      * <p>
-     * If you call this method, you <em>must</em> ensure to call the stream's 
+     * If you call this method, you <em>must</em> ensure to call the stream's
      * {@link #close() } method or else resources may not be released properly.
-     *
      */
     @Override
     public Iterator<T> iterator() {
-        assertNotLinkedOrConsumedAndSet();
-        return streamTerminator.iterator(pipeline());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -430,13 +352,11 @@ public final class ReferenceStreamBuilder<T> extends AbstractStreamBuilder<Refer
      * <p>
      * N.B. This method may short-circuit operations in the Stream pipeline.
      * <p>
-     * If you call this method, you <em>must</em> ensure to call the stream's 
+     * If you call this method, you <em>must</em> ensure to call the stream's
      * {@link #close() } method or else resources may not be released properly.
-     *
      */
     @Override
     public Spliterator<T> spliterator() {
-        assertNotLinkedOrConsumedAndSet();
-        return streamTerminator.spliterator(pipeline());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -55,8 +55,6 @@ public enum FontAwesome implements Icon {
 
     @Override
     public Node view() {
-        final Label label = new Label(String.valueOf(character));
-        label.getStyleClass().add("glyph-icon");
-        return label;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

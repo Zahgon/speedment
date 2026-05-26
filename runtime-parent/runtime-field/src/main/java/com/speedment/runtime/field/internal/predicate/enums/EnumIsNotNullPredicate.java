@@ -20,15 +20,13 @@ import com.speedment.runtime.compute.trait.ToNullable;
 import com.speedment.runtime.field.EnumField;
 import com.speedment.runtime.field.predicate.FieldIsNotNullPredicate;
 import com.speedment.runtime.field.predicate.FieldIsNullPredicate;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * @author Emil Forslund
  * @since  3.1.2
  */
-public final class EnumIsNotNullPredicate<ENTITY, D, E extends Enum<E>>
-implements FieldIsNotNullPredicate<ENTITY, E> {
+public final class EnumIsNotNullPredicate<ENTITY, D, E extends Enum<E>> implements FieldIsNotNullPredicate<ENTITY, E> {
 
     private final EnumField<ENTITY, D, E> field;
 
@@ -38,21 +36,21 @@ implements FieldIsNotNullPredicate<ENTITY, E> {
 
     @Override
     public boolean test(ENTITY value) {
-        return field.apply(value) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldIsNullPredicate<ENTITY, E> negate() {
-        return new EnumIsNullPredicate<>(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ToNullable<ENTITY, E, ?> expression() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EnumField<ENTITY, D, E> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

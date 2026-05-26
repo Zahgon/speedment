@@ -20,17 +20,16 @@ import com.speedment.common.codegen.internal.model.ValueImpl;
 import com.speedment.common.codegen.model.value.BooleanValue;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class BooleanValueImpl extends ValueImpl<Boolean> implements BooleanValue {
 
-	public BooleanValueImpl(Boolean num) {
-		super(num);
-	}
+    public BooleanValueImpl(Boolean num) {
+        super(num);
+    }
 
-	@Override
-	public BooleanValueImpl copy() {
-		return new BooleanValueImpl(getValue());
-	}
+    @Override
+    public BooleanValueImpl copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

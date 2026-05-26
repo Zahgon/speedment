@@ -27,10 +27,10 @@ import com.speedment.common.injector.annotation.InjectKey;
  * @since   3.0.0
  */
 @InjectKey(InfoComponent.class)
-public interface InfoComponent  {
+public interface InfoComponent {
 
     /**
-     * Returns the vendor of the Speedment product. This is primarily used to 
+     * Returns the vendor of the Speedment product. This is primarily used to
      * show meaningful information to the user.
      *
      * @return the vendor
@@ -93,35 +93,25 @@ public interface InfoComponent  {
      */
     String getSpecificationNickname();
 
-     /**
+    /**
      * Returns if this version is intended for production use.
      *
      * @return if this version is intended for production use
      */
     default boolean isProductionMode() {
-        return !getImplementationVersion().toUpperCase().contains("EA")
-            && !getImplementationVersion().toUpperCase().contains("SNAPSHOT");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default String getLicenseName() {
-        return "Apache-2.0";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default String getEditionAndVersionString() {
-        return getTitle() + ":" + getImplementationVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Almost: http://patorjk.com/software/taag/#p=display&f=Big&t=Type%20Something%20
-
     default String getBanner() {
-        return String.format(
-              "   ____                   _                     _     %n"+
-              "  / ___'_ __  __  __   __| |_ __ __    __ _ __ | |    %n"
-            + "  \\___ | '_ |/  \\/  \\ / _  | '_ \\ _ \\ /  \\ '_ \\| |_   %n"
-            + "   ___)| |_)| '_/ '_/| (_| | | | | | | '_/ | | |  _|  %n"
-            + "  |____| .__|\\__\\\\__\\ \\____|_| |_| |_|\\__\\_| |_| '_   %n"
-            + "=======|_|======================================\\__|==");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

@@ -23,25 +23,23 @@ import com.speedment.runtime.core.component.ManagerComponent;
 import com.speedment.runtime.core.component.PersistenceComponent;
 import com.speedment.runtime.core.component.StreamSupplierComponent;
 import com.speedment.runtime.core.stream.parallel.ParallelStrategy;
-
 import java.util.stream.Stream;
-
 import static com.speedment.common.injector.State.*;
 import static java.util.Objects.requireNonNull;
 
 /**
- * An abstract base implementation of all {@link Manager Managers}. 
+ * An abstract base implementation of all {@link Manager Managers}.
  * <p>
- * This default implementation uses the plugged in 
- * {@link StreamSupplierComponent} and {@link PersistenceComponent} to stream 
+ * This default implementation uses the plugged in
+ * {@link StreamSupplierComponent} and {@link PersistenceComponent} to stream
  * over entities and make changes to them in the data store. It also installs
  * itself in the plugged in {@link ManagerComponent}.
- * 
+ *
  * @param <ENTITY> entity type
  *
  * @author Emil Forslund
  * @since  2.0.0
- * 
+ *
  * @see StreamSupplierComponent
  * @see PersistenceComponent
  * @see ManagerComponent
@@ -49,66 +47,64 @@ import static java.util.Objects.requireNonNull;
 public abstract class AbstractManager<ENTITY> implements Manager<ENTITY> {
 
     private StreamSupplierComponent streamSupplierComponent;
+
     private PersistenceProvider<ENTITY> persistenceProvider;
 
     @ExecuteBefore(State.INITIALIZED)
     public void setInjector(StreamSupplierComponent streamSupplierComponent) {
-        this.streamSupplierComponent = requireNonNull(streamSupplierComponent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    protected AbstractManager() {}
+    protected AbstractManager() {
+    }
 
     /**
-     * In the {@link State#INITIALIZED}-phase, install this {@link Manager} in 
+     * In the {@link State#INITIALIZED}-phase, install this {@link Manager} in
      * the {@link ManagerComponent} so that it can be found by other parts of
      * the system.
      * <p>
      * THIS METHOD IS INTENDED TO BE INVOKED AUTOMATICALLY BY THE DEPENDENCY
      * INJECTOR. IT SHOULD THEREFORE NEVER BE CALLED DIRECTLY!
-     * 
+     *
      * @param managerComponent  auto-injected managerComponent
      */
     @ExecuteBefore(INITIALIZED)
     public final void install(@WithState(INITIALIZED) ManagerComponent managerComponent) {
-        managerComponent.put(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @ExecuteBefore(STARTED)
     public final void resolve(@WithState(RESOLVED) PersistenceComponent persistenceComponent) {
-        persistenceProvider = persistenceComponent.persistenceProvider(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<ENTITY> stream() {
-        return streamSupplierComponent.stream(
-            getTableIdentifier(), 
-            ParallelStrategy.computeIntensityDefault()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Persister<ENTITY> persister() {
-        return persistenceProvider.persister();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Persister<ENTITY> persister(HasLabelSet<ENTITY> fields) {
-        return persistenceProvider.persister(fields);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Updater<ENTITY> updater() {
-        return persistenceProvider.updater();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Updater<ENTITY> updater(HasLabelSet<ENTITY> fields) {
-        return persistenceProvider.updater(fields);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Remover<ENTITY> remover() {
-        return persistenceProvider.remover();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

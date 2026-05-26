@@ -18,62 +18,55 @@ package com.speedment.runtime.core.internal.component.resultset;
 
 import com.speedment.runtime.config.Dbms;
 import com.speedment.runtime.core.component.resultset.ResultSetMapping;
-
 import java.util.function.Function;
 import java.util.function.LongFunction;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @param <T> the Java class to map
- * 
+ *
  * @author  Per Minborg
  * @since   2.0.0
  */
 final class JavaTypeMappingImpl<T> implements ResultSetMapping<T> {
 
     private final Class<T> clazz;
+
     private final String resultSetMethodName;
+
     private final Function<String, ? extends T> stringMapper;
+
     private final LongFunction<? extends T> longMapper;
 
-    JavaTypeMappingImpl(
-            Class<T> clazz,
-            String resultSetMethodName,
-            Function<String, ? extends T> stringMapper,
-            LongFunction<? extends T> longMapper) {
-        
-        this.clazz               = requireNonNull(clazz);
+    JavaTypeMappingImpl(Class<T> clazz, String resultSetMethodName, Function<String, ? extends T> stringMapper, LongFunction<? extends T> longMapper) {
+        this.clazz = requireNonNull(clazz);
         this.resultSetMethodName = requireNonNull(resultSetMethodName);
-        this.stringMapper        = requireNonNull(stringMapper);
-        this.longMapper          = requireNonNull(longMapper);
+        this.stringMapper = requireNonNull(stringMapper);
+        this.longMapper = requireNonNull(longMapper);
     }
-    
+
     @Override
     public Class<T> getJavaClass() {
-        return clazz;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getResultSetMethodName(Dbms dbms) {
-        return resultSetMethodName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T parse(String s) {
-        return stringMapper.apply(s);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T parse(long l) {
-        return longMapper.apply(l);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return JavaTypeMappingImpl.class.getSimpleName() + 
-            " {class=" + getJavaClass().getName() + 
-            ", rsmName=" + resultSetMethodName + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

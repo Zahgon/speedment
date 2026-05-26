@@ -20,12 +20,10 @@ import com.speedment.runtime.config.Index;
 import com.speedment.runtime.config.IndexColumn;
 import com.speedment.runtime.config.IndexUtil;
 import com.speedment.runtime.config.Table;
-
 import java.util.Map;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class IndexImpl extends AbstractChildDocument<Table> implements Index {
@@ -36,6 +34,6 @@ public final class IndexImpl extends AbstractChildDocument<Table> implements Ind
 
     @Override
     public Stream<IndexColumn> indexColumns() {
-        return children(IndexUtil.INDEX_COLUMNS, IndexColumnImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

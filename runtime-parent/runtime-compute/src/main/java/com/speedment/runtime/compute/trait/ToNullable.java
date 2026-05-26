@@ -21,7 +21,6 @@ import com.speedment.runtime.compute.expression.predicate.IsNotNull;
 import com.speedment.runtime.compute.expression.predicate.IsNull;
 import com.speedment.runtime.compute.internal.predicate.IsNotNullImpl;
 import com.speedment.runtime.compute.internal.predicate.IsNullImpl;
-
 import java.util.function.Function;
 
 /**
@@ -32,12 +31,11 @@ import java.util.function.Function;
  * @param <R>  return type
  * @param <NON_NULLABLE>  the expression type obtained if the nullability of
  *                        this expression is handled
- * 
+ *
  * @author Emil Forslund
  * @since  3.1.0
  */
-public interface ToNullable<T, R, NON_NULLABLE extends Expression<T>>
-extends Function<T, R>, Expression<T> {
+public interface ToNullable<T, R, NON_NULLABLE extends Expression<T>> extends Function<T, R>, Expression<T> {
 
     /**
      * Returns a {@code Predicate} that is {@code true} for any values that
@@ -48,7 +46,7 @@ extends Function<T, R>, Expression<T> {
      *          {@code null}
      */
     default IsNull<T, R> isNull() {
-        return new IsNullImpl<>(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +58,7 @@ extends Function<T, R>, Expression<T> {
      *          other than {@code null}
      */
     default IsNotNull<T, R> isNotNull() {
-        return new IsNotNullImpl<>(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +71,7 @@ extends Function<T, R>, Expression<T> {
      *                else {@code false}
      */
     default boolean isNull(T object) {
-        return apply(object) == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +84,7 @@ extends Function<T, R>, Expression<T> {
      *                else {@code true}
      */
     default boolean isNotNull(T object) {
-        return apply(object) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,5 +117,4 @@ extends Function<T, R>, Expression<T> {
      * @return the expression if present, otherwise return {@code value}
      */
     NON_NULLABLE orElse(R value);
-
 }

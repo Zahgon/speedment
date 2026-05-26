@@ -27,25 +27,19 @@ import com.speedment.common.codegen.model.trait.HasParent;
 
 /**
  * A model that represents an initializer in code.
- * 
+ *
  * @author Emil Forslund
  * @since  2.1
  */
-public interface Initializer
-extends HasParent<HasInitializers<?>, Initializer>,
-        HasImports<Initializer>,
-        HasCopy<Initializer>,
-        HasCall<Initializer>,
-        HasCode<Initializer>,
-        InitalizerModifier<Initializer> {
+public interface Initializer extends HasParent<HasInitializers<?>, Initializer>, HasImports<Initializer>, HasCopy<Initializer>, HasCall<Initializer>, HasCode<Initializer>, InitalizerModifier<Initializer> {
 
     /**
      * Creates a new instance implementing this interface by using the default
      * implementation.
-
+     *
      * @return  the new instance
      */
     static Initializer of() {
-        return new InitializerImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

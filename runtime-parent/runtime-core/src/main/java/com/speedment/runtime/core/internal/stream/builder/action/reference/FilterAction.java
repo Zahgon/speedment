@@ -18,15 +18,12 @@ package com.speedment.runtime.core.internal.stream.builder.action.reference;
 
 import com.speedment.runtime.core.internal.stream.builder.action.trait.HasPredicate;
 import com.speedment.runtime.core.stream.action.Action;
-
 import java.util.function.Predicate;
 import java.util.stream.Stream;
-
 import static com.speedment.runtime.core.internal.stream.builder.action.StandardBasicAction.FILTER;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author pemi
  * @param <T> the type of the stream elements
  */
@@ -41,7 +38,6 @@ public final class FilterAction<T> extends Action<Stream<T>, Stream<T>> implemen
 
     @Override
     public Predicate<? super T> getPredicate() {
-        return predicate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

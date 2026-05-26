@@ -20,25 +20,25 @@ import com.speedment.runtime.config.Document;
 import java.util.OptionalInt;
 
 /**
- * A trait for documents that contains decimal digits information. The decimal 
+ * A trait for documents that contains decimal digits information. The decimal
  * digits is the total number of decimals that this document can handle.
  * <p>
  * Example: The value {@code 10 000.00} has 2 decimal digits.
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.2
  */
 public interface HasDecimalDigits extends Document {
 
     /**
-     * Gets the decimal digits of this {@link Document}. If no decimal digits 
-     * value is present, this method will return an empty {@code OptionalInt}. 
-     * This should be interpreted as no decisions can be made regarding the 
+     * Gets the decimal digits of this {@link Document}. If no decimal digits
+     * value is present, this method will return an empty {@code OptionalInt}.
+     * This should be interpreted as no decisions can be made regarding the
      * precision of the data.
      *
      * @return the decimal digits of this {@link Document}
      */
     default OptionalInt getDecimalDigits() {
-        return getAsInt(HasDecimalDigitsUtil.DECIMAL_DIGITS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

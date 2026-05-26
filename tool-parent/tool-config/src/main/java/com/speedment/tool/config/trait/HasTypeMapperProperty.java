@@ -27,47 +27,39 @@ import javafx.beans.binding.ObjectBinding;
 import javafx.beans.property.StringProperty;
 
 /**
- * A trait for documents that have a {@code TypeMapper} specified. This 
+ * A trait for documents that have a {@code TypeMapper} specified. This
  * corresponds to the {@link HasTypeMapper} trait but for observable documents.
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.2
  */
 public interface HasTypeMapperProperty extends DocumentProperty, HasTypeMapper {
 
     default StringProperty typeMapperProperty() {
-        return stringPropertyOf(TYPE_MAPPER, 
-            () -> HasTypeMapper.super.getTypeMapper().orElse(null)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Optional<String> getTypeMapper() {
-        return Optional.ofNullable(typeMapperProperty().get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     default String getDatabaseType() {
-        return databaseTypeProperty().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     default Class<?> findDatabaseType() {
-        return databaseTypeObjectProperty().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default StringProperty databaseTypeProperty() {
-        return stringPropertyOf(
-            DATABASE_TYPE, 
-            HasTypeMapper.super::getDatabaseType
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default ObjectBinding<Class<?>> databaseTypeObjectProperty() {
-        return createObjectBinding(
-            HasTypeMapper.super::findDatabaseType, 
-            databaseTypeProperty()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Column getMappedColumn();

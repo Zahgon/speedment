@@ -28,14 +28,7 @@ import com.speedment.common.codegen.model.trait.*;
  * @author Emil Forslund
  * @since  2.0
  */
-public interface Annotation
-extends HasCopy<Annotation>,
-        HasName<Annotation>,
-        HasJavadoc<Annotation>,
-        HasFields<Annotation>,
-        HasImports<Annotation>,
-        AnnotationModifier<Annotation>,
-        HasAnnotationUsage<Annotation> {
+public interface Annotation extends HasCopy<Annotation>, HasName<Annotation>, HasJavadoc<Annotation>, HasFields<Annotation>, HasImports<Annotation>, AnnotationModifier<Annotation>, HasAnnotationUsage<Annotation> {
 
     /**
      * Creates a new instance implementing this interface using the default
@@ -45,6 +38,6 @@ extends HasCopy<Annotation>,
      * @return the new instance
      */
     static Annotation of(String name) {
-        return new AnnotationImpl(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,34 +20,31 @@ import com.speedment.common.codegen.constant.SimpleType;
 import com.speedment.common.codegen.model.Field;
 import com.speedment.common.codegen.model.Value;
 import com.speedment.common.codegen.model.Class;
-
 import java.lang.reflect.Type;
 import java.util.Collection;
 import java.util.List;
-
 import static com.speedment.common.codegen.model.Value.ofBoolean;
 import static com.speedment.common.codegen.model.Value.ofNumber;
 import static com.speedment.common.codegen.model.Value.ofText;
 
 /**
  * A trait for models that contain {@link Field} components.
- * 
+ *
  * @author Emil Forslund
  * @param <T> The extending type
  * @since  2.0
  */
 public interface HasFields<T extends HasFields<T>> {
-    
+
     /**
      * Adds the specified {@link Field} to this model.
-     * 
+     *
      * @param field  the new child
      * @return       a reference to this
      */
     @SuppressWarnings("unchecked")
     default T add(final Field field) {
-        getFields().add(field.setParent(this));
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +60,7 @@ public interface HasFields<T extends HasFields<T>> {
      * @since 2.5
      */
     default T field(final String name, String type) {
-        return field(name, SimpleType.create(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,7 +75,7 @@ public interface HasFields<T extends HasFields<T>> {
      * @since 2.5
      */
     default T field(final String name, Type type) {
-        return add(Field.of(name, type).public_().final_());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,10 +90,7 @@ public interface HasFields<T extends HasFields<T>> {
      * @since 2.5
      */
     default T constant(final String name, Type type, Value<?> value) {
-        return add(Field.of(name, type)
-            .public_().final_().static_()
-            .set(value)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +105,7 @@ public interface HasFields<T extends HasFields<T>> {
      * @since 2.5
      */
     default T constant(final String name, Type type, String value) {
-        return constant(name, type, ofText(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,7 +120,7 @@ public interface HasFields<T extends HasFields<T>> {
      * @since 2.5
      */
     default T constant(final String name, Type type, Number value) {
-        return constant(name, type, ofNumber(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,27 +135,26 @@ public interface HasFields<T extends HasFields<T>> {
      * @since 2.5
      */
     default T constant(final String name, Type type, Boolean value) {
-        return constant(name, type, ofBoolean(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Adds all the specified {@link Field} members to this model.
-     * 
+     *
      * @param fields  the new children
      * @return        a reference to this
      */
     @SuppressWarnings("unchecked")
     default T addAllFields(final Collection<? extends Field> fields) {
-        fields.forEach(this::add);
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a list of all the fields in this model.
      * <p>
      * The list returned must be mutable for changes!
-     * 
-     * @return  all the fields 
+     *
+     * @return  all the fields
      */
     List<Field> getFields();
 }

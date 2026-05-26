@@ -18,11 +18,9 @@ package com.speedment.runtime.compute.internal;
 
 import com.speedment.runtime.compute.ToString;
 import com.speedment.runtime.compute.expression.JoiningExpression;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.StringJoiner;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -34,49 +32,45 @@ import static java.util.Objects.requireNonNull;
 public final class BinaryJoiningExpressionImpl<T> implements JoiningExpression<T> {
 
     private final CharSequence separator;
+
     private final CharSequence prefix;
+
     private final CharSequence suffix;
+
     private final ToString<T> first;
+
     private final ToString<T> second;
 
-    public BinaryJoiningExpressionImpl(
-            final CharSequence separator,
-            final CharSequence prefix,
-            final CharSequence suffix,
-            final ToString<T> first,
-            final ToString<T> second) {
+    public BinaryJoiningExpressionImpl(final CharSequence separator, final CharSequence prefix, final CharSequence suffix, final ToString<T> first, final ToString<T> second) {
         this.separator = requireNonNull(separator);
-        this.prefix    = requireNonNull(prefix);
-        this.suffix    = requireNonNull(suffix);
-        this.first     = requireNonNull(first);
-        this.second    = requireNonNull(second);
+        this.prefix = requireNonNull(prefix);
+        this.suffix = requireNonNull(suffix);
+        this.first = requireNonNull(first);
+        this.second = requireNonNull(second);
     }
 
     @Override
     public List<ToString<T>> expressions() {
-        return Arrays.asList(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CharSequence prefix() {
-        return prefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CharSequence suffix() {
-        return suffix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CharSequence separator() {
-        return separator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String apply(T object) {
-        final StringJoiner joiner = new StringJoiner(separator, prefix, suffix);
-        joiner.add(first.apply(object));
-        joiner.add(second.apply(object));
-        return joiner.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

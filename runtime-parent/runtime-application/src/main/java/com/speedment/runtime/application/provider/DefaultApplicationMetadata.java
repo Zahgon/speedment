@@ -22,10 +22,8 @@ import com.speedment.common.json.Json;
 import com.speedment.runtime.config.Project;
 import com.speedment.runtime.config.util.DocumentTranscoder;
 import com.speedment.runtime.core.ApplicationMetadata;
-
 import java.io.File;
 import java.util.Map;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -34,35 +32,32 @@ import static java.util.Objects.requireNonNull;
  * of the file is {@code src/main/json/speedment.json}, but a custom path
  * can be separated by setting the {@link #METADATA_LOCATION} param in the
  * {@link Injector}.
- * 
+ *
  * @author  Emil Forslund
  * @since   3.0.0
  */
 public final class DefaultApplicationMetadata implements ApplicationMetadata {
-    
+
     public static final String METADATA_LOCATION = "metadata_location";
-    
+
     /**
      * Specified the location of the .json-file from which the metadata
      * is loaded.
      */
     private final File metadataLocation;
-    
-    public DefaultApplicationMetadata(
-        @Config(name=METADATA_LOCATION, value="src/main/json/speedment.json") File metadataLocation
-    ) {
+
+    public DefaultApplicationMetadata(@Config(name = METADATA_LOCATION, value = "src/main/json/speedment.json") File metadataLocation) {
         this.metadataLocation = requireNonNull(metadataLocation);
     }
 
     @Override
     public Project makeProject() {
-        return DocumentTranscoder.load(metadataLocation.toPath(), this::fromJson);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private Map<String, Object> fromJson(String json) {
         @SuppressWarnings("unchecked")
-        final Map<String, Object> parsed =
-            (Map<String, Object>) Json.fromJson(json);
+        final Map<String, Object> parsed = (Map<String, Object>) Json.fromJson(json);
         return parsed;
     }
 }

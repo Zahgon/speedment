@@ -37,24 +37,30 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TitledPane;
 import javafx.scene.control.TreeItem;
-
 import java.net.URL;
 import java.util.ResourceBundle;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class WorkspaceController implements Initializable {
-    
+
     private final ObservableList<PropertyEditor.Item> properties;
 
-    @Inject public UserInterfaceComponent ui;
-    @Inject public EventComponent events;
-    @Inject public PropertyEditorComponent editors;
+    @Inject
+    public UserInterfaceComponent ui;
 
-    @FXML private TitledPane workspace;
-    @FXML private ScrollPane scrollpane;
+    @Inject
+    public EventComponent events;
+
+    @Inject
+    public PropertyEditorComponent editors;
+
+    @FXML
+    private TitledPane workspace;
+
+    @FXML
+    private ScrollPane scrollpane;
 
     public WorkspaceController() {
         this.properties = FXCollections.observableArrayList();
@@ -62,40 +68,20 @@ public final class WorkspaceController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        final PropertySheet sheet = new PropertySheet(properties);
-        ui.getSelectedTreeItems().addListener(treeItemListChangeListener());
-        scrollpane.setContent(sheet);
-        Bindings.bindContentBidirectional(ui.getProperties(), properties);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ListChangeListener<TreeItem<DocumentProperty>> treeItemListChangeListener() {
         return change -> {
             properties.clear();
-
             if (!change.getList().isEmpty()) {
                 final TreeItem<DocumentProperty> treeItem = change.getList().get(0);
-
                 if (treeItem != null) {
                     final DocumentProperty property = treeItem.getValue();
                     final HasNameProperty withName = (HasNameProperty) property;
-
-                    final String extraInfo = Cast.cast(property, ColumnProperty.class)
-                        .map(ColumnProperty::findDatabaseType)
-                        .map(Class::getSimpleName)
-                        .map(s -> "(" + s + ")")
-                        .orElse("");
-
-                    workspace.textProperty().bind(
-                        Bindings.createStringBinding(() -> String.format(
-                            "Settings for database %s '%s' %s",
-                            type(withName),
-                            withName.getName(),
-                            extraInfo
-                        ), withName.nameProperty())
-                    );
-
-                    editors.getUiVisibleProperties(treeItem.getValue())
-                        .forEachOrdered(properties::add);
+                    final String extraInfo = Cast.cast(property, ColumnProperty.class).map(ColumnProperty::findDatabaseType).map(Class::getSimpleName).map(s -> "(" + s + ")").orElse("");
+                    workspace.textProperty().bind(Bindings.createStringBinding(() -> String.format("Settings for database %s '%s' %s", type(withName), withName.getName(), extraInfo), withName.nameProperty()));
+                    editors.getUiVisibleProperties(treeItem.getValue()).forEachOrdered(properties::add);
                 }
             }
             @SuppressWarnings("unchecked")

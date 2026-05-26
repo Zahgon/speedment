@@ -22,13 +22,11 @@ import com.speedment.runtime.config.Project;
 import com.speedment.runtime.config.ProjectUtil;
 import com.speedment.runtime.config.provider.BaseDocument;
 import com.speedment.runtime.config.trait.HasNameUtil;
-
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class ProjectImpl extends BaseDocument implements Project {
@@ -36,29 +34,28 @@ public final class ProjectImpl extends BaseDocument implements Project {
     public ProjectImpl(Map<String, Object> data) {
         super(null, data);
     }
-    
+
     public ProjectImpl(Document parent, Map<String, Object> data) {
         super(null, data);
     }
-    
+
     @Override
     public String getName() {
-        // Must implement getName because Project does not have any parent.
-        return getAsString(HasNameUtil.NAME).orElse(ProjectUtil.DEFAULT_PROJECT_NAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<? extends Document> getParent() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Document> ancestors() {
-        return Stream.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Dbms> dbmses() {
-        return children(ProjectUtil.DBMSES, Dbms::create);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

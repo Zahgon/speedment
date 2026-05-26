@@ -19,9 +19,7 @@ package com.speedment.common.codegen.model;
 import com.speedment.common.codegen.internal.model.EnumImpl;
 import com.speedment.common.codegen.model.modifier.EnumModifier;
 import com.speedment.common.codegen.model.trait.HasConstructors;
-
 import java.util.List;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -31,8 +29,7 @@ import static java.util.Objects.requireNonNull;
  * @see EnumConstant
  * @since  2.0
  */
-public interface Enum extends ClassOrInterface<Enum>, EnumModifier<Enum>,
-    HasConstructors<Enum> {
+public interface Enum extends ClassOrInterface<Enum>, EnumModifier<Enum>, HasConstructors<Enum> {
 
     /**
      * Adds the specified constant to this enum. The constant must not be null.
@@ -41,8 +38,7 @@ public interface Enum extends ClassOrInterface<Enum>, EnumModifier<Enum>,
      * @return a reference to this model
      */
     default Enum add(EnumConstant constant) {
-        getConstants().add(requireNonNull(constant));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,6 +56,6 @@ public interface Enum extends ClassOrInterface<Enum>, EnumModifier<Enum>,
      * @return the new instance
      */
     static Enum of(String name) {
-        return new EnumImpl(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,12 +19,10 @@ package com.speedment.runtime.core.provider;
 import com.speedment.runtime.core.component.DbmsHandlerComponent;
 import com.speedment.runtime.core.db.DbmsType;
 import com.speedment.runtime.core.internal.component.DbmsHandlerComponentImpl;
-
 import java.util.Optional;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  * @since 3.2.0
  */
@@ -38,17 +36,16 @@ public final class DelegateDbmsHandlerComponent implements DbmsHandlerComponent 
 
     @Override
     public void install(DbmsType dbmsType) {
-        inner.install(dbmsType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<DbmsType> supportedDbmsTypes() {
-        return inner.supportedDbmsTypes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<DbmsType> findByName(String dbmsTypeName) {
-        return inner.findByName(dbmsTypeName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

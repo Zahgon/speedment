@@ -22,7 +22,7 @@ import static java.util.Objects.requireNonNull;
 /**
  * A variation of the standard {@code java.lang.Runnable} that throws
  * a {@code SQLException} if an error occurred while it ran.
- * 
+ *
  * @author  Per Minborg
  */
 @FunctionalInterface
@@ -31,6 +31,6 @@ public interface SqlRunnable {
     void run() throws SQLException;
 
     static SqlRunnable wrap(Runnable inner) {
-        return requireNonNull(inner)::run;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

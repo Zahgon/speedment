@@ -25,32 +25,30 @@ import com.speedment.runtime.field.trait.HasBooleanValue;
 /**
  * A predicate that evaluates if a value is {@code ==} a specified {@code
  * boolean}.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
-public final class BooleanEqualPredicate<ENTITY, D> 
-extends AbstractFieldPredicate<ENTITY, HasBooleanValue<ENTITY, D>> 
-implements Tuple1<Boolean> {
-    
+public final class BooleanEqualPredicate<ENTITY, D> extends AbstractFieldPredicate<ENTITY, HasBooleanValue<ENTITY, D>> implements Tuple1<Boolean> {
+
     private final boolean value;
-    
+
     public BooleanEqualPredicate(HasBooleanValue<ENTITY, D> field, boolean value) {
         super(PredicateType.EQUAL, field, entity -> field.getAsBoolean(entity) == value);
         this.value = value;
     }
-    
+
     @Override
     public Boolean get0() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public BooleanNotEqualPredicate<ENTITY, D> negate() {
-        return new BooleanNotEqualPredicate<>(getField(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

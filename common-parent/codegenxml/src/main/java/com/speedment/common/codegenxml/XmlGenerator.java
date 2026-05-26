@@ -19,7 +19,6 @@ package com.speedment.common.codegenxml;
 import com.speedment.common.codegen.*;
 import com.speedment.common.codegen.provider.StandardTransformFactory;
 import com.speedment.common.codegenxml.internal.view.*;
-
 import java.util.Collection;
 import java.util.Map;
 import java.util.Optional;
@@ -28,7 +27,6 @@ import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  */
 public final class XmlGenerator implements Generator {
@@ -40,62 +38,62 @@ public final class XmlGenerator implements Generator {
     }
 
     public static Generator forJava() {
-        return Generator.forJava();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DependencyManager getDependencyMgr() {
-        return inner.getDependencyMgr();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RenderStack getRenderStack() {
-        return inner.getRenderStack();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A, B> Stream<Meta<A, B>> metaOn(A from, Class<B> to) {
-        return inner.metaOn(from, to);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A, B> Stream<Meta<A, B>> metaOn(A from, Class<B> to, Class<? extends Transform<A, B>> transform) {
-        return inner.metaOn(from, to, transform);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <M> Stream<Meta<M, String>> metaOn(M model) {
-        return inner.metaOn(model);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A> Stream<Meta<A, String>> metaOn(Collection<A> models) {
-        return inner.metaOn(models);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A, B> Stream<Meta<A, B>> metaOn(Collection<A> models, Class<B> to) {
-        return inner.metaOn(models, to);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A, B> Stream<Meta<A, B>> metaOn(Collection<A> models, Class<B> to, Class<? extends Transform<A, B>> transform) {
-        return inner.metaOn(models, to, transform);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> on(Object model) {
-        return inner.on(model);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <M> Stream<String> onEach(Collection<M> models) {
-        return inner.onEach(models);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A, B> Optional<Meta<A, B>> transform(Transform<A, B> transform, A model, TransformFactory factory) {
-        return inner.transform(transform, model, factory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class XmlTransformFactory implements TransformFactory {
@@ -114,22 +112,22 @@ public final class XmlGenerator implements Generator {
 
         @Override
         public String getName() {
-            return inner.getName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public <A, T extends Transform<A, String>> TransformFactory install(Class<A> from, Supplier<T> transformer) {
-            return inner.install(from, transformer);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public <A, B, T extends Transform<A, B>> TransformFactory install(Class<A> from, Class<B> to, Supplier<T> transformer) {
-            return inner.install(from, to, transformer);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public <A, T extends Transform<A, ?>> Set<Map.Entry<Class<?>, T>> allFrom(Class<A> from) {
-            return inner.allFrom(from);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

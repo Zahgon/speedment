@@ -20,43 +20,45 @@ import com.speedment.runtime.core.component.InfoComponent;
 
 /**
  * Default implementation of the {@link InfoComponent}-interface.
- * 
+ *
  * @author  Emil Forslund
  * @since   3.0.0
  */
 public final class InfoComponentImpl implements InfoComponent {
-    
+
     @Override
     public String getTitle() {
-        return "Speedment";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSubtitle() {
-        return "Open Source";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getRepository() {
-        return "speedment";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    // This method must be formatted like this (in a single line) in order
-    // to work with the version update script
-    public String getImplementationVersion() { return "3.2.10"; }
+    public // to work with the version update script
+    String getImplementationVersion() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public String getVendor() {
-        return "Speedment, Inc.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSpecificationVersion() {
-        return "3.2";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public String getSpecificationNickname() { return "Channing"; }
-
+    public String getSpecificationNickname() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

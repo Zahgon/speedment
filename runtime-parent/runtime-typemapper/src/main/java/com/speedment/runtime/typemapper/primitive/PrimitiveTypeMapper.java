@@ -18,13 +18,11 @@ package com.speedment.runtime.typemapper.primitive;
 
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.lang.reflect.Type;
 
 /**
- * 
  * @param <T>  the database type
- * 
+ *
  * @author  Emil Forslund
  * @since   3.0.0
  */
@@ -32,40 +30,26 @@ public final class PrimitiveTypeMapper<T> implements TypeMapper<T, T> {
 
     @Override
     public String getLabel() {
-        return "(To Primitive)";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getJavaType(Column column) {
-        final String type = column.getDatabaseType();
-        switch (type) {
-            case "java.lang.Byte"      : return byte.class;
-            case "java.lang.Short"     : return short.class;
-            case "java.lang.Integer"   : return int.class;
-            case "java.lang.Long"      : return long.class;
-            case "java.lang.Float"     : return float.class;
-            case "java.lang.Double"    : return double.class;
-            case "java.lang.Boolean"   : return boolean.class;
-            case "java.lang.Character" : return char.class;
-            default : throw new UnsupportedOperationException(
-                "Type " + type + " is not a wrapper for a primitive type."
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T toJavaType(Column column, Class<?> entityType, T value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T toDatabaseType(T value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Ordering getOrdering() {
-        return Ordering.RETAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

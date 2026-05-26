@@ -22,26 +22,24 @@ import com.speedment.common.codegen.model.trait.HasLicenseTerm;
 import com.speedment.common.codegen.util.Formatting;
 
 /**
- * A trait with the functionality to render models with the trait 
+ * A trait with the functionality to render models with the trait
  * {@link com.speedment.common.codegen.model.trait.HasLicenseTerm}.
- * 
+ *
  * @author     Per Minborg
  * @param <M>  The model type
  * @see        Transform
  */
 public interface HasLicenseTermView<M extends HasLicenseTerm<M>> extends Transform<M, String> {
-    
+
     /**
      * Render the licenseterm-part of the model with an extra new-line appended
      * afterwards. If no licenseterm exists, an empty string is returned.
-     * 
+     *
      * @param gen    the generator
      * @param model  the model
      * @return       the generated code
      */
     default String renderLicenseTerm(Generator gen, M model) {
-        return gen.on(model.getLicenseTerm())
-            .map(doc -> doc + Formatting.nl())
-            .orElse("");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

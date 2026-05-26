@@ -20,16 +20,13 @@ import com.speedment.runtime.config.*;
 import com.speedment.tool.config.*;
 import com.speedment.tool.config.component.DocumentPropertyComponent;
 import com.speedment.tool.config.component.DocumentPropertyComponentUtil;
-
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-
 import static java.util.Collections.emptyList;
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class DocumentPropertyComponentImpl implements DocumentPropertyComponent {
@@ -37,14 +34,12 @@ public final class DocumentPropertyComponentImpl implements DocumentPropertyComp
     private final Branch root;
 
     private static final Constructor<?> DEFAULT_CONSTRUCTOR = parent -> {
-        final AbstractDocumentProperty<?> castedParent
-            = (AbstractDocumentProperty<?>) parent;
+        final AbstractDocumentProperty<?> castedParent = (AbstractDocumentProperty<?>) parent;
         return new DefaultDocumentProperty(castedParent, null);
     };
 
     public DocumentPropertyComponentImpl() {
         root = new Branch(DEFAULT_CONSTRUCTOR);
-
         root.find(emptyList()).set(parent -> new ProjectProperty());
         root.find(DocumentPropertyComponentUtil.DBMSES).set(parent -> new DbmsProperty((Project) parent));
         root.find(DocumentPropertyComponentUtil.SCHEMAS).set(parent -> new SchemaProperty((Dbms) parent));
@@ -56,21 +51,22 @@ public final class DocumentPropertyComponentImpl implements DocumentPropertyComp
         root.find(DocumentPropertyComponentUtil.FOREIGN_KEYS).set(parent -> new ForeignKeyProperty((Table) parent));
         root.find(DocumentPropertyComponentUtil.FOREIGN_KEY_COLUMNS).set(parent -> new ForeignKeyColumnProperty((ForeignKey) parent));
     }
-    
+
     @Override
     public <PARENT extends DocumentProperty> void setConstructor(Constructor<PARENT> constructor, List<String> keyPath) {
-        root.find(keyPath).set(constructor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <PARENT extends DocumentProperty> Constructor<PARENT> getConstructor(List<String> keyPath) {
-        return (Constructor<PARENT>) root.find(keyPath).get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class Branch {
 
         private final ConstructorHolder holder;
+
         private final Map<String, Branch> children;
 
         private Branch(Constructor<?> constructor) {
@@ -79,36 +75,29 @@ public final class DocumentPropertyComponentImpl implements DocumentPropertyComp
         }
 
         public ConstructorHolder find(List<String> keyPath) {
-            return find(0, keyPath);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private ConstructorHolder find(int i, List<String> keyPath) {
             // If we are at the last key, return our constructor.
             if (i == keyPath.size()) {
                 return holder;
-
                 // If there are still keys in the path, find the one mentioned in
                 // the i:th key and recurse into that branch
             } else if (i < keyPath.size()) {
-                return children.computeIfAbsent(
-                    keyPath.get(i), k -> new Branch(parent -> {
-                    final AbstractDocumentProperty<?> castedParent
-                        = (AbstractDocumentProperty<?>) parent;
+                return children.computeIfAbsent(keyPath.get(i), k -> new Branch(parent -> {
+                    final AbstractDocumentProperty<?> castedParent = (AbstractDocumentProperty<?>) parent;
                     return new DefaultDocumentProperty(castedParent, k);
-                })
-                ).find(i + 1, keyPath);
-
+                })).find(i + 1, keyPath);
                 // If we are out of keys, something is terrible wrong...
             } else {
-                throw new UnsupportedOperationException(
-                    "iterator is outside the specified keyPath."
-                );
+                throw new UnsupportedOperationException("iterator is outside the specified keyPath.");
             }
         }
 
         @Override
         public String toString() {
-            return children.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -121,11 +110,11 @@ public final class DocumentPropertyComponentImpl implements DocumentPropertyComp
         }
 
         public <PARENT extends DocumentProperty> void set(Constructor<PARENT> constructor) {
-            this.constructor = requireNonNull(constructor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Constructor<?> get() {
-            return constructor;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

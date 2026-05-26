@@ -17,18 +17,15 @@
 package com.speedment.runtime.core.internal.component.sql.override.def.reference;
 
 import static java.util.Objects.requireNonNull;
-
 import com.speedment.runtime.core.component.sql.SqlStreamOptimizerInfo;
 import com.speedment.runtime.core.component.sql.override.reference.ForEachOrderedTerminator;
 import com.speedment.runtime.core.internal.manager.sql.SqlStreamTerminator;
 import com.speedment.runtime.core.internal.stream.builder.pipeline.ReferencePipeline;
-
 import java.util.function.Consumer;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 public final class DefaultForEachOrderedTerminator<ENTITY> implements ForEachOrderedTerminator<ENTITY> {
 
@@ -36,23 +33,9 @@ public final class DefaultForEachOrderedTerminator<ENTITY> implements ForEachOrd
     }
 
     @Override
-    public <T> void apply(
-        final SqlStreamOptimizerInfo<ENTITY> info,        
-        final SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        final ReferencePipeline<T> pipeline,
-        final Consumer<? super T> action
-    ) {
-        requireNonNull(info);
-        requireNonNull(sqlStreamTerminator);
-        requireNonNull(pipeline);
-        requireNonNull(action);
-
-        final ReferencePipeline<T> optimizedPipeline = sqlStreamTerminator.optimize(pipeline);
-        sqlStreamTerminator
-            .attachTraceData(optimizedPipeline)
-            .getAsReferenceStream().forEachOrdered(action);
+    public <T> void apply(final SqlStreamOptimizerInfo<ENTITY> info, final SqlStreamTerminator<ENTITY> sqlStreamTerminator, final ReferencePipeline<T> pipeline, final Consumer<? super T> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final ForEachOrderedTerminator<?> DEFAULT = new DefaultForEachOrderedTerminator<>();
-
 }

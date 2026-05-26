@@ -34,58 +34,54 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TreeItem;
 import javafx.scene.control.TreeView;
 import javafx.scene.paint.Color;
-
 import java.net.URL;
 import java.util.*;
 import java.util.stream.Stream;
-
 import static com.speedment.common.mapstream.MapStream.comparing;
 import static com.speedment.tool.core.internal.util.CloseUtil.newCloseHandler;
 import static java.util.stream.Collectors.toList;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class ComponentsController implements Initializable {
 
-    public @Inject InfoComponent infoComponent;
-    public @Inject Speedment speedment;
-    public @Inject Injector injector;
+    @Inject
+    public InfoComponent infoComponent;
 
-    private @FXML Label title;
-    private @FXML Label header;
-    private @FXML Button close;
-    private @FXML TreeView<String> tree;
+    @Inject
+    public Speedment speedment;
+
+    @Inject
+    public Injector injector;
+
+    @FXML
+    private Label title;
+
+    @FXML
+    private Label header;
+
+    @FXML
+    private Button close;
+
+    @FXML
+    private TreeView<String> tree;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        title.setTextFill(Color.web("#45a6fc")); // TODO Use styleClass instead
-        header.setText("Component Explorer");
-
-        final RootItem root = new RootItem(speedment);
-        root.getChildren().addAll(components());
-        tree.setRoot(root);
-
-        close.setOnAction(newCloseHandler());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<TreeItem<String>> components() {
-        return injector.injectables()
-            .map(this::treeItem)
-            .sorted(comparing(TreeItem::getValue))
-            .collect(toList());
+        return injector.injectables().map(this::treeItem).sorted(comparing(TreeItem::getValue)).collect(toList());
     }
-    
+
     private class RootItem extends TreeItem<String> {
 
         private RootItem(Speedment speedment) {
-            super(
-                infoComponent.getTitle() + " (0x" + Integer.toHexString(System.identityHashCode(speedment)) + ")"
-            );
+            super(infoComponent.getTitle() + " (0x" + Integer.toHexString(System.identityHashCode(speedment)) + ")");
             setExpanded(true);
             setGraphic(SpeedmentIcon.BOX.view());
-
             title.setText(infoComponent.getTitle());
         }
     }
@@ -93,32 +89,18 @@ public final class ComponentsController implements Initializable {
     private static class ComponentItem extends TreeItem<String> {
 
         private ComponentItem(Class<?> comp) {
-            super(injectorKeyValue(comp).map(Class::getSimpleName).orElse(comp.getSimpleName()) + " ("
-                + comp.getSimpleName()
-                + ")"
-            );
+            super(injectorKeyValue(comp).map(Class::getSimpleName).orElse(comp.getSimpleName()) + " (" + comp.getSimpleName() + ")");
             setExpanded(false);
             setGraphic(SpeedmentIcon.BRICKS.view());
         }
 
         private static Optional<? extends Class<?>> injectorKeyValue(Class<?> clazz) {
-            return traverseAncestors(clazz)
-                .map(c -> c.getAnnotation(InjectKey.class))
-                .filter(Objects::nonNull)
-                .map(InjectKey::value)
-                .findFirst();
+            return traverseAncestors(clazz).map(c -> c.getAnnotation(InjectKey.class)).filter(Objects::nonNull).map(InjectKey::value).findFirst();
         }
     }
 
     public static Stream<Class<?>> traverseAncestors(Class<?> clazz) {
-        if (clazz.getSuperclass() == null) { // We have reached Object.class
-            return Stream.of(clazz);
-        } else {
-            return Stream.concat(
-                Stream.of(clazz),
-                Stream.concat(traverseAncestors(clazz.getSuperclass()), Stream.of(clazz.getInterfaces()))
-            ).distinct();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class TranslatorsItem extends TreeItem<String> {
@@ -177,18 +159,10 @@ public final class ComponentsController implements Initializable {
 
     private TreeItem<String> treeItem(Class<?> comp) {
         final ComponentItem item = new ComponentItem(comp);
-
         // Show Translators
         if (CodeGenerationComponent.class.isAssignableFrom(comp)) {
             final TranslatorsItem translators = new TranslatorsItem();
-            injector.get(CodeGenerationComponent.class).ifPresent(
-                cg ->
-                    cg.translatorKeys()
-                    .sorted()
-                    .map(TranslatorItem::new)
-                    .forEachOrdered(translators.getChildren()::add)
-                );
-
+            injector.get(CodeGenerationComponent.class).ifPresent(cg -> cg.translatorKeys().sorted().map(TranslatorItem::new).forEachOrdered(translators.getChildren()::add));
             if (!translators.getChildren().isEmpty()) {
                 item.getChildren().add(translators);
             }
@@ -196,32 +170,19 @@ public final class ComponentsController implements Initializable {
         // Show Dbms Types
         if (DbmsHandlerComponent.class.isAssignableFrom(comp)) {
             final DbmsTypesItem dbmsTypes = new DbmsTypesItem();
-
-            injector.get(DbmsHandlerComponent.class).ifPresent(dh ->
-                dh.supportedDbmsTypes()
-                    .sorted(Comparator.comparing(DbmsType::getName))
-                    .map(DbmsTypeItem::new)
-                    .forEachOrdered(dbmsTypes.getChildren()::add)
-            );
+            injector.get(DbmsHandlerComponent.class).ifPresent(dh -> dh.supportedDbmsTypes().sorted(Comparator.comparing(DbmsType::getName)).map(DbmsTypeItem::new).forEachOrdered(dbmsTypes.getChildren()::add));
             if (!dbmsTypes.getChildren().isEmpty()) {
                 item.getChildren().add(dbmsTypes);
             }
         }
-
         // Show Type Mappers
         if (TypeMapperComponent.class.isAssignableFrom(comp)) {
             final TypeMappersItem typeMappers = new TypeMappersItem();
-            injector.get(TypeMapperComponent.class).ifPresent(tm ->
-                tm.stream()
-                    .sorted(TypeMapper.standardComparator())
-                    .map(TypeMapperItem::new)
-                    .forEachOrdered(typeMappers.getChildren()::add)
-            );
+            injector.get(TypeMapperComponent.class).ifPresent(tm -> tm.stream().sorted(TypeMapper.standardComparator()).map(TypeMapperItem::new).forEachOrdered(typeMappers.getChildren()::add));
             if (!typeMappers.getChildren().isEmpty()) {
                 item.getChildren().add(typeMappers);
             }
         }
-
         return item;
     }
 }

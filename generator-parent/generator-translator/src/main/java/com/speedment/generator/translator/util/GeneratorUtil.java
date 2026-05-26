@@ -38,7 +38,7 @@ public final class GeneratorUtil {
      * @return     the Java type-name
      */
     public static String typeName(HasAlias doc) {
-        return Formatting.ucfirst(javaName(doc));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,7 +49,7 @@ public final class GeneratorUtil {
      * @return     the Java variable-name
      */
     public static String varName(HasAlias doc) {
-        return Formatting.lcfirst(javaName(doc));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,5 +66,6 @@ public final class GeneratorUtil {
     /**
      * Utility classes should not be instantiated.
      */
-    private GeneratorUtil() {}
+    private GeneratorUtil() {
+    }
 }

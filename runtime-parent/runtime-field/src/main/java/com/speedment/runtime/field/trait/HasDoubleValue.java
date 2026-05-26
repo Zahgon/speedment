@@ -26,54 +26,53 @@ import com.speedment.runtime.typemapper.TypeMapper;
 
 /**
  * A representation of an Entity field that is a primitive {@code double} type.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
 public interface HasDoubleValue<ENTITY, D> extends Field<ENTITY> {
-    
+
     @Override
     DoubleSetter<ENTITY> setter();
-    
+
     @Override
     GetDouble<ENTITY, D> getter();
-    
+
     @Override
     TypeMapper<D, Double> typeMapper();
-    
+
     /**
      * Gets the value from the Entity field.
-     * 
+     *
      * @param entity the entity
      * @return       the value of the field
      */
     default double getAsDouble(ENTITY entity) {
-        return getter().applyAsDouble(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Sets the value in the given Entity.
-     * 
+     *
      * @param entity the entity
      * @param value  to set
      * @return       the entity itself
      */
     default ENTITY set(ENTITY entity, double value) {
-        setter().setAsDouble(entity, value);
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Creates and returns a setter handler with a given value.
-     * 
+     *
      * @param value to set
      * @return      a set-operation with a given value
      */
     default SetToDouble<ENTITY, D> setTo(double value) {
-        return new SetToDoubleImpl<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

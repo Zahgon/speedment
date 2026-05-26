@@ -21,7 +21,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
-
 import static java.util.function.Function.identity;
 
 /**
@@ -31,7 +30,8 @@ import static java.util.function.Function.identity;
  */
 public final class CombinationUtil {
 
-    private CombinationUtil() {}
+    private CombinationUtil() {
+    }
 
     /**
      * Creates and returns all possible combinations of the given elements.
@@ -43,14 +43,10 @@ public final class CombinationUtil {
      * @return all possible combinations of the given elements
      */
     @SafeVarargs
-    @SuppressWarnings("varargs") // Creating a List from an array is safe
+    // Creating a List from an array is safe
+    @SuppressWarnings("varargs")
     public static <T> Stream<List<T>> of(final T... items) {
-        return IntStream.rangeClosed(1, items.length)
-            .mapToObj(r -> {
-                @SuppressWarnings("unchecked")
-                final T[] data = (T[]) new Object[r];
-                return combinationHelper(items, data, 0, items.length - 1, 0, r);
-            }).flatMap(identity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,35 +60,25 @@ public final class CombinationUtil {
      */
     @SuppressWarnings("unchecked")
     public static <T> Stream<List<T>> of(final Collection<T> items) {
-        return of((T[]) items.toArray());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static <T> Stream<List<T>> combinationHelper(
-            T[] arr, T[] data,
-            int start, int end,
-            int index, int r) {
-
+    private static <T> Stream<List<T>> combinationHelper(T[] arr, T[] data, int start, int end, int index, int r) {
         // Current combination is ready to be printed, print it
         if (index == r) {
             return Stream.of(asList(data, r));
         }
-
         // replace index with all possible elements. The condition
         // "end-i+1 >= r-index" makes sure that including one element
         // at index will make a combination with remaining elements
         // at remaining positions
-        return IntStream.rangeClosed(start, end)
-            .filter(i -> end - i + 1 >= r - index)
-            .mapToObj(i -> {
-                data[index] = arr[i];
-                return combinationHelper(arr, data, i + 1, end, index + 1, r);
-            }).flatMap(identity());
+        return IntStream.rangeClosed(start, end).filter(i -> end - i + 1 >= r - index).mapToObj(i -> {
+            data[index] = arr[i];
+            return combinationHelper(arr, data, i + 1, end, index + 1, r);
+        }).flatMap(identity());
     }
 
     private static <T> List<T> asList(T[] array, int newSize) {
-        return Stream.of(array)
-            .limit(newSize)
-            .collect(Collectors.toList());
+        return Stream.of(array).limit(newSize).collect(Collectors.toList());
     }
-
 }

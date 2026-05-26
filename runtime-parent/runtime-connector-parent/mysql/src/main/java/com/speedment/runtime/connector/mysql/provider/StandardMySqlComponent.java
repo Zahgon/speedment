@@ -21,11 +21,9 @@ import com.speedment.common.injector.annotation.WithState;
 import com.speedment.runtime.connector.mysql.MySqlComponent;
 import com.speedment.runtime.connector.mysql.MySqlDbmsType;
 import com.speedment.runtime.core.component.DbmsHandlerComponent;
-
 import static com.speedment.common.injector.State.INITIALIZED;
 
 /**
- *
  * @author Per Minborg
  * @author Emil Forslund
  * @since 1.0.0
@@ -33,11 +31,7 @@ import static com.speedment.common.injector.State.INITIALIZED;
 public final class StandardMySqlComponent implements MySqlComponent {
 
     @ExecuteBefore(INITIALIZED)
-    public void onInitialize(
-        final @WithState(INITIALIZED) DbmsHandlerComponent dbmsHandlerComponent,
-        final @WithState(INITIALIZED) MySqlDbmsType mySqlDbmsType
-    ) {
-        dbmsHandlerComponent.install(mySqlDbmsType);
+    public void onInitialize(@WithState(INITIALIZED) final DbmsHandlerComponent dbmsHandlerComponent, @WithState(INITIALIZED) final MySqlDbmsType mySqlDbmsType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

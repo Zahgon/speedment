@@ -24,9 +24,8 @@ import com.speedment.runtime.core.internal.stream.builder.pipeline.ReferencePipe
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 public final class OptimizedCountTerminator<ENTITY> implements CountTerminator<ENTITY> {
 
@@ -34,27 +33,14 @@ public final class OptimizedCountTerminator<ENTITY> implements CountTerminator<E
     }
 
     @Override
-    public <T> long apply(
-        final SqlStreamOptimizerInfo<ENTITY> info,
-        final SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        final ReferencePipeline<T> pipeline
-    ) {
-        requireNonNull(info);
-        requireNonNull(sqlStreamTerminator);
-        requireNonNull(pipeline);
-        return countHelper(
-            info,
-            sqlStreamTerminator,
-            pipeline,
-            () -> CountTerminator.<ENTITY>defaultTerminator().apply(info, sqlStreamTerminator, pipeline)
-        );
+    public <T> long apply(final SqlStreamOptimizerInfo<ENTITY> info, final SqlStreamTerminator<ENTITY> sqlStreamTerminator, final ReferencePipeline<T> pipeline) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final CountTerminator<?> INSTANCE = new OptimizedCountTerminator<>();
 
     @SuppressWarnings("unchecked")
     public static <ENTITY> CountTerminator<ENTITY> create() {
-        return (CountTerminator<ENTITY>) INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

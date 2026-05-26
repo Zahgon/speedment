@@ -53,7 +53,6 @@ public interface JsonCollector<ENTITY> extends Collector<ENTITY, StringJoiner, S
      * @return the json string
      */
     static <ENTITY> JsonCollector<ENTITY> toJson(JsonEncoder<ENTITY> encoder) {
-        requireNonNull(encoder);
-        return JsonCollectorImpl.collect(encoder::apply);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

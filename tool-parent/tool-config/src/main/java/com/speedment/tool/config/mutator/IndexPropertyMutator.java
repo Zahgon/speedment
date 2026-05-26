@@ -16,7 +16,6 @@
  */
 package com.speedment.tool.config.mutator;
 
-
 import com.speedment.runtime.config.mutator.IndexMutator;
 import com.speedment.tool.config.IndexColumnProperty;
 import com.speedment.tool.config.IndexProperty;
@@ -24,14 +23,10 @@ import com.speedment.tool.config.mutator.trait.HasEnabledPropertyMutator;
 import com.speedment.tool.config.mutator.trait.HasNamePropertyMutator;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-
-public final class IndexPropertyMutator extends IndexMutator<IndexProperty> implements 
-        HasEnabledPropertyMutator<IndexProperty>, 
-        HasNamePropertyMutator<IndexProperty> {
+public final class IndexPropertyMutator extends IndexMutator<IndexProperty> implements HasEnabledPropertyMutator<IndexProperty>, HasNamePropertyMutator<IndexProperty> {
 
     IndexPropertyMutator(IndexProperty index) {
         super(index);
@@ -39,13 +34,11 @@ public final class IndexPropertyMutator extends IndexMutator<IndexProperty> impl
 
     @Override
     public void setUnique(Boolean unique) {
-        document().uniqueProperty().setValue(unique);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IndexColumnProperty addNewIndexColumn() {
-        final IndexColumnProperty child = new IndexColumnProperty(document());
-        document().indexColumnsProperty().add(child);
-        return child;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

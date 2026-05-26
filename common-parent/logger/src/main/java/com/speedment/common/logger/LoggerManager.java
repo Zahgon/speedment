@@ -19,22 +19,23 @@ package com.speedment.common.logger;
 import com.speedment.common.logger.internal.SystemOutLoggerFactory;
 
 /**
- *
  * @author pemi
  */
 public interface LoggerManager {
 
     enum Holder {
+
         INST;
+
         private LoggerFactory defaultFactory = new SystemOutLoggerFactory();
     }
 
     static void setFactory(LoggerFactory newFactory) {
-        Holder.INST.defaultFactory = newFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static LoggerFactory getFactory() {
-        return Holder.INST.defaultFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,7 +46,7 @@ public interface LoggerManager {
      * @return the <b>new</b> {@code }Logger} instance
      */
     static Logger getLogger(Class<?> binding) {
-        return Holder.INST.defaultFactory.create(binding);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +57,7 @@ public interface LoggerManager {
      * @return the <b>new</b> {@code }Logger} instance
      */
     static Logger getLogger(String binding) {
-        return Holder.INST.defaultFactory.create(binding);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,7 +68,7 @@ public interface LoggerManager {
      * @param level the new log level
      */
     static void setLevel(String path, Level level) {
-        Holder.INST.defaultFactory.setLevel(path, level);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,7 +78,6 @@ public interface LoggerManager {
      * @param level the new log level
      */
     static void setLevel(Class<?> clazz, Level level) {
-        Holder.INST.defaultFactory.setLevel(clazz, level);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -24,26 +24,23 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**
- *
  * @author Per Minborg
  */
 public final class DataSourceHandlerImpl<D, T> implements DataSourceHandler<D, T> {
 
     private final Function<? super D, ? extends T> extractor;
+
     private final BiFunction<? super T, Isolation, Isolation> isolationConfigurator;
+
     private final Consumer<? super T> beginner;
+
     private final Consumer<? super T> committer;
+
     private final Consumer<? super T> rollbacker;
+
     private final Consumer<? super T> closer;
 
-    public DataSourceHandlerImpl(
-        final Function<? super D, ? extends T> extractor,
-        final BiFunction<? super T, Isolation, Isolation> isolationConfigurator,
-        final Consumer<? super T> beginner,
-        final Consumer<? super T> committer,
-        final Consumer<? super T> rollbacker,
-        final Consumer<? super T> closer
-    ) {
+    public DataSourceHandlerImpl(final Function<? super D, ? extends T> extractor, final BiFunction<? super T, Isolation, Isolation> isolationConfigurator, final Consumer<? super T> beginner, final Consumer<? super T> committer, final Consumer<? super T> rollbacker, final Consumer<? super T> closer) {
         this.extractor = requireNonNull(extractor);
         this.isolationConfigurator = requireNonNull(isolationConfigurator);
         this.beginner = requireNonNull(beginner);
@@ -54,32 +51,31 @@ public final class DataSourceHandlerImpl<D, T> implements DataSourceHandler<D, T
 
     @Override
     public Function<? super D, ? extends T> extractor() {
-        return extractor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BiFunction<? super T, Isolation, Isolation> isolationConfigurator() {
-        return isolationConfigurator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Consumer<? super T> beginner() {
-        return beginner;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Consumer<? super T> committer() {
-        return committer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Consumer<? super T> rollbacker() {
-        return rollbacker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Consumer<? super T> closer() {
-        return closer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

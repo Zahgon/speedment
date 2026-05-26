@@ -20,37 +20,28 @@ import com.speedment.runtime.config.Dbms;
 import com.speedment.runtime.core.component.DbmsHandlerComponent;
 import com.speedment.runtime.core.db.DbmsType;
 import com.speedment.runtime.core.exception.SpeedmentException;
-
 import static java.util.stream.Collectors.joining;
 
 /**
  * Utility methods for calculating values based on a configuration model.
- * 
+ *
  * @author  Emil Forslund
  * @since   3.0.1
  */
 public final class DatabaseUtil {
 
-    private DatabaseUtil() {}
+    private DatabaseUtil() {
+    }
 
     /**
      * Returns the {@link DbmsType} for the specified {@link Dbms}.
-     * 
+     *
      * @param handler  the dbms handler to use
      * @param dbms     the dbms
      * @return         the type of that dbms
      */
     public static DbmsType dbmsTypeOf(DbmsHandlerComponent handler, Dbms dbms) {
-        final String typeName = dbms.getTypeName();
-        return handler.findByName(typeName).orElseThrow(() -> 
-            new SpeedmentException(
-                "Unable to find the database type " + typeName + 
-                ". The installed types are: " + 
-                handler.supportedDbmsTypes()
-                    .map(DbmsType::getName)
-                    .collect(joining(", "))
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,8 +61,7 @@ public final class DatabaseUtil {
      * @throws SpeedmentException  if the {@link DbmsType} couldn't be found
      */
     public static String findConnectionUrl(DbmsHandlerComponent dbmsHandlerComponent, Dbms dbms) {
-        final DbmsType type = findDbmsType(dbmsHandlerComponent, dbms);
-        return dbms.getConnectionUrl().orElseGet(() -> type.getConnectionUrlGenerator().from(dbms));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,11 +73,6 @@ public final class DatabaseUtil {
      * @return                      the dbms type of that dbms
      */
     public static DbmsType findDbmsType(DbmsHandlerComponent dbmsHandlerComponent, Dbms dbms) {
-        return dbmsHandlerComponent.findByName(dbms.getTypeName())
-            .orElseThrow(() -> new SpeedmentException(
-                "Could not find any installed DbmsType named '" + 
-                dbms.getTypeName() + "'."
-            ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

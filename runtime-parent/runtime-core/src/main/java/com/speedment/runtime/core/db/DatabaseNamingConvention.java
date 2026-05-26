@@ -21,7 +21,6 @@ import com.speedment.runtime.config.PrimaryKeyColumn;
 import com.speedment.runtime.config.Schema;
 import com.speedment.runtime.config.Table;
 import com.speedment.runtime.config.identifier.ColumnIdentifier;
-
 import java.util.Set;
 
 /**
@@ -67,7 +66,7 @@ public interface DatabaseNamingConvention {
      * @return the full name
      */
     default String fullNameOf(ColumnIdentifier<?> fieldIdentifier) {
-        return fullNameOf(fieldIdentifier.getSchemaId(), fieldIdentifier.getTableId(), fieldIdentifier.getColumnId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,7 +79,7 @@ public interface DatabaseNamingConvention {
      * @return the full name
      */
     default String fullNameOf(PrimaryKeyColumn pkc) {
-        return fullNameOf(pkc.findColumnOrThrow());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,9 +92,7 @@ public interface DatabaseNamingConvention {
      * @return the full name
      */
     default String fullNameOf(Column column) {
-        final Table table = column.getParentOrThrow();
-        final Schema schema = table.getParentOrThrow();
-        return fullNameOf(schema.getName(), table.getName(), column.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,8 +105,7 @@ public interface DatabaseNamingConvention {
      * @return the full name
      */
     default String fullNameOf(Table table) {
-        final Schema schema = table.getParentOrThrow();
-        return fullNameOf(schema.getName(), table.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

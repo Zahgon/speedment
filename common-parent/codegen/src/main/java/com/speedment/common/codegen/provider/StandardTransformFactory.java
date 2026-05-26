@@ -19,7 +19,6 @@ package com.speedment.common.codegen.provider;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.TransformFactory;
 import com.speedment.common.codegen.internal.TransformFactoryImpl;
-
 import java.util.Map.Entry;
 import java.util.Set;
 import java.util.function.Supplier;
@@ -34,18 +33,16 @@ public final class StandardTransformFactory implements TransformFactory {
 
     @Override
     public String getName() {
-        return transformFactory.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <A, B, T extends Transform<A, B>> TransformFactory install(
-            Class<A> from, Class<B> to, Supplier<T> transform) {
-        return transformFactory.install(from, to, transform);
+    public <A, B, T extends Transform<A, B>> TransformFactory install(Class<A> from, Class<B> to, Supplier<T> transform) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <A, T extends Transform<A, ?>> Set<Entry<Class<?>, T>> allFrom(
-            Class<A> model) {
-        return transformFactory.allFrom(model);
+    public <A, T extends Transform<A, ?>> Set<Entry<Class<?>, T>> allFrom(Class<A> model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

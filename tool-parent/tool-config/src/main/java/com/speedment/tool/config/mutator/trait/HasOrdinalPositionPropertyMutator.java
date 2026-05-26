@@ -16,22 +16,19 @@
  */
 package com.speedment.tool.config.mutator.trait;
 
-
 import com.speedment.runtime.config.mutator.trait.HasOrdinalPositionMutator;
 import com.speedment.tool.config.trait.HasOrdinalPositionProperty;
 
 /**
- *
  * @param <DOC>  document type
- * 
+ *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-
 public interface HasOrdinalPositionPropertyMutator<DOC extends HasOrdinalPositionProperty> extends HasOrdinalPositionMutator<DOC> {
-    
+
     @Override
     default void setOrdinalPosition(Integer ordinalPosition) {
-        document().ordinalPositionProperty().setValue(ordinalPosition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

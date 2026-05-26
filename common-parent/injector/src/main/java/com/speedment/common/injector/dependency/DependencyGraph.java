@@ -19,39 +19,38 @@ package com.speedment.common.injector.dependency;
 import com.speedment.common.injector.InjectorProxy;
 import com.speedment.common.injector.exception.CyclicReferenceException;
 import com.speedment.common.injector.internal.dependency.DependencyGraphImpl;
-
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
 /**
  * Represents the graph of dependencies in the injector.
- * 
+ *
  * @author  Emil Forslund
  * @since   1.2.0
  */
 public interface DependencyGraph {
-    
+
     /**
-     * Returns the {@link DependencyNode} representing the specified type in the 
+     * Returns the {@link DependencyNode} representing the specified type in the
      * graph. This method might throw a {@link CyclicReferenceException} if the
      * class is in a cyclic dependency chain.
      * <p>
-     * If the specified class does not exist in the graph, an 
+     * If the specified class does not exist in the graph, an
      * {@code IllegalArgumentException} is thrown.
-     * 
+     *
      * @param clazz  the class to look for in the graph
      * @return       the node found
-     * 
+     *
      * @throws CyclicReferenceException  if the class is in a cyclic dependency
      * @throws IllegalArgumentException  the specified class is not in graph
      */
     DependencyNode get(Class<?> clazz);
-    
+
     /**
-     * Returns the {@link DependencyNode} representing the specified type in the 
+     * Returns the {@link DependencyNode} representing the specified type in the
      * graph if one exists, else creates it and returns it.
-     * 
+     *
      * @param clazz  the class to look for in the graph
      * @return       the node found or created
      */
@@ -65,24 +64,23 @@ public interface DependencyGraph {
      * @return       the node found or empty
      */
     Optional<DependencyNode> getIfPresent(Class<?> clazz);
-    
+
     /**
-     * Inject all dependency injected fields in the graph, throwing an 
+     * Inject all dependency injected fields in the graph, throwing an
      * {@link CyclicReferenceException} if any cyclic references was detected.
-     * 
+     *
      * @return  a reference to this graph
-     * 
+     *
      * @throws CyclicReferenceException  if cyclic reference was detected
      */
     DependencyGraph inject();
-    
+
     /**
      * Streams over all the nodes in the graph.
-     * 
+     *
      * @return  stream of nodes
      */
     Stream<DependencyNode> nodes();
-
 
     /**
      * Creates and returns a new DependencyGraph.
@@ -94,10 +92,6 @@ public interface DependencyGraph {
      * @throws CyclicReferenceException if there is a cyclic dependency
      */
     static DependencyGraph create(Stream<Class<?>> injectables, Function<Class<?>, InjectorProxy> proxyFunction) {
-        final DependencyGraph graph = new DependencyGraphImpl(proxyFunction);
-        injectables.forEachOrdered(graph::getOrCreate);
-        graph.inject();
-        return graph;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

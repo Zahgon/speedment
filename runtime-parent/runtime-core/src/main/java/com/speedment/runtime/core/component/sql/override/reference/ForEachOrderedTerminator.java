@@ -23,23 +23,16 @@ import com.speedment.runtime.core.internal.stream.builder.pipeline.ReferencePipe
 import java.util.function.Consumer;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 @FunctionalInterface
 public interface ForEachOrderedTerminator<ENTITY> extends ReferenceTerminator {
 
-    <T> void apply(
-        SqlStreamOptimizerInfo<ENTITY> info,
-        SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        ReferencePipeline<T> pipeline,
-        Consumer<? super T> action
-    );
+    <T> void apply(SqlStreamOptimizerInfo<ENTITY> info, SqlStreamTerminator<ENTITY> sqlStreamTerminator, ReferencePipeline<T> pipeline, Consumer<? super T> action);
 
     @SuppressWarnings("unchecked")
     static <ENTITY> ForEachOrderedTerminator<ENTITY> defaultTerminator() {
-        return (ForEachOrderedTerminator<ENTITY>) DEFAULT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

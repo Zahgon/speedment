@@ -26,54 +26,53 @@ import com.speedment.runtime.typemapper.TypeMapper;
 
 /**
  * A representation of an Entity field that is a primitive {@code char} type.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
 public interface HasCharValue<ENTITY, D> extends Field<ENTITY> {
-    
+
     @Override
     CharSetter<ENTITY> setter();
-    
+
     @Override
     GetChar<ENTITY, D> getter();
-    
+
     @Override
     TypeMapper<D, Character> typeMapper();
-    
+
     /**
      * Gets the value from the Entity field.
-     * 
+     *
      * @param entity the entity
      * @return       the value of the field
      */
     default char getAsChar(ENTITY entity) {
-        return getter().applyAsChar(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Sets the value in the given Entity.
-     * 
+     *
      * @param entity the entity
      * @param value  to set
      * @return       the entity itself
      */
     default ENTITY set(ENTITY entity, char value) {
-        setter().setAsChar(entity, value);
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Creates and returns a setter handler with a given value.
-     * 
+     *
      * @param value to set
      * @return      a set-operation with a given value
      */
     default SetToChar<ENTITY, D> setTo(char value) {
-        return new SetToCharImpl<>(this, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

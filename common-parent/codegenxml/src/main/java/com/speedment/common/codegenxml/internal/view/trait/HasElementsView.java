@@ -21,31 +21,20 @@ import com.speedment.common.codegen.util.Formatting;
 import com.speedment.common.codegenxml.ContentElement;
 import com.speedment.common.codegenxml.Element;
 import com.speedment.common.codegenxml.trait.HasElements;
-
 import java.util.List;
-
 import static com.speedment.common.codegen.util.CollectorUtil.joinIfNotEmpty;
 
 /**
- *
  * @author Per Minborg
  * @param <T>  the type of the main view
  */
 public interface HasElementsView<T extends HasElements<T>> {
 
     default boolean useIndent() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default String transformElements(Generator gen, T model) {
-        final List<Element> elements = model.elements();
-        if (elements.size() == 1 && (elements.get(0) instanceof ContentElement)) {
-            return gen.on(elements.get(0)).orElse("");
-        } else {
-            return gen.onEach(elements)
-                .map(s -> useIndent() ? Formatting.indent(s) : s)
-                .collect(joinIfNotEmpty(Formatting.nl(), Formatting.nl(), Formatting.nl()));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

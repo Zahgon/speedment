@@ -27,7 +27,6 @@ import com.speedment.tool.config.TableProperty;
 import com.speedment.tool.config.trait.HasExpandedProperty;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TreeCell;
-
 import java.util.stream.Stream;
 
 /**
@@ -36,36 +35,22 @@ import java.util.stream.Stream;
  * @author Emil Forslund
  * @since  3.0.17
  */
-public final class ToggleExpandedActionImpl
-    implements AbstractToolAction, ToggleExpandedAction {
+public final class ToggleExpandedActionImpl implements AbstractToolAction, ToggleExpandedAction {
 
-    static final String EXPAND_ALL   = "Expand All";
-    static final String  COLLAPSE_ALL = "Collapse All";
+    static final String EXPAND_ALL = "Expand All";
+
+    static final String COLLAPSE_ALL = "Collapse All";
 
     @Override
     public void installMenuItems(ProjectTreeComponent projectTree) {
-        projectTree.installContextMenu(DbmsProperty.class, this::installForDocumentType);
-        projectTree.installContextMenu(SchemaProperty.class, this::installForDocumentType);
-        projectTree.installContextMenu(TableProperty.class, this::installForDocumentType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private <DOC extends DocumentProperty> Stream<MenuItem>
-    installForDocumentType(TreeCell<DocumentProperty> treeCell, DOC node) {
-        final MenuItem expandAll   = new MenuItem(EXPAND_ALL, ProjectTreeIcon.BOOK_OPEN.view());
+    private <DOC extends DocumentProperty> Stream<MenuItem> installForDocumentType(TreeCell<DocumentProperty> treeCell, DOC node) {
+        final MenuItem expandAll = new MenuItem(EXPAND_ALL, ProjectTreeIcon.BOOK_OPEN.view());
         final MenuItem collapseAll = new MenuItem(COLLAPSE_ALL, ProjectTreeIcon.BOOK.view());
-
-        expandAll.setOnAction(ev ->
-            DocumentUtil.traverseOver(node)
-                .filter(HasExpandedProperty.class::isInstance)
-                .forEach(doc -> ((HasExpandedProperty) doc).expandedProperty().setValue(true))
-        );
-
-        collapseAll.setOnAction(ev ->
-            DocumentUtil.traverseOver(node)
-                .filter(HasExpandedProperty.class::isInstance)
-                .forEach(doc -> ((HasExpandedProperty) doc).expandedProperty().setValue(false))
-        );
-
+        expandAll.setOnAction(ev -> DocumentUtil.traverseOver(node).filter(HasExpandedProperty.class::isInstance).forEach(doc -> ((HasExpandedProperty) doc).expandedProperty().setValue(true)));
+        collapseAll.setOnAction(ev -> DocumentUtil.traverseOver(node).filter(HasExpandedProperty.class::isInstance).forEach(doc -> ((HasExpandedProperty) doc).expandedProperty().setValue(false)));
         return Stream.of(expandAll, collapseAll);
     }
 }

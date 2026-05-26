@@ -16,38 +16,34 @@
  */
 package com.speedment.runtime.typemapper.string;
 
-
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.TypeMapper;
-
 import java.lang.reflect.Type;
 import java.util.Locale;
 
 /**
-*
-* @author  Maria Sparenberg
-* @author  Patrick Hobusch
-*/
-
+ * @author  Maria Sparenberg
+ * @author  Patrick Hobusch
+ */
 public final class StringToLocaleMapper implements TypeMapper<String, Locale> {
-    
+
     @Override
     public String getLabel() {
-        return "String to Locale";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Type getJavaType(Column column) {
-        return Locale.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Locale toJavaType(Column column, Class<?> entityType, String value) {
-       return value == null ? null : new Locale(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toDatabaseType(Locale value) {
-       return value == null ? null : value.getLanguage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -40,6 +40,6 @@ public interface SqlConsumer<T> {
     void accept(T t) throws SQLException;
 
     static <T> SqlConsumer<T> wrap(Consumer<T> inner) {
-        return requireNonNull(inner)::accept;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

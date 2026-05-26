@@ -17,7 +17,6 @@
 package com.speedment.runtime.core.util;
 
 import com.speedment.runtime.core.db.SqlFunction;
-
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.net.URL;
@@ -32,203 +31,197 @@ import java.util.UUID;
  */
 public final class ResultSetUtil {
 
-    private ResultSetUtil() {}
+    private ResultSetUtil() {
+    }
 
     // Null safe RS getters, must have the same name as ResultSet getters
     public static Object getObject(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getObject(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Boolean getBoolean(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getBoolean(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Byte getByte(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getByte(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Short getShort(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getShort(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Integer getInt(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getInt(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Long getLong(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getLong(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Float getFloat(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getFloat(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Double getDouble(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getDouble(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getString(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getString(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Date getDate(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getDate(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Time getTime(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getTime(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Timestamp getTimestamp(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getTimestamp(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static BigDecimal getBigDecimal(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getBigDecimal(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Blob getBlob(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getBlob(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Clob getClob(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getClob(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Array getArray(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getArray(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Ref getRef(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getRef(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static URL getURL(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getURL(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static RowId getRowId(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getRowId(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static NClob getNClob(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getNClob(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static SQLXML getSQLXML(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getSQLXML(columnName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static UUID getUUID(final ResultSet resultSet, final String columnName) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getObject(columnName, UUID.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Null safe RS getters (int), must have the same name as ResultSet getters
     public static Object getObject(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getObject(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Boolean getBoolean(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getBoolean(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Byte getByte(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getByte(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Short getShort(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getShort(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Integer getInt(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getInt(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Long getLong(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getLong(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Float getFloat(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getFloat(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Double getDouble(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getDouble(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getString(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getString(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Date getDate(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getDate(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Time getTime(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getTime(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Timestamp getTimestamp(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getTimestamp(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static BigDecimal getBigDecimal(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getBigDecimal(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public static BigInteger getBigInteger(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> {
-            final BigDecimal bd = rs.getBigDecimal(ordinalPosition);
-            if (bd == null) {
-                return null;
-            }
-            return bd.toBigInteger();
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Blob getBlob(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getBlob(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Clob getClob(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getClob(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Array getArray(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getArray(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Ref getRef(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getRef(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static URL getURL(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getURL(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static RowId getRowId(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getRowId(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static NClob getNClob(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getNClob(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static SQLXML getSQLXML(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getSQLXML(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static UUID getUUID(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> (UUID) rs.getObject(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static byte[] getBytes(final ResultSet resultSet, final int ordinalPosition) throws SQLException {
-        return getNullableFrom(resultSet, rs -> rs.getBytes(ordinalPosition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <T> T getNullableFrom(ResultSet rs, SqlFunction<ResultSet, T> mapper) throws SQLException {
         final T result = mapper.apply(rs);
         return rs.wasNull() ? null : result;
     }
-
 }

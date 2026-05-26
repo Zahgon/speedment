@@ -19,7 +19,6 @@ package com.speedment.runtime.core.internal.component;
 import static com.speedment.runtime.core.util.Statistics.Event.NODE_ALIVE;
 import static com.speedment.runtime.core.util.Statistics.Event.NODE_STARTED;
 import static com.speedment.runtime.core.util.Statistics.Event.NODE_STOPPED;
-
 import com.speedment.common.injector.annotation.Inject;
 import com.speedment.common.logger.Logger;
 import com.speedment.common.logger.LoggerManager;
@@ -40,6 +39,7 @@ public final class StatisticsReporterComponentImpl implements StatisticsReporter
     private static final Logger LOGGER = LoggerManager.getLogger(StatisticsReporterComponentImpl.class);
 
     private final InfoComponent info;
+
     private final ProjectComponent projects;
 
     @Inject
@@ -50,20 +50,17 @@ public final class StatisticsReporterComponentImpl implements StatisticsReporter
 
     @Override
     public void reportStarted() {
-        debug("started");
-        Statistics.report(info, projects, NODE_STARTED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void reportStopped() {
-        debug("stopped");
-        Statistics.report(info, projects, NODE_STOPPED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void alive() {
-        debug("alive");
-        Statistics.report(info, projects, NODE_ALIVE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void debug(String action) {

@@ -18,29 +18,29 @@ package com.speedment.common.rest;
 
 /**
  * A query parameter that will become part of the command URL.
- * 
+ *
  * @author  Emil Forslund
  * @since   1.0.0
  */
 public final class Param extends AbstractOption {
-    
+
     /**
      * Returns a new {@code Param} option. This method is intended to be
      * imported statically.
-     * 
+     *
      * @param key    the key
      * @param value  the value
      * @return       the created header
      */
     public static Param param(String key, String value) {
-        return new Param(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getType() {
-        return Option.Type.PARAM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private Param(String key, String value) {
         super(key, value);
     }

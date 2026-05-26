@@ -31,13 +31,11 @@ import com.speedment.common.injector.internal.util.InjectorUtil;
 import com.speedment.common.logger.Level;
 import com.speedment.common.logger.Logger;
 import com.speedment.common.logger.LoggerManager;
-
 import java.lang.reflect.InvocationTargetException;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import static com.speedment.common.injector.internal.util.InjectorUtil.findIn;
 import static com.speedment.common.injector.internal.util.PrintUtil.HORIZONTAL_LINE;
 import static com.speedment.common.injector.internal.util.PrintUtil.limit;
@@ -61,7 +59,7 @@ public final class InjectorImpl implements Injector {
      * @return the injector builder
      */
     public static InjectorBuilder builder() {
-        return new InjectorBuilderImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,26 +70,24 @@ public final class InjectorImpl implements Injector {
      * @return the injector builder
      */
     public static InjectorBuilder builder(ClassLoader classLoader) {
-        return new InjectorBuilderImpl(classLoader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final Logger LOGGER_INSTANCE = LoggerManager.getLogger(InjectorImpl.class);
 
     private final Set<Injectable<?>> injectables;
+
     private final List<Object> instances;
+
     private final Properties properties;
+
     private final ClassLoader classLoader;
+
     private final DependencyGraph graph;
+
     private final InjectorBuilder builder;
 
-    InjectorImpl(
-        final Set<Injectable<?>> injectables,
-        final List<Object> instances,
-        final Properties properties,
-        final ClassLoader classLoader,
-        final DependencyGraph graph,
-        final InjectorBuilder builder
-    ) {
+    InjectorImpl(final Set<Injectable<?>> injectables, final List<Object> instances, final Properties properties, final ClassLoader classLoader, final DependencyGraph graph, final InjectorBuilder builder) {
         this.injectables = requireNonNull(injectables);
         this.instances = requireNonNull(instances);
         this.properties = requireNonNull(properties);
@@ -102,165 +98,87 @@ public final class InjectorImpl implements Injector {
 
     @Override
     public <T> Stream<T> stream(Class<T> type) {
-        return findAll(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T getOrThrow(Class<T> type) {
-        return find(type, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T getAfterOrThrow(Class<T> type, T before) {
-        return getAfter(type, before).orElseThrow(() ->
-            new IllegalArgumentException("A component after " + before + " of type " + type.getName() + " could not be found. Components of type " + type.getSimpleName() + ": " + stream(type).map(Object::getClass).map(Class::getSimpleName).collect(Collectors.joining(", ")))
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Optional<T> get(Class<T> type) {
-        return Optional.ofNullable(find(type, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public <T> Optional<T> getAfter(Class<T> type, T before) {
-        requireNonNull(type);
-        requireNonNull(before);
-
-        boolean found = false;
-        for (Iterator<T> i = stream(type).iterator(); i.hasNext(); ) {
-            final T t = i.next();
-            if (found) {
-                return Optional.of(t);
-            }
-            if (t == before) {
-                found = true;
-            }
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Class<?>> injectables() {
-        return injectables.stream().map(Injectable::get);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T inject(T instance) {
-        requireNonNull(instance);
-
-        injectFields(instance);
-        final InjectorProxy injectorProxy = builder.proxyFor(instance.getClass());
-        configureParams(instance, properties, injectorProxy);
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClassLoader classLoader() {
-        return classLoader;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() {
-        final AtomicBoolean hasAnythingChanged = new AtomicBoolean();
-
-        // Create ClassMapper
-        final ClassMapper classMapper = this::findRequired;
-
-        // Loop until all nodes have been started.
-        Set<DependencyNode> unfinished;
-        while (!(unfinished = graph.nodes()
-            .filter(n -> n.getCurrentState() != State.STOPPED)
-            .collect(toSet())).isEmpty()) {
-
-            hasAnythingChanged.set(false);
-
-            unfinished.forEach(n -> stop(hasAnythingChanged, classMapper, n));
-
-            if (!hasAnythingChanged.get()) {
-                throw new IllegalStateException(
-                    "Injector appears to be stuck in an infinite loop. The " +
-                        "following components have not been stopped: " +
-                        unfinished.stream()
-                            .map(DependencyNode::getRepresentedType)
-                            .map(Class::getSimpleName)
-                            .collect(toSet())
-                );
-            }
-        }
-
-        LOGGER_INSTANCE.debug(HORIZONTAL_LINE);
-        LOGGER_INSTANCE.debug(
-            "| %-79s |",
-            "All " + instances.size() + " components have been stopped!"
-        );
-        LOGGER_INSTANCE.debug(HORIZONTAL_LINE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void stop(AtomicBoolean hasAnythingChanged, ClassMapper classMapper, DependencyNode node) {
         // Check if all its dependencies have been satisfied.
         // when stopping.
         if (node.canBe(State.STOPPED)) {
-
             LOGGER_INSTANCE.debug(HORIZONTAL_LINE);
-
             // Retrieve the instance for that node
             final Object inst = find(node.getRepresentedType(), true);
-
             // Execute all the executions for the next step.
-            node.getExecutions().stream()
-                .filter(e -> e.getState() == State.STOPPED)
-                .map(exec -> {
-                    @SuppressWarnings("unchecked")
-                    final Execution<Object> casted = (Execution<Object>) exec;
-                    return casted;
-                })
-                .forEach(exec -> stopInstance(classMapper, inst, exec));
-
+            node.getExecutions().stream().filter(e -> e.getState() == State.STOPPED).map(exec -> {
+                @SuppressWarnings("unchecked")
+                final Execution<Object> casted = (Execution<Object>) exec;
+                return casted;
+            }).forEach(exec -> stopInstance(classMapper, inst, exec));
             // Update its state to the new state.
             node.setState(State.STOPPED);
             hasAnythingChanged.set(true);
-
-            LOGGER_INSTANCE.debug(
-                "| %-66s %12s |",
-                node.getRepresentedType().getSimpleName(),
-                State.STOPPED.name()
-            );
+            LOGGER_INSTANCE.debug("| %-66s %12s |", node.getRepresentedType().getSimpleName(), State.STOPPED.name());
         }
     }
 
     private void stopInstance(ClassMapper classMapper, Object inst, Execution<Object> exec) {
         // We might want to log exactly which steps we
         // have completed.
-        if (LOGGER_INSTANCE.getLevel()
-            .isEqualOrLowerThan(Level.DEBUG)) {
-
-            LOGGER_INSTANCE.debug(
-                "| -> %-76s |",
-                limit(exec.toString(), 76)
-            );
+        if (LOGGER_INSTANCE.getLevel().isEqualOrLowerThan(Level.DEBUG)) {
+            LOGGER_INSTANCE.debug("| -> %-76s |", limit(exec.toString(), 76));
         }
-
         try {
-            if (!exec.invoke(inst, classMapper) &&
-                LOGGER_INSTANCE.getLevel().isEqualOrLowerThan(Level.DEBUG)) {
-                LOGGER_INSTANCE.debug(
-                    "|      %-74s |",
-                    limit("(Ignored due to missing dependencies.)", 74)
-                );
+            if (!exec.invoke(inst, classMapper) && LOGGER_INSTANCE.getLevel().isEqualOrLowerThan(Level.DEBUG)) {
+                LOGGER_INSTANCE.debug("|      %-74s |", limit("(Ignored due to missing dependencies.)", 74));
             }
-        } catch (final IllegalAccessException
-            | IllegalArgumentException
-            | InvocationTargetException ex) {
-
+        } catch (final IllegalAccessException | IllegalArgumentException | InvocationTargetException ex) {
             throw new InjectorException(ex);
         }
     }
 
     @Override
     public InjectorBuilder newBuilder() {
-        return new InjectorBuilderImpl(builder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T> Stream<T> findAll(Class<T> type) {
@@ -277,38 +195,22 @@ public final class InjectorImpl implements Injector {
 
     private <T> void injectFields(T instance) {
         requireNonNull(instance);
-
-        traverseFields(instance.getClass())
-            .filter(f -> f.isAnnotationPresent(Inject.class)
-                || f.isAnnotationPresent(InjectOrNull.class))
-            .distinct()
-            .forEachOrdered(field -> {
-                final Object value;
-
-                if (Injector.class.isAssignableFrom(field.getType())) {
-                    value = this;
-                } else {
-                    value = find(
-                        field.getType(),
-                        field.isAnnotationPresent(Inject.class)
-                    );
-                }
-                // Todo: log a warning that this is deprecated
-                try {
-                    final InjectorProxy injectorProxy = builder.proxyFor(instance.getClass());
-                    injectorProxy.set(field, instance, value);
-                } catch (final IllegalAccessException ex) {
-                    final String err = String.format(
-                        "Could not access field '%s' in class '%s' of " +
-                            "type '%s'.",
-                        field.getName(),
-                        field.getDeclaringClass().getName(),
-                        field.getType()
-                    );
-
-                    LOGGER_INSTANCE.error(ex, err);
-                    throw new InjectorException(err, ex);
-                }
-            });
+        traverseFields(instance.getClass()).filter(f -> f.isAnnotationPresent(Inject.class) || f.isAnnotationPresent(InjectOrNull.class)).distinct().forEachOrdered(field -> {
+            final Object value;
+            if (Injector.class.isAssignableFrom(field.getType())) {
+                value = this;
+            } else {
+                value = find(field.getType(), field.isAnnotationPresent(Inject.class));
+            }
+            // Todo: log a warning that this is deprecated
+            try {
+                final InjectorProxy injectorProxy = builder.proxyFor(instance.getClass());
+                injectorProxy.set(field, instance, value);
+            } catch (final IllegalAccessException ex) {
+                final String err = String.format("Could not access field '%s' in class '%s' of " + "type '%s'.", field.getName(), field.getDeclaringClass().getName(), field.getType());
+                LOGGER_INSTANCE.error(ex, err);
+                throw new InjectorException(err, ex);
+            }
+        });
     }
 }

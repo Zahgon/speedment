@@ -23,30 +23,31 @@ import static java.util.Objects.requireNonNull;
 
 /**
  * Default implementation of the {@link GetDouble}-interface.
- * 
+ *
  * @param <ENTITY> the entity type
  * @param <D>      the database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.2
  */
 public final class GetDoubleImpl<ENTITY, D> implements GetDouble<ENTITY, D> {
-    
+
     private final HasDoubleValue<ENTITY, D> field;
+
     private final DoubleGetter<ENTITY> getter;
-    
+
     public GetDoubleImpl(HasDoubleValue<ENTITY, D> field, DoubleGetter<ENTITY> getter) {
-        this.field  = requireNonNull(field);
+        this.field = requireNonNull(field);
         this.getter = requireNonNull(getter);
     }
-    
+
     @Override
     public HasDoubleValue<ENTITY, D> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public double applyAsDouble(ENTITY instance) {
-        return getter.applyAsDouble(instance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

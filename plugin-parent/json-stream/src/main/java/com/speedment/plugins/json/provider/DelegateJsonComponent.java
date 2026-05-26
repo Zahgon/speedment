@@ -33,19 +33,18 @@ public final class DelegateJsonComponent implements JsonComponent {
 
     @Override
     public <ENTITY> JsonEncoder<ENTITY> noneOf(Manager<ENTITY> manager) {
-        return inner.noneOf(manager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> JsonEncoder<ENTITY> allOf(Manager<ENTITY> manager) {
-        return inner.allOf(manager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SafeVarargs
     @SuppressWarnings("varargs")
     @Override
     public final <ENTITY> JsonEncoder<ENTITY> of(Manager<ENTITY> manager, Field<ENTITY>... fields) {
-        return inner.of(manager, fields);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

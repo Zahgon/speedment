@@ -27,24 +27,19 @@ import com.speedment.runtime.field.expression.FieldToShort;
  * @author Emil Forslund
  * @since  3.1.0
  */
-public final class FieldToShortImpl<ENTITY, V>
-extends AbstractFieldMapper<ENTITY, V, Short, ToShort<ENTITY>, ToShortFunction<V>>
-implements FieldToShort<ENTITY, V> {
+public final class FieldToShortImpl<ENTITY, V> extends AbstractFieldMapper<ENTITY, V, Short, ToShort<ENTITY>, ToShortFunction<V>> implements FieldToShort<ENTITY, V> {
 
-    public FieldToShortImpl(ReferenceField<ENTITY, ?, V> field,
-                            ToShortFunction<V> mapper) {
+    public FieldToShortImpl(ReferenceField<ENTITY, ?, V> field, ToShortFunction<V> mapper) {
         super(field, mapper);
     }
 
     @Override
     public Short apply(ENTITY entity) {
-        final V value = field.get(entity);
-        if (value == null) return null;
-        else return mapper.applyAsShort(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short applyAsShort(ENTITY object) {
-        return mapper.applyAsShort(field.get(object));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

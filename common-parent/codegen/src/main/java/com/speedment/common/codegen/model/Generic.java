@@ -19,7 +19,6 @@ package com.speedment.common.codegen.model;
 import com.speedment.common.codegen.constant.DefaultType;
 import com.speedment.common.codegen.internal.model.GenericImpl;
 import com.speedment.common.codegen.model.trait.HasCopy;
-
 import java.lang.reflect.Type;
 import java.util.List;
 import java.util.Optional;
@@ -41,6 +40,7 @@ public interface Generic extends HasCopy<Generic> {
      * bound types also accept identical types.
      */
     enum BoundType {
+
         EXTENDS, SUPER
     }
 
@@ -88,8 +88,7 @@ public interface Generic extends HasCopy<Generic> {
      * @return a reference to this model
      */
     default Generic add(Type upperBound) {
-        getUpperBounds().add(upperBound);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,9 +145,9 @@ public interface Generic extends HasCopy<Generic> {
      * @return the new instance
      */
     static Generic of() {
-        return new GenericImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Creates a new instance implementing this interface by using the default
      * implementation.
@@ -157,9 +156,9 @@ public interface Generic extends HasCopy<Generic> {
      * @return the new instance
      */
     static Generic of(String lowerBound) {
-        return of().setLowerBound(lowerBound);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Creates a new instance implementing this interface by using the default
      * implementation.
@@ -168,6 +167,6 @@ public interface Generic extends HasCopy<Generic> {
      * @return the new instance
      */
     static Generic of(Type upperBound) {
-        return of().add(upperBound);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

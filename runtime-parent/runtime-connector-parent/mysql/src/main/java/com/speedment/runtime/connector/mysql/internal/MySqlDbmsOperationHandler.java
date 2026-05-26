@@ -27,7 +27,6 @@ import com.speedment.runtime.core.db.DbmsOperationalHandlerBuilder;
 import com.speedment.runtime.core.db.SqlFunction;
 import com.speedment.runtime.core.stream.parallel.ParallelStrategy;
 import com.speedment.runtime.field.Field;
-
 import java.sql.*;
 import java.util.Collection;
 import java.util.List;
@@ -35,7 +34,6 @@ import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Emil Forslund
  * @since 3.0.0
  */
@@ -43,87 +41,83 @@ public final class MySqlDbmsOperationHandler implements DbmsOperationHandler {
 
     private final DbmsOperationHandler inner;
 
-    public MySqlDbmsOperationHandler(
-        final ConnectionPoolComponent connectionPoolComponent,
-        final TransactionComponent transactionComponent
-    ) {
-        inner = DbmsOperationalHandlerBuilder.create(connectionPoolComponent, transactionComponent)
-            .withConfigureSelectPreparedStatement(ps -> ps.setFetchSize(Integer.MIN_VALUE)) // Enable streaming ResultSet
-            .build();
+    public MySqlDbmsOperationHandler(final ConnectionPoolComponent connectionPoolComponent, final TransactionComponent transactionComponent) {
+        inner = DbmsOperationalHandlerBuilder.create(connectionPoolComponent, transactionComponent).withConfigureSelectPreparedStatement(// Enable streaming ResultSet
+        ps -> ps.setFetchSize(Integer.MIN_VALUE)).build();
     }
 
     @ExecuteBefore(State.STOPPED)
     public void close() {
-        inner.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Stream<T> executeQuery(Dbms dbms, String sql, SqlFunction<ResultSet, T> rsMapper) {
-        return inner.executeQuery(dbms, sql, rsMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Stream<T> executeQuery(Dbms dbms, String sql, List<?> values, SqlFunction<ResultSet, T> rsMapper) {
-        return inner.executeQuery(dbms, sql, values, rsMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> AsynchronousQueryResult<T> executeQueryAsync(Dbms dbms, String sql, List<?> values, SqlFunction<ResultSet, T> rsMapper, ParallelStrategy parallelStrategy) {
-        return inner.executeQueryAsync(dbms, sql, values, rsMapper, parallelStrategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <ENTITY> void executeInsert(Dbms dbms, String sql, List<?> values, Collection<Field<ENTITY>> generatedKeyFields, Consumer<List<Long>> generatedKeyConsumer) throws SQLException {
-        inner.executeInsert(dbms, sql, values, generatedKeyFields, generatedKeyConsumer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void executeUpdate(Dbms dbms, String sql, List<?> values) throws SQLException {
-        inner.executeUpdate(dbms, sql, values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void executeDelete(Dbms dbms, String sql, List<?> values) throws SQLException {
-        inner.executeDelete(dbms, sql, values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Clob createClob(Dbms dbms) throws SQLException {
-        return inner.createClob(dbms);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Blob createBlob(Dbms dbms) throws SQLException {
-        return inner.createBlob(dbms);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NClob createNClob(Dbms dbms) throws SQLException {
-        return inner.createNClob(dbms);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SQLXML createSQLXML(Dbms dbms) throws SQLException {
-        return inner.createSQLXML(dbms);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Array createArray(Dbms dbms, String typeName, Object[] elements) throws SQLException {
-        return inner.createArray(dbms, typeName, elements);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Struct createStruct(Dbms dbms, String typeName, Object[] attributes) throws SQLException {
-        return inner.createStruct(dbms, typeName, attributes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configureSelect(PreparedStatement statement) throws SQLException {
-        inner.configureSelect(statement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configureSelect(ResultSet resultSet) throws SQLException {
-        inner.configureSelect(resultSet);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

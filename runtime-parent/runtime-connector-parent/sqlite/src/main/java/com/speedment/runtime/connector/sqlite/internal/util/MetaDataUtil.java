@@ -19,7 +19,6 @@ package com.speedment.runtime.connector.sqlite.internal.util;
 import com.speedment.runtime.config.parameter.OrderType;
 import com.speedment.runtime.core.db.metadata.ColumnMetaData;
 import com.speedment.runtime.core.exception.SpeedmentException;
-
 import java.sql.DatabaseMetaData;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -41,13 +40,7 @@ public final class MetaDataUtil {
      * @return  {@code true} if nullable, else {@code false}
      */
     public static boolean isNullable(ColumnMetaData metaData) {
-        switch (metaData.getNullable()) {
-            case DatabaseMetaData.columnNullable:
-            case DatabaseMetaData.columnNullableUnknown: return true;
-            case DatabaseMetaData.columnNoNulls: return false;
-            default: throw new SpeedmentException(
-                "Unknown nullable type " + metaData.getNullable());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,14 +51,7 @@ public final class MetaDataUtil {
      * @throws SQLException  if the result set could not be read
      */
     public static OrderType getOrderType(ResultSet rsIndex) throws SQLException {
-        final String ascOrDesc = rsIndex.getString("ASC_OR_DESC");
-        if ("A".equalsIgnoreCase(ascOrDesc)) {
-            return OrderType.ASC;
-        } else if ("D".equalsIgnoreCase(ascOrDesc)) {
-            return OrderType.DESC;
-        } else {
-            return OrderType.NONE;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,8 +62,7 @@ public final class MetaDataUtil {
      * @return  {@code true} if auto-incrementing, else {@code false}
      */
     public static boolean isAutoIncrement(ColumnMetaData metaData) {
-        return "YES".equalsIgnoreCase(metaData.getIsAutoincrement())
-            || "YES".equalsIgnoreCase(metaData.getIsGeneratedcolumn());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,18 +73,12 @@ public final class MetaDataUtil {
      * @return  {@code true} if a wrapper type, otherwise {@code false}
      */
     public static boolean isWrapper(Class<?> type) {
-        return type == Byte.class
-        ||  type == Short.class
-        ||  type == Integer.class
-        ||  type == Long.class
-        ||  type == Float.class
-        ||  type == Double.class
-        ||  type == Character.class
-        ||  type == Boolean.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Utility classes should not be instantiated.
      */
-    private MetaDataUtil() {}
+    private MetaDataUtil() {
+    }
 }

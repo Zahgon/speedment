@@ -24,32 +24,30 @@ import com.speedment.runtime.field.trait.HasShortValue;
 
 /**
  * A predicate that evaluates if a value is {@code <} a specified {@code short}.
- * 
+ *
  * @param <ENTITY> entity type
  * @param <D>      database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.0
  */
 @GeneratedCode(value = "Speedment")
-public final class ShortLessThanPredicate<ENTITY, D> 
-extends AbstractFieldPredicate<ENTITY, HasShortValue<ENTITY, D>> 
-implements Tuple1<Short> {
-    
+public final class ShortLessThanPredicate<ENTITY, D> extends AbstractFieldPredicate<ENTITY, HasShortValue<ENTITY, D>> implements Tuple1<Short> {
+
     private final short value;
-    
+
     public ShortLessThanPredicate(HasShortValue<ENTITY, D> field, short value) {
         super(PredicateType.LESS_THAN, field, entity -> field.getAsShort(entity) < value);
         this.value = value;
     }
-    
+
     @Override
     public Short get0() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public ShortGreaterOrEqualPredicate<ENTITY, D> negate() {
-        return new ShortGreaterOrEqualPredicate<>(getField(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

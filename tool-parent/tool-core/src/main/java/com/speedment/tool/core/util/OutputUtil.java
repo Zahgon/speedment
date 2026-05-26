@@ -16,38 +16,36 @@
  */
 package com.speedment.tool.core.util;
 
-
 import javafx.scene.control.Label;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class OutputUtil {
 
-    private OutputUtil() {}
+    private OutputUtil() {
+    }
 
     public static Label info(String message) {
-        return log(message, "info");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public static Label warning(String message) {
-        return log(message, "warning");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public static Label error(String message) {
-        return log(message, "error");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public static Label success(String message) {
-        return log(message, "success");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private static Label log(String message, String type) {
         final Label label = new Label(message);
         label.setWrapText(true);
         label.getStyleClass().addAll("msg", type);
         return label;
     }
-    
 }

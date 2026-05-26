@@ -18,14 +18,15 @@ package com.speedment.runtime.core.internal.manager;
 
 import com.speedment.runtime.core.manager.FieldSet;
 import com.speedment.runtime.field.Field;
-
 import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public final class FieldSetImpl<ENTITY> implements FieldSet<ENTITY> {
+
     public static final FieldSetImpl<?> ALL = new FieldSetImpl<>(unused -> true);
+
     public static final FieldSetImpl<?> NONE = new FieldSetImpl<>(unused -> false);
 
     private final Predicate<String> includedId;
@@ -36,7 +37,7 @@ public final class FieldSetImpl<ENTITY> implements FieldSet<ENTITY> {
 
     public FieldSetImpl(Stream<Field<ENTITY>> fieldStream) {
         Set<String> ids = fieldStream.map(f -> f.identifier().getColumnId()).collect(Collectors.toSet());
-        switch (ids.size()) {
+        switch(ids.size()) {
             case 0:
                 includedId = unused -> false;
                 break;
@@ -51,23 +52,21 @@ public final class FieldSetImpl<ENTITY> implements FieldSet<ENTITY> {
 
     @Override
     public boolean test(String id) {
-        return includedId.test(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldSetImpl<ENTITY> negate() {
-        return new FieldSetImpl<>(includedId.negate());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldSet<ENTITY> except(Field<ENTITY> field) {
-        String id = field.identifier().getColumnId();
-        return new FieldSetImpl<>(s -> !id.equals(s) && test(s));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldSet<ENTITY> and(Field<ENTITY> field) {
-        String id = field.identifier().getColumnId();
-        return new FieldSetImpl<>(s -> id.equals(s) || test(s));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

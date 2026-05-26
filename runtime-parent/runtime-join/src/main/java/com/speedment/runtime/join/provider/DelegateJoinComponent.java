@@ -22,7 +22,7 @@ import com.speedment.runtime.join.JoinStreamSupplierComponent;
 import com.speedment.runtime.join.builder.JoinBuilder1;
 import com.speedment.runtime.join.internal.component.join.JoinComponentImpl;
 
-public final class DelegateJoinComponent implements JoinComponent  {
+public final class DelegateJoinComponent implements JoinComponent {
 
     private final JoinComponent inner;
 
@@ -32,6 +32,6 @@ public final class DelegateJoinComponent implements JoinComponent  {
 
     @Override
     public <T0> JoinBuilder1<T0> from(TableIdentifier<T0> firstTableIdentifier) {
-        return inner.from(firstTableIdentifier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

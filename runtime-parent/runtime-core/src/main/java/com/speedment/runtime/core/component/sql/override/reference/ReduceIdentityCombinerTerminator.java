@@ -24,25 +24,16 @@ import java.util.function.BiFunction;
 import java.util.function.BinaryOperator;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 @FunctionalInterface
 public interface ReduceIdentityCombinerTerminator<ENTITY> extends ReferenceTerminator {
 
-    <T, U> U apply(
-        SqlStreamOptimizerInfo<ENTITY> info,
-        SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        ReferencePipeline<T> pipeline,
-        U identity,
-        BiFunction<U, ? super T, U> accumulator,
-        BinaryOperator<U> combiner
-    );
+    <T, U> U apply(SqlStreamOptimizerInfo<ENTITY> info, SqlStreamTerminator<ENTITY> sqlStreamTerminator, ReferencePipeline<T> pipeline, U identity, BiFunction<U, ? super T, U> accumulator, BinaryOperator<U> combiner);
 
     @SuppressWarnings("unchecked")
     static <ENTITY> ReduceIdentityCombinerTerminator<ENTITY> defaultTerminator() {
-        return (ReduceIdentityCombinerTerminator<ENTITY>) DEFAULT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

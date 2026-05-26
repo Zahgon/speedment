@@ -16,7 +16,6 @@
  */
 package com.speedment.runtime.config;
 
-
 import com.speedment.runtime.config.internal.SchemaImpl;
 import com.speedment.runtime.config.mutator.DocumentMutator;
 import com.speedment.runtime.config.mutator.SchemaMutator;
@@ -30,29 +29,17 @@ import com.speedment.runtime.config.trait.HasMutator;
 import com.speedment.runtime.config.trait.HasName;
 import com.speedment.runtime.config.trait.HasParent;
 import com.speedment.runtime.config.util.DocumentUtil;
-
 import java.util.Map;
 import java.util.stream.Stream;
 
 /**
  * A typed {@link Document} that represents a schema instance in the database. A
- * {@code Schema} is located inside a {@link Dbms} and can have multiple 
+ * {@code Schema} is located inside a {@link Dbms} and can have multiple
  * {@link Table Tables} as children.
- * 
+ *
  * @author  Emil Forslund
  */
-
-public interface Schema extends
-        Document,
-        HasParent<Dbms>,
-        HasDeepCopy,
-        HasEnabled,
-        HasId,        
-        HasName,
-        HasChildren,
-        HasAlias,
-        HasMainInterface,
-        HasMutator<SchemaMutator<? extends Schema>> {
+public interface Schema extends Document, HasParent<Dbms>, HasDeepCopy, HasEnabled, HasId, HasName, HasChildren, HasAlias, HasMainInterface, HasMutator<SchemaMutator<? extends Schema>> {
 
     /**
      * Returns {@code true} if this schema is the default one, else
@@ -61,29 +48,29 @@ public interface Schema extends
      * @return {@code true} if default, else {@code false}
      */
     default boolean isDefaultSchema() {
-        return getAsBoolean(SchemaUtil.DEFAULT_SCHEMA).orElse(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Creates a stream of tables located in this document.
-     * 
+     *
      * @return  tables
      */
     Stream<Table> tables();
 
     @Override
     default Class<Schema> mainInterface() {
-        return Schema.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default SchemaMutator<? extends Schema> mutator() {
-        return DocumentMutator.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Schema deepCopy() {
-        return DocumentUtil.deepCopy(this, SchemaImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,7 +84,6 @@ public interface Schema extends
      * @throws NullPointerException if the provided {@code data} is {@code null}
      */
     static Schema create(Dbms parent, Map<String, Object> data) {
-        return new SchemaImpl(parent, data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -24,25 +24,16 @@ import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
 /**
- *
  * @author Per Minborg
- * @param <ENTITY> the original stream entity source type 
+ * @param <ENTITY> the original stream entity source type
  */
 @FunctionalInterface
 public interface CollectSupplierAccumulatorCombinerTerminator<ENTITY> extends ReferenceTerminator {
 
-    <T, R> R apply(
-        SqlStreamOptimizerInfo<ENTITY> info,
-        SqlStreamTerminator<ENTITY> sqlStreamTerminator,
-        ReferencePipeline<T> pipeline,
-        Supplier<R> supplier,
-        BiConsumer<R, ? super T> accumulator,
-        BiConsumer<R, R> combiner
-    );
+    <T, R> R apply(SqlStreamOptimizerInfo<ENTITY> info, SqlStreamTerminator<ENTITY> sqlStreamTerminator, ReferencePipeline<T> pipeline, Supplier<R> supplier, BiConsumer<R, ? super T> accumulator, BiConsumer<R, R> combiner);
 
     @SuppressWarnings("unchecked")
     static <ENTITY> CollectSupplierAccumulatorCombinerTerminator<ENTITY> defaultTerminator() {
-        return (CollectSupplierAccumulatorCombinerTerminator<ENTITY>) DEFAULT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

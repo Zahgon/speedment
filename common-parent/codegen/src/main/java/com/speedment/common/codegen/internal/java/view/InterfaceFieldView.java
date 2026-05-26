@@ -20,41 +20,23 @@ import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.internal.java.view.trait.*;
 import com.speedment.common.codegen.model.InterfaceField;
-
 import java.util.Optional;
-
 import static com.speedment.common.codegen.internal.util.NullUtil.requireNonNulls;
 
 /**
  * Transforms from an {@link InterfaceField} to java code.
- * 
+ *
  * @author Emil Forslund
  */
-public final class InterfaceFieldView
-implements Transform<InterfaceField, String>,
-           HasNameView<InterfaceField>,
-           HasJavadocView<InterfaceField>,
-           HasModifiersView<InterfaceField>,
-           HasTypeView<InterfaceField>,
-           HasValueView<InterfaceField>,
-           HasAnnotationUsageView<InterfaceField> {
+public final class InterfaceFieldView implements Transform<InterfaceField, String>, HasNameView<InterfaceField>, HasJavadocView<InterfaceField>, HasModifiersView<InterfaceField>, HasTypeView<InterfaceField>, HasValueView<InterfaceField>, HasAnnotationUsageView<InterfaceField> {
 
-	@Override
-	public Optional<String> transform(Generator gen, InterfaceField model) {
-        requireNonNulls(gen, model);
-
-        // We intentionally avoid modifiers on fields.
-		return Optional.of(
-            renderJavadoc(gen, model) +
-            renderAnnotations(gen, model) +
-            renderType(gen, model) +
-            renderName(gen, model) +
-            renderValue(gen, model)
-		);
-	}
+    @Override
+    public Optional<String> transform(Generator gen, InterfaceField model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public String annotationSeparator() {
-        return " ";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

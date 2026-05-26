@@ -25,41 +25,35 @@ import com.speedment.runtime.config.mutator.trait.HasAliasMutator;
 import com.speedment.runtime.config.mutator.trait.HasEnabledMutator;
 import com.speedment.runtime.config.mutator.trait.HasIdMutator;
 import com.speedment.runtime.config.mutator.trait.HasNameMutator;
-
 import static com.speedment.runtime.config.util.DocumentUtil.newDocument;
 
 /**
- *
  * @author       Per Minborg
  * @param <DOC>  document type
  */
-public class TableMutator<DOC extends Table> extends DocumentMutatorImpl<DOC> implements 
-        HasEnabledMutator<DOC>, 
-        HasIdMutator<DOC>,    
-        HasNameMutator<DOC>, 
-        HasAliasMutator<DOC> {
+public class TableMutator<DOC extends Table> extends DocumentMutatorImpl<DOC> implements HasEnabledMutator<DOC>, HasIdMutator<DOC>, HasNameMutator<DOC>, HasAliasMutator<DOC> {
 
     public TableMutator(DOC table) {
         super(table);
     }
 
     public void setView(boolean isView) {
-        put(TableUtil.IS_VIEW, isView);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Column addNewColumn() {
-        return new ColumnImpl(document(), newDocument(document(), TableUtil.COLUMNS));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public Index addNewIndex() {
-        return new IndexImpl(document(), newDocument(document(), TableUtil.INDEXES));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public ForeignKey addNewForeignKey() {
-        return new ForeignKeyImpl(document(), newDocument(document(), TableUtil.FOREIGN_KEYS));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public PrimaryKeyColumn addNewPrimaryKeyColumn() {
-        return new PrimaryKeyColumnImpl(document(), newDocument(document(), TableUtil.PRIMARY_KEY_COLUMNS));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

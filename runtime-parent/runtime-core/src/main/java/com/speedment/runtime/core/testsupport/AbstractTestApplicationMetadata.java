@@ -22,27 +22,25 @@ import com.speedment.runtime.config.ProjectUtil;
 import com.speedment.runtime.config.trait.HasNameUtil;
 import com.speedment.runtime.config.util.DocumentTranscoder;
 import com.speedment.runtime.core.ApplicationMetadata;
-
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- *
  * @author  Emil Forslund
  * @since   3.0.0
  * @deprecated This class should be replaced
- * 
+ *
  * This is a temporary support class that has been replaced in runtime-application.
  * Once the module system is reworked, this class should go away.
- * 
  */
 @Deprecated
 public abstract class AbstractTestApplicationMetadata implements ApplicationMetadata {
 
-    protected AbstractTestApplicationMetadata() {}
-    
+    protected AbstractTestApplicationMetadata() {
+    }
+
     /**
      * Returns the meta data as a String that shall be used to build up the
      * complete Project meta data. If no metadata exists, returns an
@@ -51,22 +49,15 @@ public abstract class AbstractTestApplicationMetadata implements ApplicationMeta
      * @return the meta data or empty if none exists for this session
      */
     protected abstract Optional<String> getMetadata();
-    
+
     @Override
     public Project makeProject() {
-        return getMetadata()
-            .map(json -> DocumentTranscoder.load(json, this::fromJson)).orElseGet(() -> {
-            final Map<String, Object> data = new ConcurrentHashMap<>();
-            data.put(HasNameUtil.NAME, "Project");
-            data.put(ProjectUtil.APP_ID, UUID.randomUUID().toString());
-            return Project.create(data);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private Map<String, Object> fromJson(String json) {
         @SuppressWarnings("unchecked")
-        final Map<String, Object> parsed =
-            (Map<String, Object>) Json.fromJson(json);
+        final Map<String, Object> parsed = (Map<String, Object>) Json.fromJson(json);
         return parsed;
     }
 }

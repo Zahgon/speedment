@@ -22,30 +22,15 @@ import com.speedment.common.codegenxml.TagElement;
 import com.speedment.common.codegenxml.internal.view.trait.HasAttributesView;
 import com.speedment.common.codegenxml.internal.view.trait.HasElementsView;
 import com.speedment.common.codegenxml.internal.view.trait.HasNameView;
-
 import java.util.Optional;
 
 /**
- *
  * @author Per Minborg
  */
-public class TagElementView implements Transform<TagElement, String>,
-        HasNameView<TagElement>, 
-        HasElementsView<TagElement>, 
-        HasAttributesView<TagElement> {
+public class TagElementView implements Transform<TagElement, String>, HasNameView<TagElement>, HasElementsView<TagElement>, HasAttributesView<TagElement> {
 
     @Override
     public Optional<String> transform(Generator gen, TagElement model) {
-        return Optional.of("<" +
-            transformName(model) +
-            transformAttributes(gen, model) +
-            (model.elements().isEmpty() ? '/' : "") +
-            '>' +
-            transformElements(gen, model) +
-            (model.elements().isEmpty() ? "" : new StringBuilder()
-                .append("</")
-                .append(transformName(model))
-                .append('>'))
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

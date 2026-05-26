@@ -20,38 +20,28 @@ import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.trait.HasJavadoc;
 import com.speedment.common.codegen.model.trait.HasJavadocTags;
-
 import java.util.stream.Stream;
 
 /**
- * A trait with the functionality to render models with the trait 
+ * A trait with the functionality to render models with the trait
  * {@link HasJavadoc}.
- * 
+ *
  * @author     Emil Forslund
  * @param <M>  The model type
  * @see        Transform
  */
 public interface HasJavadocTagsView<M extends HasJavadocTags<M>> {
-    
+
     /**
      * Returns a stream of javadoc lines generated from the tags in the
      * specified model. If the stream is not empty it is prepended by an
      * empty line.
-     * 
+     *
      * @param gen    the generator
      * @param model  the model
      * @return       the generated code
      */
     default Stream<String> renderJavadocTags(Generator gen, M model) {
-        final Stream<String> stream = gen.onEach(model.getTags());
-        
-        if (model.getTags().isEmpty()) {
-            return stream;
-        } else {
-            return Stream.concat(
-                Stream.of(" "), // to get an empty line before the tags...
-                stream
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

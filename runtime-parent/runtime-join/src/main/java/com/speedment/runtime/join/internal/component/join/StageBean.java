@@ -35,15 +35,21 @@ import java.util.function.Predicate;
 final class StageBean<T> {
 
     private final TableIdentifier<T> identifier;
-    private final List<Predicate<? super T>> predicates;
-    private JoinType joinType;
-    private HasComparableOperators<T, ?> field;
-    private JoinOperator joinOperator;
-    private HasComparableOperators<?, ?> foreignField;
-    private int referencedStage;
-//    private HasComparableOperators<?, ?> foreignSecondField;
-//    private Inclusion foreignInclusion;
 
+    private final List<Predicate<? super T>> predicates;
+
+    private JoinType joinType;
+
+    private HasComparableOperators<T, ?> field;
+
+    private JoinOperator joinOperator;
+
+    private HasComparableOperators<?, ?> foreignField;
+
+    private int referencedStage;
+
+    //    private HasComparableOperators<?, ?> foreignSecondField;
+    //    private Inclusion foreignInclusion;
     StageBean(TableIdentifier<T> identifier) {
         this.identifier = requireNonNull(identifier);
         this.predicates = new ArrayList<>();
@@ -64,55 +70,54 @@ final class StageBean<T> {
     }
 
     JoinType getJoinType() {
-        return joinType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setJoinType(JoinType joinType) {
-        this.joinType = requireNonNull(joinType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     HasComparableOperators<? extends T, ?> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setField(HasComparableOperators<T, ?> field) {
-        this.field = requireNonNull(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     JoinOperator getJoinOperator() {
-        return joinOperator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setJoinOperator(JoinOperator joinOperator) {
-        this.joinOperator = requireNonNull(joinOperator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     HasComparableOperators<?, ?> getForeignField() {
-        return foreignField;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setForeignField(HasComparableOperators<?, ?> foreignFirstField) {
-        this.foreignField = requireNonNull(foreignFirstField);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     int getReferencedStage() {
-        return referencedStage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setReferencedStage(int referencedStage) {
-        this.referencedStage = referencedStage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-//    public HasComparableOperators<?, ?> getForeignSecondField() {
-//        return foreignSecondField;
-//    }
-//
-//    public void setForeignSecondField(HasComparableOperators<?, ?> foreignSecondField) {
-//        this.foreignSecondField = requireNonNull(foreignSecondField);
-//    }
-
-     TableIdentifier<T> getIdentifier() {
-        return identifier;
+    //    public HasComparableOperators<?, ?> getForeignSecondField() {
+    //        return foreignSecondField;
+    //    }
+    //
+    //    public void setForeignSecondField(HasComparableOperators<?, ?> foreignSecondField) {
+    //        this.foreignSecondField = requireNonNull(foreignSecondField);
+    //    }
+    TableIdentifier<T> getIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,30 +125,18 @@ final class StageBean<T> {
      *
      * @return a mutable list
      */
-     List<Predicate<? super T>> getPredicates() {
-        return predicates;
+    List<Predicate<? super T>> getPredicates() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-//    public Inclusion getForeignInclusion() {
-//        return foreignInclusion;
-//    }
-//
-//    public void setForeignInclusion(Inclusion foreignInclusion) {
-//        this.foreignInclusion = requireNonNull(foreignInclusion);
-//    }
-
+    //    public Inclusion getForeignInclusion() {
+    //        return foreignInclusion;
+    //    }
+    //
+    //    public void setForeignInclusion(Inclusion foreignInclusion) {
+    //        this.foreignInclusion = requireNonNull(foreignInclusion);
+    //    }
     Stage<T> asStage() {
-        return Stage.of(
-            identifier,
-            predicates,
-            joinType,
-            field,
-            joinOperator,
-            foreignField,
-            referencedStage
-//            foreignSecondField,
-//            foreignInclusion
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

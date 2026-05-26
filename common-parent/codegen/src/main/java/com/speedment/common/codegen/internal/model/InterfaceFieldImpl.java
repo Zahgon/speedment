@@ -18,135 +18,110 @@ package com.speedment.common.codegen.internal.model;
 
 import com.speedment.common.codegen.model.*;
 import com.speedment.common.codegen.model.modifier.Modifier;
-
 import java.lang.reflect.Type;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * The default implementation of the wrapper for the {@link Field} interface.
- * 
+ *
  * @author Emil Forslund
  */
 public final class InterfaceFieldImpl implements InterfaceField {
 
     private Interface parent;
-	private final Field f;
-	
+
+    private final Field f;
+
     /**
      * Wraps the specified field.
-     * 
+     *
      * @param wrapped  the inner field
      */
-	public InterfaceFieldImpl(Field wrapped) {
-		f = requireNonNull(wrapped);
-	}
+    public InterfaceFieldImpl(Field wrapped) {
+        f = requireNonNull(wrapped);
+    }
 
     @Override
     public InterfaceField setParent(Interface parent) {
-        this.parent = parent;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Interface> getParent() {
-        return Optional.ofNullable(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-	public String getName() {
-		return f.getName();
-	}
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-	public Type getType() {
-		return f.getType();
-	}
+    public Type getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-	public Set<Modifier> getModifiers() {
-		return f.getModifiers();
-	}
+    public Set<Modifier> getModifiers() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-	public Optional<Javadoc> getJavadoc() {
-		return f.getJavadoc();
-	}
+    public Optional<Javadoc> getJavadoc() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-	public Optional<Value<?>> getValue() {
-		return f.getValue();
-	}
+    public Optional<Value<?>> getValue() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-	public List<AnnotationUsage> getAnnotations() {
-		return f.getAnnotations();
-	}
+    public List<AnnotationUsage> getAnnotations() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public List<Import> getImports() {
-        return f.getImports();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InterfaceField setName(String name) {
-        f.setName(name);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InterfaceField set(Type type) {
-        f.set(type);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InterfaceField set(Javadoc doc) {
-        f.set(doc);
-        doc.setParent(this);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InterfaceField set(Value<?> val) {
-        f.set(val);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-	@Override
-	public InterfaceFieldImpl copy() {
-		return new InterfaceFieldImpl(f.copy());
-	}
+    @Override
+    public InterfaceFieldImpl copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 41 * hash + HashUtil.identityHashForParent(this);
-        hash = 41 * hash + Objects.hashCode(this.f);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final InterfaceFieldImpl other = (InterfaceFieldImpl) obj;
-        if (!Objects.equals(this.parent, other.parent)) {
-            return false;
-        }
-        return Objects.equals(this.f, other.f);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

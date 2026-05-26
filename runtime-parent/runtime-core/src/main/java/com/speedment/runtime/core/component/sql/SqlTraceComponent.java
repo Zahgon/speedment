@@ -14,7 +14,6 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-
 package com.speedment.runtime.core.component.sql;
 
 import com.speedment.common.injector.annotation.InjectKey;
@@ -40,6 +39,6 @@ public interface SqlTraceComponent {
      * @return comment style to use when attaching the comment.
      */
     default DatabaseCommentStyle getCommentStyle() {
-         return DatabaseCommentStyle.SQL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

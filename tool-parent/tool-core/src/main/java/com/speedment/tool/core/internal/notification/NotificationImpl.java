@@ -19,45 +19,46 @@ package com.speedment.tool.core.internal.notification;
 import com.speedment.tool.core.brand.Palette;
 import com.speedment.tool.core.notification.Notification;
 import com.speedment.tool.core.resource.Icon;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
 public final class NotificationImpl implements Notification {
 
     private final String message;
+
     private final Icon icon;
+
     private final Palette palette;
+
     private final Runnable onClose;
 
     public NotificationImpl(String message, Icon icon, Palette palette, Runnable onClose) {
         this.message = requireNonNull(message);
-        this.icon    = requireNonNull(icon);
+        this.icon = requireNonNull(icon);
         this.palette = requireNonNull(palette);
         this.onClose = requireNonNull(onClose);
     }
 
     @Override
     public String text() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Icon icon() {
-        return icon;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Palette palette() {
-        return palette;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Runnable onClose() {
-        return onClose;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

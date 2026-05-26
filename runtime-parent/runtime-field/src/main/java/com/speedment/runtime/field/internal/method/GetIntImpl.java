@@ -23,30 +23,31 @@ import static java.util.Objects.requireNonNull;
 
 /**
  * Default implementation of the {@link GetInt}-interface.
- * 
+ *
  * @param <ENTITY> the entity type
  * @param <D>      the database type
- * 
+ *
  * @author Emil Forslund
  * @since  3.0.2
  */
 public final class GetIntImpl<ENTITY, D> implements GetInt<ENTITY, D> {
-    
+
     private final HasIntValue<ENTITY, D> field;
+
     private final IntGetter<ENTITY> getter;
-    
+
     public GetIntImpl(HasIntValue<ENTITY, D> field, IntGetter<ENTITY> getter) {
-        this.field  = requireNonNull(field);
+        this.field = requireNonNull(field);
         this.getter = requireNonNull(getter);
     }
-    
+
     @Override
     public HasIntValue<ENTITY, D> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public int applyAsInt(ENTITY instance) {
-        return getter.applyAsInt(instance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

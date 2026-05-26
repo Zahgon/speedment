@@ -19,13 +19,11 @@ package com.speedment.runtime.join.stage;
 import com.speedment.runtime.config.identifier.TableIdentifier;
 import com.speedment.runtime.field.trait.HasComparableOperators;
 import com.speedment.runtime.join.internal.stage.StageImpl;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
 /**
- *
  * @author Per Minborg
  * @param <ENTITY> type of entities
  */
@@ -93,26 +91,25 @@ public interface Stage<ENTITY> {
      */
     int referencedStage();
 
-//    /**
-//     * Returns a Field that belongs to the table of this Stage, or
-//     * {@code empty()} if no Field is defined (i.e. for a CROSS JOIN or for all
-//     * OperatorTypes that are not BETWEEN or NOT_BETWEEN).
-//     *
-//     * @return a Field that belongs to the table of this Stage, or
-//     * {@code empty()} if no Field is defined
-//     */
-//    Optional<HasComparableOperators<?, ?>> foreignSecondField();
-//
-//    /**
-//     * Returns the Inclusion type for this Stage or {@code empty()} if no
-//     * Inclusion type is defined (i.e. for a CROSS JOIN or for all OperatorTypes
-//     * that are not BETWEEN or NOT_BETWEEN).
-//     *
-//     * @return the Inclusion type for this stage, or {@code empty()} if no
-//     * Inclusion type is defined
-//     */
-//    Optional<Inclusion> foreignInclusion();
-    
+    //    /**
+    //     * Returns a Field that belongs to the table of this Stage, or
+    //     * {@code empty()} if no Field is defined (i.e. for a CROSS JOIN or for all
+    //     * OperatorTypes that are not BETWEEN or NOT_BETWEEN).
+    //     *
+    //     * @return a Field that belongs to the table of this Stage, or
+    //     * {@code empty()} if no Field is defined
+    //     */
+    //    Optional<HasComparableOperators<?, ?>> foreignSecondField();
+    //
+    //    /**
+    //     * Returns the Inclusion type for this Stage or {@code empty()} if no
+    //     * Inclusion type is defined (i.e. for a CROSS JOIN or for all OperatorTypes
+    //     * that are not BETWEEN or NOT_BETWEEN).
+    //     *
+    //     * @return the Inclusion type for this stage, or {@code empty()} if no
+    //     * Inclusion type is defined
+    //     */
+    //    Optional<Inclusion> foreignInclusion();
     /**
      * Creates and returns a mew default implementation of a Stage.
      * @param <T> type
@@ -125,16 +122,7 @@ public interface Stage<ENTITY> {
      * @param referencedStage the previous stage that is referenced by this stage
      * @return a mew default implementation of a Stage
      */
-    static <T> Stage<T> of(
-        final TableIdentifier<T> identifier,
-        final List<Predicate<? super T>> predicates,
-        final JoinType joinType,
-        final HasComparableOperators<T, ?> field,
-        final JoinOperator joinOperator,
-        final HasComparableOperators<?, ?> foreignField,
-        final int referencedStage
-    ) {
-        return new StageImpl<>(identifier, predicates, joinType, field, joinOperator, foreignField, referencedStage);
+    static <T> Stage<T> of(final TableIdentifier<T> identifier, final List<Predicate<? super T>> predicates, final JoinType joinType, final HasComparableOperators<T, ?> field, final JoinOperator joinOperator, final HasComparableOperators<?, ?> foreignField, final int referencedStage) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -17,7 +17,6 @@
 package com.speedment.runtime.compute.internal.expression;
 
 import static java.util.Objects.requireNonNull;
-
 import com.speedment.runtime.compute.ToBigDecimalNullable;
 import com.speedment.runtime.compute.ToBooleanNullable;
 import com.speedment.runtime.compute.ToByteNullable;
@@ -43,7 +42,6 @@ import com.speedment.runtime.compute.expression.orelse.ToIntOrThrow;
 import com.speedment.runtime.compute.expression.orelse.ToLongOrThrow;
 import com.speedment.runtime.compute.expression.orelse.ToShortOrThrow;
 import com.speedment.runtime.compute.expression.orelse.ToStringOrThrow;
-
 import java.math.BigDecimal;
 import java.util.Objects;
 
@@ -65,9 +63,8 @@ public final class OrElseThrowUtil {
      * @param <T>         the input entity type
      * @return            the non-nullable expression
      */
-    public static <T> ToDoubleOrThrow<T>
-    doubleOrElseThrow(ToDoubleNullable<T> expression) {
-        return new ToDoubleOrElseThrowImpl<>(expression);
+    public static <T> ToDoubleOrThrow<T> doubleOrElseThrow(ToDoubleNullable<T> expression) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,16 +72,15 @@ public final class OrElseThrowUtil {
      *
      * @param <T>  the input entity type
      */
-    private static final class ToDoubleOrElseThrowImpl<T>
-    extends AbstractNonNullable<T, ToDoubleNullable<T>>
-    implements ToDoubleOrThrow<T> {
+    private static final class ToDoubleOrElseThrowImpl<T> extends AbstractNonNullable<T, ToDoubleNullable<T>> implements ToDoubleOrThrow<T> {
+
         private ToDoubleOrElseThrowImpl(ToDoubleNullable<T> inner) {
             super(inner);
         }
 
         @Override
         public double applyAsDouble(T object) {
-            return inner.applyAsDouble(object);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -97,9 +93,8 @@ public final class OrElseThrowUtil {
      * @param <T>         the input entity type
      * @return            the non-nullable expression
      */
-    public static <T> ToFloatOrThrow<T>
-    floatOrElseThrow(ToFloatNullable<T> expression) {
-        return new ToFloatOrElseThrowImpl<>(expression);
+    public static <T> ToFloatOrThrow<T> floatOrElseThrow(ToFloatNullable<T> expression) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,16 +102,15 @@ public final class OrElseThrowUtil {
      *
      * @param <T>  the input entity type
      */
-    private static final class ToFloatOrElseThrowImpl<T>
-        extends AbstractNonNullable<T, ToFloatNullable<T>>
-        implements ToFloatOrThrow<T> {
+    private static final class ToFloatOrElseThrowImpl<T> extends AbstractNonNullable<T, ToFloatNullable<T>> implements ToFloatOrThrow<T> {
+
         private ToFloatOrElseThrowImpl(ToFloatNullable<T> inner) {
             super(inner);
         }
 
         @Override
         public float applyAsFloat(T object) {
-            return inner.applyAsFloat(object);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -129,9 +123,8 @@ public final class OrElseThrowUtil {
      * @param <T>         the input entity type
      * @return            the non-nullable expression
      */
-    public static <T> ToLongOrThrow<T>
-    longOrElseThrow(ToLongNullable<T> expression) {
-        return new ToLongOrElseThrowImpl<>(expression);
+    public static <T> ToLongOrThrow<T> longOrElseThrow(ToLongNullable<T> expression) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,16 +132,15 @@ public final class OrElseThrowUtil {
      *
      * @param <T>  the input entity type
      */
-    private static final class ToLongOrElseThrowImpl<T>
-        extends AbstractNonNullable<T, ToLongNullable<T>>
-        implements ToLongOrThrow<T> {
+    private static final class ToLongOrElseThrowImpl<T> extends AbstractNonNullable<T, ToLongNullable<T>> implements ToLongOrThrow<T> {
+
         private ToLongOrElseThrowImpl(ToLongNullable<T> inner) {
             super(inner);
         }
 
         @Override
         public long applyAsLong(T object) {
-            return inner.applyAsLong(object);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -161,9 +153,8 @@ public final class OrElseThrowUtil {
      * @param <T>         the input entity type
      * @return            the non-nullable expression
      */
-    public static <T> ToIntOrThrow<T>
-    intOrElseThrow(ToIntNullable<T> expression) {
-        return new ToIntOrElseThrowImpl<>(expression);
+    public static <T> ToIntOrThrow<T> intOrElseThrow(ToIntNullable<T> expression) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,16 +162,15 @@ public final class OrElseThrowUtil {
      *
      * @param <T>  the input entity type
      */
-    private static final class ToIntOrElseThrowImpl<T>
-        extends AbstractNonNullable<T, ToIntNullable<T>>
-        implements ToIntOrThrow<T> {
+    private static final class ToIntOrElseThrowImpl<T> extends AbstractNonNullable<T, ToIntNullable<T>> implements ToIntOrThrow<T> {
+
         private ToIntOrElseThrowImpl(ToIntNullable<T> inner) {
             super(inner);
         }
 
         @Override
         public int applyAsInt(T object) {
-            return inner.applyAsInt(object);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -193,9 +183,8 @@ public final class OrElseThrowUtil {
      * @param <T>         the input entity type
      * @return            the non-nullable expression
      */
-    public static <T> ToShortOrThrow<T>
-    shortOrElseThrow(ToShortNullable<T> expression) {
-        return new ToShortOrElseThrowImpl<>(expression);
+    public static <T> ToShortOrThrow<T> shortOrElseThrow(ToShortNullable<T> expression) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,16 +192,15 @@ public final class OrElseThrowUtil {
      *
      * @param <T>  the input entity type
      */
-    private static final class ToShortOrElseThrowImpl<T>
-        extends AbstractNonNullable<T, ToShortNullable<T>>
-        implements ToShortOrThrow<T> {
+    private static final class ToShortOrElseThrowImpl<T> extends AbstractNonNullable<T, ToShortNullable<T>> implements ToShortOrThrow<T> {
+
         private ToShortOrElseThrowImpl(ToShortNullable<T> inner) {
             super(inner);
         }
 
         @Override
         public short applyAsShort(T object) {
-            return inner.applyAsShort(object);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -225,9 +213,8 @@ public final class OrElseThrowUtil {
      * @param <T>         the input entity type
      * @return            the non-nullable expression
      */
-    public static <T> ToByteOrThrow<T>
-    byteOrElseThrow(ToByteNullable<T> expression) {
-        return new ToByteOrElseThrowImpl<>(expression);
+    public static <T> ToByteOrThrow<T> byteOrElseThrow(ToByteNullable<T> expression) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,16 +222,15 @@ public final class OrElseThrowUtil {
      *
      * @param <T>  the input entity type
      */
-    private static final class ToByteOrElseThrowImpl<T>
-        extends AbstractNonNullable<T, ToByteNullable<T>>
-        implements ToByteOrThrow<T> {
+    private static final class ToByteOrElseThrowImpl<T> extends AbstractNonNullable<T, ToByteNullable<T>> implements ToByteOrThrow<T> {
+
         private ToByteOrElseThrowImpl(ToByteNullable<T> inner) {
             super(inner);
         }
 
         @Override
         public byte applyAsByte(T object) {
-            return inner.applyAsByte(object);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -257,9 +243,8 @@ public final class OrElseThrowUtil {
      * @param <T>         the input entity type
      * @return            the non-nullable expression
      */
-    public static <T> ToCharOrThrow<T>
-    charOrElseThrow(ToCharNullable<T> expression) {
-        return new ToCharOrElseThrowImpl<>(expression);
+    public static <T> ToCharOrThrow<T> charOrElseThrow(ToCharNullable<T> expression) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -267,16 +252,15 @@ public final class OrElseThrowUtil {
      *
      * @param <T>  the input entity type
      */
-    private static final class ToCharOrElseThrowImpl<T>
-        extends AbstractNonNullable<T, ToCharNullable<T>>
-        implements ToCharOrThrow<T> {
+    private static final class ToCharOrElseThrowImpl<T> extends AbstractNonNullable<T, ToCharNullable<T>> implements ToCharOrThrow<T> {
+
         private ToCharOrElseThrowImpl(ToCharNullable<T> inner) {
             super(inner);
         }
 
         @Override
         public char applyAsChar(T object) {
-            return inner.applyAsChar(object);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -289,9 +273,8 @@ public final class OrElseThrowUtil {
      * @param <T>         the input entity type
      * @return            the non-nullable expression
      */
-    public static <T> ToBooleanOrThrow<T>
-    booleanOrElseThrow(ToBooleanNullable<T> expression) {
-        return new ToBooleanOrElseThrowImpl<>(expression);
+    public static <T> ToBooleanOrThrow<T> booleanOrElseThrow(ToBooleanNullable<T> expression) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -299,16 +282,15 @@ public final class OrElseThrowUtil {
      *
      * @param <T>  the input entity type
      */
-    private static final class ToBooleanOrElseThrowImpl<T>
-        extends AbstractNonNullable<T, ToBooleanNullable<T>>
-        implements ToBooleanOrThrow<T> {
+    private static final class ToBooleanOrElseThrowImpl<T> extends AbstractNonNullable<T, ToBooleanNullable<T>> implements ToBooleanOrThrow<T> {
+
         private ToBooleanOrElseThrowImpl(ToBooleanNullable<T> inner) {
             super(inner);
         }
 
         @Override
         public boolean applyAsBoolean(T object) {
-            return inner.applyAsBoolean(object);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -321,9 +303,8 @@ public final class OrElseThrowUtil {
      * @param <T>         the input entity type
      * @return            the non-nullable expression
      */
-    public static <T> ToStringOrThrow<T>
-    stringOrElseThrow(ToStringNullable<T> expression) {
-        return new ToStringOrElseThrowImpl<>(expression);
+    public static <T> ToStringOrThrow<T> stringOrElseThrow(ToStringNullable<T> expression) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -331,16 +312,15 @@ public final class OrElseThrowUtil {
      *
      * @param <T>  the input entity type
      */
-    private static final class ToStringOrElseThrowImpl<T>
-        extends AbstractNonNullable<T, ToStringNullable<T>>
-        implements ToStringOrThrow<T> {
+    private static final class ToStringOrElseThrowImpl<T> extends AbstractNonNullable<T, ToStringNullable<T>> implements ToStringOrThrow<T> {
+
         private ToStringOrElseThrowImpl(ToStringNullable<T> inner) {
             super(inner);
         }
 
         @Override
         public String apply(T object) {
-            return requireNonNull(inner.apply(object));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -353,27 +333,25 @@ public final class OrElseThrowUtil {
      * @param <T>         the input entity type
      * @return            the non-nullable expression
      */
-    public static <T> ToBigDecimalOrThrow<T>
-    bigDecimalOrElseThrow(ToBigDecimalNullable<T> expression) {
-        return new ToBigDecimalOrElseThrowImpl<>(expression);
+    public static <T> ToBigDecimalOrThrow<T> bigDecimalOrElseThrow(ToBigDecimalNullable<T> expression) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Internal class used when calling 
+     * Internal class used when calling
      * {@code ToBigDecimalNullable.doubleOrElse(BigDecimal)}.
      *
      * @param <T>  the input entity type
      */
-    private static final class ToBigDecimalOrElseThrowImpl<T>
-        extends AbstractNonNullable<T, ToBigDecimalNullable<T>>
-        implements ToBigDecimalOrThrow<T> {
+    private static final class ToBigDecimalOrElseThrowImpl<T> extends AbstractNonNullable<T, ToBigDecimalNullable<T>> implements ToBigDecimalOrThrow<T> {
+
         private ToBigDecimalOrElseThrowImpl(ToBigDecimalNullable<T> inner) {
             super(inner);
         }
 
         @Override
         public BigDecimal apply(T object) {
-            return requireNonNull(inner.apply(object));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -387,9 +365,8 @@ public final class OrElseThrowUtil {
      * @param <E>         the enum type
      * @return            the non-nullable expression
      */
-    public static <T, E extends Enum<E>> ToEnumOrThrow<T, E>
-    enumOrElseThrow(ToEnumNullable<T, E> expression) {
-        return new ToEnumOrElseThrowImpl<>(expression);
+    public static <T, E extends Enum<E>> ToEnumOrThrow<T, E> enumOrElseThrow(ToEnumNullable<T, E> expression) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -398,9 +375,7 @@ public final class OrElseThrowUtil {
      * @param <T>  the input entity type
      * @param <E>  the enum type
      */
-    private static final class ToEnumOrElseThrowImpl<T, E extends Enum<E>>
-    extends AbstractNonNullable<T, ToEnumNullable<T, E>>
-    implements ToEnumOrThrow<T, E> {
+    private static final class ToEnumOrElseThrowImpl<T, E extends Enum<E>> extends AbstractNonNullable<T, ToEnumNullable<T, E>> implements ToEnumOrThrow<T, E> {
 
         private ToEnumOrElseThrowImpl(ToEnumNullable<T, E> inner) {
             super(inner);
@@ -408,7 +383,7 @@ public final class OrElseThrowUtil {
 
         @Override
         public E apply(T object) {
-            return requireNonNull(inner.apply(object));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -418,8 +393,8 @@ public final class OrElseThrowUtil {
      * @param <T>     the input type
      * @param <INNER> the wrapped nullable expression type
      */
-    abstract static class AbstractNonNullable<T, INNER extends Expression<T>>
-    implements OrElseThrowExpression<T, INNER> {
+    abstract static class AbstractNonNullable<T, INNER extends Expression<T>> implements OrElseThrowExpression<T, INNER> {
+
         final INNER inner;
 
         AbstractNonNullable(INNER inner) {
@@ -428,26 +403,23 @@ public final class OrElseThrowUtil {
 
         @Override
         public final INNER innerNullable() {
-            return inner;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public final boolean equals(Object o) {
-            if (this == o) return true;
-            if (!(o instanceof NonNullableExpression)) return false;
-            final NonNullableExpression<?, ?> that = (NonNullableExpression<?, ?>) o;
-            return Objects.equals(inner, that.innerNullable()) &&
-                Objects.equals(nullStrategy(), that.nullStrategy());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public final int hashCode() {
-            return Objects.hash(inner);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     /**
      * Utility classes should not be instantiated.
      */
-    private OrElseThrowUtil() {}
+    private OrElseThrowUtil() {
+    }
 }

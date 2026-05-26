@@ -16,7 +16,6 @@
  */
 package com.speedment.tool.config.mutator;
 
-
 import com.speedment.runtime.config.mutator.DbmsMutator;
 import com.speedment.tool.config.DbmsProperty;
 import com.speedment.tool.config.SchemaProperty;
@@ -24,43 +23,37 @@ import com.speedment.tool.config.mutator.trait.HasEnabledPropertyMutator;
 import com.speedment.tool.config.mutator.trait.HasNamePropertyMutator;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
+public final class DbmsPropertyMutator extends DbmsMutator<DbmsProperty> implements HasEnabledPropertyMutator<DbmsProperty>, HasNamePropertyMutator<DbmsProperty> {
 
-public final class DbmsPropertyMutator extends DbmsMutator<DbmsProperty> implements 
-        HasEnabledPropertyMutator<DbmsProperty>, 
-        HasNamePropertyMutator<DbmsProperty> {
-    
     DbmsPropertyMutator(DbmsProperty dbms) {
         super(dbms);
     }
-    
+
     @Override
     public void setTypeName(String typeName) {
-        document().typeNameProperty().setValue(typeName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void setIpAddress(String ipAddress) {
-        document().ipAddressProperty().setValue(ipAddress);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void setPort(Integer port) {
-        document().portProperty().setValue(port);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void setUsername(String username) {
-        document().usernameProperty().setValue(username);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public SchemaProperty addNewSchema() {
-        final SchemaProperty child = new SchemaProperty(document());
-        document().schemasProperty().add(child);
-        return child;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

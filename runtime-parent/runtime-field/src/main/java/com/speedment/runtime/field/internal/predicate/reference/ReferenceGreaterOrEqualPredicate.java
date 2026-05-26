@@ -19,21 +19,17 @@ package com.speedment.runtime.field.internal.predicate.reference;
 import com.speedment.common.tuple.Tuple1;
 import com.speedment.runtime.field.internal.predicate.AbstractFieldPredicate;
 import com.speedment.runtime.field.trait.HasReferenceValue;
-
 import static com.speedment.runtime.field.predicate.PredicateType.GREATER_OR_EQUAL;
 
 /**
- *
  * @param <ENTITY>  the entity type
  * @param <D>       the database type
  * @param <V>       the value type
- * 
+ *
  * @author  Per Minborg
  * @since   2.2.0
  */
-public final class ReferenceGreaterOrEqualPredicate<ENTITY, D, V extends Comparable<? super V>>
-extends AbstractFieldPredicate<ENTITY, HasReferenceValue<ENTITY, D, V>>
-implements Tuple1<V> {
+public final class ReferenceGreaterOrEqualPredicate<ENTITY, D, V extends Comparable<? super V>> extends AbstractFieldPredicate<ENTITY, HasReferenceValue<ENTITY, D, V>> implements Tuple1<V> {
 
     private final V value;
 
@@ -44,19 +40,19 @@ implements Tuple1<V> {
                 return true;
             } else if (fieldValue == null || value == null) {
                 return false;
-            } else return fieldValue.compareTo(value) >= 0;
+            } else
+                return fieldValue.compareTo(value) >= 0;
         });
-        
         this.value = value;
     }
 
     @Override
     public V get0() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReferenceLessThanPredicate<ENTITY, D, V> negate() {
-        return new ReferenceLessThanPredicate<>(getField(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -28,7 +28,6 @@ import com.speedment.runtime.core.component.PasswordComponent;
 import com.speedment.runtime.core.db.DbmsType;
 import com.speedment.runtime.core.exception.SpeedmentException;
 import com.speedment.runtime.core.util.DatabaseUtil;
-
 import java.io.Closeable;
 import java.sql.*;
 import java.util.ArrayList;
@@ -40,7 +39,6 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import static com.speedment.runtime.core.util.OptionalUtil.unwrap;
 import static java.util.Objects.requireNonNull;
 
@@ -69,14 +67,14 @@ import static java.util.Objects.requireNonNull;
  */
 public final class SingletonConnectionPoolComponent implements ConnectionPoolComponent {
 
-    private static final Logger LOGGER_CONNECTION = LoggerManager.getLogger(
-        ApplicationBuilder.LogType.CONNECTION.getLoggerName()
-    );
+    private static final Logger LOGGER_CONNECTION = LoggerManager.getLogger(ApplicationBuilder.LogType.CONNECTION.getLoggerName());
 
     private final Map<String, SerializedConnectionManager> connectionManagers;
 
     private final DbmsHandlerComponent dbmsHandlerComponent;
+
     private final PasswordComponent passwordComponent;
+
     /**
      * Configuration parameter that controls if a request for a new connection
      * should be queued until one becomes available or if it should cause an
@@ -84,11 +82,7 @@ public final class SingletonConnectionPoolComponent implements ConnectionPoolCom
      */
     private final boolean blocking;
 
-    public SingletonConnectionPoolComponent(
-        final DbmsHandlerComponent dbmsHandlerComponent,
-        final PasswordComponent passwordComponent,
-        @Config(name="connectionpool.blocking", value="false") final boolean blocking
-    ) {
+    public SingletonConnectionPoolComponent(final DbmsHandlerComponent dbmsHandlerComponent, final PasswordComponent passwordComponent, @Config(name = "connectionpool.blocking", value = "false") final boolean blocking) {
         this.dbmsHandlerComponent = requireNonNull(dbmsHandlerComponent);
         this.passwordComponent = requireNonNull(passwordComponent);
         this.blocking = blocking;
@@ -97,542 +91,461 @@ public final class SingletonConnectionPoolComponent implements ConnectionPoolCom
 
     @ExecuteBefore(State.STOPPED)
     public void closeOpenConnections() {
-        connectionManagers.values()
-            .forEach(SerializedConnectionManager::close);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String makeKey(String uri, String user, char[] password) {
         requireNonNull(uri);
         // user nullable
         // password nullable
-        return uri + user +
-            ((password == null) ? "null" : new String(password));
+        return uri + user + ((password == null) ? "null" : new String(password));
     }
 
     @Override
     public PoolableConnection getConnection(Dbms dbms) {
-        final String uri = DatabaseUtil.findConnectionUrl(dbmsHandlerComponent, dbms);
-        final DbmsType type = DatabaseUtil.dbmsTypeOf(dbmsHandlerComponent, dbms);
-
-        if (type.hasDatabaseUsers()) {
-            final String username = unwrap(dbms.getUsername());
-            final char[] password = unwrap(passwordComponent.get(dbms));
-            return getConnection(uri, username, password);
-        }
-
-        return getConnection(uri, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public PoolableConnection getConnection(String uri, String user, char[] password) {
-        final String key = makeKey(uri, user, password);
-        return connectionManagers.computeIfAbsent(key, k -> {
-            try {
-                final Connection conn2 = DriverManager.getConnection(
-                    uri, user, password == null ? null : new String(password));
-                return new SerializedConnectionManager(conn2, uri, user, password, blocking);
-            } catch (SQLException ex) {
-                throw new SpeedmentException(ex);
-            }
-        }).newConnection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Connection newConnection(String uri, String user, char[] password) {
-        return getConnection(uri, user, password);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Connection newConnection(Dbms dbms) {
-        return getConnection(dbms);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void returnConnection(PoolableConnection poolableConnection) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int poolSize() {
-        return (int) connectionManagers.values().stream()
-            .mapToInt(man -> man.counter.get())
-            .filter(c -> c == 0L)
-            .count();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int leaseSize() {
-        return connectionManagers.values().stream()
-            .mapToInt(man -> man.counter.get())
-            .sum();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxRetainSize() {
-        return Integer.MAX_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getMaxAge() {
-        return Long.MAX_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class SerializedConnectionManager implements Closeable {
 
         private final Semaphore lock;
+
         private final Connection connection;
+
         private final String uri;
+
         private final String user;
+
         private final char[] password;
+
         private final AtomicInteger counter;
+
         private final boolean blocking;
 
-        SerializedConnectionManager(Connection connection, String uri,
-                                    String user, char[] password,
-                                    boolean blocking) {
-            this.lock       = new Semaphore(1);
+        SerializedConnectionManager(Connection connection, String uri, String user, char[] password, boolean blocking) {
+            this.lock = new Semaphore(1);
             this.connection = requireNonNull(connection);
-            this.uri        = requireNonNull(uri);
-            this.user       = user;     // Nullable
-            this.password   = password; // Nullable
-            this.counter    = new AtomicInteger();
-            this.blocking   = blocking;
+            this.uri = requireNonNull(uri);
+            // Nullable
+            this.user = user;
+            // Nullable
+            this.password = password;
+            this.counter = new AtomicInteger();
+            this.blocking = blocking;
         }
 
         PoolableConnection newConnection() {
-            return new SerializedConnection(
-                lock, connection, counter, uri, user, password, blocking);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void close() {
-            try {
-                if (connection.isClosed()) {
-                    throw new SpeedmentException("Wrapped connection is already closed.");
-                }
-                connection.close();
-            } catch (final SQLException ex) {
-                throw new SpeedmentException(ex);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private static final class SerializedConnection implements PoolableConnection {
 
         private final long id;
+
         private final long created;
+
         private final Semaphore lock;
+
         private final Connection connection;
+
         private final AtomicInteger counter;
+
         private final String uri;
+
         private final String user;
+
         private final char[] password;
+
         private final boolean blocking;
+
         private boolean available;
+
         private boolean closed;
+
         private List<Runnable> onClose;
 
         SerializedConnection(Semaphore lock, Connection connection, AtomicInteger counter, String uri, String user, char[] password, boolean blocking) {
-            this.id         = ThreadLocalRandom.current().nextLong();
-            this.created    = System.currentTimeMillis();
-            this.lock       = requireNonNull(lock);
+            this.id = ThreadLocalRandom.current().nextLong();
+            this.created = System.currentTimeMillis();
+            this.lock = requireNonNull(lock);
             this.connection = requireNonNull(connection);
-            this.counter    = requireNonNull(counter);
-            this.uri        = requireNonNull(uri);
-            this.user       = user;     // Nullable
-            this.password   = password; // Nullable
-            this.blocking   = blocking;
-            this.available  = false;
-            this.closed     = false;
+            this.counter = requireNonNull(counter);
+            this.uri = requireNonNull(uri);
+            // Nullable
+            this.user = user;
+            // Nullable
+            this.password = password;
+            this.blocking = blocking;
+            this.available = false;
+            this.closed = false;
             this.onClose = new ArrayList<>();
         }
 
         @Override
         public long getId() {
-            return id;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public void rawClose() { /* Do nothing.*/ }
+        public void rawClose() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
         @Override
         public long getCreated() {
-            return created;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public long getExpires() {
-            return Long.MAX_VALUE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getUser() {
-            return user;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public char[] getPassword() {
-            return password;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getUri() {
-            return uri;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onClose() {
-            for (final Runnable action : onClose) {
-                action.run();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setOnClose(Runnable runnable) {
-            onClose.add(requireNonNull(runnable));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Statement createStatement() throws SQLException {
-            blockUntilAvailable();
-            return connection.createStatement();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public PreparedStatement prepareStatement(String sql) throws SQLException {
-            blockUntilAvailable();
-            return connection.prepareStatement(sql);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public CallableStatement prepareCall(String sql) throws SQLException {
-            blockUntilAvailable();
-            return connection.prepareCall(sql);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String nativeSQL(String sql) throws SQLException {
-            blockUntilAvailable();
-            return connection.nativeSQL(sql);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setAutoCommit(boolean autoCommit) throws SQLException {
-            if (!closed) { // Nothing to do.
-                blockUntilAvailable();
-                connection.setAutoCommit(autoCommit);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean getAutoCommit() throws SQLException {
-            blockUntilAvailable();
-            return connection.getAutoCommit();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void commit() throws SQLException {
-            if (!closed) { // Nothing to do.
-                blockUntilAvailable();
-                connection.commit();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void rollback() throws SQLException {
-            blockUntilAvailable();
-            connection.rollback();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void close() {
-            if (!closed) {
-                if (available) {
-                    LOGGER_CONNECTION.debug("Releasing connection");
-                    lock.release();
-                    available = false;
-                }
-
-                closed = true;
-                onClose();
-                counter.decrementAndGet();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isClosed() {
-            return closed;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public DatabaseMetaData getMetaData() throws SQLException {
-            blockUntilAvailable();
-            return connection.getMetaData();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setReadOnly(boolean readOnly) throws SQLException {
-            blockUntilAvailable();
-            connection.setReadOnly(readOnly);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isReadOnly() throws SQLException {
-            blockUntilAvailable();
-            return connection.isReadOnly();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setCatalog(String catalog) throws SQLException {
-            blockUntilAvailable();
-            connection.setCatalog(catalog);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getCatalog() throws SQLException {
-            blockUntilAvailable();
-            return connection.getCatalog();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setTransactionIsolation(int level) throws SQLException {
-            blockUntilAvailable();
-            connection.setTransactionIsolation(level);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int getTransactionIsolation() throws SQLException {
-            blockUntilAvailable();
-            return connection.getTransactionIsolation();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public SQLWarning getWarnings() throws SQLException {
-            blockUntilAvailable();
-            return connection.getWarnings();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void clearWarnings() throws SQLException {
-            blockUntilAvailable();
-            connection.clearWarnings();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Statement createStatement(int resultSetType, int resultSetConcurrency) throws SQLException {
-            blockUntilAvailable();
-            return connection.createStatement(resultSetType, resultSetConcurrency);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public PreparedStatement prepareStatement(String sql, int resultSetType, int resultSetConcurrency) throws SQLException {
-            blockUntilAvailable();
-            return connection.prepareStatement(sql, resultSetType, resultSetConcurrency);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public CallableStatement prepareCall(String sql, int resultSetType, int resultSetConcurrency) throws SQLException {
-            blockUntilAvailable();
-            return connection.prepareCall(sql, resultSetType, resultSetConcurrency);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Map<String, Class<?>> getTypeMap() throws SQLException {
-            blockUntilAvailable();
-            return connection.getTypeMap();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setTypeMap(Map<String, Class<?>> map) throws SQLException {
-            blockUntilAvailable();
-            connection.setTypeMap(map);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setHoldability(int holdability) throws SQLException {
-            blockUntilAvailable();
-            connection.setHoldability(holdability);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int getHoldability() throws SQLException {
-            blockUntilAvailable();
-            return connection.getHoldability();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Savepoint setSavepoint() throws SQLException {
-            blockUntilAvailable();
-            return connection.setSavepoint();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Savepoint setSavepoint(String name) throws SQLException {
-            blockUntilAvailable();
-            return connection.setSavepoint(name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void rollback(Savepoint savepoint) throws SQLException {
-            blockUntilAvailable();
-            connection.rollback(savepoint);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void releaseSavepoint(Savepoint savepoint) throws SQLException {
-            blockUntilAvailable();
-            connection.releaseSavepoint(savepoint);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Statement createStatement(int resultSetType, int resultSetConcurrency, int resultSetHoldability) throws SQLException {
-            blockUntilAvailable();
-            return connection.createStatement(resultSetType, resultSetConcurrency, resultSetHoldability);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public PreparedStatement prepareStatement(String sql, int resultSetType, int resultSetConcurrency, int resultSetHoldability) throws SQLException {
-            blockUntilAvailable();
-            return connection.prepareStatement(sql, resultSetType, resultSetConcurrency, resultSetHoldability);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public CallableStatement prepareCall(String sql, int resultSetType, int resultSetConcurrency, int resultSetHoldability) throws SQLException {
-            blockUntilAvailable();
-            return connection.prepareCall(sql, resultSetType, resultSetConcurrency, resultSetHoldability);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public PreparedStatement prepareStatement(String sql, int autoGeneratedKeys) throws SQLException {
-            blockUntilAvailable();
-            return connection.prepareStatement(sql, autoGeneratedKeys);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public PreparedStatement prepareStatement(String sql, int[] columnIndexes) throws SQLException {
-            blockUntilAvailable();
-            return connection.prepareStatement(sql, columnIndexes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public PreparedStatement prepareStatement(String sql, String[] columnNames) throws SQLException {
-            blockUntilAvailable();
-            return connection.prepareStatement(sql, columnNames);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Clob createClob() throws SQLException {
-            blockUntilAvailable();
-            return connection.createClob();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Blob createBlob() throws SQLException {
-            blockUntilAvailable();
-            return connection.createBlob();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public NClob createNClob() throws SQLException {
-            blockUntilAvailable();
-            return connection.createNClob();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public SQLXML createSQLXML() throws SQLException {
-            blockUntilAvailable();
-            return connection.createSQLXML();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isValid(int timeout) throws SQLException {
-            blockUntilAvailable();
-            return connection.isValid(timeout);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setClientInfo(String name, String value) throws SQLClientInfoException {
-            blockUntilAvailable();
-            connection.setClientInfo(name, value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setClientInfo(Properties properties) throws SQLClientInfoException {
-            blockUntilAvailable();
-            connection.setClientInfo(properties);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getClientInfo(String name) throws SQLException {
-            blockUntilAvailable();
-            return connection.getClientInfo(name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Properties getClientInfo() throws SQLException {
-            blockUntilAvailable();
-            return connection.getClientInfo();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Array createArrayOf(String typeName, Object[] elements) throws SQLException {
-            blockUntilAvailable();
-            return connection.createArrayOf(typeName, elements);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Struct createStruct(String typeName, Object[] attributes) throws SQLException {
-            blockUntilAvailable();
-            return connection.createStruct(typeName, attributes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setSchema(String schema) throws SQLException {
-            blockUntilAvailable();
-            connection.setSchema(schema);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getSchema() throws SQLException {
-            blockUntilAvailable();
-            return connection.getSchema();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void abort(Executor executor) throws SQLException {
-            blockUntilAvailable();
-            connection.abort(executor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setNetworkTimeout(Executor executor, int milliseconds) throws SQLException {
-            blockUntilAvailable();
-            connection.setNetworkTimeout(executor, milliseconds);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int getNetworkTimeout() throws SQLException {
-            blockUntilAvailable();
-            return connection.getNetworkTimeout();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public <T> T unwrap(Class<T> iface) throws SQLException {
-            blockUntilAvailable();
-            return connection.unwrap(iface);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isWrapperFor(Class<?> iface) throws SQLException {
-            blockUntilAvailable();
-            return connection.isWrapperFor(iface);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void blockUntilAvailable() {
             if (closed) {
                 throw new IllegalStateException("This connection has already been closed.");
             }
-
             if (!available) {
                 LOGGER_CONNECTION.debug("Aquiring connection");
                 try {
@@ -641,17 +554,12 @@ public final class SingletonConnectionPoolComponent implements ConnectionPoolCom
                             LOGGER_CONNECTION.warn("Waiting for connection to become available...");
                             lock.acquire();
                         } else {
-                            throw new SpeedmentException(
-                                "Error! No connection available. Try " +
-                                "wrapping the expression in a transaction or " +
-                                "enable the Speedment parameter " +
-                                "'connectionpool.blocking=true'.");
+                            throw new SpeedmentException("Error! No connection available. Try " + "wrapping the expression in a transaction or " + "enable the Speedment parameter " + "'connectionpool.blocking=true'.");
                         }
                     }
                 } catch (final InterruptedException ex) {
                     try {
-                        throw new SpeedmentException(
-                            "Interrupted while waiting for available connection.", ex);
+                        throw new SpeedmentException("Interrupted while waiting for available connection.", ex);
                     } finally {
                         Thread.currentThread().interrupt();
                     }

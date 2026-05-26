@@ -30,40 +30,32 @@ import com.speedment.runtime.join.JoinStreamSupplierComponent;
 import com.speedment.runtime.join.stage.JoinType;
 import com.speedment.runtime.join.stage.Stage;
 import com.speedment.runtime.join.trait.HasWhere;
-
 import java.util.*;
 import java.util.function.Predicate;
-
 import static java.lang.String.format;
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.*;
 
 /**
- *
  * @author Per Minborg
  */
 abstract class AbstractJoinBuilder<T, SELF> implements HasWhere<T, SELF> {
 
-    private static final Logger LOGGER_JOIN =
-        LoggerManager.getLogger(ApplicationBuilder.LogType.JOIN.getLoggerName());
+    private static final Logger LOGGER_JOIN = LoggerManager.getLogger(ApplicationBuilder.LogType.JOIN.getLoggerName());
 
     private final JoinStreamSupplierComponent streamSupplier;
+
     private final List<StageBean<?>> stageBeans;
+
     private final StageBean<T> stageBean;
 
-    AbstractJoinBuilder(
-        final JoinStreamSupplierComponent streamSupplier,
-        final TableIdentifier<T> initialTable
-    ) {
+    AbstractJoinBuilder(final JoinStreamSupplierComponent streamSupplier, final TableIdentifier<T> initialTable) {
         this.streamSupplier = requireNonNull(streamSupplier);
         this.stageBeans = new ArrayList<>();
         this.stageBean = AbstractJoinBuilder.this.addStageBeanOf(requireNonNull(initialTable));
     }
 
-    AbstractJoinBuilder(
-        final AbstractJoinBuilder<?, ?> previous,
-        final StageBean<T> stageBean
-    ) {
+    AbstractJoinBuilder(final AbstractJoinBuilder<?, ?> previous, final StageBean<T> stageBean) {
         requireNonNull(previous);
         this.streamSupplier = previous.streamSuppler();
         this.stageBeans = previous.stageBeans();
@@ -73,8 +65,7 @@ abstract class AbstractJoinBuilder<T, SELF> implements HasWhere<T, SELF> {
     @Override
     @SuppressWarnings("unchecked")
     public SELF where(Predicate<? super T> predicate) {
-        addPredicate(predicate);
-        return (SELF) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <U> StageBean<U> addStageBeanOf(TableIdentifier<U> table) {
@@ -82,11 +73,11 @@ abstract class AbstractJoinBuilder<T, SELF> implements HasWhere<T, SELF> {
     }
 
     <U> StageBean<U> addStageBeanOf(TableIdentifier<U> table, JoinType joinType) {
-        return addStageBeanHelper(new StageBean<>(table, joinType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     <U> StageBean<U> addStageBeanOf(JoinType joinType, HasComparableOperators<U, ?> field) {
-        return addStageBeanHelper(new StageBean<>(joinType, field));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <U> StageBean<U> addStageBeanHelper(final StageBean<U> stageBean) {
@@ -105,27 +96,19 @@ abstract class AbstractJoinBuilder<T, SELF> implements HasWhere<T, SELF> {
     }
 
     StageBean<T> stageBean() {
-        return stageBean;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addPredicate(Predicate<? super T> predicate) {
         requireNonNull(predicate);
         if (!(predicate instanceof FieldPredicate || predicate instanceof CombinedPredicate)) {
-            throw new IllegalArgumentException(
-                "The predicate " + predicate + " for join stage "
-                + stageBeans.size() + " does not implement "
-                + FieldPredicate.class.getName()
-                + " or "
-                + CombinedPredicate.class.getName()
-                + ". Only Speedment predicates can be used for join operations"
-                + " (and thus no anonymous lambdas)."
-            );
+            throw new IllegalArgumentException("The predicate " + predicate + " for join stage " + stageBeans.size() + " does not implement " + FieldPredicate.class.getName() + " or " + CombinedPredicate.class.getName() + ". Only Speedment predicates can be used for join operations" + " (and thus no anonymous lambdas).");
         }
         stageBean.getPredicates().add(predicate);
     }
 
     JoinStreamSupplierComponent streamSuppler() {
-        return streamSupplier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,11 +117,7 @@ abstract class AbstractJoinBuilder<T, SELF> implements HasWhere<T, SELF> {
      * @return a new unmodifiable list of immutable Stage object
      */
     List<Stage<?>> stages() {
-        resolveStages();
-        return stageBeans.stream()
-            .map(StageBean::asStage)
-            .collect(collectingAndThen(toList(), Collections::unmodifiableList));
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,42 +136,20 @@ abstract class AbstractJoinBuilder<T, SELF> implements HasWhere<T, SELF> {
         if (LOGGER_JOIN.getLevel().isEqualOrHigherThan(Level.DEBUG)) {
             final StringBuilder sb = new StringBuilder();
             sb.append("Resolving join with ").append(stageBeans.size()).append(" stages:");
-            sb.append(
-                format("%n%2s %-32s %-12s %2s %-32s %-16s %-12s %-16s",
-                    "#", "Table Identifier", "Join Type", "R#", "Referenced Table Identifier", "Field", "Operation", "Referenced Field")
-            );
+            sb.append(format("%n%2s %-32s %-12s %2s %-32s %-16s %-12s %-16s", "#", "Table Identifier", "Join Type", "R#", "Referenced Table Identifier", "Field", "Operation", "Referenced Field"));
             for (int i = 0; i < stageBeans.size(); i++) {
                 final StageBean<?> stageBean = stageBeans.get(i);
-                final Optional<StageBean<?>> referencedStageBean = Optional.of(stageBean.getReferencedStage())
-                    .filter(rs -> rs != -1)
-                    .map(stageBeans::get);
-                sb.append(
-                    format(
-                        "%n%2d %-32s %-12s %2d %-32s %-16s %-12s %-16s",
-                        i,
-                        stageBean.getIdentifier(),
-                        stageBean.getJoinType(),
-                        stageBean.getReferencedStage(),
-                        referencedStageBean.map(StageBean::getIdentifier).orElse(null),
-                        Optional.ofNullable(stageBean.getField()).map(Field::identifier).map(ColumnIdentifier::getColumnId).orElse("null"),
-                        stageBean.getJoinOperator(),
-                        Optional.ofNullable(stageBean.getForeignField()).map(Field::identifier).map(ColumnIdentifier::getColumnId).orElse("null")
-                    )
-                );
+                final Optional<StageBean<?>> referencedStageBean = Optional.of(stageBean.getReferencedStage()).filter(rs -> rs != -1).map(stageBeans::get);
+                sb.append(format("%n%2d %-32s %-12s %2d %-32s %-16s %-12s %-16s", i, stageBean.getIdentifier(), stageBean.getJoinType(), stageBean.getReferencedStage(), referencedStageBean.map(StageBean::getIdentifier).orElse(null), Optional.ofNullable(stageBean.getField()).map(Field::identifier).map(ColumnIdentifier::getColumnId).orElse("null"), stageBean.getJoinOperator(), Optional.ofNullable(stageBean.getForeignField()).map(Field::identifier).map(ColumnIdentifier::getColumnId).orElse("null")));
             }
             LOGGER_JOIN.debug(sb.toString());
         }
     }
 
-    private static int stageIndexOf(
-        final List<StageBean<?>> stages,
-        final HasComparableOperators<?, ?> foreignField,
-        final int index
-    ) {
+    private static int stageIndexOf(final List<StageBean<?>> stages, final HasComparableOperators<?, ?> foreignField, final int index) {
         // First check if there is exactly one that is matching
         final Set<Integer> matches = new LinkedHashSet<>();
         final String foreignTableIdentifierString = tableIdentifierString(foreignField);
-
         for (int i = 0; i < stages.size(); i++) {
             final StageBean<?> stage = stages.get(i);
             final String fieldTableIdentifierString = tableIdentifierString(stage);
@@ -201,21 +158,11 @@ abstract class AbstractJoinBuilder<T, SELF> implements HasWhere<T, SELF> {
             }
         }
         if (matches.size() > 1) {
-            throw new IllegalStateException(
-                "The identifier " + foreignTableIdentifierString + " for stage index " + index + " is ambiguous. "
-                    + "There are matching table identifiers for stage indexes " + matches
-                    + ". These table identifiers are available from previous join stages: "
-                    + stages.stream().map(AbstractJoinBuilder::tableIdentifierString).collect(joining(", "))
-            );
+            throw new IllegalStateException("The identifier " + foreignTableIdentifierString + " for stage index " + index + " is ambiguous. " + "There are matching table identifiers for stage indexes " + matches + ". These table identifiers are available from previous join stages: " + stages.stream().map(AbstractJoinBuilder::tableIdentifierString).collect(joining(", ")));
         } else if (matches.size() == 1) {
             return matches.iterator().next();
         }
-        throw new IllegalStateException(
-            "There is no table for table identifier \"" + tableIdentifierString(foreignField) + "\" for stage index " + index + " of [0, " + (stages.size() - 1) + "]"
-                + ". These table identifiers are available from previous join stages: "
-                + stages.stream().map(AbstractJoinBuilder::tableIdentifierString).collect(joining(", "))
-        );
-
+        throw new IllegalStateException("There is no table for table identifier \"" + tableIdentifierString(foreignField) + "\" for stage index " + index + " of [0, " + (stages.size() - 1) + "]" + ". These table identifiers are available from previous join stages: " + stages.stream().map(AbstractJoinBuilder::tableIdentifierString).collect(joining(", ")));
     }
 
     private static boolean hasAlias(HasComparableOperators<?, ?> field) {
@@ -231,19 +178,16 @@ abstract class AbstractJoinBuilder<T, SELF> implements HasWhere<T, SELF> {
     }
 
     private static <T> String tableIdentifierString(TableIdentifier<T> tableIdentifier) {
-        return tableIdentifier.getDbmsId() + "." +
-            tableIdentifier.getSchemaId() + "." +
-            tableIdentifier.getTableId(); // Take tableAlias into account
+        return tableIdentifier.getDbmsId() + "." + tableIdentifier.getSchemaId() + "." + // Take tableAlias into account
+        tableIdentifier.getTableId();
     }
 
     private static <T> String tableIdentifierString(HasComparableOperators<T, ?> foreignField) {
         if (hasAlias(foreignField)) {
-            return foreignField.tableAlias(); // The alias replaces both schema and table.
+            // The alias replaces both schema and table.
+            return foreignField.tableAlias();
         }
         final TableIdentifier<T> tableIdentifier = foreignField.identifier().asTableIdentifier();
-        return tableIdentifier.getDbmsId() + "." +
-            tableIdentifier.getSchemaId() + "." +
-            tableIdentifier.getTableId();
+        return tableIdentifier.getDbmsId() + "." + tableIdentifier.getSchemaId() + "." + tableIdentifier.getTableId();
     }
-
 }

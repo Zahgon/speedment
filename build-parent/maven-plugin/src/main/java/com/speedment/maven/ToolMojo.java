@@ -16,24 +16,19 @@
  */
 package com.speedment.maven;
 
-
 import com.speedment.maven.abstractmojo.AbstractToolMojo;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.ResolutionScope;
 
 /**
- *
  * @author Emil Forslund
  */
-@Mojo(name = "tool", 
-    defaultPhase = LifecyclePhase.GENERATE_SOURCES,
-    requiresDependencyResolution = ResolutionScope.COMPILE_PLUS_RUNTIME
-)
+@Mojo(name = "tool", defaultPhase = LifecyclePhase.GENERATE_SOURCES, requiresDependencyResolution = ResolutionScope.COMPILE_PLUS_RUNTIME)
 public class ToolMojo extends AbstractToolMojo {
-        
+
     @Override
     protected String launchMessage() {
-        return "Running speedment:tool";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

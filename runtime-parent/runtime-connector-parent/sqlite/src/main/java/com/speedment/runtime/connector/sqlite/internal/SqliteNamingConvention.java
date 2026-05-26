@@ -17,9 +17,7 @@
 package com.speedment.runtime.connector.sqlite.internal;
 
 import com.speedment.runtime.core.db.DatabaseNamingConvention;
-
 import java.util.Set;
-
 import static java.util.Collections.emptySet;
 
 /**
@@ -33,27 +31,27 @@ final class SqliteNamingConvention implements DatabaseNamingConvention {
 
     @Override
     public String fullNameOf(String schemaName, String tableName, String columnName) {
-        return tableName + "." + columnName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String fullNameOf(String schemaName, String tableName) {
-        return tableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String quoteField(String field) {
-        return '\'' + field + '\'';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String encloseField(String field) {
-        return '"' + field + '"';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<String> getSchemaExcludeSet() {
-        return EXCLUDE_SET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final Set<String> EXCLUDE_SET = emptySet();

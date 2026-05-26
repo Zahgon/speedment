@@ -18,29 +18,25 @@ package com.speedment.common.codegen.controller;
 
 import com.speedment.common.codegen.model.Field;
 import com.speedment.common.codegen.model.trait.HasMethods;
-
 import java.util.function.Consumer;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * This control makes sure all method parameters in the specified model is set
  * to final.
- * 
+ *
  * @author     Emil Forslund
  * @param <T>  The extending type
  */
 public final class FinalParameters<T extends HasMethods<T>> implements Consumer<T> {
-    
+
     /**
      * Sets all method parameters in the specified model to <code>final</code>.
-     * 
+     *
      * @param model  the model to operate on
      */
-	@Override
-	public void accept(T model) {
-		requireNonNull(model).getMethods().stream()
-			.flatMap(m -> m.getFields().stream())
-			.forEach(Field::final_);
-	}
+    @Override
+    public void accept(T model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

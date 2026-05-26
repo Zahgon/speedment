@@ -24,7 +24,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 /**
- *
  * @author Per Minborg
  */
 public class ColumnMetaDataImpl implements ColumnMetaData {
@@ -32,27 +31,49 @@ public class ColumnMetaDataImpl implements ColumnMetaData {
     private static final Logger LOGGER = LoggerManager.getLogger(ColumnMetaDataImpl.class);
 
     private final String tableCat;
+
     private final String tableSchem;
+
     private final String tableName;
+
     private final String columnName;
+
     private final IntHolder dataType;
+
     private final String typeName;
+
     private final IntHolder columnSize;
+
     private final Void bufferLength;
+
     private final IntHolder decimalDigits;
+
     private final IntHolder numPrecRadix;
+
     private final IntHolder nullable;
+
     private final String remarks;
+
     private final String columnDef;
+
     private final IntHolder sqlDataType;
+
     private final IntHolder sqlDatetimeSub;
+
     private final IntHolder charOctetLength;
+
     private final IntHolder ordinalPosition;
+
     private final String scopeCatalog;
+
     private final String scopeSchema;
+
     private final String scopeTable;
+
     private final IntHolder sourceDataType;
+
     private final String isAutoincrement;
+
     private final String isGeneratedcolumn;
 
     public ColumnMetaDataImpl(ResultSet rs) {
@@ -79,17 +100,19 @@ public class ColumnMetaDataImpl implements ColumnMetaData {
         scopeTable = readSilent(rs, () -> rs.getString(20));
         sourceDataType = new IntHolder(rs, () -> rs.getInt(21));
         isAutoincrement = readSilent(rs, () -> rs.getString(22));
-        isGeneratedcolumn = readSilent(rs, () -> rs.getString(23), false); // Somewhat non-standard
+        // Somewhat non-standard
+        isGeneratedcolumn = readSilent(rs, () -> rs.getString(23), false);
     }
 
     private static class IntHolder {
 
         private final int value;
+
         private final boolean isNull;
 
         IntHolder(ResultSet rs, SqlIntSupplier supplier) {
             int val = 0;
-            boolean isValueNull= true;
+            boolean isValueNull = true;
             try {
                 val = supplier.get();
                 isValueNull = rs.wasNull();
@@ -101,18 +124,17 @@ public class ColumnMetaDataImpl implements ColumnMetaData {
         }
 
         public int getValue() {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isNull() {
-            return isNull;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return isNull ? "null" : Integer.toString(value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @FunctionalInterface
@@ -146,167 +168,166 @@ public class ColumnMetaDataImpl implements ColumnMetaData {
 
     @Override
     public String getTableCat() {
-        return tableCat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTableSchem() {
-        return tableSchem;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTableName() {
-        return tableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getColumnName() {
-        return columnName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getDataType() {
-        return dataType.getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isDataTypeNull() {
-        return dataType.isNull();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTypeName() {
-        return typeName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getColumnSize() {
-        return columnSize.getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isColumnSizeNull() {
-        return columnSize.isNull();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-//    @Override
-//    public Void getBufferLength() {
-//        return bufferLength;
-//    }
+    //    @Override
+    //    public Void getBufferLength() {
+    //        return bufferLength;
+    //    }
     @Override
     public int getDecimalDigits() {
-        return decimalDigits.getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isDecimalDigitsNull() {
-        return decimalDigits.isNull();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumPrecRadix() {
-        return numPrecRadix.getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNumPrecRadixNull() {
-        return numPrecRadix.isNull();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNullable() {
-        return nullable.getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNullableNull() {
-        return nullable.isNull();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getRemarks() {
-        return remarks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getColumnDef() {
-        return columnDef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-//    @Override
-//    public int getSqlDataType() {
-//        return sqlDataType.getValue();
-//    }
-//
-//    @Override
-//    public boolean isSqlDataTypeNull() {
-//        return sqlDataType.isNull();
-//    }
-//
-//    @Override
-//    public int getSqlDatetimeSub() {
-//        return sqlDatetimeSub.getValue();
-//    }
-//
-//    @Override
-//    public boolean isSqlDatetimeSubNull() {
-//        return sqlDatetimeSub.isNull();
-//    }
+    //    @Override
+    //    public int getSqlDataType() {
+    //        return sqlDataType.getValue();
+    //    }
+    //
+    //    @Override
+    //    public boolean isSqlDataTypeNull() {
+    //        return sqlDataType.isNull();
+    //    }
+    //
+    //    @Override
+    //    public int getSqlDatetimeSub() {
+    //        return sqlDatetimeSub.getValue();
+    //    }
+    //
+    //    @Override
+    //    public boolean isSqlDatetimeSubNull() {
+    //        return sqlDatetimeSub.isNull();
+    //    }
     @Override
     public int getCharOctetLength() {
-        return charOctetLength.getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isCharOctetLengthNull() {
-        return charOctetLength.isNull();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getOrdinalPosition() {
-        return ordinalPosition.getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOrdinalPositionNull() {
-        return ordinalPosition.isNull();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getScopeCatalog() {
-        return scopeCatalog;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getScopeSchema() {
-        return scopeSchema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getScopeTable() {
-        return scopeTable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short getSourceDataType() {
-        return (short) sourceDataType.getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSourceDataTypeNull() {
-        return sourceDataType.isNull();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIsAutoincrement() {
-        return isAutoincrement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIsGeneratedcolumn() {
-        return isGeneratedcolumn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
     /*
     TABLE_CAT String => table catalog (may be null)
 TABLE_SCHEM String => table schema (may be null)

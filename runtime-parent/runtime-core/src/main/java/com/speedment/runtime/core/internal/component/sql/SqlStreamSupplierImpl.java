@@ -22,7 +22,6 @@ import static java.util.Objects.requireNonNull;
 import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toMap;
-
 import com.speedment.common.logger.Logger;
 import com.speedment.common.logger.LoggerManager;
 import com.speedment.runtime.config.Column;
@@ -54,7 +53,6 @@ import com.speedment.runtime.core.stream.parallel.ParallelStrategy;
 import com.speedment.runtime.core.util.DatabaseUtil;
 import com.speedment.runtime.field.Field;
 import com.speedment.runtime.field.trait.HasComparableOperators;
-
 import java.sql.ResultSet;
 import java.util.Collections;
 import java.util.HashMap;
@@ -74,156 +72,79 @@ import java.util.stream.Stream;
  */
 final class SqlStreamSupplierImpl<ENTITY> implements SqlStreamSupplier<ENTITY> {
 
-    private static final Logger LOGGER_SELECT = LoggerManager.getLogger(ApplicationBuilder.LogType.STREAM.getLoggerName()); // Hold an extra reference to this logger
+    // Hold an extra reference to this logger
+    private static final Logger LOGGER_SELECT = LoggerManager.getLogger(ApplicationBuilder.LogType.STREAM.getLoggerName());
 
     private final SqlFunction<ResultSet, ENTITY> entityMapper;
+
     private final Dbms dbms;
+
     private final DbmsType dbmsType;
+
     private final Map<ColumnIdentifier<ENTITY>, String> columnNameMap;
+
     private final Map<ColumnIdentifier<ENTITY>, Class<?>> columnDatabaseTypeMap;
+
     private final String sqlSelect;
+
     private final String sqlSelectCount;
+
     private final String sqlTableReference;
+
     private final SqlStreamOptimizerComponent sqlStreamOptimizerComponent;
+
     private final SqlStreamTerminatorComponent sqlStreamTerminatorComponent;
+
     private final SqlTraceComponent sqlTraceComponent;
+
     private final boolean allowIteratorAndSpliterator;
 
-    SqlStreamSupplierImpl(
-        final TableIdentifier<ENTITY> tableId,
-        final SqlFunction<ResultSet, ENTITY> entityMapper,
-        final ProjectComponent projectComponent,
-        final DbmsHandlerComponent dbmsHandlerComponent,
-        final ManagerComponent managerComponent,
-        final SqlStreamOptimizerComponent sqlStreamOptimizerComponent,
-        final SqlStreamTerminatorComponent sqlStreamTerminatorComponent,
-        final SqlTraceComponent sqlTraceComponent,
-        final boolean allowIteratorAndSpliterator
-    ) {
+    SqlStreamSupplierImpl(final TableIdentifier<ENTITY> tableId, final SqlFunction<ResultSet, ENTITY> entityMapper, final ProjectComponent projectComponent, final DbmsHandlerComponent dbmsHandlerComponent, final ManagerComponent managerComponent, final SqlStreamOptimizerComponent sqlStreamOptimizerComponent, final SqlStreamTerminatorComponent sqlStreamTerminatorComponent, final SqlTraceComponent sqlTraceComponent, final boolean allowIteratorAndSpliterator) {
         requireNonNull(tableId);
         requireNonNull(projectComponent);
         requireNonNull(dbmsHandlerComponent);
         requireNonNull(managerComponent);
-
         this.entityMapper = requireNonNull(entityMapper);
         this.sqlStreamOptimizerComponent = requireNonNull(sqlStreamOptimizerComponent);
         this.sqlStreamTerminatorComponent = requireNonNull(sqlStreamTerminatorComponent);
         this.sqlTraceComponent = sqlTraceComponent;
         this.allowIteratorAndSpliterator = allowIteratorAndSpliterator;
-
         final Project project = projectComponent.getProject();
         final Table table = DocumentDbUtil.referencedTable(project, tableId);
-
         this.dbms = DocumentDbUtil.referencedDbms(project, tableId);
         this.dbmsType = DatabaseUtil.dbmsTypeOf(dbmsHandlerComponent, dbms);
-
         @SuppressWarnings("unchecked")
-        final Manager<ENTITY> manager = (Manager<ENTITY>) managerComponent.stream()
-            .filter(m -> tableId.equals(m.getTableIdentifier()))
-            .findAny().orElseThrow(() -> new SpeedmentException(
-            "Could not find any manager for table '" + tableId + "'."
-        ));
-
+        final Manager<ENTITY> manager = (Manager<ENTITY>) managerComponent.stream().filter(m -> tableId.equals(m.getTableIdentifier())).findAny().orElseThrow(() -> new SpeedmentException("Could not find any manager for table '" + tableId + "'."));
         final DatabaseNamingConvention naming = dbmsType.getDatabaseNamingConvention();
-        final String sqlColumnList = table.columns()
-            .filter(Column::isEnabled)
-            .map(Column::getName)
-            .map(naming::encloseField)
-            .collect(joining(","));
-
+        final String sqlColumnList = table.columns().filter(Column::isEnabled).map(Column::getName).map(naming::encloseField).collect(joining(","));
         this.sqlTableReference = naming.fullNameOf(table);
         this.sqlSelect = "SELECT " + sqlColumnList + " FROM " + sqlTableReference;
         this.sqlSelectCount = "SELECT COUNT(*) FROM " + sqlTableReference;
-
-        this.columnNameMap = manager.fields()
-            .filter(f -> f.findColumn(project)
-                .map(HasParent<Table>::getParentOrThrow)
-                .map(t -> isSame(table, t))
-                .orElse(false)
-            )
-            .map(Field::identifier)
-            .collect(toMap(identity(), c -> naming.encloseField(c.getColumnId())));
-
+        this.columnNameMap = manager.fields().filter(f -> f.findColumn(project).map(HasParent<Table>::getParentOrThrow).map(t -> isSame(table, t)).orElse(false)).map(Field::identifier).collect(toMap(identity(), c -> naming.encloseField(c.getColumnId())));
         this.columnDatabaseTypeMap = new HashMap<>();
-
-        manager.fields()
-            .forEach(f -> {
-                final Optional<? extends Column> c = f.findColumn(project);
-                final Class<?> javaClass = c.orElseThrow(() ->
-                    new SpeedmentException(format("Field '%s' in manager '%s'" +
-                        " referred to a column that couldn't be found " +
-                        "in config model.",
-                        f.identifier().toString(),
-                        manager
-                    ))
-                ).findDatabaseType();
-                columnDatabaseTypeMap.put(f.identifier(), javaClass);
-            });
+        manager.fields().forEach(f -> {
+            final Optional<? extends Column> c = f.findColumn(project);
+            final Class<?> javaClass = c.orElseThrow(() -> new SpeedmentException(format("Field '%s' in manager '%s'" + " referred to a column that couldn't be found " + "in config model.", f.identifier().toString(), manager))).findDatabaseType();
+            columnDatabaseTypeMap.put(f.identifier(), javaClass);
+        });
     }
 
     @Override
     public Stream<ENTITY> stream(ParallelStrategy parallelStrategy) {
-        final AsynchronousQueryResult<ENTITY> asynchronousQueryResult
-            = dbmsType.getOperationHandler().executeQueryAsync(
-                dbms,
-                sqlSelect,
-                Collections.emptyList(),
-                entityMapper,
-                parallelStrategy
-            );
-
-        final SqlStreamOptimizerInfo<ENTITY> info = SqlStreamOptimizerInfo.of(
-            dbmsType,
-            sqlSelect,
-            sqlSelectCount,
-            this::executeAndGetLong,
-            this::sqlColumnNamer,
-            this::sqlDatabaseTypeFunction
-        );
-
-        final SqlTracer sqlTracer = SqlTracer.from(sqlTraceComponent);
-
-        final SqlStreamTerminator<ENTITY> terminator = new SqlStreamTerminator<>(
-            info,
-            asynchronousQueryResult,
-            sqlStreamOptimizerComponent,
-            sqlStreamTerminatorComponent,
-            sqlTracer,
-            allowIteratorAndSpliterator
-        );
-
-        final Supplier<BaseStream<?, ?>> initialSupplier
-            = asynchronousQueryResult::stream;
-
-        final Stream<ENTITY> result = new ReferenceStreamBuilder<>(
-            new PipelineImpl<>(initialSupplier),
-            terminator
-        );
-
-        // Make sure we are closing the ResultSet, Statement and Connection later
-        result.onClose(asynchronousQueryResult::close);
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <V extends Comparable<? super V>> Optional<ENTITY> findAny(HasComparableOperators<ENTITY, V> field, V value) {
-        return stream(ParallelStrategy.computeIntensityDefault())
-            .filter(field.equal(value))
-            .findAny();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSqlTableReference() {
-        return sqlTableReference;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long executeAndGetLong(String sql, List<Object> values) {
-        LOGGER_SELECT.debug("%s, values:%s", sql, values);
-        return dbmsType.getOperationHandler().executeQuery(dbms,
-            sql,
-            values,
-            rs -> rs.getLong(1)
-        ).findAny().orElseThrow(() -> new NoSuchElementException("No long value for " + sql + ", values " + values));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String sqlColumnNamer(Field<ENTITY> field) {

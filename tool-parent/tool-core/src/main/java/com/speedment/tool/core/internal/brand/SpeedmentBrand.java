@@ -17,13 +17,12 @@
 package com.speedment.tool.core.internal.brand;
 
 import com.speedment.tool.core.brand.Brand;
-
 import java.util.Optional;
 import java.util.stream.Stream;
 
 /**
  * A default implementation of the {@link Brand} interface.
- * 
+ *
  * @author  Emil Forslund
  * @since   2.3.0
  */
@@ -31,21 +30,21 @@ public final class SpeedmentBrand implements Brand {
 
     @Override
     public final String website() {
-        return "www.speedment.com";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Optional<String> logoSmall() {
-        return Optional.of("/images/logo.png");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Optional<String> logoLarge() {
-        return Optional.of("/images/speedment_open_source_small.png");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<String> stylesheets() {
-        return Stream.of("/css/speedment.css");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,18 +21,17 @@ import com.speedment.tool.config.DocumentProperty;
 import javafx.beans.property.StringProperty;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
 public interface HasIdProperty extends DocumentProperty {
 
     default StringProperty idProperty() {
-        return stringPropertyOf(HasIdUtil.ID, DocumentProperty.super::getId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default String getId() {
-        return idProperty().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

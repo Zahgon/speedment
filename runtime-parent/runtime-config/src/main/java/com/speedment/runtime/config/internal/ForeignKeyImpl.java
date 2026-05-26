@@ -20,12 +20,10 @@ import com.speedment.runtime.config.ForeignKey;
 import com.speedment.runtime.config.ForeignKeyColumn;
 import com.speedment.runtime.config.ForeignKeyUtil;
 import com.speedment.runtime.config.Table;
-
 import java.util.Map;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class ForeignKeyImpl extends AbstractChildDocument<Table> implements ForeignKey {
@@ -36,6 +34,6 @@ public final class ForeignKeyImpl extends AbstractChildDocument<Table> implement
 
     @Override
     public Stream<ForeignKeyColumn> foreignKeyColumns() {
-        return children(ForeignKeyUtil.FOREIGN_KEY_COLUMNS, ForeignKeyColumnImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

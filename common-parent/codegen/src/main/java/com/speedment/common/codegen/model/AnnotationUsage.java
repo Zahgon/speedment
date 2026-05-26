@@ -22,7 +22,6 @@ import com.speedment.common.codegen.model.trait.HasType;
 import com.speedment.common.codegen.model.trait.HasValue;
 import com.speedment.common.codegen.model.value.NumberValue;
 import com.speedment.common.codegen.model.value.TextValue;
-
 import java.lang.reflect.Type;
 import java.util.List;
 import java.util.Map;
@@ -35,8 +34,7 @@ import java.util.Map;
  * @author Emil Forslund
  * @since  2.0
  */
-public interface AnnotationUsage extends HasCopy<AnnotationUsage>,
-    HasType<AnnotationUsage>, HasValue<AnnotationUsage> {
+public interface AnnotationUsage extends HasCopy<AnnotationUsage>, HasType<AnnotationUsage>, HasValue<AnnotationUsage> {
 
     /**
      * Use the specified key-value pair when referencing the annotation. If you
@@ -64,7 +62,7 @@ public interface AnnotationUsage extends HasCopy<AnnotationUsage>,
      * @since 2.5
      */
     default AnnotationUsage put(String key, String textValue) {
-        return put(key, Value.ofText(textValue));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +80,7 @@ public interface AnnotationUsage extends HasCopy<AnnotationUsage>,
      * @since 2.5
      */
     default AnnotationUsage put(String key, Number numberValue) {
-        return put(key, Value.ofNumber(numberValue));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,6 +98,6 @@ public interface AnnotationUsage extends HasCopy<AnnotationUsage>,
      * @return     the new instance
      */
     static AnnotationUsage of(Type type) {
-        return new AnnotationUsageImpl(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

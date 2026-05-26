@@ -21,21 +21,22 @@ import com.speedment.tool.core.menubar.MenuBarComponent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.MenuBar;
-
 import java.net.URL;
 import java.util.ResourceBundle;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class MenubarController implements Initializable {
 
-    public @Inject MenuBarComponent menuBarComponent;
-    public @FXML MenuBar menuBar;
+    @Inject
+    public MenuBarComponent menuBarComponent;
+
+    @FXML
+    public MenuBar menuBar;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        menuBarComponent.populate(menuBar);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

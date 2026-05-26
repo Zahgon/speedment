@@ -16,20 +16,17 @@
  */
 package com.speedment.runtime.config.mutator.trait;
 
-
 import com.speedment.runtime.config.mutator.DocumentMutator;
 import com.speedment.runtime.config.trait.HasEnableUtil;
 import com.speedment.runtime.config.trait.HasEnabled;
 
 /**
- *
  * @author       Per Minborg
  * @param <DOC>  document type
  */
-
 public interface HasEnabledMutator<DOC extends HasEnabled> extends DocumentMutator<DOC> {
-    
+
     default void setEnabled(Boolean enabled) {
-        put(HasEnableUtil.ENABLED, enabled);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

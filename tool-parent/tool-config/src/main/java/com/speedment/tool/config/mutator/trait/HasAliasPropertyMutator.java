@@ -16,22 +16,19 @@
  */
 package com.speedment.tool.config.mutator.trait;
 
-
 import com.speedment.runtime.config.mutator.trait.HasAliasMutator;
 import com.speedment.tool.config.trait.HasAliasProperty;
 
 /**
- *
  * @param <DOC>  document type
- * 
+ *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-
 public interface HasAliasPropertyMutator<DOC extends HasAliasProperty> extends HasAliasMutator<DOC> {
-    
+
     @Override
     default void setAlias(String alias) {
-        document().aliasProperty().setValue(alias);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

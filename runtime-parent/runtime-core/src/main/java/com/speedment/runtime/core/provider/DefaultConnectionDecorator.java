@@ -17,7 +17,6 @@
 package com.speedment.runtime.core.provider;
 
 import com.speedment.runtime.core.component.connectionpool.ConnectionDecorator;
-
 import java.sql.Connection;
 import java.sql.SQLException;
 
@@ -29,12 +28,11 @@ public class DefaultConnectionDecorator implements ConnectionDecorator {
 
     @Override
     public void configure(Connection connection) throws SQLException {
-       // Do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void cleanup(Connection connection) throws SQLException {
-        // Do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

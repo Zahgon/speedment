@@ -20,31 +20,29 @@ import com.speedment.common.codegen.Meta;
 import com.speedment.common.codegen.model.File;
 import com.speedment.generator.core.event.trait.ProjectEvent;
 import com.speedment.runtime.config.Project;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author  Emil Forslund
  * @since   3.0.0
  */
-
 public final class FileGenerated implements ProjectEvent, Event {
-    
+
     private final Project project;
+
     private final Meta<File, String> meta;
 
     public FileGenerated(Project project, Meta<File, String> meta) {
         this.project = requireNonNull(project);
-        this.meta    = requireNonNull(meta);
+        this.meta = requireNonNull(meta);
     }
-    
+
     public Meta<File, String> meta() {
-        return meta;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Project project() {
-        return project;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

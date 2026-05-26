@@ -16,7 +16,6 @@
  */
 package com.speedment.tool.config.mutator;
 
-
 import com.speedment.runtime.config.mutator.ForeignKeyMutator;
 import com.speedment.tool.config.ForeignKeyColumnProperty;
 import com.speedment.tool.config.ForeignKeyProperty;
@@ -24,14 +23,10 @@ import com.speedment.tool.config.mutator.trait.HasEnabledPropertyMutator;
 import com.speedment.tool.config.mutator.trait.HasNamePropertyMutator;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-
-public final class ForeignKeyPropertyMutator extends ForeignKeyMutator<ForeignKeyProperty> implements 
-        HasEnabledPropertyMutator<ForeignKeyProperty>, 
-        HasNamePropertyMutator<ForeignKeyProperty> {
+public final class ForeignKeyPropertyMutator extends ForeignKeyMutator<ForeignKeyProperty> implements HasEnabledPropertyMutator<ForeignKeyProperty>, HasNamePropertyMutator<ForeignKeyProperty> {
 
     ForeignKeyPropertyMutator(ForeignKeyProperty foreignKey) {
         super(foreignKey);
@@ -39,8 +34,6 @@ public final class ForeignKeyPropertyMutator extends ForeignKeyMutator<ForeignKe
 
     @Override
     public ForeignKeyColumnProperty addNewForeignKeyColumn() {
-        final ForeignKeyColumnProperty child = new ForeignKeyColumnProperty(document());
-        document().foreignKeyColumnsProperty().add(child);
-        return child;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

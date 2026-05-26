@@ -18,26 +18,24 @@ package com.speedment.generator.core.event;
 
 import com.speedment.generator.core.event.trait.ProjectEvent;
 import com.speedment.runtime.config.Project;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * A special event that happens when a project has been fully loaded.
- * 
+ *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-
 public final class ProjectLoaded implements ProjectEvent {
 
     private final Project project;
-    
+
     public ProjectLoaded(Project project) {
         this.project = requireNonNull(project);
     }
-    
+
     @Override
     public Project project() {
-        return project;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

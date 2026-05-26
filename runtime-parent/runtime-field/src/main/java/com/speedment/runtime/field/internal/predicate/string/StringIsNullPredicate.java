@@ -21,15 +21,13 @@ import com.speedment.runtime.field.Field;
 import com.speedment.runtime.field.StringField;
 import com.speedment.runtime.field.predicate.FieldIsNotNullPredicate;
 import com.speedment.runtime.field.predicate.FieldIsNullPredicate;
-
 import static java.util.Objects.requireNonNull;
 
 /**
  * @author Emil Forslund
  * @since  3.1.2
  */
-public final class StringIsNullPredicate<ENTITY, D>
-implements FieldIsNullPredicate<ENTITY, String> {
+public final class StringIsNullPredicate<ENTITY, D> implements FieldIsNullPredicate<ENTITY, String> {
 
     private final StringField<ENTITY, D> field;
 
@@ -39,21 +37,21 @@ implements FieldIsNullPredicate<ENTITY, String> {
 
     @Override
     public boolean test(ENTITY value) {
-        return field.apply(value) == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FieldIsNotNullPredicate<ENTITY, String> negate() {
-        return new StringIsNotNullPredicate<>(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ToNullable<ENTITY, String, ?> expression() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Field<ENTITY> getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

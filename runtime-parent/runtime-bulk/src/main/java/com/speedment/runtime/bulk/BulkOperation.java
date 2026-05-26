@@ -25,7 +25,6 @@ import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 /**
- *
  * @author Per Minborg
  */
 public interface BulkOperation {
@@ -33,7 +32,7 @@ public interface BulkOperation {
     Stream<? extends Operation<?>> operations();
 
     static Builder builder() {
-        return new BulkOperationBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     interface Builder {
@@ -131,7 +130,7 @@ public interface BulkOperation {
              * several {@link #set(java.util.function.Consumer) set()}
              * operations will be equivalent to applying all those operations
              * on entities (e.g. a functional reduction)
-             * 
+             *
              * @param consumer to apply when updating entities
              * @return a builder where the given consumer has been applied
              */
@@ -150,7 +149,5 @@ public interface BulkOperation {
              */
             B values(Supplier<Stream<? extends ENTITY>> generatorSupplier);
         }
-
     }
-
 }

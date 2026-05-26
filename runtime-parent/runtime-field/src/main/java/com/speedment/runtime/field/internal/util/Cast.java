@@ -18,16 +18,15 @@ package com.speedment.runtime.field.internal.util;
 
 import java.util.NoSuchElementException;
 import java.util.Optional;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Per Minborg
  */
 public final class Cast {
 
-    private Cast() {}
+    private Cast() {
+    }
 
     /**
      * Casts and returns the provided object if it is assignable from the given
@@ -39,15 +38,7 @@ public final class Cast {
      * @return An Optional of the casted element or Optional.empty()
      */
     public static <T> Optional<T> cast(Object object, Class<T> clazz) {
-        requireNonNull(clazz);
-        if (object == null) {
-            return Optional.empty();
-        }
-        if (clazz.isAssignableFrom(object.getClass())) {
-            final T result = clazz.cast(object);
-            return Optional.of(result);
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,14 +52,6 @@ public final class Cast {
      * provided class
      */
     public static <T> T castOrFail(Object object, Class<T> clazz) {
-        requireNonNull(clazz);
-        if (object == null) {
-            throw new NoSuchElementException("null is not an instance of " + clazz.getName());
-        }
-        return Optional.of(object)
-            .filter(o -> clazz.isAssignableFrom(o.getClass()))
-            .map(clazz::cast)
-            .orElseThrow(NoSuchElementException::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

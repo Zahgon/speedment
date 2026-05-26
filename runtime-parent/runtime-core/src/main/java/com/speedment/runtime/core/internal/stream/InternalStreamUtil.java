@@ -24,27 +24,24 @@ package com.speedment.runtime.core.internal.stream;
 import com.speedment.runtime.core.db.SqlFunction;
 import com.speedment.runtime.core.exception.SpeedmentException;
 import com.speedment.runtime.core.stream.parallel.ParallelStrategy;
-
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class InternalStreamUtil {
 
-    private InternalStreamUtil() {}
+    private InternalStreamUtil() {
+    }
 
     public static <T> Stream<T> asStream(Iterator<T> iterator) {
-        requireNonNull(iterator);
-        return asStream(iterator, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <T> Stream<T> asStream(Iterator<T> iterator, boolean parallel) {
@@ -54,12 +51,9 @@ public final class InternalStreamUtil {
     }
 
     public static <T> Stream<T> asStream(ResultSet resultSet, SqlFunction<ResultSet, T> mapper, ParallelStrategy parallelStrategy) {
-        requireNonNull(resultSet);
-        requireNonNull(mapper);
-        final Iterator<T> iterator = new ResultSetIterator<>(resultSet, mapper);
-        return StreamSupport.stream(parallelStrategy.spliteratorUnknownSize(iterator, Spliterator.IMMUTABLE + Spliterator.NONNULL), false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Specialized read-only {@link Iterator} for consuming
      * {@link ResultSet ResultSets} by mapping them to an entity using an
@@ -75,16 +69,15 @@ public final class InternalStreamUtil {
          * The current state of the {@code ResultSetIterator}.
          */
         private enum State {
+
             /**
              * There is a row in the ResultSet that has not yet been consumed.
              */
             NEXT,
-
             /**
              * There are no more rows in the ResultSet.
              */
             NO_NEXT,
-
             /**
              * The current row has already been consumed and we don't know if
              * there are any more yet. Call {@link #hasNext()} to find out.
@@ -93,15 +86,14 @@ public final class InternalStreamUtil {
         }
 
         private final ResultSet resultSet;
+
         private final SqlFunction<ResultSet, T> mapper;
 
         private State state = State.NOT_DETERMINED;
 
-        ResultSetIterator(final ResultSet resultSet,
-                          final SqlFunction<ResultSet, T> mapper) {
-
+        ResultSetIterator(final ResultSet resultSet, final SqlFunction<ResultSet, T> mapper) {
             this.resultSet = requireNonNull(resultSet);
-            this.mapper    = requireNonNull(mapper);
+            this.mapper = requireNonNull(mapper);
         }
 
         /**
@@ -116,16 +108,7 @@ public final class InternalStreamUtil {
          */
         @Override
         public boolean hasNext() {
-            switch (state) {
-                case NEXT    : return true;
-                case NO_NEXT : return false;
-                case NOT_DETERMINED :
-                    return setState();
-
-                default : throw new IllegalStateException(
-                    "Unknown state '" + state + "'."
-                );
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private boolean setState() {
@@ -138,56 +121,18 @@ public final class InternalStreamUtil {
                 state = State.NO_NEXT;
                 return false;
             }
-
             state = State.NEXT;
             return true;
         }
 
         @Override
         public T next() {
-            if (state == State.NOT_DETERMINED && !hasNext()) {
-                throw new NoSuchElementException(NEXT_INVOKED_BUT_HAS_NEXT_WAS_FALSE);
-            }
-
-            if (state == State.NO_NEXT) {
-                throw new NoSuchElementException(NEXT_INVOKED_BUT_HAS_NEXT_WAS_FALSE);
-            }
-
-            state = State.NOT_DETERMINED;
-
-            try {
-                return mapper.apply(resultSet);
-            } catch (final SQLException ex) {
-                throw new SpeedmentException(ex);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void forEachRemaining(Consumer<? super T> action) {
-            if (state == State.NOT_DETERMINED && !hasNext()) {
-                return;
-            }
-
-            if (state == State.NO_NEXT) {
-                return;
-            }
-
-            try {
-                do {
-                    try {
-                        action.accept(mapper.apply(resultSet));
-                    } catch (final SQLException ex) {
-                        throw new SpeedmentException(ex);
-                    }
-                } while (resultSet.next());
-            } catch (final SQLException ex) {
-                // Do nothing.
-            } finally {
-                state = State.NO_NEXT;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
-
     }
-
 }

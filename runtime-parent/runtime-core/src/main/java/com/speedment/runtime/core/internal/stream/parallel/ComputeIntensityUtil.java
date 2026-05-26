@@ -19,32 +19,30 @@ package com.speedment.runtime.core.internal.stream.parallel;
 import java.util.stream.IntStream;
 
 /**
- *
  * @author pemi
  */
 public final class ComputeIntensityUtil {
 
     static IntStream repeatOnHalfAvailableProcessors(int item) {
-        return repeat(item, availableProcessors() / 2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static int toThePowerOfTwo(int x) {
-        return 1 << x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static int times256(int x) {
-        return x * 256;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static int availableProcessors() {
-        return Runtime.getRuntime().availableProcessors();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static IntStream repeat(int item, int times) {
-        return IntStream.generate(() -> item).limit(times);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ComputeIntensityUtil() {
     }
-
 }

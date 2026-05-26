@@ -18,33 +18,29 @@ package com.speedment.common.codegen.internal.java.view.trait;
 
 import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
-
 import java.util.stream.Collectors;
-
 import com.speedment.common.codegen.model.trait.HasInitializers;
 import com.speedment.common.codegen.util.Formatting;
 
 /**
- * A trait with the functionality to render models with the trait 
+ * A trait with the functionality to render models with the trait
  * {@link HasInitializers}.
- * 
+ *
  * @author     Emil Forslund
  * @param <M>  The model type
  * @see        Transform
  */
-public interface HasInitializersView<M extends HasInitializers<M>> extends 
-    Transform<M, String> {
-    
+public interface HasInitializersView<M extends HasInitializers<M>> extends Transform<M, String> {
+
     /**
-     * Render the initalizers-part of the model separated by two new-line 
+     * Render the initalizers-part of the model separated by two new-line
      * characters.
-     * 
+     *
      * @param gen    the generator
      * @param model  the model
      * @return       the generated code
      */
     default String renderInitalizers(Generator gen, M model) {
-        return gen.onEach(model.getInitializers())
-            .collect(Collectors.joining(Formatting.dnl()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

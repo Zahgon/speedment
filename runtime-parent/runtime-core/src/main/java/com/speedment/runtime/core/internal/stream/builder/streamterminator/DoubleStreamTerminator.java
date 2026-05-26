@@ -17,133 +17,91 @@
 package com.speedment.runtime.core.internal.stream.builder.streamterminator;
 
 import com.speedment.runtime.core.internal.stream.builder.pipeline.DoublePipeline;
-
 import java.util.DoubleSummaryStatistics;
 import java.util.OptionalDouble;
 import java.util.PrimitiveIterator;
 import java.util.Spliterator;
 import java.util.function.*;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author pemi
  */
 public interface DoubleStreamTerminator extends BaseStreamTerminator {
 
     default void forEach(DoublePipeline pipeline, DoubleConsumer action) {
-        requireNonNull(pipeline);
-        requireNonNull(action);
-        optimize(pipeline).getAsDoubleStream().forEach(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default void forEachOrdered(DoublePipeline pipeline, DoubleConsumer action) {
-        requireNonNull(pipeline);
-        requireNonNull(action);
-        optimize(pipeline).getAsDoubleStream().forEachOrdered(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default double[] toArray(DoublePipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsDoubleStream().toArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default double reduce(DoublePipeline pipeline, double identity, DoubleBinaryOperator op) {
-        requireNonNull(pipeline);
-        requireNonNull(identity);
-        requireNonNull(op);
-        return optimize(pipeline).getAsDoubleStream().reduce(identity, op);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalDouble reduce(DoublePipeline pipeline, DoubleBinaryOperator op) {
-        requireNonNull(pipeline);
-        requireNonNull(op);
-        return optimize(pipeline).getAsDoubleStream().reduce(op);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default <R> R collect(DoublePipeline pipeline, Supplier<R> supplier,
-        ObjDoubleConsumer<R> accumulator,
-        BiConsumer<R, R> combiner) {
-        requireNonNull(pipeline);
-        requireNonNull(supplier);
-        requireNonNull(accumulator);
-        requireNonNull(combiner);
-        return optimize(pipeline).getAsDoubleStream().collect(supplier, accumulator, combiner);
+    default <R> R collect(DoublePipeline pipeline, Supplier<R> supplier, ObjDoubleConsumer<R> accumulator, BiConsumer<R, R> combiner) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default double sum(DoublePipeline pipeline) {
-        requireNonNull(pipeline);
-
-        return optimize(pipeline).getAsDoubleStream().sum();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalDouble min(DoublePipeline pipeline) {
-        requireNonNull(pipeline);
-
-        return optimize(pipeline).getAsDoubleStream().min();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalDouble max(DoublePipeline pipeline) {
-        requireNonNull(pipeline);
-
-        return optimize(pipeline).getAsDoubleStream().max();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default long count(DoublePipeline pipeline) {
-        requireNonNull(pipeline);
-
-        return optimize(pipeline).getAsDoubleStream().count();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalDouble average(DoublePipeline pipeline) {
-        requireNonNull(pipeline);
-
-        return optimize(pipeline).getAsDoubleStream().average();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default DoubleSummaryStatistics summaryStatistics(DoublePipeline pipeline) {
-        requireNonNull(pipeline);
-
-        return optimize(pipeline).getAsDoubleStream().summaryStatistics();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean anyMatch(DoublePipeline pipeline, DoublePredicate predicate) {
-        requireNonNull(pipeline);
-        requireNonNull(predicate);
-        return optimize(pipeline).getAsDoubleStream().anyMatch(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean allMatch(DoublePipeline pipeline, DoublePredicate predicate) {
-        requireNonNull(pipeline);
-        requireNonNull(predicate);
-        return optimize(pipeline).getAsDoubleStream().allMatch(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean noneMatch(DoublePipeline pipeline, DoublePredicate predicate) {
-        requireNonNull(pipeline);
-        requireNonNull(predicate);
-        return optimize(pipeline).getAsDoubleStream().noneMatch(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalDouble findFirst(DoublePipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsDoubleStream().findFirst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default OptionalDouble findAny(DoublePipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsDoubleStream().findAny();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default PrimitiveIterator.OfDouble iterator(DoublePipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsDoubleStream().iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default Spliterator.OfDouble spliterator(DoublePipeline pipeline) {
-        requireNonNull(pipeline);
-        return optimize(pipeline).getAsDoubleStream().spliterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

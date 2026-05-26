@@ -24,11 +24,9 @@ import com.speedment.runtime.core.component.ProjectComponent;
 import com.speedment.tool.core.component.IssueComponent;
 import com.speedment.tool.core.rule.Issue;
 import com.speedment.tool.core.rule.Rule;
-
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Pattern;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -46,84 +44,56 @@ import static java.util.Objects.requireNonNull;
  * @author Simon Jonasson
  * @since  3.0.0
  */
-public class ProtectedNameRule implements Rule{
-    private static final String[] PROTECTED_NAMES = {
-        "AbstractEntity", "AbstractApplicationMetadata", "AbstractSqlManager",
-        "Boolean",
-        "Char", "Class", "ComparableField", "ComparableFieldImpl",
-        "Double",
-        "Field", "FieldIdentifier", "Float",
-        "Integer", "Identifier", "Injector", 
-        "Long",
-        "Optional", "Object", "OptionalUtil",
-        "ProjectComponent",
-        "ResultSet",
-        "String", "StringField", "StringFieldImpl", "SqlManager", "Stream", 
-        "StringBuilder", "SQLException", "SpeedmentException", "StringJoiner", 
-        "Table", "TypeMapper", "Tuple", "Tuples"           
-    };
-    
+public class ProtectedNameRule implements Rule {
+
+    private static final String[] PROTECTED_NAMES = { "AbstractEntity", "AbstractApplicationMetadata", "AbstractSqlManager", "Boolean", "Char", "Class", "ComparableField", "ComparableFieldImpl", "Double", "Field", "FieldIdentifier", "Float", "Integer", "Identifier", "Injector", "Long", "Optional", "Object", "OptionalUtil", "ProjectComponent", "ResultSet", "String", "StringField", "StringFieldImpl", "SqlManager", "Stream", "StringBuilder", "SQLException", "SpeedmentException", "StringJoiner", "Table", "TypeMapper", "Tuple", "Tuples" };
+
     private final Pattern pattern;
-    
+
     private final ProjectComponent projectComponent;
+
     private final IssueComponent issues;
-    
-    public ProtectedNameRule(
-        final ProjectComponent projectComponent,
-        final IssueComponent issues
-    ) {
+
+    public ProtectedNameRule(final ProjectComponent projectComponent, final IssueComponent issues) {
         this.projectComponent = requireNonNull(projectComponent);
         this.issues = requireNonNull(issues);
-        this.pattern = Pattern.compile(
-            String.join("|", PROTECTED_NAMES),
-            Pattern.CASE_INSENSITIVE
-        );
+        this.pattern = Pattern.compile(String.join("|", PROTECTED_NAMES), Pattern.CASE_INSENSITIVE);
     }
 
     @Override
     public CompletableFuture<Boolean> verify() {
-        return CompletableFuture.supplyAsync(this::checkRule);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private boolean checkRule() {
         final AtomicBoolean noIssues = new AtomicBoolean(true);
-        final Project project = projectComponent.getProject();  
-        
-        DocumentDbUtil.traverseOver(project)
-            .filter(DocumentDbUtil::isAllAncestorsEnabled)
-            .forEach(doc -> check(doc, noIssues));
-        
+        final Project project = projectComponent.getProject();
+        DocumentDbUtil.traverseOver(project).filter(DocumentDbUtil::isAllAncestorsEnabled).forEach(doc -> check(doc, noIssues));
         return noIssues.get();
     }
-    
+
     private void check(Document document, AtomicBoolean noIssues) {
         final HasAlias alias = HasAlias.of(document);
         final String docName = alias.getJavaName();
-        
         if (pattern.matcher(docName).matches()) {
-            noIssues.set(false);            
-            issues.post( new Issue() {
+            noIssues.set(false);
+            issues.post(new Issue() {
+
                 @Override
                 public String getTitle() {
-                    return "Protected Name: " + docName;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public String getDescription() {
-                    return "The Type name " + docName +" is used internally " + 
-                        "by Speedment. If this name is assigned to a " + 
-                        "generated entiry, it might cause conflicts in the " + 
-                        "generated code.\nYou may still proceed with code " + 
-                        "generation, but please be aware that the generated " + 
-                        "code might contain errors. To fix this issue, " + 
-                        "rename the entity in question.";
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public Issue.Level getLevel() {
-                    return Level.WARNING;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            } );
+            });
         }
     }
 }

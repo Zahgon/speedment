@@ -20,39 +20,38 @@ import com.speedment.common.codegen.Generator;
 import com.speedment.generator.core.event.trait.ProjectEvent;
 import com.speedment.generator.translator.TranslatorManager;
 import com.speedment.runtime.config.Project;
-
 import static java.util.Objects.requireNonNull;
 
 /**
- *
  * @author  Emil Forslund
  * @since   2.3.0
  */
-
 public final class AfterGenerate implements ProjectEvent, GeneratorEvent {
-    
+
     private final Project project;
+
     private final Generator generator;
+
     private final TranslatorManager translatorManager;
 
     public AfterGenerate(Project project, Generator generator, TranslatorManager translatorManager) {
-        this.project           = requireNonNull(project);
-        this.generator         = requireNonNull(generator);
+        this.project = requireNonNull(project);
+        this.generator = requireNonNull(generator);
         this.translatorManager = requireNonNull(translatorManager);
     }
-    
+
     @Override
     public Project project() {
-        return project;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Generator generator() {
-        return generator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public TranslatorManager translatorManager() {
-        return translatorManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -25,7 +25,6 @@ import com.speedment.runtime.config.Project;
 import com.speedment.runtime.core.ApplicationMetadata;
 import com.speedment.runtime.core.component.InfoComponent;
 import com.speedment.runtime.core.component.ProjectComponent;
-
 import static com.speedment.common.injector.State.INITIALIZED;
 import static com.speedment.common.injector.State.STARTED;
 import static java.lang.String.format;
@@ -40,38 +39,26 @@ import static java.util.Objects.requireNonNull;
 public final class ProjectComponentImpl implements ProjectComponent {
 
     private static final Logger LOGGER = LoggerManager.getLogger(ProjectComponentImpl.class);
+
     private Project project;
 
     @ExecuteBefore(INITIALIZED)
     public void loadProjectFromMetadata(@WithState(INITIALIZED) ApplicationMetadata metadata) {
-        project = requireNonNull(metadata.makeProject(),
-            "Metadata has not yet been loaded! This is probably due to an "
-                + "incorrect initialization order."
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @ExecuteBefore(STARTED)
     public void checkSpeedmentVersion(Injector injector) {
-        injector.get(InfoComponent.class).ifPresent(ic -> {
-            final String expected = ic.getEditionAndVersionString();
-            final String actual = project.getSpeedmentVersion().orElse(null);
-            if (!expected.equals(actual)) {
-                LOGGER.warn(format(
-                    "Code generated using '%s' and running with '%s'. Make sure "
-                    + "versions and editions match to avoid performance and "
-                    + "stability issues.", actual, expected));
-            }
-        }
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Project getProject() {
-        return project;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setProject(Project project) {
-        this.project = requireNonNull(project);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

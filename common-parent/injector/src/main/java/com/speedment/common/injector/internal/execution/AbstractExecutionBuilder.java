@@ -24,25 +24,26 @@ import static java.util.Objects.requireNonNull;
  * Abstract base implementation for an {@link ExecutionBuilder}.
  *
  * @param <T>  the component to execute on
- * 
+ *
  * @author Emil Forslund
  * @since  1.2.0
  */
 abstract class AbstractExecutionBuilder<T> implements ExecutionBuilder<T> {
 
     private final Class<T> component;
+
     private final State state;
 
     AbstractExecutionBuilder(Class<T> component, State state) {
         this.component = requireNonNull(component);
-        this.state     = requireNonNull(state);
+        this.state = requireNonNull(state);
     }
 
     protected final Class<T> getComponent() {
-        return component;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected final State getState() {
-        return state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

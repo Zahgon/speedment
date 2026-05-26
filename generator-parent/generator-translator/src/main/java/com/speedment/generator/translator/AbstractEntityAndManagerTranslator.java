@@ -22,66 +22,31 @@ import com.speedment.common.injector.Injector;
 import com.speedment.generator.translator.exception.SpeedmentTranslatorException;
 import com.speedment.runtime.config.Column;
 import com.speedment.runtime.config.Table;
-
 import java.lang.reflect.Type;
 import java.util.NoSuchElementException;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
 /**
- *
  * @author pemi
  * @param <T> type of model to translate into
  */
-public abstract class AbstractEntityAndManagerTranslator<T extends ClassOrInterface<T>>
-    extends AbstractJavaClassTranslator<Table, T> {
+public abstract class AbstractEntityAndManagerTranslator<T extends ClassOrInterface<T>> extends AbstractJavaClassTranslator<Table, T> {
 
-    protected AbstractEntityAndManagerTranslator(
-        final Injector injector,
-        final Table table,
-        final Function<String, T> modelConstructor
-    ) {
+    protected AbstractEntityAndManagerTranslator(final Injector injector, final Table table, final Function<String, T> modelConstructor) {
         super(injector, table, modelConstructor);
     }
 
     protected Type typeOfPK() {
-        final long pks = primaryKeyColumns().count();
-
-        if (pks == 0) {
-            return DefaultType.list(DefaultType.WILDCARD);
-        }
-
-        final Column firstColumn = columnsFromPks()
-                .findFirst().orElseThrow(() -> new SpeedmentTranslatorException(
-                    "Table '" + table().get().getId() + 
-                    "' did not contain any primary key columns."
-                ));
-        
-        Type firstType = typeMappers().get(firstColumn).getJavaType(firstColumn);
-        if (DefaultType.isPrimitive(firstType)) {
-            firstType = DefaultType.wrapperFor(firstType);
-        }
-
-        if (pks == 1) {
-            return firstType;
-        } else if (columnsFromPks()
-            .map(c -> typeMappers().get(c).getJavaType(c))
-            .allMatch(firstType::equals)) {
-            
-            return DefaultType.list(firstType);
-        } else {
-            return DefaultType.list(DefaultType.WILDCARD);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private Stream<Column> columnsFromPks() {
         return primaryKeyColumns().map(pk -> {
             try {
                 return pk.findColumnOrThrow();
             } catch (final NoSuchElementException ex) {
-                throw new SpeedmentTranslatorException(
-                    "Could not find any column belonging to primary key '" + pk.getId() + "'.", ex
-                );
+                throw new SpeedmentTranslatorException("Could not find any column belonging to primary key '" + pk.getId() + "'.", ex);
             }
         });
     }

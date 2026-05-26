@@ -20,49 +20,32 @@ import com.speedment.runtime.config.Column;
 import com.speedment.runtime.typemapper.TypeMapper;
 import com.speedment.runtime.typemapper.exception.SpeedmentTypeMapperException;
 import com.speedment.runtime.typemapper.internal.largeobject.StringClob;
-
 import java.lang.reflect.Type;
 import java.sql.Clob;
 import java.sql.SQLException;
 
 /**
- *
  * @author Per Minborg
  */
 public final class ClobToStringMapper implements TypeMapper<Clob, String> {
 
     @Override
     public String getLabel() {
-        return "Clob to String";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Type getJavaType(Column column) {
-        return String.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toJavaType(Column column, Class<?> entityType, Clob value) {
-        if (value == null) {
-            return null;
-        } else try {
-            if (value.length() < Integer.MAX_VALUE) {
-                return value.getSubString(1, (int) value.length());
-            } else {
-                throw new SpeedmentTypeMapperException(
-                    "The provided Clob contains too many characters >" + Integer.MAX_VALUE
-                );
-            }
-        } catch (final SQLException sqle) {
-            throw new SpeedmentTypeMapperException("Unable to convert Clob to String.", sqle);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Clob toDatabaseType(String value) {
-        if (value == null) {
-            return null;
-        }
-        return new StringClob(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,13 +20,12 @@ import com.speedment.common.codegen.Generator;
 import com.speedment.common.codegen.Transform;
 import com.speedment.common.codegen.model.trait.HasCode;
 import com.speedment.common.codegen.util.Formatting;
-
 import static java.util.stream.Collectors.joining;
 
 /**
- * A trait with the functionality to render models with the trait 
+ * A trait with the functionality to render models with the trait
  * {@link HasCode}.
- * 
+ *
  * @author     Emil Forslund
  * @param <M>  The model type
  * @see        Transform
@@ -35,18 +34,12 @@ public interface HasCodeView<M extends HasCode<M>> extends Transform<M, String> 
 
     /**
      * Render the code-part of the model separated by new-line characters.
-     * 
+     *
      * @param gen    the generator
      * @param model  the model
      * @return       the generated code
      */
     default String renderCode(Generator gen, M model) {
-        if (model.getCode().isEmpty()) {
-            return "{}";
-        } else {
-            return Formatting.block(model.getCode().stream()
-                .collect(joining(Formatting.nl()))
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

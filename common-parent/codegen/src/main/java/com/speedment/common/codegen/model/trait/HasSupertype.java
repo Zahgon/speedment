@@ -18,7 +18,6 @@ package com.speedment.common.codegen.model.trait;
 
 import java.lang.reflect.Type;
 import java.util.Optional;
-
 import static com.speedment.common.codegen.constant.DefaultType.genericType;
 
 /**
@@ -30,14 +29,14 @@ import static com.speedment.common.codegen.constant.DefaultType.genericType;
  * @since  2.0
  */
 public interface HasSupertype<T extends HasSupertype<T>> {
-    
+
     /**
      * Sets the super type of this model.
-     * 
+     *
      * @param type  the super type
      * @return      a reference to this
      */
-	T setSupertype(Type type);
+    T setSupertype(Type type);
 
     /**
      * Sets the super type of this model. This is a synonym for
@@ -48,8 +47,8 @@ public interface HasSupertype<T extends HasSupertype<T>> {
      *
      * @since 2.5
      */
-	default T extend(Type supertype) {
-	    return setSupertype(supertype);
+    default T extend(Type supertype) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +62,7 @@ public interface HasSupertype<T extends HasSupertype<T>> {
      * @since 2.5
      */
     default T extend(Type supertype, Type... params) {
-        return setSupertype(genericType(supertype, params));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,13 +76,13 @@ public interface HasSupertype<T extends HasSupertype<T>> {
      * @since 2.5
      */
     default T extend(Type supertype, String... params) {
-        return setSupertype(genericType(supertype, params));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the super type if such exists, else <code>empty</code>.
-     * 
+     *
      * @return  the super type or <code>empty</code>
      */
-	Optional<Type> getSupertype();
+    Optional<Type> getSupertype();
 }

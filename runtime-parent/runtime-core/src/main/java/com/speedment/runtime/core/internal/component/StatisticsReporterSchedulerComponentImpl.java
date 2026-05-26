@@ -23,14 +23,12 @@ import com.speedment.common.logger.Logger;
 import com.speedment.common.logger.LoggerManager;
 import com.speedment.runtime.core.component.StatisticsReporterComponent;
 import com.speedment.runtime.core.component.StatisticsReporterSchedulerComponent;
-
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- *
  * @author Per Minborg
  */
 public final class StatisticsReporterSchedulerComponentImpl implements StatisticsReporterSchedulerComponent {
@@ -38,7 +36,9 @@ public final class StatisticsReporterSchedulerComponentImpl implements Statistic
     private static final Logger LOGGER = LoggerManager.getLogger(StatisticsReporterSchedulerComponentImpl.class);
 
     private final AtomicBoolean outstanding;
+
     private final boolean enabled;
+
     private final ScheduledExecutorService scheduler;
 
     public StatisticsReporterSchedulerComponentImpl(@Config(name = "statistics.scheduler.enabled", value = "true") final boolean enabled) {
@@ -49,7 +49,8 @@ public final class StatisticsReporterSchedulerComponentImpl implements Statistic
                 final Thread t = new Thread(r);
                 t.setDaemon(true);
                 return t;
-            }); // Make the threads daemon to allow speedment applications to exit via main method completion Fix #322
+            });
+            // Make the threads daemon to allow speedment applications to exit via main method completion Fix #322
         } else {
             scheduler = null;
         }
@@ -57,25 +58,12 @@ public final class StatisticsReporterSchedulerComponentImpl implements Statistic
 
     @ExecuteBefore(State.STARTED)
     public void start(StatisticsReporterComponent src) {
-        if (enabled) {
-            scheduler.submit(src::reportStarted);
-            scheduler.scheduleAtFixedRate(() -> guardedCall(src::alive), 1, 1, TimeUnit.HOURS);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @ExecuteBefore(State.STOPPED)
     public void stop(StatisticsReporterComponent src) {
-        if (enabled) {
-            scheduler.submit(src::reportStopped);
-            try {
-                scheduler.awaitTermination(2, TimeUnit.SECONDS);
-            } catch (InterruptedException ie) {
-                LOGGER.error("Unable to terminate " + StatisticsReporterSchedulerComponentImpl.class.getSimpleName());
-                Thread.currentThread().interrupt();
-            } finally {
-                scheduler.shutdownNow();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,14 +71,6 @@ public final class StatisticsReporterSchedulerComponentImpl implements Statistic
      * @param r runnable
      */
     void guardedCall(Runnable r) {
-        if (outstanding.compareAndSet(false,true)) {
-            try {
-                r.run();
-            } finally {
-                outstanding.set(false);
-            }
-
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

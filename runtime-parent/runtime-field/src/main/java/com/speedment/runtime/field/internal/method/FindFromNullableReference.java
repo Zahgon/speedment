@@ -23,10 +23,8 @@ import com.speedment.runtime.field.method.FindFromNullable;
 import com.speedment.runtime.field.trait.HasComparableOperators;
 import com.speedment.runtime.field.trait.HasReferenceOperators;
 import com.speedment.runtime.field.trait.HasReferenceValue;
-
 import java.util.function.Supplier;
 import java.util.stream.Stream;
-
 import static java.lang.String.format;
 
 /**
@@ -36,45 +34,24 @@ import static java.lang.String.format;
  * @author Emil Forslund
  * @since  3.0.11
  */
-public final class FindFromNullableReference<
-    ENTITY, FK_ENTITY,
-    V extends Comparable<? super V>,
-    SOURCE extends Field<ENTITY>
-                 & HasReferenceOperators<ENTITY>
-                 & HasReferenceValue<ENTITY, ?, V>,
-    TARGET extends Field<FK_ENTITY>
-                 & HasComparableOperators<FK_ENTITY, V>
-> extends AbstractFindFromNullable<ENTITY, FK_ENTITY, V, SOURCE, TARGET>
-implements FindFromNullable<ENTITY, FK_ENTITY> {
+public final class FindFromNullableReference<ENTITY, FK_ENTITY, V extends Comparable<? super V>, SOURCE extends Field<ENTITY> & HasReferenceOperators<ENTITY> & HasReferenceValue<ENTITY, ?, V>, TARGET extends Field<FK_ENTITY> & HasComparableOperators<FK_ENTITY, V>> extends AbstractFindFromNullable<ENTITY, FK_ENTITY, V, SOURCE, TARGET> implements FindFromNullable<ENTITY, FK_ENTITY> {
 
-    public FindFromNullableReference(
-            SOURCE source,
-            TARGET target,
-            TableIdentifier<FK_ENTITY> foreignTable,
-            Supplier<Stream<FK_ENTITY>> streamSupplier) {
-
+    public FindFromNullableReference(SOURCE source, TARGET target, TableIdentifier<FK_ENTITY> foreignTable, Supplier<Stream<FK_ENTITY>> streamSupplier) {
         super(source, target, foreignTable, streamSupplier);
     }
 
     @Override
     public boolean isPresent(ENTITY entity) {
-        return getSourceField().isNotNull().test(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FK_ENTITY applyOrThrow(ENTITY entity) {
-
-        return apply(entity).findAny()
-            .orElseThrow(() -> new IllegalArgumentException(format(
-                "Specified entity '%s' does not reference any %s.",
-                entity, getTableIdentifier()
-            )));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<FK_ENTITY> apply(ENTITY entity) {
-        return stream().filter(
-            getTargetField().equal(getSourceField().get(entity))
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

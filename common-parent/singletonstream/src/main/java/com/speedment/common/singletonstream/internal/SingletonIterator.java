@@ -24,37 +24,31 @@ import java.util.function.Consumer;
 public final class SingletonIterator<T> implements Iterator<T> {
 
     private final T element;
+
     private boolean hasNext = true;
 
     public SingletonIterator(T element) {
-        this.element = element; // Nullable
+        // Nullable
+        this.element = element;
     }
 
     @Override
     public boolean hasNext() {
-        return hasNext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T next() {
-        if (hasNext) {
-            hasNext = false;
-            return element;
-        }
-        throw new NoSuchElementException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forEachRemaining(Consumer<? super T> action) {
-        Objects.requireNonNull(action);
-        if (hasNext) {
-            action.accept(element);
-            hasNext = false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

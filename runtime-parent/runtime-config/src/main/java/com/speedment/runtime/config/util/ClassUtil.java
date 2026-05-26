@@ -17,7 +17,6 @@
 package com.speedment.runtime.config.util;
 
 import java.lang.reflect.Array;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -37,13 +36,7 @@ public final class ClassUtil {
      * @return the absolute class name
      */
     public static String classToString(Class<?> clazz) {
-        requireNonNull(clazz, "Class is null.");
-        if (clazz.isArray()) {
-            final Class<?> original = clazz.getComponentType();
-            return classToString(original) + "[]";
-        } else {
-            return clazz.getName();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,7 +50,7 @@ public final class ClassUtil {
      * @throws ClassNotFoundException  if the class name could not be found
      */
     public static Class<?> classFromString(String className) throws ClassNotFoundException {
-        return classFromString(className, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,40 +67,12 @@ public final class ClassUtil {
      * @throws ClassNotFoundException  if the class name could not be found
      */
     public static Class<?> classFromString(String className, ClassLoader classLoader) throws ClassNotFoundException {
-        String inner = className;
-        int dimensions = 0;
-        while (inner.endsWith("[]")) {
-            inner = inner.substring(0, inner.length() - 2);
-            dimensions++;
-        }
-
-        final Class<?> innerClass;
-        switch (inner) {
-            case "byte":    innerClass = byte.class; break;
-            case "short":   innerClass = short.class; break;
-            case "int":     innerClass = int.class; break;
-            case "long":    innerClass = long.class; break;
-            case "float":   innerClass = float.class; break;
-            case "double":  innerClass = double.class; break;
-            case "boolean": innerClass = boolean.class; break;
-            case "char":    innerClass = char.class; break;
-            default: if (classLoader == null) {
-                innerClass = Class.forName(inner);
-            } else {
-                innerClass = classLoader.loadClass(inner);
-            }
-        }
-
-
-        if (dimensions == 0) {
-            return innerClass;
-        } else {
-            return Array.newInstance(innerClass, dimensions).getClass();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Utility classes should not be instantiated.
      */
-    private ClassUtil() {}
+    private ClassUtil() {
+    }
 }

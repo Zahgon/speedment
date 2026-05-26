@@ -22,32 +22,30 @@ import static com.speedment.common.codegen.util.CollectorUtil.joinIfNotEmpty;
 import com.speedment.common.codegen.model.trait.HasThrows;
 
 /**
- * A trait with the functionality to render models with the trait 
+ * A trait with the functionality to render models with the trait
  * {@link HasThrows}.
- * 
+ *
  * @author     Emil Forslund
  * @param <M>  The model type
  * @see        Transform
  */
-public interface HasThrowsView<M extends HasThrows<M>> extends 
-    Transform<M, String> {
-    
+public interface HasThrowsView<M extends HasThrows<M>> extends Transform<M, String> {
+
     /**
      * Render the throws-part of the model.
-     * 
+     *
      * @param gen    the generator
      * @param model  the model
      * @return       the generated code
      */
     default String renderThrows(Generator gen, M model) {
-        return gen.onEach(model.getExceptions())
-            .collect(joinIfNotEmpty(", ", "throws ", throwsSuffix(model)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns any suffix to a throws statement. This will only be used if a
      * throws clause was specified.
-     * 
+     *
      * @param model  the model being rendered
      * @return       the throws suffix
      */

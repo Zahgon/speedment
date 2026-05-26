@@ -19,43 +19,42 @@ package com.speedment.common.injector.execution;
 import com.speedment.common.injector.State;
 import com.speedment.common.injector.dependency.DependencyGraph;
 import com.speedment.common.injector.internal.execution.ExecutionZeroParamBuilderImpl;
-
 import static com.speedment.common.injector.State.INITIALIZED;
 import static com.speedment.common.injector.State.RESOLVED;
 import static com.speedment.common.injector.State.STARTED;
 import static com.speedment.common.injector.State.STOPPED;
 
 /**
- * Builder for a {@link Execution} that can be applied for a particular 
+ * Builder for a {@link Execution} that can be applied for a particular
  * injectable component in a specific {@link State}. The returned execution will
  * always execute the method or throw an exception.
- * 
+ *
  * @param <T>  the component to execute on
- * 
+ *
  * @author Emil Forslund
  * @since  1.2.0
  */
 public interface ExecutionBuilder<T> {
-    
+
     static <T> ExecutionZeroParamBuilder<T> initialized(Class<T> component) {
-        return on(INITIALIZED, component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     static <T> ExecutionZeroParamBuilder<T> resolved(Class<T> component) {
-        return on(RESOLVED, component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     static <T> ExecutionZeroParamBuilder<T> started(Class<T> component) {
-        return on(STARTED, component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     static <T> ExecutionZeroParamBuilder<T> stopped(Class<T> component) {
-        return on(STOPPED, component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     static <T> ExecutionZeroParamBuilder<T> on(State state, Class<T> component) {
-        return new ExecutionZeroParamBuilderImpl<>(component, state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     Execution<T> build(DependencyGraph graph);
 }

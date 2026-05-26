@@ -20,17 +20,16 @@ import com.speedment.common.codegen.internal.model.ValueImpl;
 import com.speedment.common.codegen.model.value.NumberValue;
 
 /**
- *
  * @author Emil Forslund
  */
 public final class NumberValueImpl extends ValueImpl<Number> implements NumberValue {
 
-	public NumberValueImpl(Number num) {
-		super(num);
-	}
+    public NumberValueImpl(Number num) {
+        super(num);
+    }
 
-	@Override
-	public NumberValueImpl copy() {
-		return new NumberValueImpl(getValue());
-	}
+    @Override
+    public NumberValueImpl copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -23,12 +23,10 @@ import com.speedment.runtime.config.Project;
 import com.speedment.runtime.core.ApplicationMetadata;
 import com.speedment.runtime.core.component.ProjectComponent;
 import com.speedment.runtime.core.internal.component.ProjectComponentImpl;
-
 import static com.speedment.common.injector.State.INITIALIZED;
 import static com.speedment.common.injector.State.STARTED;
 
 /**
- *
  * @author Per Minborg
  * @since 3.2.0
  */
@@ -42,21 +40,21 @@ public final class DelegateProjectComponent implements ProjectComponent {
 
     @ExecuteBefore(INITIALIZED)
     public void loadProjectFromMetadata(@WithState(INITIALIZED) ApplicationMetadata metadata) {
-        inner.loadProjectFromMetadata(metadata);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @ExecuteBefore(STARTED)
     public void checkSpeedmentVersion(Injector injector) {
-        inner.checkSpeedmentVersion(injector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Project getProject() {
-        return inner.getProject();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setProject(Project project) {
-        inner.setProject(project);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
